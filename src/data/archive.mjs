@@ -64,6 +64,14 @@ archiveNames['pipi-sky'] = {
 archiveMedia['pipi-sky'].upcoming = false;
 
 archiveNames['pipi-words'].ko.push('단어루틴: JLPT 일본어 단어장');
+
+// 2026-11-19: the pipi-legion slug now names 물레 군단 / Spinfantry (bundle com.pifl.pipi.legion).
+// Earlier names belong to the cancelled naval game; the slug stays out of the public archive.
+archiveNames['pipi-legion'] = {
+  ko: [...archiveNames['pipi-legion'].ko, '물레 군단'],
+  ja: [...archiveNames['pipi-legion'].ja, 'Spinfantry'],
+  en: [...archiveNames['pipi-legion'].en, 'Spinfantry'],
+};
 archiveNames['pipi-words'].ja.push('ことば習慣：TOPIK韓国語単語帳');
 
 /** Freshness belongs to observations, never to build time or historical assets. */

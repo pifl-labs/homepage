@@ -87,10 +87,11 @@ for (const [lang, checks] of Object.entries(expected)) {
     if (!file.includes('/pipi-words/')) assert.ok(!other.includes('styles-words-web-trial.css'), `${file}: Words-only CSS does not leak`);
     if (!file.includes('/pipi-word-voyage/') || lang === 'ja') assert.ok(!other.includes('styles-voyage-web-trial.css'), `${file}: Voyage-only CSS does not leak`);
     if (!file.includes('/pipi-dday/') || lang !== 'ko') assert.ok(!other.includes('styles-dday-date-help.css') && !other.includes('data-date-help="dday"'), `${file}: Korean D-Day-only help does not leak`);
-    if(file.includes('/pipi-bp/') || file.includes('/pipi-dream/')) {
+    if(file.includes('/pipi-bp/') || file.includes('/pipi-dream/') || file.includes('/pipi-legion/')) {
       const ownNotes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
       assert.equal(ownNotes.length,1,`${file}: one own factual boundary note`);
-      assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:/Android 13/);
+      // Legion (물레 군단 / Spinfantry): offline, no ads, and the optional Full Version stated conditionally.
+      assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:file.includes('/pipi-legion/')?/(정식판|Full Version)/:/Android 13/);
       for(const text of [checks.note[0],checks.note[3]])assert.ok(!ownNotes[0][1].includes(text),`${file}: Draw-specific conversion claim leaked`);
     } else if(file.includes('/pipi-spend/')) {
       const ownNote=other.match(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/s)?.[1];

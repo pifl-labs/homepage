@@ -23,7 +23,9 @@ const draw126Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-ios
 const dec1AndroidDeltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-words-android-source-deltas-20261201.json',import.meta.url),'utf8'));
 export const marketUpdates=JSON.parse(readFileSync(new URL('../../public/archive-ios-market-updates-20261202.json',import.meta.url),'utf8'));
 const marketDeltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-words-ios-market-source-deltas-20261202.json',import.meta.url),'utf8'));
-export const laterLayers=[marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+/** 2026-11-19 (rebased 2026-12-07): the pipi-legion entry now describes 물레 군단 / Spinfantry instead of the cancelled naval game (legion block only). */
+const legionSpinfantryDeltas=JSON.parse(readFileSync(new URL('../../docs/release/legion-spinfantry-source-deltas-20261119.json',import.meta.url),'utf8'));
+export const laterLayers=[legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
