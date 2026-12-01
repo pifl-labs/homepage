@@ -15,7 +15,7 @@ for (const lang of ['ko', 'ja', 'en']) {
   for (const file of builtAppLandingFiles(dist, lang, appSlugs)) {
     const html = readFileSync(file, 'utf8');
     const sections = [...html.matchAll(/<section\b[^>]*\sid="focus-start-resource"[^>]*>(.*?)<\/section>/gs)];
-    const styles = [...html.matchAll(/<link\b[^>]*\shref="\/styles-focus-start-resource\.css(?:[?#][^"]*)?"[^>]*>/g)];
+    const styles = [...html.matchAll(/<link\b[^>]*\shref="(\/styles-focus-start-resource\.css)(?:[?#][^"]*)?"[^>]*>/g)];
     const expected = file === focus && lang === 'en' ? 1 : 0;
     assert.equal(sections.length, expected, `${file}: activity section count`);
     assert.equal(styles.length, expected, `${file}: activity stylesheet count`);
@@ -27,6 +27,11 @@ for (const lang of ['ko', 'ja', 'en']) {
         '/assets/printables/one-small-start-en.pdf',
         '/assets/printables/one-small-start-en.txt',
       ], `${file}: PDF and text links`);
+      for (const href of [styles[0][1], ...links]) {
+        const built = readFileSync(join(dist, href.slice(1)));
+        const original = readFileSync(new URL(`../public${href}`, import.meta.url));
+        assert.ok(built.equals(original), `dist${href}: bytes differ from public source`);
+      }
     }
 
     if (file === focus) {
@@ -44,4 +49,4 @@ for (const lang of ['ko', 'ja', 'en']) {
     checked++;
   }
 }
-console.log(`PASS: ${checked} localized app landings; one English Focus activity and stylesheet; Focus store links, web timer, PDF and text verified.`);
+console.log(`PASS: ${checked} localized app landings; English Focus activity, store links, web timer and CSS/PDF/TXT bytes verified.`);

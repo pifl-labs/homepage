@@ -17,7 +17,26 @@ test('Supplementary stylesheet is scoped and only loaded on the English Focus ro
  const css=readFileSync(new URL('../public/styles-focus-start-resource.css',import.meta.url),'utf8');
  const hash=createHash('sha256').update(css).digest('hex').slice(0,12);assert.ok(source.includes('/styles-focus-start-resource.css?v='+hash));
  const rules=[...css.matchAll(/([^{}]+)\{/g)].map(x=>x[1].replace(/\/\*[\s\S]*?\*\//g,'').trim());
- assert.equal(rules.length,6);assert.ok(rules.every(x=>x.startsWith('.app-page .focus-start-resource ')));assert.doesNotMatch(css,/overflow:\s*hidden|nowrap|!important|@import/);
+ assert.equal(rules.length,7);assert.ok(rules.every(x=>x.startsWith('.app-page .focus-start-resource ')));assert.doesNotMatch(css,/overflow:\s*hidden|nowrap|!important|@import/);
+});
+test('The activity kicker meets the 4.5:1 small-text contrast threshold in light mode', () => {
+ const shared = readFileSync(new URL('../public/styles-stickerbook.css', import.meta.url), 'utf8');
+ const resource = readFileSync(new URL('../public/styles-focus-start-resource.css', import.meta.url), 'utf8');
+ const tokens = readFileSync(new URL('../public/colors_and_type.css', import.meta.url), 'utf8');
+ const light = tokens.match(/:root\[data-theme="light"\]\s*\{([^}]+)\}/)[1];
+ const kicker = shared.match(/\.kicker\s*\{([^}]+)\}/)[1];
+ const override = resource.match(/\.app-page \.focus-start-resource \.kicker\s*\{([^}]+)\}/)?.[1];
+ const foreground = (override ?? kicker).match(/\bcolor:\s*var\((--[\w-]+)\)/)[1];
+ const background = shared.match(/\bbody\s*\{[^}]*background:\s*var\((--[\w-]+)\)/)[1];
+ const resolve = (token) => light.match(new RegExp(`${token}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
+ const luminance = (hex) => hex.slice(1).match(/../g)
+  .map((channel) => parseInt(channel, 16) / 255)
+  .map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+  .reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0);
+ const [low, high] = [foreground, background].map(resolve).map(luminance).sort((a, b) => a - b);
+ const ratio = (high + 0.05) / (low + 0.05);
+ assert.match(block, /<p class="kicker">/);
+ assert.ok(ratio >= 4.5, `Light mode kicker contrast: ${ratio.toFixed(2)}:1`);
 });
 test('Only same-site original PDF and text links; no app CTA substitution or submitted answers',()=>{
  assert.deepEqual([...block.matchAll(/href="([^"]+)"/g)].map(x=>x[1]),['/assets/printables/one-small-start-en.pdf','/assets/printables/one-small-start-en.txt']);
