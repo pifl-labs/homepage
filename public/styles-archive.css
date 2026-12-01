@@ -1,0 +1,80 @@
+.archive{padding:3rem 0 3rem;color:var(--text-primary)}
+/* Inherit the homepage container’s content width. Only enforce a safe
+   minimum gutter on narrow screens with enlarged text. */
+.archive > .container{padding-inline:max(16px,var(--page-gutter))}
+.archive-column{container-type:inline-size}
+.archive [hidden]{display:none!important}
+.archive h1,.archive h2,.archive h3{font-family:var(--font-display);line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+.archive h1{font-size:clamp(2rem,4vw,3.8rem);max-width:24ch;margin:.7rem 0 1rem;letter-spacing:-.035em}
+.archive h2{font-size:1.6rem}.archive h3{font-size:1.2rem}
+.archive p{line-height:1.7;text-wrap:pretty}.archive :is(p,a,dd){overflow-wrap:anywhere}
+:lang(ko) .archive{word-break:keep-all}:lang(ja) .archive{line-break:strict}
+.archive-hero{padding-bottom:1.7rem;border-bottom:1px solid var(--border-default)}
+.archive-eyebrow{font-weight:700;color:var(--accent-warm)}.archive-eyebrow span{margin-inline-start:1rem;color:var(--text-muted)}
+.archive-lede{max-width:65ch;color:var(--text-secondary)}.archive-meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.85rem;color:var(--text-muted);margin-top:1rem}
+.archive-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(12.5rem,1.2fr) auto;gap:.8rem;align-items:end;padding:.5rem 0 1rem;border-bottom:1px solid var(--border-default)}
+.archive-filters label{display:flex;flex-direction:column;gap:.4rem;min-width:0;font-weight:600}
+.archive-filters select,.archive-filters button{font:inherit;color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:10px;min-height:44px;padding:.6rem .7rem;max-width:100%;width:100%}
+.archive-filters option{color:var(--text-primary);background:var(--bg-deep)}.archive button{cursor:pointer}
+.archive :is(a,button,select,summary):focus-visible{outline:3px solid var(--accent-warm);outline-offset:3px}
+.archive a{color:var(--text-primary);text-decoration:underline;text-underline-offset:.22em}
+.archive-app-summary{display:flex;gap:1rem;margin-top:1.5rem;padding:1.2rem;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:16px}.archive-app-summary img{flex:none;border-radius:14px}.archive-app-summary div{min-width:0}.archive-app-summary p{max-width:65ch}.archive-app-summary a{display:inline-block;margin-top:.6rem;min-height:44px;padding-top:.5rem}
+.archive-status{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem}.archive-status p{font-weight:700}.archive-status a{min-height:44px;display:flex;align-items:center}
+.archive-date-note{font-size:.9rem;color:var(--text-muted);max-width:80ch;margin:.5rem 0 1.5rem}
+.archive-year>h2{font-size:2.8rem;margin:0 0 1rem;letter-spacing:-.03em}.archive-year ol{list-style:none;padding:0;margin:0}.archive-year ol>li{padding:1.25rem 0;border-top:1px solid var(--border-default)}
+.archive-record-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.8rem;color:var(--text-muted);margin-bottom:.65rem}.archive-record-meta img{border-radius:5px;flex:none}.archive-record-meta a{font-weight:600}.archive-version{color:var(--text-secondary);white-space:nowrap}
+.archive-history article>p{margin:.6rem 0;color:var(--text-secondary)}.archive summary{cursor:pointer;min-height:44px;padding:.65rem 0;font-size:.9rem}.archive dl{font-size:.85rem;margin:0;padding:.8rem;background:var(--bg-surface);border-radius:8px}.archive dl div{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.5rem;margin:.4rem 0}.archive dd{margin:0;color:var(--text-secondary)}
+.archive-empty{padding:1.25rem;border:1px dashed var(--border-strong);border-radius:12px}
+@media(max-width:600px){.archive{padding-top:2.5rem}.archive-app-summary{padding:1rem}.archive-app-summary h2{font-size:1.35rem}}
+
+/* Same compact chevron on native filters and disclosure controls. */
+.archive-filters select{appearance:none;-webkit-appearance:none;padding-inline-end:2.4rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%239094a9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .8rem center;background-size:16px 16px}
+.archive-filters select:open{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 10 4-4 4 4' fill='none' stroke='%239094a9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.archive summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;padding-inline:.25rem}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary::marker{content:''}
+.archive summary::after{content:'';width:7px;height:7px;border-right:1.75px solid currentColor;border-bottom:1.75px solid currentColor;transform:rotate(45deg);flex:none;margin-inline-end:.3rem;transition:transform .15s ease}
+.archive details[open]>summary::after{transform:rotate(225deg)}
+@media(prefers-reduced-motion:reduce){.archive summary::after{transition:none}}
+
+/* Keep app names readable as both viewport width and text size change. */
+.archive-app-picker{border:0;padding:0;margin:1.25rem 0 0;min-width:0}
+.archive-app-picker legend{font-weight:700;padding:0;font-size:1rem}
+.archive-picker-help{margin:.25rem 0 .8rem;color:var(--text-secondary);font-size:.85rem}
+.archive-app-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.5rem}
+.archive-app-buttons button{font:inherit;font-size:.9rem;display:flex;align-items:center;text-align:start;gap:.5rem;min-width:0;min-height:48px;padding:.5rem .65rem;color:var(--text-primary);background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:10px;cursor:pointer}
+.archive-app-buttons img{flex:none;border-radius:7px}
+.archive-app-buttons button>span:not(.archive-check){overflow-wrap:break-word;min-width:0}
+.archive-app-buttons button[aria-pressed=true]{border-color:var(--accent-warm);box-shadow:inset 0 0 0 1px var(--accent-warm);background:color-mix(in srgb,var(--accent-warm) 10%,var(--bg-surface))}
+.archive-check{margin-inline-start:auto;flex:none;color:var(--accent-warm);opacity:0;font-weight:700;font-size:.8rem}
+.archive-app-buttons button[aria-pressed=true] .archive-check{opacity:1}
+.archive-selection{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:.4rem 0;flex-wrap:wrap}
+.archive-selection p{font-size:.85rem;color:var(--text-secondary);flex:1;min-width:min(100%,10rem);margin:0}
+.archive-selection button{font:inherit;font-size:.85rem;background:none;color:var(--text-primary);border:0;text-decoration:underline;text-underline-offset:.2em;min-height:44px;padding:.5rem}
+.archive-selection button:disabled{color:var(--text-muted);text-decoration:none;cursor:default}
+@media(max-width:550px){.archive-app-buttons{grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}.archive-app-buttons button{gap:.4rem;padding:.45rem .5rem}.archive-filters label{font-size:.85rem}}
+
+/* Give the longest filter a full row when the reading column narrows,
+   including when text enlargement reduces the available width in rem. */
+@container (width < 39rem) {
+ .archive-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .archive-filters label:has([name=kind]),.archive-filters button{grid-column:1/-1}
+ .archive-filters select{padding-inline:.5rem 30px;background-position:right 6px center}
+}
+@container (width < 17rem) {
+ .archive-filters{grid-template-columns:minmax(0,1fr)}
+}
+
+@media (max-width: 600px) { .archive dl div { grid-template-columns: minmax(0, 1fr); gap: .25rem; } }
+
+.archive-history article { min-width: 0; }
+.archive-history :is(h3,article > p) { overflow-wrap: break-word; }
+
+/* On narrow filters, the app name and explicit selected check take priority
+   over a decorative icon. Keep the compact two-column name list. */
+@media (max-width: 550px) { .archive-app-buttons img { display: none; } }
+
+.archive-platform-dates { display: flex; flex-wrap: wrap; align-items: start; gap: .4rem 1.2rem; margin: .8rem 0 .3rem; }
+.archive-platform-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: .08rem .45rem; font-size: .85rem; color: var(--text-secondary); }
+.archive-platform-date time { color: var(--text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.archive-platform-source h4 { margin: .65rem 0 .3rem; font-size: .85rem; }

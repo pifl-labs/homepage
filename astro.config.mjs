@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { apps, latestUpdate } from './src/data/apps.ts';
 
 // pifl-labs.com — Astro static site (Cloudflare Pages 배포)
 // publicDir(public/)·outDir(dist/)는 Astro 기본값 사용.
@@ -39,6 +38,10 @@ export default defineConfig({
         // Korean Bridge 개인정보처리방침의 zh·vi 판은 사이트 색인 로케일(en/ko/ja) 밖의
         // 보호자 언어 전용 noindex 페이지 — 앱 설명 페이지에서만 링크한다.
         if (/\/apps\/pipi-bridge\/privacy\/(zh|vi)\/?$/.test(pathname)) return false;
+        // 간밤 개인정보처리방침의 중국어 두 판(zh-hans·zh-hant)도 같은 이유의 noindex 페이지 — 앱 안 주소에 박힌 경로다.
+        if (/\/apps\/pipi-dream\/privacy\/zh-han[st]\/?$/.test(pathname)) return false;
+        // Korean Bridge 주제 카드 60장 전체 인쇄판 — 주제별 페이지와 내용이 겹치는 noindex 페이지.
+        if (/\/apps\/pipi-bridge\/library\/cards\/print\/?$/.test(pathname)) return false;
         return true;
       },
       // 언어별 대체 URL(xhtml:link)을 사이트맵이 직접 선언하게 한다 — 3언어가 1:1 미러라 안전.
@@ -46,15 +49,9 @@ export default defineConfig({
         defaultLocale: 'ko',
         locales: { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP' },
       },
-      // 앱 랜딩은 스토어 실측 업데이트일을 lastmod 로 쓴다(수기 날짜 금지).
-      serialize(item) {
-        const m = new URL(item.url).pathname.match(/^\/(?:ko|en|ja)\/apps\/([^/]+)\/?$/);
-        const slug = m?.[1];
-        const app = slug ? apps[slug] : undefined;
-        const updated = app ? latestUpdate(app) : '';
-        if (updated) item.lastmod = `${updated}T00:00:00+09:00`;
-        return item;
-      },
+      // lastmod는 웹 페이지의 실제 주요 수정 시각이다. 앱 스토어 출시/업데이트일이나
+      // 빌드 시각으로 대체하지 않는다. 검증된 페이지 수정 이력이 없으므로 생략한다.
+      // public/sitemap-resources.xml의 실제 PDF 공개 시각은 별도로 보존한다.
     }),
   ],
 });

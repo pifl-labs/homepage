@@ -46,6 +46,36 @@ for (const [label, query] of [
   test(`rejects ${label} without inventing another source`, () => assert.equal(readCampaign(query), null));
 }
 
+for (const [source, medium, campaign] of [
+  ['geeknews', 'referral', 'gn_studio_ko_2610'], ['disquiet', 'referral', 'dq_studio_ko_2610'],
+  ['producthunt', 'referral', 'ph_draw_en_2610'], ['reddit', 'referral', 'rd_flutter_en_2610'],
+  ['x', 'social', 'x_hello_ja_2610'], ['note', 'blog', 'note_kids_ja_2610'],
+]) {
+  test(`launch channel ${source} is accepted and reaches the Play listing and install referrer`, () => {
+    const parsed = readCampaign(`?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`);
+    assert.deepEqual(parsed, { source, medium, campaign });
+    const result = new URL(storeUrl(PLAY, parsed));
+    assert.equal(result.searchParams.get('utm_source'), source);
+    assert.equal(new URLSearchParams(result.searchParams.get('referrer')).get('utm_source'), source);
+  });
+}
+
+test('every documented source and launch-channel medium is accepted; near-miss spellings stay unlisted', () => {
+  const doc = readFileSync(new URL('../docs/campaign-attribution.md', import.meta.url), 'utf8');
+  const sources = [...doc.match(/^\| source \| (.+) \|$/m)[1].matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]);
+  assert.equal(sources.length, 15);
+  for (const source of sources) assert.ok(readCampaign(`?utm_source=${source}&utm_campaign=doc_check`), `${source} is accepted`);
+  const channels = [...doc.matchAll(/^\| [^|]+ \| `([a-z0-9-]+)` \| `([a-z]+)` \|$/gm)];
+  assert.equal(channels.length, 6);
+  for (const [, source, medium] of channels) {
+    assert.ok(sources.includes(source), `${source} is in the source row`);
+    assert.ok(readCampaign(`?utm_source=${source}&utm_medium=${medium}&utm_campaign=doc_check`), `${source}/${medium} is accepted`);
+  }
+  for (const near of ['twitter', 'product-hunt', 'hada', 'X']) {
+    assert.equal(readCampaign(`?utm_source=${near}&utm_campaign=doc_check`), null, `${near} stays unlisted`);
+  }
+});
+
 test('Play has matching listing UTM and exactly-once encoded install referrer', () => {
   const result = new URL(storeUrl(PLAY + '&hl=ko&gl=KR', CAMPAIGN));
   assert.equal(result.searchParams.get('id'), 'com.pifl.pipi.focus');
@@ -66,18 +96,19 @@ test('a new campaign replaces stale tracking labels without changing the app', (
   assert.ok(!result.searchParams.get('referrer').includes('old'));
 });
 
-test('Apple is deliberately disabled until a generated provider token is verified', () => {
-  assert.equal(APPLE_PROVIDER_TOKEN, '');
-  assert.equal(storeUrl(APPLE, CAMPAIGN), APPLE);
+test('Apple uses the owner-generated public provider token, never an arbitrary credential', () => {
+  assert.equal(APPLE_PROVIDER_TOKEN, '128720089');
+  assert.equal(new URL(storeUrl(APPLE, CAMPAIGN)).searchParams.get('pt'), '128720089');
   assert.equal(storeUrl(APPLE, CAMPAIGN, 'not-a-provider-token'), APPLE);
+  assert.equal(storeUrl(APPLE, CAMPAIGN, ''), APPLE);
+  assert.equal(storeUrl(APPLE, CAMPAIGN, '123456'), APPLE);
 });
 
 test('verified Apple configuration preserves path/product page and uses a <=30 character ct', () => {
-  // Synthetic example from Apple docs; never the production configuration.
-  const result = new URL(storeUrl(APPLE + '?ppid=example-page', CAMPAIGN, '123456'));
+  const result = new URL(storeUrl(APPLE + '?ppid=example-page', CAMPAIGN));
   assert.equal(result.pathname, new URL(APPLE).pathname);
   assert.equal(result.searchParams.get('ppid'), 'example-page');
-  assert.equal(result.searchParams.get('pt'), '123456');
+  assert.equal(result.searchParams.get('pt'), APPLE_PROVIDER_TOKEN);
   assert.equal(result.searchParams.get('ct'), CAMPAIGN.campaign);
   assert.equal(result.searchParams.get('mt'), '8');
   assert.ok(result.searchParams.get('ct').length <= 30);
@@ -136,7 +167,11 @@ test('DOM adapter decorates actual hrefs, needs no click handler, and is idempot
   const doc = {querySelectorAll: (selector) => selector === 'a[data-store-link]' ? [play, apple] : [play, apple, app, privacy]};
   decorateCampaignLinks(doc, CURRENT + QUERY + '&email=private%40example.com');
   assert.equal(new URL(play.getAttribute('href')).searchParams.get('utm_campaign'), CAMPAIGN.campaign);
-  assert.equal(apple.getAttribute('href'), APPLE);
+  const appleDestination = new URL(apple.getAttribute('href'));
+  assert.equal(appleDestination.pathname, new URL(APPLE).pathname);
+  assert.equal(appleDestination.searchParams.get('pt'), '128720089');
+  assert.equal(appleDestination.searchParams.get('ct'), CAMPAIGN.campaign);
+  assert.equal(appleDestination.searchParams.get('mt'), '8');
   assert.equal(privacy.getAttribute('href'), '/ko/privacy/');
   assert.ok(!app.getAttribute('href').includes('email'));
   const once = play.getAttribute('href');

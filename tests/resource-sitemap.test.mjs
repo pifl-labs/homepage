@@ -12,9 +12,46 @@ const expected = [
   'https://pifl-labs.com/assets/press/pifl-labs-ios-portfolio-2026-10-11.pdf',
   'https://pifl-labs.com/assets/printables/one-small-start-en.pdf',
   'https://pifl-labs.com/assets/printables/one-word-recall-card-en.pdf',
+  'https://pifl-labs.com/assets/printables/one-small-start-ko.pdf',
+  'https://pifl-labs.com/assets/printables/one-word-recall-card-ja.pdf',
+  'https://pifl-labs.com/assets/printables/one-word-recall-card-ko.pdf',
+  'https://pifl-labs.com/assets/printables/one-square-at-a-time-en-a4.pdf',
+  'https://pifl-labs.com/assets/printables/one-square-at-a-time-ja-a4.pdf',
+  'https://pifl-labs.com/assets/printables/payday-spending-log-en-a4.pdf',
 ];
+const publicationDates = ['2026-10-11', '2026-10-11', '2026-10-11', '2026-10-12', '2026-10-12T21:30:29Z', '2026-10-13T04:58:57Z', '2026-10-13T12:30:42Z'];
+const validateResourceXML = input => {
+  assert.deepEqual([...input.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), expected);
+  assert.deepEqual([...input.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]), publicationDates);
+  assert.doesNotMatch(input, /<!DOCTYPE|<!ENTITY|<priority>|<changefreq>/);
+};
 
-test('only the four already-public canonical PDFs, once each', () => {
+// These independent worksheets are already public; indexing must not edit them.
+for (const [name, sha] of [
+  ['one-square-at-a-time-en-a4.pdf', '11a9d62e8091020494777c538024b9271b76b0751d3b5f43099d3767d2f30d0e'],
+  ['one-square-at-a-time-ja-a4.pdf', '4a81a9d2be8ca717ed3241a2d70519d281c570a84865fe48ba7968c833a9e796'],
+  ['payday-spending-log-en-a4.pdf', '5bbeb66c2775d079d3e4ffab611fa27af958af31f941dba39108352526056594'],
+]) {
+  test(`${name} adds discovery without regeneration or an invented update date`, () => {
+    const pdf = read('public/assets/printables/' + name);
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    assert.equal(createHash('sha256').update(pdf).digest('hex'), sha);
+    const block = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+      .map(m => m[1]).find(b => b.includes(`/assets/printables/${name}</loc>`));
+    assert.ok(block, 'published worksheet URL missing from sitemap');
+    assert.doesNotMatch(block, /<lastmod>/, 'a build, app-release or guessed publication date is not a PDF modification date');
+  });
+}
+
+test('rejects a missing worksheet and a fabricated new lastmod', () => {
+  const block = '  <url>\n    <loc>https://pifl-labs.com/assets/printables/payday-spending-log-en-a4.pdf</loc>\n  </url>\n';
+  assert.ok(xml.includes(block));
+  assert.throws(() => validateResourceXML(xml.replace(block, '')));
+  assert.throws(() => validateResourceXML(xml.replace('payday-spending-log-en-a4.pdf</loc>', 'payday-spending-log-en-a4.pdf</loc>\n    <lastmod>2026-11-10</lastmod>')));
+});
+
+test('the seven legacy and three new-app public PDFs appear once each', () => {
+  validateResourceXML(xml);
   assert.deepEqual(urls, expected);
   assert.equal(new Set(urls).size, urls.length);
   for (const url of urls) {
@@ -28,8 +65,8 @@ test('only the four already-public canonical PDFs, once each', () => {
 test('standard UTF-8 root urlset, accurate fixed publication date; no SEO promises', () => {
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
-  assert.equal((xml.match(/<url>/g) || []).length, 4);
-  assert.deepEqual([...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]), ['2026-10-11', '2026-10-11', '2026-10-11', '2026-10-12']);
+  assert.equal((xml.match(/<url>/g) || []).length, 10);
+  assert.deepEqual([...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]), publicationDates);
   assert.doesNotMatch(xml, /<!DOCTYPE|<!ENTITY|<priority>|<changefreq>|pipi-worlds|\.txt<\/loc>/);
 });
 
@@ -84,3 +121,56 @@ for (const language of ['ko-KR', 'en-US', 'ja-JP']) {
     assert.equal(response.headers.get('set-cookie'), null);
   });
 }
+
+// G379 was published by normal PR97 at this UTC instant; do not invent a fresh date.
+test('Korean focus paper keeps exact actual reviewed public bytes', () => {
+  const pdf = read('public/assets/printables/one-small-start-ko.pdf');
+  assert.equal(pdf.length, 71865);
+  assert.equal(createHash('sha256').update(pdf).digest('hex'), '06882ed91bd27bf7b23783cc8bdd5f20b42427f0b488e7348bc8f5ec79df8db8');
+});
+test('new Korean resource lastmod is the actual G379 publication, not build time', () => {
+  assert.ok(xml.includes('<loc>https://pifl-labs.com/assets/printables/one-small-start-ko.pdf</loc>\n    <lastmod>2026-10-12T21:30:29Z</lastmod>'));
+  assert.ok(Date.parse('2026-10-12T21:30:29Z') < Date.now());
+  assert.equal((xml.match(/one-small-start-ko\.pdf/g) || []).length, 1);
+});
+
+test('Japanese card remains the exact already-reviewed public PDF; discovery does not regenerate it', () => {
+  const pdf = read('public/assets/printables/one-word-recall-card-ja.pdf');
+  assert.equal(pdf.length, 47264);
+  assert.equal(createHash('sha256').update(pdf).digest('hex'), 'fdd5d46a8738de1cd88c725d057929b229ce3dcff4575483e860c15baac3e4d6');
+});
+
+test('Japanese lastmod preserves original PR103 publication, not this sitemap update time', () => {
+  assert.ok(xml.includes('<loc>https://pifl-labs.com/assets/printables/one-word-recall-card-ja.pdf</loc>\n    <lastmod>2026-10-13T04:58:57Z</lastmod>'));
+  assert.ok(Date.parse('2026-10-13T04:58:57Z') < Date.now());
+});
+
+for (const [name, mutate] of [
+  ['missing Japanese resource', x => x.replace(/  <url>\n    <loc>https:\/\/pifl-labs.com\/assets\/printables\/one-word-recall-card-ja.pdf<\/loc>[\s\S]*?<\/url>\n/, '')],
+  ['duplicate PDF', x => x.replace('</urlset>', '<url><loc>' + expected[5] + '</loc><lastmod>2026-10-13T04:58:57Z</lastmod></url></urlset>')],
+  ['wrong origin', x => x.replace('one-word-recall-card-ja.pdf', 'one-word-recall-card-ja.pdf').replace(expected[5], expected[5].replace('pifl-labs.com', 'example.org'))],
+  ['tracking query', x => x.replace(expected[5], expected[5] + '?utm_source=unreviewed')],
+  ['unverified TXT alternative', x => x.replace(expected[5], expected[5].replace('.pdf', '.txt'))],
+  ['invented publication date', x => x.replace('2026-10-13T04:58:57Z', '2026-10-14T00:00:00Z')],
+  ['entity declaration', x => x.replace('<urlset ', '<!ENTITY private SYSTEM "file:///private">\n<urlset ')],
+]) {
+  test(`invalid resource metadata is rejected: ${name}`, () => {
+    const invalid = mutate(xml);
+    assert.notEqual(invalid, xml);
+    assert.throws(() => validateResourceXML(invalid));
+  });
+}
+
+// Original PR105 content timestamp; this sitemap update is not a new paper release.
+test('Korean card stays byte-identical and source lastmod is not build time',()=>{
+ const b=read('public/assets/printables/one-word-recall-card-ko.pdf');
+ assert.equal(b.length,68837);assert.equal(createHash('sha256').update(b).digest('hex'),'370709ae7edc8be66eeb7eb3c0811b42d77251b381db9c5afa9fcff376bccc85');
+ assert.ok(xml.includes('<loc>https://pifl-labs.com/assets/printables/one-word-recall-card-ko.pdf</loc>\n    <lastmod>2026-10-13T12:30:42Z</lastmod>'));
+ assert.equal((xml.match(/one-word-recall-card-ko\.pdf/g)||[]).length,1);
+});
+for(const [name,mutate] of [
+ ['missing Korean PDF',v=>v.replace(/  <url>\n    <loc>https:\/\/pifl-labs.com\/assets\/printables\/one-word-recall-card-ko.pdf<\/loc>[\s\S]*?<\/url>\n/,'')],
+ ['changed Korean date',v=>v.replace('2026-10-13T12:30:42Z','2026-10-14T00:00:00Z')],
+ ['Korean tracking URL',v=>v.replace(expected[6],expected[6]+'?utm_source=unverified')],
+ ['duplicate Korean PDF',v=>v.replace('</urlset>','<url><loc>'+expected[6]+'</loc><lastmod>2026-10-13T12:30:42Z</lastmod></url></urlset>')]
+])test('Korean metadata mutation rejected: '+name,()=>{const bad=mutate(xml);assert.notEqual(bad,xml);assert.throws(()=>validateResourceXML(bad));});

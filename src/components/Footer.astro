@@ -18,15 +18,24 @@ const home = `${base}/`;
         </a>
         <p class="footer-tagline">{t.footTagline}</p>
         <p class="footer-desc">{t.footDesc}</p>
+        <div class="footer-grant">
+          <a class="cartesia-startups" href="https://www.cartesia.ai/startups" aria-label="Cartesia Startups Grant" aria-describedby="footer-cartesia-note">
+            <img class="cartesia-startups-light" src="/assets/partners/cartesia-startups-primary.svg" alt="" width="604" height="62" loading="lazy" />
+            <img class="cartesia-startups-dark" src="/assets/partners/cartesia-startups-white.svg" alt="" width="311" height="32" loading="lazy" />
+          </a>
+          <p class="footer-grant-note" id="footer-cartesia-note">{t.footCartesiaGrant}</p>
+        </div>
       </div>
       <div class="footer-col">
         <h4>{t.footNavigate}</h4>
         <ul>
           <li><a href={home}>{t.footHome}</a></li>
+          <li><a href={`/${lang}/archive/`}>{({ko:"PiFl Labs 기록관",ja:"PiFl Labs 記録館",en:"PiFl Labs Archive"})[lang]}</a></li>
           <li><a href={`${home}#crew`}>{t.navCrew}</a></li>
           <li><a href={`${home}#about`}>{t.navShip}</a></li>
           <li><a href={`${home}#log`}>{t.navLog}</a></li>
           <li><a href={`https://tools.pifl-labs.com/${lang}/`} target="_blank" rel="noopener">{t.footTools} ↗</a></li>
+          <li><a href={`https://pipi-worlds.com/${lang}/`} target="_blank" rel="noopener">{t.footWorlds} ↗</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -70,3 +79,29 @@ const home = `${base}/`;
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-grant { margin-top: .75rem; }
+  .cartesia-startups {
+    display: inline-flex;
+    align-items: center;
+    width: 192px;
+    max-width: 100%;
+    min-height: 44px;
+    vertical-align: top;
+  }
+  .cartesia-startups img { width: 100%; height: auto; }
+  /* Follow the resolved site theme, not the OS preference alone. */
+  .cartesia-startups-light { display: none; }
+  .cartesia-startups-dark { display: block; }
+  :global(html[data-theme="light"]) .cartesia-startups-light { display: block; }
+  :global(html[data-theme="light"]) .cartesia-startups-dark { display: none; }
+  .footer-grant-note {
+    margin: .375rem 0 0;
+    color: var(--text-secondary);
+    font-size: .875rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .footer-grant-note:lang(ko) { word-break: keep-all; }
+</style>

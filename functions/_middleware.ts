@@ -9,11 +9,27 @@
 // 정적 사이트 + Cloudflare Pages 전용. 미들웨어가 안 도는 환경(로컬 dev 등)에서는
 // src/pages/index.astro 의 클라이언트 redirect 가 폴백.
 
+// Copyable links for the existing English first-kana paper, independent of locale.
+const KANA_PAPER_RESOURCES = new Map([
+  ['/kana/en/a4', '/assets/printables/first-kana-shape-match-en-a4.pdf'],
+  ['/kana/en/a4/', '/assets/printables/first-kana-shape-match-en-a4.pdf'],
+  ['/kana/en/letter', '/assets/printables/first-kana-shape-match-en-letter.pdf'],
+  ['/kana/en/letter/', '/assets/printables/first-kana-shape-match-en-letter.pdf'],
+]);
+
 const SUPPORTED = ['ko', 'en', 'ja'] as const;
 type Locale = (typeof SUPPORTED)[number];
 const DEFAULT_LOCALE: Locale = 'ko';
+// The Log Play Website is a shared entry for KO/JA/EN readers. Only this
+// introduction falls back to English when no supported preference is found;
+// localized page content, privacy pages and other entry defaults are unchanged.
+const LOG_INTRO_PATHS = new Set(['/apps/pipi-log', '/apps/pipi-log/']);
 const COOKIE_NAME = 'pref-lang';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1년
+
+function preferenceCookie(locale: Locale): string {
+  return `${COOKIE_NAME}=${locale}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+}
 
 function isLocale(value: string): value is Locale {
   return (SUPPORTED as readonly string[]).includes(value);
@@ -59,6 +75,11 @@ function readCookie(cookieHeader: string | null, name: string): string | null {
 // 고정 URL이므로 i18n 302를 끼우지 않고 그대로 서빙한다.
 const STATIC_PATH_PREFIXES = ['/_astro/', '/fonts/', '/assets/', '/.well-known/', '/go/'];
 const STATIC_FILE_RE = /\.(woff2?|ttf|otf|png|webp|jpe?g|svg|gif|ico|css|js|mjs|map|xml|txt|json|webmanifest)$/i;
+// 언어 중립으로 그대로 서빙하는 페이지(canonical 은 /en/ 판, 사이트맵 제외).
+// `/apps/pipi-spend/privacy` — 가계부 앱(pipi_spend app_config.dart privacyPolicyUrlFor)이 사이트 언어(ko/en/ja) 밖의
+// 7개 언어(de·fr·es·pt·it·zh·id)를 이 한 페이지의 `#<languageCode>` 섹션으로 연다. 302 로 /ko/·/en/·/ja/ 판에 보내면
+// 그 판에는 해당 언어 섹션이 없어 앵커가 빈 곳에 떨어진다.
+const LANGUAGE_NEUTRAL_PATHS = new Set(['/apps/pipi-spend/privacy', '/apps/pipi-spend/privacy/']);
 
 type PagesContext = {
   request: Request;
@@ -70,9 +91,33 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  const paper = KANA_PAPER_RESOURCES.get(path);
+  if (paper) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+    }
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: new URL(paper, url.origin).href,
+        'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, follow',
+      },
+    });
+  }
+
   // 1) 이미 언어 prefix가 있으면 통과
   for (const loc of SUPPORTED) {
     if (path === `/${loc}` || path.startsWith(`/${loc}/`)) {
+      // On this introduction only, a chosen language URL also updates the
+      // existing preference. Otherwise a previous automatic KO cookie would
+      // undo an explicit EN/JA selection on the next neutral Website visit.
+      if (LOG_INTRO_PATHS.has(path.slice(loc.length + 1))) {
+        const response = await next();
+        const localized = new Response(response.body, response);
+        localized.headers.append('Set-Cookie', preferenceCookie(loc));
+        return localized;
+      }
       return next();
     }
   }
@@ -82,19 +127,25 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
     return next();
   }
 
+  // 2-1) 앱이 앵커로 여는 언어 중립 페이지 통과
+  if (LANGUAGE_NEUTRAL_PATHS.has(path)) {
+    return next();
+  }
+
   // 3) 루트(또는 prefix 없는 경로) → 언어 감지 후 redirect.
   //    path 를 보존해 /terms → /ko/terms 처럼 deep link 도 올바르게 라우팅.
   const cookieLang = readCookie(request.headers.get('cookie'), COOKIE_NAME);
   const fromCookie = cookieLang && isLocale(cookieLang) ? cookieLang : null;
+  const fallbackLocale: Locale = LOG_INTRO_PATHS.has(path) ? 'en' : DEFAULT_LOCALE;
   const detected =
-    fromCookie ?? detectFromAcceptLanguage(request.headers.get('accept-language')) ?? DEFAULT_LOCALE;
+    fromCookie ?? detectFromAcceptLanguage(request.headers.get('accept-language')) ?? fallbackLocale;
 
   const target = `${url.origin}/${detected}${path}${url.search}${url.hash}`;
   return new Response(null, {
     status: 302,
     headers: {
       Location: target,
-      'Set-Cookie': `${COOKIE_NAME}=${detected}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax`,
+      'Set-Cookie': preferenceCookie(detected),
       'Cache-Control': 'no-store',
     },
   });

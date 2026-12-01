@@ -54,17 +54,26 @@ export interface AppMeta {
   nameByLang?: Partial<Record<Lang, string>>;
   /** 제품명이 바뀌어도 기존 이름으로 찾을 수 있게 병기한다. */
   previousName?: string;
+  /** 이전 이름이 언어마다 달랐던 앱만 지정한다(미지정 언어는 previousName). */
+  previousNameByLang?: Partial<Record<Lang, string>>;
   /** 스토어별 공개 표시명 스냅샷. 변경 출처는 docs/release의 날짜별 공개 근거, 이전 관측일은 release.checkedAt. */
   storeNames?: Record<'ios' | 'android', Record<Lang, string>>;
+  storeNamesCheckedAt?: string;
   status: 'live' | 'soon';
   category: Record<Lang, string>;
   stores: StoreLinks;
+  /** Country-qualified iOS destination; never infer availability from page language. */
+  iosStorefront?: 'KR';
+  androidStorefront?: 'KR';
   /** Google 지원 applicationCategory. 알려진 분류만 출력하며 미지정은 생략한다. */
   schemaCategory?: GoogleApplicationCategory;
   /** 출시 앱만 — 스토어 실측 버전·업데이트일. 카드/랜딩/구조화 데이터가 공유하는 SSOT. */
   release?: AppRelease;
   /** hero 대표 스크린샷 file 명. 스크린샷이 아직 없는 '출시 예정' 앱은 생략한다. */
+  privacyPath?: string | null;
   heroShot?: string;
+  /** false when no verified localized store preview is available; never substitute an icon or invented UI. */
+  catalogPreview?: boolean;
   content: Record<Lang, AppContent>;
 }
 
@@ -102,11 +111,12 @@ const focus: AppMeta = {
     ios: 'https://apps.apple.com/app/pipi-focus-pirate-pomodoro/id6762258878',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.focus',
   },
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // App Store KR/JP/US 공개 확인 2026-10-07. updated는 공식 release timestamp의 UTC 날짜.
-    ios: { version: '1.0.16', updated: '2026-10-05' },
-    since: '2026-05-15',
-    checkedAt: '2026-09-30',
+    ios: { version: '1.2.4', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    android: { version: '1.2.4', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // First release date unverified: May 15 was a review receipt, not launch.
+    checkedAt: '2026-11-02',
   },
   heroShot: 'sail',
   content: {
@@ -128,9 +138,9 @@ const focus: AppMeta = {
       ],
       features: [
         { icon: 'fa-ban',          title: '집중 중 광고 없음', desc: '집중을 깨는 광고는 항해 중 절대 띄우지 않습니다.' },
-        { icon: 'fa-wifi',         title: '기록은 전부 기기 안에', desc: '계정 없이 바로 시작. 기록은 서버가 아니라 기기에만 저장됩니다(통신은 광고 표시에만 씁니다).' },
+        { icon: 'fa-wifi',         title: '집중 기록 보관', desc: 'iOS: 계정 없이 시작해요. 집중 기록은 기기에 저장해요. 광고·구매에는 인터넷이 필요해요.' },
         { icon: 'fa-gem',          title: '게임처럼 쌓이는 동기', desc: '보물·섬·업적이 매일의 집중에 보상을 줍니다.' },
-        { icon: 'fa-volume-high', title: '소리 전환', desc: 'iOS 1.0.16에서 브라운, 핑크, 화이트 노이즈, 선박 시계, 심해 바이노럴을 선택할 수 있어요. 항해 중에도 전환되며, 바이노럴은 이어폰을 권장해요.' },
+        { icon: 'fa-volume-high', title: '선실 라디오', desc: 'iOS 1.1.0: 로파이와 빗소리를 겹쳐요. 각각의 음량 조절과 항해 중 소리 변경도 가능해요.' },
       ],
     },
     ja: {
@@ -151,9 +161,9 @@ const focus: AppMeta = {
       ],
       features: [
         { icon: 'fa-ban',          title: '集中中は広告なし',   desc: '集中を妨げる広告は航海中に一切表示しません。' },
-        { icon: 'fa-wifi',         title: '記録はすべて端末内',  desc: 'アカウント不要ですぐ開始。記録はサーバーではなく端末にのみ保存されます(通信は広告表示にのみ使用)。' },
+        { icon: 'fa-wifi',         title: '集中記録の保存',  desc: 'iOS：登録不要。集中記録は端末に保存。広告・購入には通信が必要です。' },
         { icon: 'fa-gem',          title: 'ゲームのように続く動機', desc: '宝物・島・実績が毎日の集中にごほうびを。' },
-        { icon: 'fa-volume-high', title: '音の切替', desc: 'iOS 1.0.16では、ブラウン・ピンク・ホワイトノイズ、船の時計、深海バイノーラルを選べます。航海中も切替でき、バイノーラルはイヤホン推奨。' },
+        { icon: 'fa-volume-high', title: '船室ラジオ', desc: 'iOS 1.1.0：ローファイと雨音を重ねて再生。音量は別々に調整。航海中も音を選べます。' },
       ],
     },
     en: {
@@ -174,9 +184,9 @@ const focus: AppMeta = {
       ],
       features: [
         { icon: 'fa-ban',          title: 'No ads while focusing', desc: 'We never interrupt a voyage with a focus-breaking ad.' },
-        { icon: 'fa-wifi',         title: 'Your data stays on device', desc: 'No account needed — records live on your device, not our servers (the network is only used to show ads).' },
+        { icon: 'fa-wifi',         title: 'Local focus records', desc: 'iOS: no account needed. Focus records stay on-device. Ads and purchases need internet.' },
         { icon: 'fa-gem',          title: 'Motivation that builds', desc: 'Treasure, islands and achievements reward daily focus.' },
-        { icon: 'fa-volume-high', title: 'Switch sound mid-voyage', desc: "On iOS 1.0.16: brown, pink or white noise, a ship's clock, or deep-sea binaural. Earphones recommended for binaural." },
+        { icon: 'fa-volume-high', title: 'Cabin Radio', desc: "On iOS 1.1.0, layer lo-fi with rain, adjust each volume and switch sounds mid-voyage." },
       ],
     },
   },
@@ -198,11 +208,12 @@ const hello: AppMeta = {
     ios: 'https://apps.apple.com/app/id6777299814',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.hello',
   },
-  // iOS: Apple public KR/JP/US lookup, 2026-10-08 KST; dates remain UTC calendar dates.
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.0.9', updated: '2026-10-05', checkedAt: '2026-10-08' },
+    ios: { version: '1.1.1', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    android: { version: '1.1.0', updated: '2026-10-25', checkedAt: '2026-11-17' },
     since: '2026-06-24',
-    checkedAt: '2026-09-30',
+    checkedAt: '2026-11-02',
   },
   heroShot: 'home',
   content: {
@@ -251,11 +262,11 @@ const hello: AppMeta = {
       ],
     },
     en: {
-      tagline: "A child's first Japanese,\nlearned through play.",
+      tagline: "Learn and play,\none kana at a time.",
       lede: 'A first Japanese for kids aged 6–8. From hiragana and katakana to basic words and greetings, learned by recall with letter cards and listening games. No ads, no account, fully on device.',
       metaDesc: 'A first Japanese for kids 6–8. Hiragana, katakana, first words and greetings through play. No ads, no data collected, 100% on-device with a parental gate.',
       shotsTitle: 'From letters to a first hello',
-      featuresTitle: 'Why PiPi Hello',
+      featuresTitle: 'Why KanaSprout',
       ctaTitle: 'Start their first Japanese today',
       ctaSub: 'Free to download. Offers in-app purchases.',
       shots: [
@@ -279,11 +290,12 @@ const words: AppMeta = {
   slug: 'pipi-words',
   schemaCategory: 'EducationalApplication',
   name: 'Vocab Routine: JLPT & TOPIK',
-  nameByLang: { ko: '단어루틴: JLPT·TOPIK 단어장', ja: 'ことば習慣：韓国語・TOPIK単語帳' },
+  nameByLang: { ko: '단어루틴: JLPT 일본어 단어장', ja: 'ことば習慣：TOPIK韓国語単語帳' },
   previousName: 'PiPi Words',
+  storeNamesCheckedAt: '2026-11-16',
   storeNames: {
-    ios: { ko: '단어루틴: JLPT·TOPIK 단어장', ja: 'ことば習慣：韓国語・TOPIK単語帳', en: 'Vocab Routine: JLPT & TOPIK' },
-    android: { ko: '단어루틴: JLPT·TOPIK 단어장', ja: 'ことば習慣：韓国語・TOPIK単語帳', en: 'Vocab Routine: JLPT & TOPIK' },
+    ios: { ko: '단어루틴: JLPT 일본어 단어장', ja: 'ことば習慣：TOPIK韓国語単語帳', en: 'Vocab Routine: JLPT & TOPIK' },
+    android: { ko: '단어루틴: JLPT 일본어 단어장', ja: 'ことば習慣：韓国語・TOPIK単語帳', en: 'Vocab Routine: JLPT & TOPIK' },
   },
   status: 'live',
   category: { ko: '교육 · 어휘', ja: '教育 · 語彙', en: 'Education · Vocabulary' },
@@ -291,22 +303,24 @@ const words: AppMeta = {
     ios: 'https://apps.apple.com/app/pipi-words-jlpt-topik-vocab/id6770267735',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.words',
   },
-  // iOS: Apple public KR/JP/US lookup, 2026-10-08 KST; dates remain UTC calendar dates.
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
+  // 2026-11-19: both public stores show 1.1.2; retain separate dated evidence.
   release: {
-    ios: { version: '1.0.12', updated: '2026-10-05', checkedAt: '2026-10-08' },
+    ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },
+    android: { version: '1.1.2', updated: '2026-11-18', checkedAt: '2026-11-19' },
     since: '2026-05-29',
-    checkedAt: '2026-09-30',
+    checkedAt: '2026-11-02',
   },
   heroShot: 'home',
   content: {
     ko: {
       tagline: '바다를 건너, 말을 잇다',
-      lede: 'JLPT N5~N1·TOPIK 1~6급 어휘를 카드와 퀴즈로 복습하세요. iOS 손글씨에서는 뜻을 보고 직접 쓴 뒤 정답과 비교합니다. 자동 채점은 하지 않습니다.',
-      metaDesc: 'JLPT·TOPIK 한일 단어장, 카드·퀴즈·SM-2 복습 일정. iOS 손글씨는 학습한 단어를 직접 쓰고 자체 비교합니다. 자동 채점 없음. 무료 설치·앱 내 구매.',
+      lede: 'JLPT N5~N1·TOPIK 1~6급 어휘를 카드와 퀴즈로 복습하세요. iOS와 Android에서 뜻을 보고 손글씨로 쓴 뒤 정답과 직접 비교합니다. 자동 채점은 하지 않습니다.',
+      metaDesc: 'JLPT·TOPIK 한일 단어장, 카드·퀴즈·SM-2 복습 일정. iOS·Android 손글씨로 학습한 단어를 쓰고 정답과 직접 비교합니다. 자동 채점 없음. 무료 설치·앱 내 구매.',
       shotsTitle: '항해하듯 쌓이는 어휘 학습',
-      featuresTitle: '왜 PiPi Words 인가',
+      featuresTitle: '왜 단어루틴인가',
       ctaTitle: '오늘 단어 학습을 시작하세요',
-      ctaSub: '무료 설치 · 앱 내 구매가 있습니다.',
+      ctaSub: '하루 학습 횟수 제한 없이 공부하세요. 무료 설치 · 광고와 선택형 구매가 있습니다.',
       shots: [
         { file: 'home',         label: '오늘의 학습 한눈에', desc: '오늘 외울 단어와 연속 학습일을 홈에서 바로.' },
         { file: 'study',        label: '레벨별 덱 선택',     desc: 'JLPT·TOPIK 레벨을 골라 단어 항해를 시작.' },
@@ -315,7 +329,7 @@ const words: AppMeta = {
         { file: 'achievements', label: '업적으로 쌓이는 습관', desc: '연속 학습일과 업적이 매일의 학습을 보상.' },
       ],
       features: [
-        { icon: 'fa-pen',        title: 'iOS 손글씨 복습', desc: '배운 단어의 뜻을 보고 쓰고 정답과 직접 비교합니다. 자동 채점과 획순 평가는 없습니다.' },
+        { icon: 'fa-pen',        title: '손글씨 복습', desc: '배운 단어의 뜻을 보고 쓰고 정답과 직접 비교합니다. 자동 채점과 획순 평가는 없습니다.' },
         { icon: 'fa-rotate',    title: 'SM-2 간격 반복',     desc: '학습 응답에 따라 단어별 다음 복습 날짜를 정합니다.' },
         { icon: 'fa-language',  title: '한일 양방향',        desc: '한국인은 일본어, 일본인은 한국어 — 한 앱에서.' },
         { icon: 'fa-wifi',      title: '오프라인 학습',       desc: '학습 기록은 기기에 저장합니다. 광고와 스토어 이용, 구매 복원에는 네트워크가 사용됩니다.' },
@@ -323,12 +337,12 @@ const words: AppMeta = {
     },
     ja: {
       tagline: '海を越えて、言葉をつなぐ',
-      lede: 'JLPT N5〜N1・TOPIK 1〜6級の単語をカードとクイズで復習。iOSの手書きは意味を見て書き、正解と自分で比べます。自動採点はありません。',
-      metaDesc: 'JLPT・TOPIK韓日単語帳、カード・クイズとSM-2復習予定。iOSでは学習した単語を手書きで思い出し、自分で比較。自動採点なし。無料ダウンロード・アプリ内課金あり。',
+      lede: 'JLPT N5〜N1・TOPIK 1〜6級の語彙をカードとクイズで復習。iOSとAndroidで意味を見て手書きし、自分で正解と比べます。自動採点なし。',
+      metaDesc: 'JLPT・TOPIK韓日単語帳、カード・クイズとSM-2復習予定。iOS・Androidで学習済みの単語を手書きし、自分で正解と比較。自動採点なし。無料ダウンロード・アプリ内課金あり。',
       shotsTitle: '航海のように積み上がる語彙学習',
-      featuresTitle: 'PiPi Words を選ぶ理由',
+      featuresTitle: 'ことば習慣を選ぶ理由',
       ctaTitle: '今日から単語学習を始めよう',
-      ctaSub: '無料でダウンロードできます。アプリ内課金があります。',
+      ctaSub: '一日の学習回数に上限はありません。無料でダウンロード。広告と任意のアプリ内課金があります。',
       shots: [
         { file: 'home',         label: '今日の学習をひと目で', desc: '今日覚える単語と連続学習日をホームですぐに。' },
         { file: 'study',        label: 'レベル別デッキ選択',   desc: 'JLPT·TOPIKのレベルを選んで単語の航海へ。' },
@@ -337,7 +351,7 @@ const words: AppMeta = {
         { file: 'achievements', label: '実績で続く習慣',       desc: '連続学習日と実績が毎日の学習にごほうびを。' },
       ],
       features: [
-        { icon: 'fa-pen',        title: 'iOSの手書き',   desc: '意味を見て書き、正解と自分で比べます。自動採点や筆順評価はしません。' },
+        { icon: 'fa-pen',        title: '手書きで復習',   desc: '意味を見て書き、正解と自分で比べます。自動採点や筆順評価はしません。' },
         { icon: 'fa-rotate',    title: 'SM-2 間隔反復',      desc: '学習の回答に応じて、単語ごとの次の復習日を決めます。' },
         { icon: 'fa-language',  title: '韓日双方向',         desc: '日本人は韓国語、韓国人は日本語 — 一つのアプリで。' },
         { icon: 'fa-wifi',      title: 'オフライン学習',      desc: '学習記録は端末に保存。広告・ストア・購入の復元にはネット接続を使います。' },
@@ -345,12 +359,12 @@ const words: AppMeta = {
     },
     en: {
       tagline: 'Cross the sea, connect words.',
-      lede: 'Review JLPT N5–N1 and TOPIK 1–6 vocabulary with cards and quizzes. On iOS, recall learned words by writing, then compare your answer. No automatic grading.',
-      metaDesc: 'JLPT/TOPIK Korean–Japanese cards, quizzes and SM-2 review dates. On iOS, write learned words and compare; no automatic grading. Free download; in-app purchases.',
+      lede: 'Review JLPT N5–N1 and TOPIK 1–6 vocabulary with cards and quizzes. On iOS and Android, write learned words from their meanings, then compare your answer. No automatic grading.',
+      metaDesc: 'JLPT/TOPIK cards, quizzes and SM-2 review. Handwriting with self-comparison, not automatic grading. No daily practice cap; ads and optional purchases.',
       shotsTitle: 'Words, card by card',
       featuresTitle: 'Why Vocab Routine',
       ctaTitle: 'Start studying today',
-      ctaSub: 'Free download with ads and study limits. Optional word packs or a subscription.',
+      ctaSub: 'Free download. Study without a daily cap. Ads and optional word-pack or lifetime purchases.',
       shots: [
         { file: 'home',         label: "Today's study at a glance", desc: "See today's words and your streak right on the home." },
         { file: 'study',        label: 'Pick a level deck',         desc: 'Choose a JLPT or TOPIK level and start the voyage.' },
@@ -359,7 +373,7 @@ const words: AppMeta = {
         { file: 'achievements', label: 'A habit that adds up',      desc: 'Streaks and achievements reward your daily study.' },
       ],
       features: [
-        { icon: 'fa-pen',        title: 'iOS writing practice', desc: 'Write learned words from their meanings, then compare answers yourself. No automatic grading or stroke-order checks.' },
+        { icon: 'fa-pen',        title: 'Handwriting review', desc: 'Write learned words from their meanings, then compare answers yourself. No automatic grading or stroke-order checks.' },
         { icon: 'fa-rotate',    title: 'SM-2 spaced repetition', desc: 'Sets each word’s next review date from your study responses.' },
         { icon: 'fa-language',  title: 'Two-way Korean–Japanese', desc: 'Learn Japanese or Korean — both directions, one app.' },
         { icon: 'fa-wifi',      title: 'Study offline',      desc: 'Study records stay on your device. Ads, stores and purchase restoration use the network.' },
@@ -371,12 +385,13 @@ const words: AppMeta = {
 const dday: AppMeta = {
   slug: 'pipi-dday',
   schemaCategory: 'LifestyleApplication',
-  name: 'D-Day Widget - Until That Day',
-  nameByLang: { ko: '디데이 카운트다운 위젯 - 그날까지', ja: 'Dデイ カウントダウン ウィジェット - その日まで' },
+  name: 'Until That Day: Countdown',
+  nameByLang: { ko: '그날까지: 디데이·기념일 위젯', ja: 'その日まで：カウントダウン' },
   previousName: 'PiPi D-Day',
+  // 양 스토어 표시명 공개 확인 2026-10-14 (docs/release/public-facts-20261014.json).
   storeNames: {
-    ios: { ko: 'PiPi D-Day - 해적의 항해 디데이', ja: 'PiPi D-Day（ピピディーデイ）', en: 'PiPi D-Day' },
-    android: { ko: '디데이 카운트다운 위젯 - 그날까지', ja: 'Dデイ カウントダウン ウィジェット - その日まで', en: 'D-Day Widget - Until That Day' },
+    ios: { ko: '그날까지: 디데이·기념일 위젯', ja: 'その日まで：カウントダウン', en: 'Until That Day: Countdown' },
+    android: { ko: '그날까지: 디데이·기념일 위젯', ja: 'その日まで：カウントダウン', en: 'Until That Day: Countdown' },
   },
   status: 'live',
   category: { ko: '생산성 · 디데이', ja: '生産性 · カウントダウン', en: 'Productivity · Countdown' },
@@ -384,19 +399,21 @@ const dday: AppMeta = {
     ios: 'https://apps.apple.com/app/pipi-d-day/id6770268950',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.dday',
   },
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.1.3', updated: '2026-08-31' },
+    ios: { version: '2.0.3', updated: '2026-11-19', checkedAt: '2026-11-19' },
+    android: { version: '2.0.3', updated: '2026-11-18', checkedAt: '2026-11-18' },
     since: '2026-06-02',
-    checkedAt: '2026-09-30',
+    checkedAt: '2026-11-02',
   },
   heroShot: 'home',
   content: {
     ko: {
       tagline: '모든 순간이\n목적지로 향하는 항해',
-      lede: '수능·결혼기념일·전역·생일까지, 소중한 날을 해적 항해처럼 카운트다운. D-100부터 D-Day까지 PiPi의 표정이 6단계로 바뀌고, 홈 화면 위젯으로 매일 확인합니다.',
-      metaDesc: '앵무새 PiPi가 D-100부터 당일까지 6단계로 반응하는 디데이 위젯. 수능·결혼기념일·생일 무엇이든 계정 없이 홈 화면에서. 무료 설치 · 앱 내 구매.',
+      lede: '아이의 백일, 커플의 주년, 월급날, 시험일, 가족 행사까지 — 기다리는 날을 세어 주는 디데이·기념일 카운트다운. 날짜마다 내 사진을 넣고, 음력 날짜도 그대로 세며, 홈 화면 위젯으로 매일 확인합니다.',
+      metaDesc: '아이 백일·커플 주년·월급날·시험일을 세는 디데이·기념일 위젯. 날짜마다 사진, 음력 날짜, 원하는 날·시각 알림. 계정 없이 날짜 5개까지 무료, Pro는 한 번 결제.',
       shotsTitle: '남은 날이 항해가 되는 순간',
-      featuresTitle: '왜 PiPi D-Day 인가',
+      featuresTitle: '왜 그날까지인가',
       ctaTitle: '지금 항해를 시작하세요',
       ctaSub: '무료 설치 · 앱 내 구매가 있습니다.',
       shots: [
@@ -407,18 +424,18 @@ const dday: AppMeta = {
         { file: 'onboarding',  label: 'PiPi와 함께 출항',      desc: 'PiPi가 당신의 모든 항해를 함께 카운트다운합니다.' },
       ],
       features: [
-        { icon: 'fa-face-smile',       title: 'PiPi의 6단계 리액션', desc: 'D-100부터 D-Day까지 PiPi의 표정이 6단계로 바뀝니다.' },
-        { icon: 'fa-table-cells-large', title: '홈 화면 위젯',        desc: 'iOS·Android 위젯과 스킨 6종으로 남은 날을 항상 곁에.' },
-        { icon: 'fa-bell',             title: '마일스톤 알림',       desc: 'D-100·30·7·1·D-Day마다 PiPi의 해적 메시지로 알립니다.' },
-        { icon: 'fa-wifi',             title: '기록은 전부 기기 안에', desc: '서버도 계정도 없이, 기록은 기기에만 저장됩니다(통신은 광고 표시에만 씁니다).' },
+        { icon: 'fa-calendar-check',   title: '아이·커플·월급날까지', desc: '백일과 생일, 커플 주년, 월급날, 시험일, 가족 행사를 알맞게 계산합니다. 음력 날짜도 매년 반복할 수 있어요.' },
+        { icon: 'fa-table-cells-large', title: '사진과 홈 화면 위젯', desc: '날짜마다 내 사진을 넣고, 사진 크게·날짜 크게·여러 일정·진행 막대·달력 중 위젯마다 모양을 고릅니다.' },
+        { icon: 'fa-bell',             title: '원하는 날 알림',     desc: 'D-100·30·7·1·D-Day와 직접 정한 날 중에서, 원하는 시각에 알려 줍니다.' },
+        { icon: 'fa-wifi',             title: '기록은 기기 안에',   desc: '계정 없이 쓰고, 날짜와 사진은 기기에 저장됩니다. 광고와 구매에는 인터넷을 사용할 수 있어요.' },
       ],
     },
     ja: {
       tagline: 'すべての瞬間は、\n目的地へ向かう航海',
-      lede: '受験・結婚記念日・誕生日まで、大切な日を海賊の航海としてカウントダウン。D-100からD-DayまでPiPiの表情が6段階で変化し、ホーム画面ウィジェットで毎日確認できます。',
-      metaDesc: 'オウムのPiPiがD-100から当日まで6段階で反応するカウントダウンウィジェット。受験・記念日・誕生日をアカウントなしでホーム画面に。無料ダウンロード・アプリ内課金あり。',
+      lede: '子どもの記念日、カップルの記念日、給料日、試験日、家族の行事まで — 待ち遠しい日を数えるカウントダウン。日付ごとに写真を入れ、旧暦の日付もそのまま数えて、ホーム画面ウィジェットで毎日確認できます。',
+      metaDesc: '子どもやカップルの記念日、給料日、試験日を数えるカウントダウンウィジェット。日付ごとの写真、旧暦、好きな日時の通知。アカウント不要、日付5件まで無料、Proは買い切り。',
       shotsTitle: '残り日数が航海になる瞬間',
-      featuresTitle: 'PiPi D-Day を選ぶ理由',
+      featuresTitle: '「その日まで」を選ぶ理由',
       ctaTitle: '今すぐ航海を始めよう',
       ctaSub: '無料でダウンロードできます。アプリ内課金があります。',
       shots: [
@@ -429,18 +446,18 @@ const dday: AppMeta = {
         { file: 'onboarding',  label: 'PiPiと一緒に出航',        desc: 'PiPiがあなたのすべての航海を一緒にカウントダウン。' },
       ],
       features: [
-        { icon: 'fa-face-smile',       title: 'PiPiの6段階リアクション', desc: 'D-100からD-DayまでPiPiの表情が6段階で変化します。' },
-        { icon: 'fa-table-cells-large', title: 'ホーム画面ウィジェット',  desc: 'iOS·Androidウィジェットとスキン6種で残り日数をいつも。' },
-        { icon: 'fa-bell',             title: 'マイルストーン通知',     desc: 'D-100·30·7·1·D-Dayごとに PiPiの海賊メッセージでお知らせ。' },
-        { icon: 'fa-wifi',             title: '記録はすべて端末内',     desc: 'サーバーもアカウントも不要、記録は端末にのみ保存されます(通信は広告表示にのみ使用)。' },
+        { icon: 'fa-calendar-check',   title: '子ども・カップル・給料日も', desc: '子どもの記念日と誕生日、カップルの記念日、給料日、試験日、家族の行事を計算。旧暦の日付も毎年くり返せます。' },
+        { icon: 'fa-table-cells-large', title: '写真とホーム画面ウィジェット', desc: '日付ごとに写真を入れ、写真・日数・予定一覧・進み具合・カレンダーからウィジェットごとに形を選べます。' },
+        { icon: 'fa-bell',             title: '好きな日に通知',     desc: 'D-100·30·7·1·D-Dayと自分で決めた日から、好きな時刻にお知らせ。' },
+        { icon: 'fa-wifi',             title: '記録は端末内に',     desc: 'アカウント不要。日付と写真は端末に保存されます。広告と購入にはインターネットを使う場合があります。' },
       ],
     },
     en: {
-      tagline: 'Every moment is a voyage toward your destination.',
-      lede: "Count down to weddings, exams, birthdays and more as a pirate voyage. PiPi's expression shifts through 6 stages from D-100 to D-Day, right on your home screen widget.",
-      metaDesc: 'A countdown widget where parrot PiPi reacts in 6 stages from D-100 to D-Day. Weddings, exams, birthdays — no account, records stay on device. Free to download. Offers in-app purchases.',
+      tagline: 'Count down to your next big day.',
+      lede: "Count down to baby milestones, couple anniversaries, paydays, exams and family events. Add a photo to each date, keep lunar dates, and check them every day on home-screen widgets.",
+      metaDesc: 'A countdown and anniversary widget for baby milestones, couples, paydays and exams. Photos for each date, lunar dates and alerts on the days and times you choose. No account; 5 dates free, Pro is a one-time purchase.',
       shotsTitle: 'The moment days become a voyage',
-      featuresTitle: 'Why PiPi D-Day',
+      featuresTitle: 'Why Until That Day',
       ctaTitle: 'Start your voyage now',
       ctaSub: 'Free to download. Offers in-app purchases.',
       shots: [
@@ -451,10 +468,10 @@ const dday: AppMeta = {
         { file: 'onboarding',  label: 'Set sail with PiPi',       desc: 'PiPi counts down every one of your voyages with you.' },
       ],
       features: [
-        { icon: 'fa-face-smile',       title: "PiPi's 6 reactions",  desc: "PiPi's expression shifts through 6 stages from D-100 to D-Day." },
-        { icon: 'fa-table-cells-large', title: 'Home screen widget', desc: 'iOS & Android widgets with 6 skins keep the count always near.' },
-        { icon: 'fa-bell',             title: 'Milestone alerts',    desc: 'Pirate messages from PiPi at D-100, 30, 7, 1 and D-Day.' },
-        { icon: 'fa-wifi',             title: 'Stays on your device', desc: 'No server, no account — records stay on your device (the network is only used to show ads).' },
+        { icon: 'fa-calendar-check',   title: 'Babies, couples, paydays', desc: 'Counts baby milestones and birthdays, couple anniversaries, paydays, exams and family events. Lunar dates can repeat every year.' },
+        { icon: 'fa-table-cells-large', title: 'Photos and widgets', desc: 'Add a photo to each date and pick a layout per widget: photo, big number, several dates, progress bar or calendar.' },
+        { icon: 'fa-bell',             title: 'Alerts you choose',   desc: 'Pick from D-100, 30, 7, 1 and D-Day or add your own, at the time you choose.' },
+        { icon: 'fa-wifi',             title: 'Stays on your device', desc: 'No account needed. Dates and photos stay on your device; ads and purchases may use the internet.' },
       ],
     },
   },
@@ -477,19 +494,20 @@ const log: AppMeta = {
     ios: 'https://apps.apple.com/app/pipi-log/id6770272665',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.log',
   },
-  // iOS: Apple public KR/JP/US lookup, 2026-10-08 KST; dates remain UTC calendar dates.
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.0.11', updated: '2026-10-05', checkedAt: '2026-10-08' },
-    android: { version: '1.0.11', updated: '2026-10-04', checkedAt: '2026-10-08' },
+    // 2026-11-06: KR/JP/US iOS only; Android keeps its own 2026-11-02 observation.
+    ios: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    android: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },
     since: '2026-06-09',
-    checkedAt: '2026-09-27',
+    checkedAt: '2026-11-02',
   },
   heroShot: 'home',
   content: {
     ko: {
       tagline: '하루의 마음을\n바다 날씨로 남기다',
       lede: '매일의 기분을 9단계 바다 날씨로 기록하면 PiPi가 그 마음에 반응합니다. 선장의 질문으로 하루를 돌아보고, 한 달의 항해를 지도 한 장으로. 계정 없이 시작하며 일지와 사진은 기기에 저장됩니다.',
-      metaDesc: '하루의 기분을 아홉 가지 바다 날씨로 남기는 항해일지형 감정 일기. 추이 차트와 한 달 항해 지도, 프리미엄 생체인증 잠금. iOS · Android에서 무료로 시작.',
+      metaDesc: '하루의 기분을 아홉 가지 바다 날씨로 남기는 항해일지형 감정 일기. 캘린더 회고와 월간 기분 지도, 잠금·백업까지 모든 기록 기능이 무료. 광고·추적 없음.',
       shotsTitle: '마음을 적는 항해일지',
       featuresTitle: '왜 기분 한 칸인가',
       ctaTitle: '지금 항해를 시작하세요',
@@ -505,13 +523,13 @@ const log: AppMeta = {
         { icon: 'fa-cloud-sun', title: '9단계 바다 날씨',   desc: '무지개 바다부터 태풍까지, 기분을 날씨로 기록.' },
         { icon: 'fa-feather',   title: 'PiPi가 마음에 반응', desc: '기록한 기분에 PiPi가 항해 메시지로 답합니다.' },
         { icon: 'fa-pen-nib',   title: '선장의 질문',       desc: '매일 다른 질문으로 하루를 가볍게 돌아봐요.' },
-        { icon: 'fa-lock',      title: '잠금 + 기기 저장',      desc: '프리미엄에서는 생체인증으로 일지를 잠글 수 있습니다. 일지·사진은 기기에 저장되며, 광고와 인앱 결제에는 통신을 사용합니다.' },
+        { icon: 'fa-lock',      title: '잠금 + 기기 저장',      desc: '잠금과 백업을 포함한 모든 기록 기능이 무료예요. 일지와 사진은 기기에 저장되고 개발자 서버로 보내지 않아요. 스토어 결제에는 네트워크를 사용합니다.' },
       ],
     },
     ja: {
       tagline: '今日の心を、\n海の天気で残す',
       lede: '毎日の気分を9段階の海の天気で記録すると、PiPiがその心に反応します。船長の質問で一日を振り返り、ひと月の航海を地図に。登録不要。日記と写真は端末に保存。',
-      metaDesc: '一日の気分を九つの海の天気で残す航海日誌型の気分日記。推移チャートとひと月の航海マップ、プレミアムの生体認証ロック。iOS・Androidで無料から。',
+      metaDesc: '一日の気分を九つの海の天気で残す航海日誌型の気分日記。カレンダーでの振り返りと月の気分マップ、ロック・バックアップまで記録機能はすべて無料。広告・トラッキングなし。',
       shotsTitle: '心を綴る航海日誌',
       featuresTitle: '気分のひとこまを選ぶ理由',
       ctaTitle: '今すぐ航海を始めよう',
@@ -527,17 +545,17 @@ const log: AppMeta = {
         { icon: 'fa-cloud-sun', title: '9段階の海の天気',   desc: '虹の海から台風まで、気分を天気で記録。' },
         { icon: 'fa-feather',   title: 'PiPiが心に反応',    desc: '記録した気分にPiPiが航海メッセージで応える。' },
         { icon: 'fa-pen-nib',   title: '船長の質問',        desc: '毎日違う質問で一日を軽く振り返る。' },
-        { icon: 'fa-lock',      title: 'ロック + 端末内保存',      desc: 'プレミアム購入後は生体認証で日記をロック。日記・写真は端末内に保存し、広告とアプリ内購入には通信を使用します。' },
+        { icon: 'fa-lock',      title: 'ロック + 端末内保存',      desc: 'ロックとバックアップを含む記録機能はすべて無料。日記と写真は端末に保存し、開発者のサーバーには送りません。ストア決済にはネットワークを使います。' },
       ],
     },
     en: {
       tagline: 'Log your heart\nas sea weather.',
       lede: 'Pick one of nine sea-weather moods; PiPi responds. Add a note, photo or tag if you want more context, then revisit entries in the calendar. No account needed. Entries and photos stay on your device.',
-      metaDesc: 'Choose a sea-weather mood, add optional notes, photos or tags, and revisit entries in the calendar. Free download with ads and optional one-time purchase.',
+      metaDesc: 'Choose a sea-weather mood, add optional notes, photos or tags, and revisit entries in the calendar. No ads or tracking; every journaling feature is free.',
       shotsTitle: 'A logbook for your heart',
       featuresTitle: 'Why Mood Tile',
       ctaTitle: 'Start your voyage now',
-      ctaSub: 'Free download on iOS & Android. Ads + optional one-time purchase; no subscription.',
+      ctaSub: 'Free on iOS & Android. No ads; optional one-time Lifetime Supporter purchase, no subscription.',
       shots: [
         { file: 'home',        label: "Log today's sea weather",   desc: 'Pick your mood from 9 sea-weathers and write the day with PiPi.' },
         { file: 'calendar',    label: 'A month as a weather calendar', desc: "Each day's weather lands on the calendar at a glance." },
@@ -549,82 +567,89 @@ const log: AppMeta = {
         { icon: 'fa-cloud-sun', title: '9 sea-weathers',    desc: 'From rainbow seas to typhoons — log your mood as weather.' },
         { icon: 'fa-tags',      title: 'Optional context',   desc: 'Keep a mood-only entry, or add a note, photo or tag. Revisit past entries in the calendar.' },
         { icon: 'fa-pen-nib',   title: "The captain's prompt", desc: 'A fresh question each day to reflect, lightly.' },
-        { icon: 'fa-lock',      title: 'Locked & on-device',    desc: 'Premium adds biometric lock for entries. Journal entries and photos stay on your device; ads and in-app purchases use network services.' },
+        { icon: 'fa-lock',      title: 'Locked & on-device',    desc: 'Lock, backup and every other journaling feature are free. Entries and photos stay on your device and are not sent to our servers; store payments use the network.' },
       ],
     },
   },
 };
 
-// Dialogos — 스토아 철학 대화 앱 (PiPi 라인과 별개 브랜드). 콘텐츠 SSOT = pipi_thus/docs/{SPEC,release/STORE-METADATA,legal/*}.
-// 미출시 → status 'soon'. 출시 시 status 'live' + stores URL 추가.
+// Dialogos — 철학자와 대화하는 앱 (PiPi 라인과 별개 브랜드). 콘텐츠 SSOT = pipi_thus/docs/{SPEC,release/STORE-METADATA,legal/*}.
+// Public Apple KR/JP/US and Google Play KO/JA/EN verified 2026-10-23.
 const dialogos: AppMeta = {
   slug: 'dialogos',
-  name: 'Dialogos',
-  status: 'soon',
+  name: 'Dialogos: Stoic Dialogues',
+  nameByLang: { ko: 'Dialogos: 철학자와의 대화', ja: 'Dialogos: 賢者との対話' },
+  schemaCategory: 'LifestyleApplication',
+  status: 'live',
   category: { ko: '라이프스타일 · 철학', ja: 'ライフスタイル · 哲学', en: 'Lifestyle · Philosophy' },
-  stores: {},
-  heroShot: 'home',
+  stores: { ios: 'https://apps.apple.com/app/id6780508628', android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.thus' },
+  release: {
+    ios: { version: '1.1.0', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    android: { version: '1.1.0', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    checkedAt: '2026-11-02',
+  },
+  heroShot: 'home-20261116',
   content: {
     ko: {
-      tagline: '고대의 현자와\n마주 앉다',
-      lede: '마르쿠스 아우렐리우스·세네카·에픽테토스·소크라테스와 1:1로 대화하세요. 일의 불안, 관계의 고민, 선택의 망설임 — 당신의 물음에 네 현자가 각자의 목소리로, 퍼블릭 도메인 원전에 근거해 답합니다. 광고도 계정도 없이.',
-      metaDesc: '스토아 철학자와 1:1로 대화하는 앱. 마르쿠스·세네카·에픽테토스·소크라테스가 원전에 근거해 답하고 출처를 함께 보여줍니다. 광고·계정 없음.',
+      tagline: '철학자와\n마주 앉다',
+      lede: '소크라테스·에피쿠로스·세네카·에픽테토스·마르쿠스 아우렐리우스·니체와 1:1로 대화하세요. 일의 불안, 관계의 고민, 선택의 망설임 — 당신의 물음에 철학자마다 각자의 목소리로, 퍼블릭 도메인 원전에 근거해 답합니다. 광고도 계정도 없이.',
+      metaDesc: '철학자와 1:1로 대화하는 앱. 소크라테스·에피쿠로스·세네카·에픽테토스·마르쿠스 아우렐리우스·니체가 원전에 근거해 답하고 출처를 함께 보여줍니다. 광고·계정 없음.',
       shotsTitle: '현자와 마주 앉는 순간',
       featuresTitle: '왜 Dialogos 인가',
-      ctaTitle: '곧 대화를 시작합니다',
-      ctaSub: 'App Store · Google Play 출시 준비 중.',
+      ctaTitle: '오늘의 질문으로 시작하세요',
+      ctaSub: '하루 30회 무료 대화. 추가 깊은 대화와 Pro 구독은 선택 구매.',
       shots: [
-        { file: 'home',          label: '고대의 현자와 마주 앉다', desc: '마르쿠스·세네카·에픽테토스·소크라테스 중 오늘의 상대를 고릅니다.' },
-        { file: 'chat_marcus',   label: '원전에 근거한 답, 출처까지', desc: '모든 답변에 퍼블릭 도메인 원전 출처가 함께 붙습니다.' },
-        { file: 'chat_socrates', label: '답을 주지 않고 되묻는다',   desc: '소크라테스는 결론 대신 당신을 다시 생각하게 합니다.' },
-        { file: 'onboarding',    label: '매일 무료로, 광고 없이',     desc: '계정 가입 없이 매일 무료로 대화를 시작합니다. 하루 대화량을 늘리려면 Dialogos Pro(자동 갱신 구독)를 선택할 수 있습니다.' },
+        { file: 'home-20261116',         label: '철학자와 마주 앉다', desc: '철학자마다 말하는 방식과 이야기하기 좋은 고민을 보고, 오늘의 대화 상대를 고릅니다.' },
+        { file: 'chat_marcus-20261116',  label: '원전에 근거한 답, 출처까지', desc: '모든 답변에 퍼블릭 도메인 원전 출처가 함께 붙습니다.' },
+        { file: 'symposium-20261119',    label: '한 철학자의 답을 다른 철학자가 이어받다', desc: '향연에서는 한 철학자가 답하면 다른 철학자가 그 말을 받아 이어 말하고, 끝에는 당신에게 묻습니다.' },
+        { file: 'mentor_sheet-20261116', label: '대화 전에, 그 사람을 먼저 만나다', desc: '철학자를 누르면 다른 철학자와의 관계를 근거가 된 책·절과 함께 볼 수 있습니다.' },
       ],
       features: [
-        { icon: 'fa-feather',     title: '네 명의 현자',     desc: '명상록·편지·엥케이리디온·대화편 — 각자의 목소리로 답합니다.' },
+        { icon: 'fa-feather',     title: '철학자마다 다른 목소리', desc: '플라톤 대화편의 소크라테스, 에피쿠로스와 세네카의 편지, 에픽테토스의 엥케이리디온, 마르쿠스의 명상록, 니체의 『차라투스트라는 이렇게 말했다』 — 저마다의 목소리로 답합니다.' },
         { icon: 'fa-quote-right', title: '원전 근거 인용',   desc: '명언 붙여넣기가 아니라, 답변마다 퍼블릭 도메인 출처를 표기.' },
-        { icon: 'fa-ban',         title: '광고·추적 없음',   desc: '광고도 계정도 없고, 대화 내용은 서버에 저장하지 않습니다.' },
+        { icon: 'fa-ban',         title: '광고·계정 없음',   desc: '대화 기록은 기기에 저장됩니다. AI 답변에는 인터넷과 외부 처리가 필요합니다.' },
         { icon: 'fa-language',    title: 'ja · ko · en 네이티브', desc: '번역이 아닌 시장별 네이티브 톤으로 대화합니다.' },
       ],
     },
     ja: {
-      tagline: '古代の賢者と\n向き合う',
-      lede: 'マルクス・アウレリウス、セネカ、エピクテトス、ソクラテスと一対一で対話。仕事の不安、人間関係、選択の迷い——あなたの問いに、四人の賢者がそれぞれの声で、パブリックドメインの原典に基づいて答えます。広告もアカウントもなし。',
-      metaDesc: 'ストア派の賢者と一対一で対話するアプリ。マルクス・セネカ・エピクテトス・ソクラテスが原典に基づいて答え、出典を添えて示します。広告・アカウントなし。',
+      tagline: '賢者と\n向き合う',
+      lede: 'ソクラテス、エピクロス、セネカ、エピクテトス、マルクス・アウレリウス、ニーチェと一対一で対話。仕事の不安、人間関係、選択の迷い——あなたの問いに、賢者たちがそれぞれの声で、パブリックドメインの原典に基づいて答えます。広告もアカウントもなし。',
+      metaDesc: '哲学者と一対一で対話するアプリ。ソクラテス、エピクロス、セネカ、エピクテトス、マルクス・アウレリウス、ニーチェが原典に基づいて答え、出典を添えて示します。広告・アカウントなし。',
       shotsTitle: '賢者と向き合う瞬間',
       featuresTitle: 'Dialogos を選ぶ理由',
-      ctaTitle: 'まもなく対話を始めます',
-      ctaSub: 'App Store · Google Play で公開準備中。',
+      ctaTitle: '今日の問いから始めよう',
+      ctaSub: '1日30回まで無料。深い対話の追加購入とProの購読は任意。',
       shots: [
-        { file: 'home',          label: '古代の賢者と向き合う', desc: 'マルクス・セネカ・エピクテトス・ソクラテスから今日の相手を選ぶ。' },
-        { file: 'chat_marcus',   label: '原典に基づく答え、出典つき', desc: 'すべての返答にパブリックドメイン原典の出典が添えられます。' },
-        { file: 'chat_socrates', label: '答えを与えず、問い返す',   desc: 'ソクラテスは結論ではなく、あなたに問い返します。' },
-        { file: 'onboarding',    label: '毎日無料、広告なし',       desc: 'アカウント登録なしで毎日無料で対話を始められます。1日の対話量を増やしたい場合は Dialogos Pro(自動更新サブスクリプション)を選べます。' },
+        { file: 'home-20261116',         label: '賢者と向き合う', desc: '哲学者ごとの語り口と、どんな悩みに向いているかを見て、今日の相手を選ぶ。' },
+        { file: 'chat_marcus-20261116',  label: '原典に基づく答え、出典つき', desc: 'すべての返答にパブリックドメイン原典の出典が添えられます。' },
+        { file: 'symposium-20261119',    label: '一人が答え、もう一人が受けて語る', desc: '饗宴では、一人の哲学者が答えると、もう一人がその言葉を受けて話を続け、最後にあなたに問いかけます。' },
+        { file: 'mentor_sheet-20261116', label: '話す前に、その人に出会う', desc: '哲学者をタップすると、ほかの哲学者との関係を、根拠となる書物と節とあわせて確かめられます。' },
       ],
       features: [
-        { icon: 'fa-feather',     title: '四人の賢者',       desc: '自省録・手紙・提要・対話篇——それぞれの声で答えます。' },
+        { icon: 'fa-feather',     title: '賢者ごとの声',     desc: 'プラトン対話篇のソクラテス、エピクロスとセネカの手紙、エピクテトスの提要、マルクスの自省録、ニーチェの『ツァラトゥストラはこう言った』——それぞれの声で答えます。' },
         { icon: 'fa-quote-right', title: '原典に基づく出典', desc: '名言の貼り付けではなく、返答ごとにパブリックドメインの出典を表示。' },
-        { icon: 'fa-ban',         title: '広告・トラッキングなし', desc: '広告もアカウントもなく、対話内容はサーバーに保存しません。' },
+        { icon: 'fa-ban',         title: '広告・アカウントなし', desc: '履歴は端末に保存。AIの返答にはインターネット接続と外部処理が必要です。' },
         { icon: 'fa-language',    title: 'ja · ko · en ネイティブ', desc: '翻訳ではなく市場ごとのネイティブなトーンで対話します。' },
       ],
     },
     en: {
-      tagline: 'Sit with the\nancient sages',
-      lede: "Talk one-on-one with Marcus Aurelius, Seneca, Epictetus, and Socrates. Anxiety about work, a difficult relationship, a hard decision — bring your question, and four sages answer in their own voice, grounded in public-domain sources. No ads, no account.",
-      metaDesc: 'Talk one-on-one with Marcus Aurelius, Seneca, Epictetus and Socrates. Every reply is grounded in public-domain sources, with citations. No ads, no account.',
+      tagline: 'Sit down with\na philosopher',
+      lede: "Talk one-on-one with Socrates, Epicurus, Seneca, Epictetus, Marcus Aurelius, and Nietzsche. Anxiety about work, a difficult relationship, a hard decision — bring your question, and each philosopher answers in their own voice, grounded in public-domain sources. No ads, no account.",
+      metaDesc: 'Talk one-on-one with Socrates, Epicurus, Seneca, Epictetus, Marcus Aurelius and Nietzsche. Every reply is grounded in public-domain sources, with citations. No ads, no account.',
       shotsTitle: 'The moment you sit with a sage',
       featuresTitle: 'Why Dialogos',
-      ctaTitle: 'Conversations begin soon',
-      ctaSub: 'Coming to the App Store & Google Play.',
+      ctaTitle: 'Start with a question',
+      ctaSub: 'Free up to 30 messages a day. Optional deep-reply packs and Pro subscriptions.',
       shots: [
-        { file: 'home',          label: 'Sit with the ancient sages',  desc: "Choose today's mentor from Marcus, Seneca, Epictetus and Socrates." },
-        { file: 'chat_marcus',   label: 'Grounded in sources, cited',   desc: 'Every reply carries a public-domain source citation.' },
-        { file: 'chat_socrates', label: "He doesn't answer — he asks",  desc: 'Socrates makes you think again instead of handing you a conclusion.' },
-        { file: 'onboarding',    label: 'Free every day, no ads',       desc: 'Start talking for free every day with no account; Dialogos Pro (an auto-renewing subscription) raises the daily limit.' },
+        { file: 'home-20261116',         label: 'Sit down with a philosopher', desc: "See how each philosopher talks and which worries suit them, then choose today's mentor." },
+        { file: 'chat_marcus-20261116',  label: 'Grounded in sources, cited',   desc: 'Every reply carries a public-domain source citation.' },
+        { file: 'symposium-20261119',    label: 'One answers, the other takes it up', desc: 'In the Symposium, one philosopher answers, the other takes up what he said and then turns to you.' },
+        { file: 'mentor_sheet-20261116', label: 'Meet them before you talk',    desc: 'Tap a philosopher to see how they relate to the others, with the book and section behind it.' },
       ],
       features: [
-        { icon: 'fa-feather',     title: 'Four sages',         desc: 'Meditations, Letters, Enchiridion, Dialogues — each in their own voice.' },
+        { icon: 'fa-feather',     title: 'A voice for each philosopher', desc: "Plato's dialogues for Socrates, the letters of Epicurus and Seneca, Epictetus's Enchiridion, Marcus's Meditations, Nietzsche's Thus Spoke Zarathustra — each in their own voice." },
         { icon: 'fa-quote-right', title: 'Grounded in sources', desc: 'Not quote-wallpaper — every reply shows its public-domain source.' },
-        { icon: 'fa-ban',         title: 'No ads, no tracking', desc: 'No ads, no account, and we never store your conversations on our servers.' },
+        { icon: 'fa-ban',         title: 'No ads, no account', desc: 'History stays on your device. AI replies require internet access and external processing.' },
         { icon: 'fa-language',    title: 'Native in ja · ko · en', desc: 'Not translated — a native tone written for each market.' },
       ],
     },
@@ -641,7 +666,7 @@ const draw: AppMeta = {
   previousName: 'PiPi Draw',
   storeNames: {
     ios: { ko: '밑그림: 사진으로 만드는 색칠공부', ja: '下絵づくり：写真をぬりえに変換', en: 'Photo Outlines: Coloring Book' },
-    android: { ko: '밑그림: 사진으로 만드는 색칠공부', ja: '下絵づくり：写真がぬりえに！お絵かきも楽しい', en: 'Photo Outlines: Coloring Book' },
+    android: { ko: '밑그림: AI 색칠도안 생성기', ja: '下絵づくり：AIぬりえジェネレーター', en: 'Photo Outlines: Coloring Book' },
   },
   status: 'live',
   category: { ko: '크리에이티브 · 색칠', ja: 'クリエイティブ · ぬりえ', en: 'Creative · Coloring' },
@@ -649,11 +674,13 @@ const draw: AppMeta = {
     ios: 'https://apps.apple.com/app/id6779071131',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.draw',
   },
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // KR/JP/US App Store 공개 확인 2026-10-07. updated는 공식 출시 시각의 UTC 날짜.
-    ios: { version: '1.1.0', updated: '2026-10-01' },
-    since: '2026-07-14',
-    checkedAt: '2026-09-30',
+    // updated는 iOS 공식 출시 시각의 UTC 날짜, Android는 Google Play 표시 날짜.
+    ios: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    android: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // July 14 was version 1.0 submission, not a verified first release.
+    checkedAt: '2026-11-02',
   },
   heroShot: 'ai_result',
   content: {
@@ -662,7 +689,7 @@ const draw: AppMeta = {
       lede: '사진을 AI 색칠 도안으로 바꾸고 내 손으로 색을 채워 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.',
       metaDesc: '내 사진을 AI 색칠 도안으로. 하루 2회 무료 변환, 10종 브러시와 채우기로 색칠하세요. 가입 없이 시작하며 AI 변환에는 인터넷이 필요합니다. iOS · Android.',
       shotsTitle: '사진 한 장에서 작품까지',
-      featuresTitle: '왜 PiPi Draw 인가',
+      featuresTitle: '왜 밑그림인가',
       ctaTitle: '지금 색칠을 시작하세요',
       ctaSub: '사진 한 장으로 시작하세요. AI 변환은 하루 2회 무료, 가입 없이 이용할 수 있어요.',
       downloadNote: 'AI 변환은 하루 2회 무료 · 인터넷 연결 필요. 앱 내 광고와 선택형 변환권 구매가 있으며, 색칠 화면 안에는 광고가 없습니다.',
@@ -673,10 +700,10 @@ const draw: AppMeta = {
         { file: 'home',      label: '작품 보관함',           desc: '그린 작품이 홈에 차곡차곡 — 이어 그리기도 한 번에.' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·웹툰풍 중 원하는 스타일을 고르세요. 라인 두께·디테일·대비·배경도 조절할 수 있어요.' },
+        { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 라인 두께·디테일·대비·배경도 조절할 수 있어요.' },
         { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요.' },
         { icon: 'fa-ban',                 title: '드로잉 중 광고 없음', desc: '색칠에 빠져 있는 동안에는 광고를 띄우지 않습니다.' },
-        { icon: 'fa-image',               title: 'AI 없이 사진에 바로 색칠', desc: '사진을 원래 색 그대로 불러와 그 위에 그릴 수도 있어요. AI 변환 횟수를 쓰지 않는 무료 기능입니다.' },
+        { icon: 'fa-image',               title: 'AI 없이 사진에 바로 색칠', desc: '사진 위 그리기는 AI 변환 횟수를 쓰지 않는 무료 기능입니다. Android의 23종 무료 필터는 기기 안에서 처리해요. 필터 사진 저장 후 광고가 표시될 수 있고, AI 변환은 별도로 사진을 서버로 보냅니다.' },
       ],
     },
     ja: {
@@ -684,7 +711,7 @@ const draw: AppMeta = {
       lede: '写真をAIでぬりえ図案にして、自分の手で色を塗りましょう。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。',
       metaDesc: '自分の写真をAIでぬりえ図案に。1日2回の無料変換、10種のブラシと塗りつぶし。会員登録不要、AI変換にはネット接続が必要です。iOS・Android。',
       shotsTitle: '写真一枚から作品まで',
-      featuresTitle: 'PiPi Draw を選ぶ理由',
+      featuresTitle: '下絵づくりを選ぶ理由',
       ctaTitle: '今すぐ塗りはじめよう',
       ctaSub: '写真1枚で塗り絵に。AI変換は1日2回無料。会員登録不要。',
       downloadNote: 'AI変換は1日2回無料・インターネット接続が必要です。広告と任意の変換チケット購入があります。色塗り画面内には広告を表示しません。',
@@ -695,7 +722,7 @@ const draw: AppMeta = {
         { file: 'home',      label: '作品コレクション',       desc: '描いた作品がホームに整列 — 続きを描くのもワンタップ。' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・ウェブトゥーン風から選べます。線の太さ・細かさ・コントラスト・背景も調整できます。' },
+        { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選べます。線の太さ・細かさ・コントラスト・背景も調整できます。' },
         { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。' },
         { icon: 'fa-ban',                 title: 'お絵かき中は広告なし', desc: '塗りに集中している間は広告を表示しません。' },
         { icon: 'fa-image',               title: 'AIなしで写真に直接お絵かき', desc: '写真を元の色のまま読み込み、その上に描くこともできます。AI変換の回数を使わない無料機能です。' },
@@ -706,7 +733,7 @@ const draw: AppMeta = {
       lede: 'Use AI to turn a photo into a coloring outline, then color it by hand. Results vary with the photo; start with one clear subject and a simple background.',
       metaDesc: 'Turn your photos into coloring pages. Get 2 free AI conversions daily, 10 brushes and a fill tool. No sign-up; AI conversion needs internet. iOS & Android.',
       shotsTitle: 'From one photo to artwork',
-      featuresTitle: 'Why PiPi Draw',
+      featuresTitle: 'Why Photo Outlines',
       ctaTitle: 'Start coloring today',
       ctaSub: 'Start with a favorite photo. Get 2 free AI conversions a day, with no sign-up.',
       downloadNote: '2 free AI conversions a day; internet required. Contains ads and optional conversion-ticket purchases. No ads inside the coloring screen.',
@@ -717,7 +744,7 @@ const draw: AppMeta = {
         { file: 'home',      label: 'Your gallery',                desc: 'Every piece lined up on the home screen — pick up where you left off.' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Webtoon, then adjust line thickness, detail, contrast and background.' },
+        { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Digital Comic, then adjust line thickness, detail, contrast and background.' },
         { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color.' },
         { icon: 'fa-ban',                 title: 'No ads while drawing',  desc: 'We never interrupt you with an ad while you are coloring.' },
         { icon: 'fa-image',               title: 'Draw on photos without AI', desc: 'Import a photo in its original colors and draw over it for free. This uses no AI conversion credits.' },
@@ -746,12 +773,13 @@ const wordVoyage: AppMeta = {
     ios: 'https://apps.apple.com/app/id6788949612',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage',
   },
-  // iOS: Apple public KR/JP/US lookup, 2026-10-08 KST; dates remain UTC calendar dates.
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.0.9', updated: '2026-10-05', checkedAt: '2026-10-08' },
-    android: { version: '1.0.9', updated: '2026-10-05', checkedAt: '2026-10-07' },
+    ios: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.
+    android: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },
     since: '2026-07-13',
-    checkedAt: '2026-09-24',
+    checkedAt: '2026-11-02',
   },
   heroShot: 'game',
   content: {
@@ -824,17 +852,25 @@ const wordVoyage: AppMeta = {
 const bridge: AppMeta = {
   slug: 'pipi-bridge',
   schemaCategory: 'EducationalApplication',
-  name: 'Korean Bridge',
+  name: 'Korean Bridge: Hangul for Kids',
+  nameByLang: { ko: 'Korean Bridge - 어린이 한국어·한글·수학', ja: 'Korean Bridge - 子どもハングル・算数' },
+  storeNames: {
+    ios: { ko: 'Korean Bridge - 어린이 한국어·한글·수학', ja: 'Korean Bridge - 子どもハングル・算数', en: 'Korean Bridge: Hangul for Kids' },
+    android: { ko: 'Korean Bridge - 어린이 한국어·한글·수학', ja: 'Korean Bridge - 子どもハングル・算数', en: 'Korean Bridge: Hangul for Kids' },
+  },
   status: 'live',
   category: { ko: '교육 · 한국어 · 학교 준비', ja: '教育 · 韓国語と学校の準備', en: 'Education · Korean' },
   stores: {
     ios: 'https://apps.apple.com/app/id6801205183',
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge',
   },
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
+  // 2026-11-19: iOS 1.1.3 공개 확인. Android 프로덕션 공개 버전은 1.0.3 유지.
   release: {
-    ios: { version: '1.0.0', updated: '2026-09-16' },
+    ios: { version: '1.1.3', updated: '2026-11-19', checkedAt: '2026-11-19' },
+    android: { version: '1.0.3', updated: '2026-11-10', checkedAt: '2026-11-17' },
     // 양 스토어 중 실제 최초 공개일은 확인되지 않아 since를 표시하지 않는다.
-    checkedAt: '2026-09-21',
+    checkedAt: '2026-11-02',
   },
   content: {
     ko: {
@@ -847,7 +883,7 @@ const bridge: AppMeta = {
       ctaSub: '무료로 시작하세요.',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: '하루 10분 루틴',      desc: '활동 10개, 다섯 개마다 놀이 쉼, 그리고 간격 복습 — 아이 호흡에 맞춰 진행합니다.' },
+        { icon: 'fa-clock',        title: '하루 10분 루틴',      desc: '활동 10개, 다섯 번째 활동 뒤 짧은 쉼, 그리고 간격 복습 — 아이 호흡에 맞춰 진행합니다.' },
         { icon: 'fa-language',     title: '부모 안내 5개 언어',   desc: '한국어·영어·일본어·중국어 간체·베트남어로 부모 화면을 제공합니다.' },
         { icon: 'fa-volume-high',  title: '한국어 문장 음성',     desc: '300개 문장 음성을 앱에 담아, 인터넷 없이도 발음을 들려줍니다.' },
         { icon: 'fa-shield-heart', title: '광고·계정·결제 없음',  desc: '아이 화면에 광고가 없고, 진도는 기기 안에만 저장됩니다.' },
@@ -863,7 +899,7 @@ const bridge: AppMeta = {
       ctaSub: '無料でダウンロード。',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: 'アクティビティ10個、5個ごとに遊びの休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。' },
+        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: 'アクティビティ10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。' },
         { icon: 'fa-language',     title: '保護者案内は5言語',     desc: '韓国語・英語・日本語・簡体中国語・ベトナム語で保護者画面を用意しています。' },
         { icon: 'fa-volume-high',  title: '韓国語の文の音声',      desc: '300文の音声をアプリに収録。ネットがなくても発音を聞けます。' },
         { icon: 'fa-shield-heart', title: '広告・アカウント・課金なし', desc: '子どもの画面に広告はなく、進捗は端末内にのみ保存されます。' },
@@ -879,7 +915,7 @@ const bridge: AppMeta = {
       ctaSub: 'Free to download.',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a play break every five, and spaced review — paced to a small child.' },
+        { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a short break after the fifth, and spaced review — paced to a small child.' },
         { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese.' },
         { icon: 'fa-volume-high',  title: 'Korean sentence audio', desc: '300 sentence clips ship inside the app, so pronunciation works offline.' },
         { icon: 'fa-shield-heart', title: 'No ads, account or purchases', desc: 'Nothing is sold to the child, and progress stays on the device.' },
@@ -950,13 +986,612 @@ const legion: AppMeta = {
   },
 };
 
-export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion };
+const tide: AppMeta = {
+  slug: 'pipi-tide',
+  schemaCategory: 'UtilitiesApplication',
+  "name": "Tidewalk: Korea Tide Timer",
+  "nameByLang": {
+    "ko": "물시계 - 바닷길·갯벌 물때 타이머",
+    "ja": "Tidewalk: Korea Tide Timer"
+  },
+  // Google Play renamed the listing by 2026-10-31 (1.2.0). Former public names stay searchable.
+  previousName: 'Tide Friend',
+  previousNameByLang: { ko: '물때친구' },
+  "status": "live",
+  "category": {
+    "ko": "날씨 · 물때",
+    "ja": "天気 · 潮汐",
+    "en": "Weather · Tides"
+  },
+  iosStorefront: 'KR',
+  androidStorefront: 'KR',
+  storeNamesCheckedAt: '2026-11-16',
+  storeNames: {
+    ios: { ko: '물시계 - 바닷길·갯벌 물때 타이머', ja: '물시계 - 바닷길·갯벌 물때 타이머', en: '물시계 - 바닷길·갯벌 물때 타이머' },
+    android: { ko: '물시계 - 바닷길·갯벌 물때 타이머', ja: '물시계 - 바닷길·갯벌 물때 타이머', en: '물시계 - 바닷길·갯벌 물때 타이머' },
+  },
+  "stores": {
+    "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+    "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
+  },
+  // iOS public KR lookup 2026-11-16; absent in queried JP/US storefronts. Android observation remains independent.
+  release: {
+    ios: { version: '1.2.0', updated: '2026-11-13', checkedAt: '2026-11-17' },
+    android: { version: '1.2.0', updated: '2026-10-31', checkedAt: '2026-11-17' },
+    checkedAt: '2026-11-02',
+  },
+  "content": {
+    "ko": {
+      "tagline": "날씨 · 물때",
+      "lede": "갯벌·바닷길에서 '건너가기 시작'이나 '지금 들어가요'를 누르면 나올 시각까지 남은 시간을 알림창에서 카운트다운해 줘요. 전국 바닷길 13곳의 열림 시간과 물때표, 간조 전 알림도 확인해요. Android 앱의 기능 안내입니다. Android·iOS 모두 한국 스토어에서 이용할 수 있어요.",
+      "shotsTitle": "",
+      "featuresTitle": "앱 소개",
+      "ctaTitle": "공식 스토어에서 만나세요",
+      "ctaSub": "갯벌·바닷길에서 '건너가기 시작'이나 '지금 들어가요'를 누르면 나올 시각까지 남은 시간을 알림창에서 카운트다운해 줘요. 전국 바닷길 13곳의 열림 시간과 물때표, 간조 전 알림도 확인해요. Android 앱의 기능 안내입니다. Android·iOS 모두 한국 스토어에서 이용할 수 있어요.",
+      "shots": [],
+      "features": []
+    },
+    "ja": {
+      "tagline": "天気 · 潮汐",
+      "lede": "干潟や海の道に入るときにボタンを押すと、戻る時刻までの残り時間を通知でカウントダウンします。韓国の海の道13か所の通れる時間、潮汐表、干潮前の通知も確認できます。Android版の機能案内です。Android・iOSとも韓国のストアで公開中です。",
+      "shotsTitle": "",
+      "featuresTitle": "アプリについて",
+      "ctaTitle": "公式ストアで入手",
+      "ctaSub": "干潟や海の道に入るときにボタンを押すと、戻る時刻までの残り時間を通知でカウントダウンします。韓国の海の道13か所の通れる時間、潮汐表、干潮前の通知も確認できます。Android版の機能案内です。Android・iOSとも韓国のストアで公開中です。",
+      "shots": [],
+      "features": []
+    },
+    "en": {
+      "tagline": "Weather · Tides",
+      "lede": "Tap “Start crossing” or “I’m going in” on a mudflat or sea road and a notification counts down to your head-back time. Check open times for 13 Korean sea roads, tide tables and low-tide alerts. This describes the Android app. Android and iOS versions are available in the Korean stores.",
+      "shotsTitle": "",
+      "featuresTitle": "About the app",
+      "ctaTitle": "Find it on the official stores",
+      "ctaSub": "Tap “Start crossing” or “I’m going in” on a mudflat or sea road and a notification counts down to your head-back time. Check open times for 13 Korean sea roads, tide tables and low-tide alerts. This describes the Android app. Android and iOS versions are available in the Korean stores.",
+      "shots": [],
+      "features": []
+    }
+  },
+  "privacyPath": "/en/apps/pipi-tide/privacy/",
+  "heroShot": "store-preview"
+};
+const sudoku: AppMeta = {
+  slug: 'pipi-sudoku',
+  schemaCategory: 'GameApplication',
+  "name": "Cell by Cell Sudoku",
+  "nameByLang": {
+    "ko": "한칸씩 스도쿠",
+    "ja": "ひとマスずつナンプレ"
+  },
+  "status": "live",
+  "category": {
+    "ko": "퍼즐 · 스도쿠",
+    "ja": "パズル · ナンプレ",
+    "en": "Puzzles · Sudoku"
+  },
+  "stores": {
+    "ios": "https://apps.apple.com/app/id6820125053",
+    "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku"
+  },
+  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing. iOS first appeared 2026-10-28;
+  // the earlier Android launch date is unverified, so since stays empty.
+  release: {
+    ios: { version: '1.0.2', updated: '2026-10-31', checkedAt: '2026-11-17' },
+    android: { version: '1.0.2', updated: '2026-10-29', checkedAt: '2026-11-17' },
+    checkedAt: '2026-11-02',
+  },
+  "content": {
+    "ko": {
+      "tagline": "퍼즐 · 스도쿠",
+      "lede": "정답 대신 어디를 왜 봐야 하는지 알려 주는 단계별 힌트. 코스 4개, 검증된 퍼즐 600개와 매일 열리는 오늘의 퍼즐을 계정·광고 없이 풀어요. iOS · Android에서 이용할 수 있어요.",
+      "shotsTitle": "",
+      "featuresTitle": "앱 소개",
+      "ctaTitle": "App Store · Google Play에서 만나세요",
+      "ctaSub": "정답 대신 어디를 왜 봐야 하는지 알려 주는 단계별 힌트. 코스 4개, 검증된 퍼즐 600개와 매일 열리는 오늘의 퍼즐을 계정·광고 없이 풀어요. iOS · Android에서 이용할 수 있어요.",
+      "shots": [],
+      "features": []
+    },
+    "ja": {
+      "tagline": "パズル · ナンプレ",
+      "lede": "答えだけでなく、どこをなぜ見るかを示す段階ヒント。4つのコース・検証済みの600問と毎日の「今日のパズル」を、アカウントも広告もなしで。iOS・Androidで利用できます。",
+      "shotsTitle": "",
+      "featuresTitle": "アプリについて",
+      "ctaTitle": "App Store・Google Playで入手",
+      "ctaSub": "答えだけでなく、どこをなぜ見るかを示す段階ヒント。4つのコース・検証済みの600問と毎日の「今日のパズル」を、アカウントも広告もなしで。iOS・Androidで利用できます。",
+      "shots": [],
+      "features": []
+    },
+    "en": {
+      "tagline": "See where to look next",
+      "lede": "Step-by-step hints show where to look and why, not the answer. Four courses, 600 verified puzzles and a new daily puzzle, with no account and no ads. Available on iOS and Android.",
+      "shotsTitle": "",
+      "featuresTitle": "About the app",
+      "ctaTitle": "Get it on the App Store and Google Play",
+      "ctaSub": "Step-by-step hints show where to look and why, not the answer. Four courses, 600 verified puzzles and a new daily puzzle, with no account and no ads. Available on iOS and Android.",
+      "shots": [],
+      "features": []
+    }
+  },
+  "heroShot": "store-preview"
+};
+const kkachi: AppMeta = {
+  slug: 'kkachi',
+  schemaCategory: 'LifestyleApplication',
+  "name": "Kkachi: Your Folk Painting",
+  "nameByLang": {
+    "ko": "까치: 나만의 민화",
+    "ja": "カチ：わたしの民画"
+  },
+  // Shown as 까치사주 / Kkachi: Korean Saju while it was being prepared; kept so the old name still finds it.
+  previousName: 'Kkachi: Korean Saju',
+  previousNameByLang: { ko: '까치사주' },
+  "status": "live",
+  "category": {
+    "ko": "라이프스타일 · 사주",
+    "ja": "ライフスタイル · 四柱推命",
+    "en": "Lifestyle · Korean saju"
+  },
+  "stores": {
+    "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.kkachi"
+  },
+  // Android public listing + production track 2026-11-02 (first public date unverified). iOS 1.1.0 was waiting for review.
+  release: {
+    android: { version: '1.1.0', updated: '2026-10-31', checkedAt: '2026-11-17' },
+    checkedAt: '2026-11-02',
+  },
+  content: {
+    "ko": {
+      "tagline": "내 사주로 그린\n민화 한 폭",
+      "lede": "까치는 내 사주로 한국 민화 한 폭을 그려 드려요. 무엇을 그릴지는 사주가, 어떤 모습일지는 출생 정보가 정해요. '그림 읽기'로 소재마다 뜻을 읽고, 오늘·올해의 흐름과 내 사주, 궁합도 민화와 함께 봐요.",
+      "metaDesc": "내 사주로 그린 한국 민화 한 폭과 함께 오늘·올해의 흐름, 내 사주, 궁합을 쉬운 말로 읽어요. 회원가입·광고·서버 전송 없음. Android에서 이용할 수 있어요.",
+      "shotsTitle": "",
+      "featuresTitle": "내 민화, 이렇게 살펴봐요",
+      "ctaTitle": "Google Play에서 만나세요",
+      "ctaSub": "회원가입·광고·서버 전송 없이 기기 안에서 계산해요. 앱 안에 유료 상품이 있어요. 오락과 문화 체험을 위한 앱으로, 미래를 예측하거나 보장하지 않아요. 현재 Android에서 이용할 수 있어요.",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-magnifying-glass",
+          "title": "내 민화의 소재와 뜻",
+          "desc": "일간은 풍경으로, 사주의 기운은 학이나 소나무 같은 소재로 표현해요. '그림 읽기'에서 소재마다 왜 들어갔는지, 민화에서 무엇을 뜻하는지 읽어 보세요."
+        },
+        {
+          "icon": "fa-share-nodes",
+          "title": "그림만 이미지로 공유",
+          "desc": "앱에서 그림을 이미지로 공유할 수 있어요. 공유 이미지에는 생년월일, 이름, 출생지를 넣지 않아요."
+        }
+      ]
+    },
+    "ja": {
+      "tagline": "命式から描く、\nわたしの民画",
+      "lede": "カチは、あなたの命式から韓国の民画を一幅描きます。何を描くかは命式が、どんな姿かは生まれの情報が決めます。「絵の読み方」で題材ごとの意味を読み、今日・今年の流れや命式、相性も民画とともに。",
+      "metaDesc": "命式から描いた韓国の民画とともに、今日・今年の流れ、命式、相性をやさしい言葉で。会員登録・広告・サーバー送信なし。Androidで利用できます。",
+      "shotsTitle": "",
+      "featuresTitle": "アプリについて",
+      "ctaTitle": "Google Playで入手",
+      "ctaSub": "会員登録・広告・サーバー送信なしで、端末の中で計算します。アプリ内課金があります。娯楽と文化体験のためのアプリで、未来を予測・保証するものではありません。現在Androidで利用できます。",
+      "shots": [],
+      "features": []
+    },
+    "en": {
+      "tagline": "Your Saju,\npainted as folk art",
+      "lede": "Kkachi paints a Korean folk painting from your Saju: your chart decides what is in it and your birth details how it looks. “Reading the painting” explains each part, and readings for today, this year, your chart and compatibility come with paintings too.",
+      "metaDesc": "A Korean folk painting drawn from your Saju, with today, this year, your chart and compatibility in plain words. No sign-up, no ads, no server. Available on Android.",
+      "shotsTitle": "",
+      "featuresTitle": "About the app",
+      "ctaTitle": "Get it on Google Play",
+      "ctaSub": "No sign-up, no ads, nothing sent to a server — it runs on your device. Offers in-app purchases. For entertainment and cultural experience; it does not predict or guarantee the future. Available on Android.",
+      "shots": [],
+      "features": []
+    }
+  }
+};
+// Android public listing checked 2026-11-05; iOS/version/first-public date are not inferred.
+const spend: AppMeta = {
+  slug: 'pipi-spend',
+  "name": "Spending Log: Expense Tracker",
+  "nameByLang": {
+    "ko": "가계부: 매일 지출 기록",
+    "ja": "家計簿：毎日の支出記録"
+  },
+  "status": "live",
+  "category": {
+    "ko": "금융 · 지출 기록",
+    "ja": "ファイナンス · 支出記録",
+    "en": "Finance · Expense tracker"
+  },
+  "stores": {
+    "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.spend"
+  },
+  release: { android: { version: '1.0.0', updated: '2026-10-28', checkedAt: '2026-11-17' }, checkedAt: '2026-11-16' },
+  "schemaCategory": "FinanceApplication",
+  "catalogPreview": false,
+  "content": {
+    "ko": {
+      "tagline": "지출 기록은 내가 직접",
+      "lede": "금액을 입력하거나 복사해 둔 결제 문자를 붙여 넣어 기록하세요. 은행·카드 연결이나 회원가입 없이, 지출 기록은 내 기기에 저장해요.",
+      "shotsTitle": "",
+      "featuresTitle": "내 방식대로 기록하기",
+      "ctaTitle": "Android에서 시작하세요",
+      "ctaSub": "돈을 보내거나 금융 조언을 하는 앱이 아닌, 내가 직접 쓰는 지출 기록장이에요.",
+      "downloadNote": "무료 설치·광고 포함. 광고 제거와 추가 기능은 선택형 일회성 Pro 구매로 이용해요. 구독은 아니에요.",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-pen",
+          "title": "직접 입력하고 저장",
+          "desc": "금액과 카테고리를 고르고 저장하세요. 메모와 날짜는 필요할 때 바꾸고, 저장한 기록도 수정하거나 지울 수 있어요."
+        },
+        {
+          "icon": "fa-paste",
+          "title": "내가 고른 문자만 붙여넣기",
+          "desc": "복사한 결제 문구를 버튼으로 붙여 넣거나 다른 앱에서 공유하세요. 해석은 기기 안에서 끝나며 문자·알림을 자동으로 읽지 않아요."
+        },
+        {
+          "icon": "fa-chart-pie",
+          "title": "예산과 기록 돌아보기",
+          "desc": "달력과 통계에서 기록을 살펴보세요. 은행 계좌나 카드 연결, 영수증 스캔은 하지 않아요."
+        }
+      ]
+    },
+    "en": {
+      "tagline": "Keep your own spending log",
+      "lede": "Type an expense or paste a payment message you chose to copy. No bank or card linking, no account to create. Your expense records stay on your device.",
+      "shotsTitle": "",
+      "featuresTitle": "Record it your way",
+      "ctaTitle": "Start on Android",
+      "ctaSub": "A log you keep yourself—not a money-transfer service or financial adviser.",
+      "downloadNote": "Free to install, with ads. Optional one-time Pro purchase removes ads and adds features. Not a subscription.",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-pen",
+          "title": "Enter, save, adjust",
+          "desc": "Enter an amount, pick a category and save. Change the memo or date when needed, and edit or delete saved records."
+        },
+        {
+          "icon": "fa-paste",
+          "title": "Paste only what you choose",
+          "desc": "Paste a copied payment message with a button, or share it from another app. Text is processed on your device; the app never monitors messages or notifications."
+        },
+        {
+          "icon": "fa-chart-pie",
+          "title": "Look back at your records",
+          "desc": "Review your entries in a calendar and statistics. No bank or card linking, and no receipt scanning."
+        }
+      ]
+    },
+    "ja": {
+      "tagline": "支出を自分で記録",
+      "lede": "金額を入力するか、自分でコピーした決済メッセージを貼り付けて記録。銀行口座・カード連携やアカウント登録は不要。支出の記録は端末内に保存されます。",
+      "shotsTitle": "",
+      "featuresTitle": "自分のペースで記録",
+      "ctaTitle": "Androidではじめる",
+      "ctaSub": "送金や金融の助言をするサービスではなく、自分でつける支出の記録帳です。",
+      "downloadNote": "無料ダウンロード・広告あり。広告の削除と追加機能は、任意の買い切りProで利用できます。定期購入ではありません。",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-pen",
+          "title": "入力して、保存する",
+          "desc": "金額を入れ、カテゴリを選んで保存。メモや日付は必要なときだけ変更でき、保存した記録も編集・削除できます。"
+        },
+        {
+          "icon": "fa-paste",
+          "title": "選んだ文面だけ貼り付け",
+          "desc": "コピーした決済メッセージをボタンで貼り付けるか、ほかのアプリから共有。読み取りは端末内で行い、メッセージや通知を自動で読みません。"
+        },
+        {
+          "icon": "fa-chart-pie",
+          "title": "記録を振り返る",
+          "desc": "カレンダーと統計で記録を確認。銀行口座・カードとの連携やレシートの読み取りはしません。"
+        }
+      ]
+    }
+  }
+};
+const bp: AppMeta = {
+  slug: 'pipi-bp',
+  "name": "BP Diary & Blood Pressure Log",
+  "nameByLang": {
+    "ko": "혈압 기록: 혈압 수첩·심박",
+    "ja": "血圧記録：血圧手帳・脈拍"
+  },
+  "status": "live",
+  "category": {
+    "ko": "건강 · 수동 혈압 기록",
+    "ja": "健康 · 血圧の手入力",
+    "en": "Health · Manual BP diary"
+  },
+  "schemaCategory": "HealthApplication",
+  "stores": {
+    "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp"
+  },
+  "release": {
+    "android": {
+      "version": "1.0.0",
+      "updated": "2026-10-27",
+      "checkedAt": "2026-11-17"
+    },
+    "checkedAt": "2026-11-16"
+  },
+  "catalogPreview": false,
+  "content": {
+    "ko": {
+      "tagline": "혈압계 수치를 내 손으로 기록",
+      "lede": "별도 혈압계로 잰 혈압과 선택한 심박을 직접 입력하는 기록장이에요. 기록과 메모를 모아 보고, 의료진과 이야기할 때 참고하세요. 앱이 혈압을 측정하지는 않아요.",
+      "featuresTitle": "수동 기록과 돌아보기",
+      "ctaTitle": "Android에서 기록을 시작해요",
+      "ctaSub": "진단·치료·예방 도구가 아니에요. 혈압에 관한 판단은 의료진과 상의하세요.",
+      "downloadNote": "핵심 기록은 무료. PDF·CSV 내보내기와 긴 기간의 추이는 선택형 일회성 Pro 구매로 이용해요. 구독은 아니에요.",
+      "shotsTitle": "",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-pen",
+          "title": "직접 입력하는 수치",
+          "desc": "외부 혈압계의 수치를 입력하고 날짜·태그·메모를 함께 남겨요. 카메라나 센서로 혈압을 재지 않아요."
+        },
+        {
+          "icon": "fa-chart-line",
+          "title": "기록을 한곳에서",
+          "desc": "7일·30일 추이와 기록을 돌아봐요. 그래프는 진단이나 치료 지시가 아닌 기록 참고용이에요."
+        },
+        {
+          "icon": "fa-user",
+          "title": "내 기기에 보관",
+          "desc": "계정·광고 없이 기록을 기기에 보관해요. 다른 사람의 기록은 그 사람의 동의를 받고 남겨 주세요."
+        }
+      ]
+    },
+    "ja": {
+      "tagline": "血圧計の数値を、自分で記録",
+      "lede": "別の血圧計で測った血圧と任意の脈拍を手入力する記録帳です。記録やメモをまとめ、医療者に相談するときの参考に。アプリが血圧を測ることはありません。",
+      "featuresTitle": "手入力して、ふり返る",
+      "ctaTitle": "Androidで記録を始めよう",
+      "ctaSub": "診断・治療・予防の道具ではありません。血圧についての判断は医療者に相談してください。",
+      "downloadNote": "基本の記録は無料。PDF・CSV出力と長期間の推移は任意の買い切りProで利用できます。定期購入ではありません。",
+      "shotsTitle": "",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-pen",
+          "title": "数値を手入力",
+          "desc": "外部の血圧計の数値に、日付・タグ・メモを添えて保存。カメラやセンサーでの血圧測定はしません。"
+        },
+        {
+          "icon": "fa-chart-line",
+          "title": "記録をまとめて確認",
+          "desc": "7日・30日の推移と記録をふり返れます。グラフは診断や治療の指示ではなく、記録の参考です。"
+        },
+        {
+          "icon": "fa-user",
+          "title": "記録は端末に",
+          "desc": "アカウント・広告なしで端末に保存。他の方の記録は本人の同意を得てください。"
+        }
+      ]
+    },
+    "en": {
+      "tagline": "Record readings from your own cuff",
+      "lede": "Manually enter blood-pressure readings from a separate monitor, with optional pulse and notes. Keep a record to refer to when talking with a healthcare professional. The app does not measure blood pressure.",
+      "featuresTitle": "Enter readings and look back",
+      "ctaTitle": "Start a record on Android",
+      "ctaSub": "Not a tool for diagnosis, treatment or prevention. Discuss blood-pressure decisions with a healthcare professional.",
+      "downloadNote": "Core recording is free. PDF/CSV exports and longer-term trends are available with optional one-time Pro. No subscription.",
+      "shotsTitle": "",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-pen",
+          "title": "Enter readings yourself",
+          "desc": "Add readings from an external blood-pressure monitor, with dates, tags and notes. No camera or sensor measurement."
+        },
+        {
+          "icon": "fa-chart-line",
+          "title": "Look back at your records",
+          "desc": "Review 7-day and 30-day trends. Charts are record references, not diagnoses or treatment instructions."
+        },
+        {
+          "icon": "fa-user",
+          "title": "Keep records on your device",
+          "desc": "No account or ads. Keep records on your device, and get permission before recording someone else’s readings."
+        }
+      ]
+    }
+  }
+};
+
+const sky: AppMeta = {
+  slug: 'pipi-sky',
+  "name": "Skylayer: Clouds to Space",
+  "nameByLang": {
+    "ko": "하늘멍 - 구름층에서 우주까지",
+    "ja": "Skylayer - 雲の層から宇宙へ"
+  },
+  "previousName": "Skydaze: Cloud & Star Gazing",
+  "previousNameByLang": {
+    "ko": "하늘멍 - 구름 위 하늘·별자리·밤하늘",
+    "ja": "Skydaze - 雲の上の空と星空・星座"
+  },
+  "status": "live",
+  "category": {
+    "ko": "휴식 · 하늘 관찰",
+    "ja": "リラックス · 空の観察",
+    "en": "Relaxation · Sky gazing"
+  },
+  "schemaCategory": "LifestyleApplication",
+  "stores": {
+    "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky"
+  },
+  "release": {
+    "android": {
+      "version": "1.0.0",
+      "updated": "2026-11-16",
+      "checkedAt": "2026-11-17"
+    },
+    "checkedAt": "2026-11-16"
+  },
+  "catalogPreview": false,
+  "content": {
+    "ko": {
+      "tagline": "구름층에서 우주까지",
+      "lede": "NOAA GFS 모델과 주변 공항의 METAR 자료로 그린 가상 하늘을 둘러보세요. 구름층·제트기류·차가운 고도를 살펴보고, 마음에 드는 길목을 기기에 남길 수 있어요. Android에서 이용할 수 있어요.",
+      "featuresTitle": "하늘을 둘러보는 방법",
+      "ctaTitle": "Android에서 하늘을 만나세요",
+      "ctaSub": "실시간 카메라 영상이나 일기예보가 아닌 모델 기반 시각화예요.",
+      "shotsTitle": "",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-cloud",
+          "title": "출처가 있는 가상 하늘",
+          "desc": "모델 자료의 출처와 발표 시각을 함께 봐요. 날씨 자료를 새로 받으려면 인터넷이 필요해요."
+        },
+        {
+          "icon": "fa-route",
+          "title": "오늘의 길목과 하늘 기록",
+          "desc": "구름 바닥과 꼭대기, 제트기류와 차가운 층을 골라 높이·장소·시각·출처를 기기에 남겨요."
+        },
+        {
+          "icon": "fa-moon",
+          "title": "잠시 머무는 하늘",
+          "desc": "해·달·별과 잔잔한 소리를 즐기고 수면 타이머를 설정해요. 예보·의료·상담 도구는 아니에요."
+        }
+      ]
+    },
+    "ja": {
+      "tagline": "雲の層から宇宙へ",
+      "lede": "NOAA GFSモデルと近くの空港のMETAR資料から描いた仮想の空へ。雲の層、ジェット気流、冷たい高度を眺め、気になる場所を端末に記録できます。Androidで公開中です。",
+      "featuresTitle": "空の楽しみ方",
+      "ctaTitle": "Androidで空を眺めよう",
+      "ctaSub": "ライブカメラや天気予報ではなく、モデルに基づく可視化です。",
+      "shotsTitle": "",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-cloud",
+          "title": "出典と時刻を確認",
+          "desc": "モデル資料の出典と発表時刻を表示。新しい気象資料の取得には通信が必要です。"
+        },
+        {
+          "icon": "fa-route",
+          "title": "今日の道しるべと空の記録",
+          "desc": "雲底・雲頂、ジェット気流や冷たい層を選び、高度・場所・時刻・出典を端末に残せます。"
+        },
+        {
+          "icon": "fa-moon",
+          "title": "空でひと息",
+          "desc": "太陽・月・星と静かな音を楽しみ、スリープタイマーを設定。予報・医療・相談のための道具ではありません。"
+        }
+      ]
+    },
+    "en": {
+      "tagline": "From cloud layers to space",
+      "lede": "Explore a virtual sky drawn from NOAA GFS model data and nearby airport METAR reports. Look at cloud layers, jet streams and cold altitudes, then save a waypoint on your device. Available on Android.",
+      "featuresTitle": "Ways to explore the sky",
+      "ctaTitle": "Explore the sky on Android",
+      "ctaSub": "A model-based visualization, not a live camera feed or a weather forecast.",
+      "shotsTitle": "",
+      "shots": [],
+      "features": [
+        {
+          "icon": "fa-cloud",
+          "title": "See the source and issue time",
+          "desc": "Check where the model data came from and when it was issued. Getting new weather data requires internet."
+        },
+        {
+          "icon": "fa-route",
+          "title": "Waypoints and sky records",
+          "desc": "Choose a cloud base or top, jet stream or cold layer to save its altitude, place, time and source on your device."
+        },
+        {
+          "icon": "fa-moon",
+          "title": "A quiet place to pause",
+          "desc": "Watch the sun, moon and stars with ambient sound and a sleep timer. Not a forecasting, medical or counseling tool."
+        }
+      ]
+    }
+  }
+};
+
+// 간밤 — Android 공개 목록·설명 확인 2026-11-16. iOS 공개는 확인한 KR/JP/US에서 미확인.
+const dream: AppMeta = {
+  slug: 'pipi-dream',
+  name: 'Yesternight: Dream Journal',
+  nameByLang: { ko: '간밤: 말로 남기는 꿈 일기', ja: 'ゆうべ：話して残す夢日記' },
+  status: 'live',
+  category: { ko: '라이프스타일 · 꿈 일기', ja: 'ライフスタイル · 夢日記', en: 'Lifestyle · Dream journal' },
+  schemaCategory: 'LifestyleApplication',
+  stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.dream' },
+  release: { android: { version: '1.0.0', updated: '2026-11-13', checkedAt: '2026-11-17' }, checkedAt: '2026-11-16' },
+  catalogPreview: false,
+  content: {
+    ko: {
+      tagline: '말하면 기기 안에서 글이 돼요',
+      lede: '간밤은 아침에 말로 남기는 꿈 일기예요. 깨자마자 버튼 하나를 누르고 생각나는 대로 말한 뒤 녹음을 끝내면, 휴대폰 안에서 글로 받아써요. 글을 확인하고 저장하면 기록장에 쌓여요. 현재 Android에서 이용할 수 있어요.',
+      metaDesc: '말로 남기는 꿈 일기. 녹음을 휴대폰 안에서 글로 받아쓰고, 목록·달력·통계와 상징 120개 사전으로 돌아봐요. 계정·광고·분석이 없고, 앱은 꿈을 어디로도 보내지 않아요.',
+      shotsTitle: '',
+      featuresTitle: '앱 소개',
+      ctaTitle: 'Android에서 꿈을 남겨요',
+      ctaSub: '현재 Android에서 이용할 수 있어요. 계정도 광고도 없고, 앱은 꿈을 어디로도 보내지 않아요.',
+      downloadNote: "Android 13 이상·지원 언어에서 기기 내 받아쓰기가 가능해요. 첫 음성 모델은 시스템이 인터넷으로 내려받을 수 있어요. 미지원 기기도 녹음과 직접 입력은 가능해요. 꿈 풀이는 예언·진단·상담이 아니에요.",
+      shots: [],
+      features: [
+        { icon: 'fa-microphone', title: '눌러서 바로 말하기', desc: "'꿈 남기기'를 누르면 바로 녹음이 시작돼요. 화면을 꺼도 녹음은 이어지고, 한 번에 10분까지 녹음할 수 있어요. 말하기 어려운 아침에는 글로 써도 돼요." },
+        { icon: 'fa-file-lines', title: '휴대폰 안에서 받아쓰기', desc: '녹음을 끝내면 휴대폰 안에서 글로 받아써요. 받아쓰기는 Android 13 이상(되는 언어는 휴대폰에 따라 달라요)에서 돼요. 받아쓰기가 안 되는 기기에서도 녹음은 남아요.' },
+        { icon: 'fa-book-open', title: '기록장과 상징 풀이', desc: '감정·생생함과 자각몽·되풀이되는 꿈·악몽 표시를 함께 남기고, 목록·달력·통계로 모아 봐요. 꿈에 자주 나오는 상징 120개를 8가지 분류로 담은 사전이 있어요. 풀이는 전해 오는 이야기와 해석이에요. 앞일을 알려 주지 않아요.' },
+        { icon: 'fa-lock', title: '꿈은 내 기기에', desc: '꿈 글·녹음·받아쓴 글은 휴대폰 안에 저장되고, 앱은 꿈을 어디로도 보내지 않아요. 계정·광고·분석·오류 보고가 없어요. 앱 잠금을 켜면 잠금을 풀어야 꿈을 볼 수 있어요.' },
+      ],
+    },
+    ja: {
+      tagline: '声で残す夢日記',
+      lede: 'ゆうべは、朝に声で残す夢日記です。目が覚めたらボタンをひとつ押して、思い出したことを話してください。録音を終えるとスマホの中で文字起こしをするので、文字を確かめて保存すれば記録に残ります。現在Androidで公開中です。',
+      metaDesc: '声で残す夢日記。録音をスマホの中で文字起こしし、一覧・カレンダー・統計と120個のシンボル辞典でふり返れます。アカウント・広告・分析はなく、アプリが夢をどこかへ送ることはありません。',
+      shotsTitle: '',
+      featuresTitle: 'アプリについて',
+      ctaTitle: 'Androidで夢を残そう',
+      ctaSub: '現在Androidで公開中です。アカウントも広告もなく、アプリが夢をどこかへ送ることはありません。',
+      downloadNote: "端末内の文字起こしはAndroid 13以降の対応言語で利用可能です。初回の音声モデルはシステムが通信で取得する場合があります。非対応端末でも録音と手入力は可能。夢の読み解きは予言・診断・相談ではありません。",
+      shots: [],
+      features: [
+        { icon: 'fa-microphone', title: 'ワンタップですぐ話せる', desc: '「夢を残す」を押すと、すぐに録音が始まります。画面を消しても録音は続き、1回に10分まで録音できます。話しにくい朝は、文字で書いてもかまいません。' },
+        { icon: 'fa-file-lines', title: 'スマホの中で文字起こし', desc: '録音を終えると、スマホの中で文字起こしをします。文字起こしはAndroid 13以降（使える言語はスマホによって異なります）で使えます。文字起こしを使えない端末でも録音は残ります。' },
+        { icon: 'fa-book-open', title: '記録とシンボルの読み解き', desc: '気持ち・鮮明さ、明晰夢・繰り返し見る夢・悪夢の印をいっしょに残し、一覧・カレンダー・統計でふり返れます。夢によく出てくるシンボル120個を8つの分類にまとめた辞典があります。読み解きは言い伝えと解釈です。これから起こることを知らせるものではありません。' },
+        { icon: 'fa-lock', title: '夢はあなたの端末に', desc: '夢の記録・録音・文字起こしはスマホの中に保存され、アプリが夢をどこかへ送ることはありません。アカウント・広告・分析・エラー報告はありません。アプリのロックをオンにすると、解除しないと夢の記録を見られません。' },
+      ],
+    },
+    en: {
+      tagline: 'On-device speech to text',
+      lede: 'Yesternight is a dream journal you keep by voice. Tap one button when you wake up and say whatever you remember. When you finish, the recording is turned into text on your phone for you to check and save in your journal. Available on Android.',
+      metaDesc: 'A dream journal you keep by voice. Recordings are transcribed on your phone; look back with a list, a calendar, stats and a dictionary of 120 dream symbols. No account, ads or analytics.',
+      shotsTitle: '',
+      featuresTitle: 'About the app',
+      ctaTitle: 'Keep a dream journal on Android',
+      ctaSub: 'Available on Android. No account, no ads, and the app never sends your dreams anywhere.',
+      downloadNote: "On-device transcription needs Android 13+ and a supported language. The system may download a speech model initially. Recording and manual entry still work where transcription is unavailable. Dream readings are not predictions, diagnosis or counseling.",
+      shots: [],
+      features: [
+        { icon: 'fa-microphone', title: 'Record in one tap', desc: 'Tap "Record" and recording starts right away. It keeps going if you turn off the screen, for up to 10 minutes at a time. Don\'t feel like talking? Write it down instead.' },
+        { icon: 'fa-file-lines', title: 'Transcribed on your phone', desc: 'When you finish, the recording is transcribed on your phone. Transcription works on Android 13 or later (languages depend on your phone). Where it isn\'t available, the recording is still kept.' },
+        { icon: 'fa-book-open', title: 'A journal and dream symbols', desc: 'Add your feelings, how vivid it was, and whether it was lucid, recurring or a nightmare, then look back with a list, a calendar and stats. A dictionary of 120 common dream symbols in 8 categories. Readings are folklore and interpretation; they don\'t tell the future.' },
+        { icon: 'fa-lock', title: 'Your dreams stay yours', desc: 'Dream entries, recordings and transcripts are stored on your phone, and the app never sends your dreams anywhere. No accounts, ads, analytics or crash reports. Turn on the app lock to require unlocking before your dreams are shown.' },
+      ],
+    },
+  },
+};
+
+export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp };
 // 출시 앱을 먼저, 출시 예정 앱을 뒤에 둔다. Bridge는 공개 앱이다.
-export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, legion];
+export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, legion];
 /** 출시 완료 앱 수 — 카피·구조화 데이터가 수동 숫자를 들고 있지 않게 파생시킨다. */
 export const liveAppCount: number = appList.filter((a) => a.status === 'live').length;
 /** 출시 완료 앱만 — 함대 정비 기록·구조화 데이터가 공유한다. */
 export const liveApps: AppMeta[] = appList.filter((a) => a.status === 'live');
+
+/** Home only promotes store-listed apps with at least one verified public version. */
+export const homeReleaseApps = liveApps.filter(app =>
+  Boolean((app.stores.ios && app.release?.ios?.version) || (app.stores.android && app.release?.android?.version)),
+);
 
 /** 앱의 최신 스토어 업데이트일(양 스토어 중 늦은 쪽). 릴리스 정보 없으면 빈 문자열. */
 export function latestUpdate(app: AppMeta): string {
@@ -986,6 +1621,9 @@ export function storeAppName(app: AppMeta, platform: 'ios' | 'android', lang: La
 }
 
 export const previousNameLabels: Record<Lang, string> = { ko: '기존', ja: '旧名', en: 'Previously' };
+
+/** 화면·구조화 데이터가 함께 쓰는 언어별 이전 이름. */
+export const previousNameOf = (app: AppMeta, lang: Lang): string | undefined => app.previousNameByLang?.[lang] ?? app.previousName;
 
 /** 공통 스냅샷과 플랫폼 재관측일을 함께 보존한다. 한 플랫폼 확인으로 다른 플랫폼을 오늘 확인했다고 하지 않는다. */
 export function releaseObservationDates(app: AppMeta): string[] {

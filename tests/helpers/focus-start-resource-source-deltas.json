@@ -1,0 +1,16 @@
+{
+  "src/components/AppLanding.astro": {
+    "beforeSHA256": "b0384add6fe1d85500528abab9d2eeb67b2a8f6d016534c2673ffd2c04e59971",
+    "afterSHA256": "64245b366b054fefacda85f52b3c6aca76d6377ea64a93375f3c2799f4f6186b",
+    "deltas": [
+      {
+        "old": "",
+        "new": ", ...(app.slug === 'pipi-focus' && lang === 'en' ? ['/styles-focus-start-resource.css?v=2c81d55ff8b5'] : [])"
+      },
+      {
+        "old": "",
+        "new": "    {app.slug === 'pipi-focus' && lang === 'en' && (\n      <section class=\"app-section focus-start-resource\" id=\"focus-start-resource\" aria-labelledby=\"focus-start-resource-title\">\n        <div class=\"container\">\n          <div class=\"section-head\">\n            <p class=\"kicker\">Free paper companion</p>\n            <h2 class=\"section-title\" id=\"focus-start-resource-title\">One small start, on paper.</h2>\n          </div>\n          <div class=\"app-srclib\">\n            <p class=\"app-srclib-desc\">Choose one task, write the first visible step and set your own time box. Use any timer.</p>\n            <p class=\"app-srclib-desc\">Free A4 sheet. No app or sign-up needed. This is a planning prompt, not a productivity promise.</p>\n            <div class=\"app-stores\">\n              <a class=\"btn btn-primary\" href=\"/assets/printables/one-small-start-en.pdf\" hreflang=\"en\">Open PDF</a>\n              <a class=\"btn btn-ghost\" href=\"/assets/printables/one-small-start-en.txt\" hreflang=\"en\">Read text</a>\n            </div>\n            <p class=\"app-srclib-desc\">Original PiFl Labs resource. Copy prepared with AI assistance.</p>\n          </div>\n        </div>\n      </section>\n    )}\n\n"
+      }
+    ]
+  }
+}
