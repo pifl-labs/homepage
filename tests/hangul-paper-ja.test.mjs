@@ -8,6 +8,7 @@ const pdf = get(base + '-a4.pdf');
 const txt = get(base + '.txt').toString('utf8');
 const license = get(base + '-OFL.txt').toString('utf8');
 const readme = get('README.md').toString('utf8');
+const readmeBlock = readme.match(/^\*\*日本語でハングルの形あそび:\*\* .+(?:\n.+)*/m)?.[0];
 
 test('Japanese Hangul paper retains the exact visually reviewed A4 artifact', () => {
   assert.equal(pdf.length, 67211);
@@ -28,9 +29,22 @@ test('rights and unverified educator, printing and outcome boundaries remain vis
   assert.equal((license.match(/SIL OPEN FONT LICENSE Version 1.1/g) || []).length, 2);
   for (const s of ['Noto', 'Nanum']) assert.ok(license.includes(s));
 });
-test('README exposes the exact free PDF, plain text and font license without a new UI route', () => {
-  for (const ext of ['-a4.pdf', '.txt', '-OFL.txt']) assert.ok(readme.includes('https://pifl-labs.com/assets/printables/first-hangul-shape-match-ja' + ext));
-  assert.ok(readme.includes('四つの形を見比べて指さす'));
-  assert.ok(readme.includes('アプリ・登録・購入は不要'));
-  assert.ok(readme.includes('教育専門家・実際の印刷での確認は未実施'));
+test('README links the exact free PDF, plain text and font license inside the Japanese block', () => {
+  assert.ok(readmeBlock);
+  for (const ext of ['-a4.pdf', '.txt', '-OFL.txt']) {
+    const link = `(https://pifl-labs.com/assets/printables/first-hangul-shape-match-ja${ext})`;
+    assert.ok(readmeBlock.includes(link), link);
+  }
+});
+test('the four-line README block distinguishes the free activity from the optional app', () => {
+  assert.ok(readmeBlock);
+  assert.equal(readmeBlock.split('\n').length, 4);
+  for (const s of [
+    '四つの形を見比べて指さす',
+    'アプリ・登録・購入は不要',
+    '発音・書き順・書く練習・採点は扱いません',
+    '最初の3島が無料、残りは年額の自動更新サブスクリプション',
+    '教育専門家・実際の印刷での確認は未実施',
+    '学習効果の保証はありません',
+  ]) assert.ok(readmeBlock.includes(s), s);
 });
