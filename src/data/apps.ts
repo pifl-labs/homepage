@@ -304,10 +304,10 @@ const words: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.words',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // 2026-11-19: both public stores show 1.1.2; retain separate dated evidence.
+  // Keep dated release evidence separate for Android and iOS.
   release: {
     ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },
-    android: { version: '1.1.2', updated: '2026-11-18', checkedAt: '2026-11-19' },
+    android: { version: '1.1.3', updated: '2026-12-01', checkedAt: '2026-12-01' },
     since: '2026-05-29',
     checkedAt: '2026-11-02',
   },
@@ -676,9 +676,9 @@ const draw: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // updated는 iOS 공식 출시 시각의 UTC 날짜, Android는 Google Play 표시 날짜.
-    ios: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.
+    ios: { version: '1.2.6', updated: '2026-11-26', checkedAt: '2026-11-26' },
+    android: { version: '1.2.8', updated: '2026-12-01', checkedAt: '2026-12-01' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
   },
@@ -701,7 +701,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 라인 두께·디테일·대비·배경도 조절할 수 있어요.' },
-        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요.' },
+        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. iOS에서는 내가 그린 그림을 조각 퍼즐로 즐길 수 있어요.' },
         { icon: 'fa-ban',                 title: '드로잉 중 광고 없음', desc: '색칠에 빠져 있는 동안에는 광고를 띄우지 않습니다.' },
         { icon: 'fa-image',               title: 'AI 없이 사진에 바로 색칠', desc: '사진 위 그리기는 AI 변환 횟수를 쓰지 않는 무료 기능입니다. Android의 23종 무료 필터는 기기 안에서 처리해요. 필터 사진 저장 후 광고가 표시될 수 있고, AI 변환은 별도로 사진을 서버로 보냅니다.' },
       ],
@@ -723,7 +723,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選べます。線の太さ・細かさ・コントラスト・背景も調整できます。' },
-        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。' },
+        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。iOSでは、描いた絵をジグソーパズルにして遊べます。' },
         { icon: 'fa-ban',                 title: 'お絵かき中は広告なし', desc: '塗りに集中している間は広告を表示しません。' },
         { icon: 'fa-image',               title: 'AIなしで写真に直接お絵かき', desc: '写真を元の色のまま読み込み、その上に描くこともできます。AI変換の回数を使わない無料機能です。' },
       ],
@@ -745,7 +745,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Digital Comic, then adjust line thickness, detail, contrast and background.' },
-        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color.' },
+        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. On iOS, turn your artwork into a jigsaw puzzle.' },
         { icon: 'fa-ban',                 title: 'No ads while drawing',  desc: 'We never interrupt you with an ad while you are coloring.' },
         { icon: 'fa-image',               title: 'Draw on photos without AI', desc: 'Import a photo in its original colors and draw over it for free. This uses no AI conversion credits.' },
       ],

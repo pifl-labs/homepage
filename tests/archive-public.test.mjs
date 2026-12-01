@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {liveApps} from '../src/data/apps.ts';
+import {liveApps,displayVersion,releaseVersionLabel} from '../src/data/apps.ts';
 import {archiveReleaseCards} from '../src/data/archive-release-cards.mjs';
 import {previousPublicArchiveEvents, publicArchiveApps, publicArchiveEvents, publicArchiveEvidence, releaseDate} from '../src/data/archive-public.mjs';
 import storeReceipt from '../docs/release/homepage-store-recheck-20261118.json' with {type:'json'};
@@ -66,6 +66,55 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.ok(e.title[l] && e.summary[l]);
    assert.doesNotMatch(e.title[l]+e.summary[l],vague);
   }
+  if(e.id==='pipi-draw-ios-126-20261126') {
+   const proof=JSON.parse(read('public/archive-draw-ios-126-20261126.json'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.equal(e.contentEvidence.url,'/archive-draw-ios-126-20261126.json');
+   assert.equal(e.platform,'ios');
+   assert.equal(e.publication.date,'2026-11-26');
+   assert.equal(versions('pipi-draw','android','1.2.6').length,0);
+   const draw=liveApps.find(a=>a.slug==='pipi-draw');
+   assert.equal(draw.release.ios.version,'1.2.6');
+   assert.equal(draw.release.android.version,'1.2.8');
+   for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    assert.equal(e.summary[lang],proof.markets[country].releaseNotes);
+    assert.equal(proof.markets[country].version,e.version);
+    assert.equal(proof.markets[country].releaseTimestamp,e.timestamp);
+    assert.equal(proof.markets[country].appId,6779071131);
+   }
+   continue;
+  }
+  if(e.id==='pipi-draw-android-128-20261201') {
+   const proof=JSON.parse(read('public/archive-draw-android-128-20261201.json'));
+   assert.deepEqual(e.summary,proof.releaseNotes);
+   assert.equal(e.contentEvidence.url,'/archive-draw-android-128-20261201.json');
+   assert.equal(e.build,'63');
+   assert.equal(e.publication.basis,'play-console-published');
+   assert.equal(e.publication.date,'2026-12-01');
+   assert.equal(versions('pipi-draw','android','1.2.8').length,1);
+   assert.equal(versions('pipi-draw','ios','1.2.8').length,0);
+   assert.equal(versions('pipi-draw','ios','1.2.6').length,1);
+   assert.equal(versions('pipi-draw','android','1.2.5').length,1);
+   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.updated,e.publication.date);
+   continue;
+  }
+  if(e.id==='pipi-words-android-113-20261201') {
+   const p=JSON.parse(read('public/archive-words-android-113-20261201.json'));
+   assert.equal(e.contentEvidence.url,'/archive-words-android-113-20261201.json');
+   assert.equal(e.publication.basis,'play-console-published');
+   assert.equal(e.publication.date,p.date);
+   assert.equal(e.build,'40');
+   assert.match(p.releaseNotes.en,/7-day review forecast/);
+   assert.equal(new URL(e.url).searchParams.get('id'),'com.pifl.pipi.words');
+   assert.equal(versions('pipi-words','android','1.1.3').length,1);
+   assert.equal(versions('pipi-words','ios','1.1.3').length,0);
+   assert.equal(versions('pipi-words','ios','1.1.2').length,1);
+   const a=liveApps.find(a=>a.slug==='pipi-words');
+   assert.equal(releaseVersionLabel(a),'iOS v1.1.2 · Android v1.1.3');
+   assert.equal(displayVersion(a),'');
+   assert.equal(a.release.android.updated,e.publication.date);
+   continue;
+  }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
   const evidence=history.records.find(r=>r.id===e.historyEvidenceId);assert.ok(evidence,e.id);
   for(const key of ['app','platform','version','observedAt']) assert.equal(e[key],evidence[key],e.id+'/'+key);
@@ -95,4 +144,10 @@ for(const lang of ['ko','ja','en']) test(`${lang}: public HTML shows checked car
  assert.equal((html.match(/data-event-id=/g)||[]).length,archiveReleaseCards.length);
  assert.equal((html.match(/data-app-toggle=/g)||[]).length,16);
  assert.match(html,/data-event-id="pipi-draw-shared-1\.2\.2"/);
+ if(lang==='ja') {
+  assert.match(html,/class="archive-words-period"[^>]*>7日間</);
+  assert.match(html,/class="archive-words-name-part"[^>]*>TOPIK韓国語単語帳</);
+ } else {
+  assert.doesNotMatch(html,/class="archive-words-period"/);
+ }
 });
