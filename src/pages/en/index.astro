@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppCatalog from '../../components/AppCatalog.astro';
-import FleetLog from '../../components/FleetLog.astro';
 import AppsJsonLd from '../../components/AppsJsonLd.astro';
 import { fleetLastUpdated, formatDate } from '../../data/apps';
 import { verifiedPublicAppCount } from '../../data/public-portfolio';
@@ -15,7 +14,7 @@ const lang = 'en' as const;
   keywords={"PiFl Labs, Flutter, App Development, Cross-platform, iOS, Android, Software Development"}
   alternates={[{"hreflang":"en","href":"https://pifl-labs.com/en/"},{"hreflang":"ko","href":"https://pifl-labs.com/ko/"},{"hreflang":"ja","href":"https://pifl-labs.com/ja/"},{"hreflang":"x-default","href":"https://pifl-labs.com/ko/"}]}
   ogImage="https://pifl-labs.com/pifl-ship-og.jpg"
-  extraCss={['/styles-app-landing.css?v=3c959067f5f7']}
+  extraCss={['/styles-app-landing.css?v=89f48e75c29a']}
 >
 <main id="main">
 <!-- HERO -->
@@ -98,7 +97,6 @@ const lang = 'en' as const;
 
 <AppCatalog lang="en" />
 
-<FleetLog lang="en" />
 
 <!-- CREW SECTION -->
 <section class="crew-section" id="crew">
@@ -107,7 +105,7 @@ const lang = 'en' as const;
       <div class="kicker">02 / The Manifest</div>
       <h2 class="section-title">Meet the entire crew. <span class="italic">It's one bird.</span></h2>
       <p class="section-sub">
-        PiPi, my <em>AI first mate</em>, does twelve jobs. Captain, cartographer, cheerleader, and yes — the one in the hammock. Every hat is a context she gets pulled into. Tap one.
+        PiPi, our <em>AI first mate</em>, wears twelve hats. From captain to off-duty, every role belongs to the same parrot.
       </p>
     </div>
 

@@ -76,16 +76,16 @@
     "previewIndex": 0
   },
   "dialogos": {
-    "version": "1.0.3 (18)",
-    "pending": false,
+    "version": "1.1.1 (21)",
+    "pending": true,
     "source": "https://appstoreconnect.apple.com/apps/6780508628/distribution/ios/version/deliverable",
-    "observedAt": "2026-11-02",
+    "observedAt": "2026-11-19",
     "language": "en",
     "buildVisualVerified": false,
     "shots": [
       {
-        "src": "/assets/apps/dialogos/submission/20261023-1.webp",
-        "source": "https://is1-ssl.mzstatic.com/image/thumb/EhaW4DeUh4rv_3mjlpIynQ/331x720bb.png",
+        "src": "/assets/apps/dialogos/submission/20261116-1.webp",
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/lt7qOr_XJdM_I1LFmjywyg/331x720bb.png",
         "label": {
           "ko": "대화할 철학자 선택",
           "ja": "対話する哲学者を選ぶ",
@@ -93,8 +93,8 @@
         }
       },
       {
-        "src": "/assets/apps/dialogos/submission/20261023-2.webp",
-        "source": "https://is1-ssl.mzstatic.com/image/thumb/9rCIcdpOULZPXj5C0YnYZg/331x720bb.png",
+        "src": "/assets/apps/dialogos/submission/20261116-2.webp",
+        "source": "https://is1-ssl.mzstatic.com/image/thumb/WmTuqAabS0tpsGb9WsieEw/331x720bb.png",
         "label": {
           "ko": "원전과 함께 읽기",
           "ja": "原典とともに読む",
@@ -102,12 +102,12 @@
         }
       },
       {
-        "src": "/assets/apps/dialogos/submission/20261023-3.webp",
-        "source": "https://is1-ssl.mzstatic.com/image/thumb/b0AEzrPHQJWmjGFUB9r35Q/331x720bb.png",
+        "src": "/assets/apps/dialogos/submission/20261119-3.webp",
+        "source": "https://github.com/pifl-labs/pipi-thus/blob/00af2584473f749cc69fc33faf9a852d2464259d/store_assets/screenshots/20261119/ios/en/03_symposium.png",
         "label": {
-          "ko": "질문으로 이어지는 대화",
-          "ja": "問いかけから続く対話",
-          "en": "A dialogue through questions"
+          "ko": "향연, 한 철학자의 답을 다른 철학자가 이어받다",
+          "ja": "饗宴、一人が答え、もう一人が受けて語る",
+          "en": "Symposium: one answers, the other takes it up"
         }
       }
     ],
