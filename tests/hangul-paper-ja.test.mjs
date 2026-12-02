@@ -41,8 +41,12 @@ test('rights and unverified educator, printing and outcome boundaries remain vis
 });
 test('README links the exact free PDF, plain text and font license inside the Japanese block', () => {
   assert.ok(readmeBlock);
-  for (const ext of ['-a4.pdf', '.txt', '-OFL.txt']) {
-    const link = `(https://pifl-labs.com/assets/printables/first-hangul-shape-match-ja${ext})`;
+  for (const [label, ext] of [
+    ['同じハングルを見つけよう（A4 PDF）', '-a4.pdf'],
+    ['テキスト版', '.txt'],
+    ['SIL OFL 1.1原文', '-OFL.txt'],
+  ]) {
+    const link = `[${label}](https://pifl-labs.com/assets/printables/first-hangul-shape-match-ja${ext})`;
     assert.ok(readmeBlock.includes(link), link);
   }
 });
