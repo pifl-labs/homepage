@@ -52,7 +52,7 @@ test('the reused resource styles support narrow layouts and visible keyboard foc
 });
 
 
-test('the normal built-test command preserves its four checks and appends the Bridge guard', () => {
+test('the normal built-test command preserves its checks and runs the Bridge and Focus guards', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(pkg.scripts['test:built'], 'node scripts/check-store-links.mjs && node scripts/check-draw-landing.mjs && node scripts/check-store-transition.mjs && node scripts/check-script-cache.mjs && node scripts/check-bridge-landing.mjs');
+  assert.equal(pkg.scripts['test:built'], 'node scripts/check-store-links.mjs && node scripts/check-draw-landing.mjs && node scripts/check-store-transition.mjs && node scripts/check-script-cache.mjs && node scripts/check-bridge-landing.mjs && node scripts/check-focus-start-resource.mjs');
 });
