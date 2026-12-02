@@ -2,6 +2,7 @@
 // 모든 카피는 실제 출시 앱 기능에 근거. 과장·미구현 기능 언급 금지.
 // 스크린샷은 public/assets/apps/{slug}/{lang}/*.webp (언어별 캡션 박힘).
 import type { Lang } from '../i18n/ui';
+import iOSMarketEvidence from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 
 export interface AppShot {
   file: string;   // webp 파일명 (확장자 제외) — {slug}/{lang}/{file}.webp
@@ -30,6 +31,8 @@ export interface StoreLinks { ios?: string; android?: string }
 export interface StoreRelease { version: string; updated: string; checkedAt?: string } // updated = ISO yyyy-mm-dd
 export interface AppRelease {
   ios?: StoreRelease;
+  /** Same-day public evidence by storefront; not inferred from page language. */
+  iosMarkets?: Record<'KR' | 'US' | 'JP', StoreRelease>;
   android?: StoreRelease;
   /** 최초 공개일(양 스토어 중 빠른 쪽) */
   since?: string;
@@ -92,6 +95,16 @@ export const storeLabels: Record<Lang, { ios: string; android: string; soon: str
   ko: { ios: 'App Store', android: 'Google Play', soon: '출시 예정', onIos: 'App Store에서 받기', onAndroid: 'Google Play에서 받기' },
   ja: { ios: 'App Store', android: 'Google Play', soon: '公開予定', onIos: 'App Storeで入手', onAndroid: 'Google Playで入手' },
   en: { ios: 'App Store', android: 'Google Play', soon: 'Coming soon', onIos: 'Download on the App Store', onAndroid: 'Get it on Google Play' },
+};
+
+const observedIOSMarkets = (slug: keyof typeof iOSMarketEvidence.apps): AppRelease['iosMarkets'] => {
+  const markets = iOSMarketEvidence.apps[slug].markets;
+  const {observedAt: checkedAt} = iOSMarketEvidence;
+  return {
+    KR: {version: markets.KR.version, updated: markets.KR.dateKST, checkedAt},
+    US: {version: markets.US.version, updated: markets.US.dateKST, checkedAt},
+    JP: {version: markets.JP.version, updated: markets.JP.dateKST, checkedAt},
+  };
 };
 
 const focus: AppMeta = {
@@ -307,6 +320,7 @@ const words: AppMeta = {
   // Keep dated release evidence separate for Android and iOS.
   release: {
     ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },
+    iosMarkets: observedIOSMarkets('pipi-words'),
     android: { version: '1.1.3', updated: '2026-12-01', checkedAt: '2026-12-01' },
     since: '2026-05-29',
     checkedAt: '2026-11-02',
@@ -678,6 +692,7 @@ const draw: AppMeta = {
   release: {
     // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.
     ios: { version: '1.2.6', updated: '2026-11-26', checkedAt: '2026-11-26' },
+    iosMarkets: observedIOSMarkets('pipi-draw'),
     android: { version: '1.2.8', updated: '2026-12-01', checkedAt: '2026-12-01' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
@@ -1593,9 +1608,27 @@ export const homeReleaseApps = liveApps.filter(app =>
   Boolean((app.stores.ios && app.release?.ios?.version) || (app.stores.android && app.release?.android?.version)),
 );
 
+/** Renders a market label only from a recorded storefront, not the page locale. */
+export function releaseRows(app: AppMeta, platform: 'ios' | 'android'): (StoreRelease & { market?: string })[] {
+  const r = app.release;
+  if (!r) return [];
+  if (platform === 'ios' && r.iosMarkets) {
+    const groups = new Map<string, StoreRelease & { market: string }>();
+    for (const [market, value] of Object.entries(r.iosMarkets)) {
+      const key = `${value.version}:${value.updated}`;
+      const previous = groups.get(key);
+      if (previous) previous.market += `/${market}`;
+      else groups.set(key, { ...value, market });
+    }
+    return [...groups.values()];
+  }
+  const data = r[platform];
+  return data ? [data] : [];
+}
+
 /** 앱의 최신 스토어 업데이트일(양 스토어 중 늦은 쪽). 릴리스 정보 없으면 빈 문자열. */
 export function latestUpdate(app: AppMeta): string {
-  const d = [app.release?.ios?.updated, app.release?.android?.updated].filter(Boolean) as string[];
+  const d = [...releaseRows(app, 'ios'), ...releaseRows(app, 'android')].map(r=>r.updated);
   return d.length ? d.sort().slice(-1)[0] : '';
 }
 
@@ -1603,7 +1636,8 @@ export function latestUpdate(app: AppMeta): string {
 export function displayVersion(app: AppMeta): string {
   const r = app.release;
   if (!r?.ios || !r.android) return '';
-  return r.ios.version === r.android.version ? r.ios.version : '';
+  const ios = releaseRows(app, 'ios');
+  return ios.every(row => row.version === r.android?.version) ? r.android.version : '';
 }
 
 /** 화면용 버전 — 서로 다르면 플랫폼 이름과 함께 둘 다 표시한다. */
@@ -1612,7 +1646,8 @@ export function releaseVersionLabel(app: AppMeta): string {
   if (!r) return '';
   const common = displayVersion(app);
   if (common) return `v${common}`;
-  return [r.ios ? `iOS v${r.ios.version}` : '', r.android ? `Android v${r.android.version}` : ''].filter(Boolean).join(' · ');
+  return [...releaseRows(app, 'ios').map(r => `iOS${r.market ? ` ${r.market}` : ''} v${r.version}`),
+    ...releaseRows(app, 'android').map(r => `Android v${r.version}`)].join(' · ');
 }
 
 /** 개명 전환기에는 버튼의 접근성 이름도 실제 목적지 표시명을 따른다. */
@@ -1627,7 +1662,7 @@ export const previousNameOf = (app: AppMeta, lang: Lang): string | undefined => 
 
 /** 공통 스냅샷과 플랫폼 재관측일을 함께 보존한다. 한 플랫폼 확인으로 다른 플랫폼을 오늘 확인했다고 하지 않는다. */
 export function releaseObservationDates(app: AppMeta): string[] {
-  return [...new Set([app.release?.checkedAt, app.release?.ios?.checkedAt, app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();
+  return [...new Set([app.release?.checkedAt, ...releaseRows(app, 'ios').map(r=>r.checkedAt), app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();
 }
 
 /** 함대 최신 업데이트일 / 첫 출항일 — 수동 숫자·날짜 하드코딩을 없애기 위한 파생값. */

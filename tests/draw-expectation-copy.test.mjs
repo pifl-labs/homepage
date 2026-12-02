@@ -2,11 +2,10 @@ import {currentIOS,currentAndroid,androidDay,syncReceipt,beforeReleaseSync,expec
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { apps } from '../src/data/apps.ts';
 
 const source = readFileSync(new URL('../src/data/apps.ts', import.meta.url), 'utf8');
-const drawText = source.slice(source.indexOf('const draw: AppMeta = '), source.indexOf('\n// 낱말항해'));
-const draw = runInNewContext(drawText.replace('const draw: AppMeta = ', 'const draw = ') + '\ndraw');
+const draw = apps['pipi-draw'];
 
 test('English Draw lead explains the actual task and qualifies AI results', () => {
   assert.equal(draw.content.en.lede, 'Use AI to turn a photo into a coloring outline, then color it by hand. Results vary with the photo; start with one clear subject and a simple background.');

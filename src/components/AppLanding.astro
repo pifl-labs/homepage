@@ -10,7 +10,7 @@ import StoreNameNotice from './StoreNameNotice.astro';
 import DrawPhotoChecklist from './DrawPhotoChecklist.astro';
 import HelloLetterMatch from './HelloLetterMatch.astro';
 import { japaneseAppNameParts, japaneseReadingParts } from './app-name-parts.mjs';
-import { appName, apps, displayVersion, formatDate, latestUpdate, previousNameLabels, previousNameOf, releaseVersionLabel, storeAppName, storeLabels, updatedLabels } from '../data/apps';
+import { appName, apps, displayVersion, formatDate, latestUpdate, previousNameLabels, previousNameOf, releaseRows, releaseVersionLabel, storeAppName, storeLabels, updatedLabels } from '../data/apps';
 import { localeBase, type Lang } from '../i18n/ui';
 import { storeUrl, websiteCampaign } from '../../public/store-attribution.mjs';
 
@@ -66,8 +66,8 @@ const rel = app.release;
 const relUpdated = rel ? formatDate(latestUpdate(app), lang) : '';
 const relSince = rel?.since ? formatDate(rel.since, lang) : '';
 const relVersion = releaseVersionLabel(app);
-const pairedRelease = (app.slug === 'pipi-draw' || app.slug === 'pipi-words') && rel?.ios && rel.android && rel.ios.version !== rel.android.version
-  ? {ios: rel.ios.version, android: rel.android.version} : undefined;
+const marketRelease = rel?.iosMarkets ? releaseRows(app, 'ios') : undefined;
+const pairedRelease = marketRelease && rel?.android ? { ios: marketRelease, android: rel.android.version } : undefined;
 const ul = updatedLabels[lang];
 
 // 섹션 번호는 실제로 렌더되는 섹션만 센다(스크린샷 없는 앱은 기능이 01).
@@ -200,7 +200,7 @@ const jsonLd = {
           {rel && (pairedRelease ? (
               <p class="app-rel-line" data-release-pair>
                 <span class="app-rel-ver" data-release-platforms>
-                  <span class="app-rel-platform">iOS v{pairedRelease.ios}</span>{' '}
+                  {pairedRelease.ios.map(row => <span class="app-rel-platform" data-release-market={row.market}>iOS {row.market} v{row.version}</span>)}{' '}
                   <span class="app-rel-platform">Android v{pairedRelease.android}</span>
                 </span>
                 <time datetime={latestUpdate(app)}>{relUpdated} {ul.updated}</time>

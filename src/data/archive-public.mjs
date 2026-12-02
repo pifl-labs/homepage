@@ -1,9 +1,11 @@
+import supplemental from './archive-additional-releases-20261202.json' with {type:'json'};
 import {archiveEvents} from './archive.mjs';
 import storeReceipt from '../../docs/release/homepage-store-recheck-20261118.json' with {type:'json'};
 import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 import words113Evidence from '../../public/archive-words-android-113-20261201.json' with {type:'json'};
 import draw128Evidence from '../../public/archive-draw-android-128-20261201.json' with {type:'json'};
 import draw126Evidence from '../../public/archive-draw-ios-126-20261126.json' with {type:'json'};
+import marketUpdates from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -175,8 +177,24 @@ const words113 = {
  contentEvidence:{id:words113Evidence.id,kind:words113Evidence.kind,checkedAt:words113Evidence.checkedAt,url:'/archive-words-android-113-20261201.json'},
 };
 
+const marketIOSReleases = Object.entries(marketUpdates.apps).map(([app, record]) => {
+ const {KR, US} = record.markets;
+ if (KR.version !== US.version || KR.releasedAt !== US.releasedAt)
+  throw new Error(`Review different iOS releases before grouping ${app}`);
+ return {
+  id:record.id,app,platform:'ios',kind:'released',source:'public-store',
+  version:KR.version, region:'KR · US', url:KR.storeUrl,
+  date:KR.dateKST, observedAt:marketUpdates.observedAt,
+  publication:{date:KR.dateKST,basis:'ios-released-kst',timestamp:KR.releasedAt},
+  title:record.title,summary:record.summary,
+  contentEvidence:{id:record.id,kind:marketUpdates.kind,checkedAt:marketUpdates.observedAt,url:'/archive-ios-market-updates-20261202.json'},
+ };
+});
+
 export const publicArchiveEvents = [
  ...auditedHistory.events,
+ ...marketIOSReleases,
+ ...supplemental.events,
  words113,
  draw128,
  ...previousPublicArchiveEvents.filter(e=>!auditedKeys.has(historicalKey(e))),

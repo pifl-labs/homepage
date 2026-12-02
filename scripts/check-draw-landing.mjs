@@ -12,10 +12,10 @@ import { ddayDateHelpFor } from '../src/data/dday-date-help.mjs';
 import { createHash } from 'node:crypto';
 
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json', import.meta.url), 'utf8'));
-const drawIOS = JSON.parse(readFileSync(new URL('../public/archive-draw-ios-126-20261126.json', import.meta.url), 'utf8')).markets.KR;
+const drawIOS = JSON.parse(readFileSync(new URL('../public/archive-ios-market-updates-20261202.json', import.meta.url), 'utf8')).apps['pipi-draw'].markets;
 const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-128-20261201.json',import.meta.url),'utf8'));
 assert.equal(new URL(drawAndroid.url).searchParams.get('id'),'com.pifl.pipi.draw');
-const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(drawIOS.releaseTimestamp));
+const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(drawIOS.KR.releasedAt));
 const puzzle = {ko:'iOS에서는 내가 그린 그림을 조각 퍼즐로',ja:'iOSでは、描いた絵をジグソーパズルに',en:'On iOS, turn your artwork into a jigsaw puzzle'};
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const focusCss = readFileSync(new URL('../public/styles-focus-web-trial.css', import.meta.url));
@@ -74,7 +74,7 @@ for (const [lang, checks] of Object.entries(expected)) {
   // 2026-11-02: both stores publish 1.2.3, so one shared version is shown.
   const versionLine = html.match(/class="app-rel-line"[^>]*>(.*?)<\/p>/s)?.[1];
   assert.equal(jsonLd.softwareVersion, undefined, 'different public releases must not be described as one combined version');
-  assert.ok(versionLine?.includes(`>iOS v${drawIOS.version}</span>`) && versionLine?.includes(`>Android v${drawAndroid.version}</span>`), `${lang}: independent public versions`);
+  assert.ok(versionLine?.includes(`>iOS KR/US v${drawIOS.KR.version}</span>`) && versionLine?.includes(`>iOS JP v${drawIOS.JP.version}</span>`) && versionLine?.includes(`>Android v${drawAndroid.version}</span>`), `${lang}: independent public versions`);
   assert.doesNotMatch(versionLine,/class="app-rel-sep"|·/, `${lang}: no separator that can wrap alone`);
   assert.ok(html.includes(puzzle[lang]), `${lang}: puzzle description is iOS-specific`);
   assert.equal(jsonLd.dateModified, [kstDate,drawAndroid.date].sort().at(-1));

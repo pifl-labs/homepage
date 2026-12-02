@@ -44,7 +44,7 @@ const alternates=['ko','ja','en'].map(l=>({hreflang:l,href:`https://pifl-labs.co
      {archiveReleaseCards.filter(card=>card.sortDate.startsWith(year)).map(card=>{
       const app=appList.find(a=>a.slug===card.app)!;
       const recordAppName=appName(app,lang);
-      const wordsJapanese=lang==='ja' && card.id==='pipi-words-android-113-20261201';
+      const wordsJapanese=lang==='ja' && ['pipi-words-android-113-20261201','pipi-words-ios-113-20261202'].includes(card.id);
       const [wordsName,wordsQualifier]=wordsJapanese ? recordAppName.split('：',2) : [];
       const wordTitleParts=wordsJapanese ? card.title.ja.split('7日間') : [];
       return <li data-event data-event-id={card.id} data-app={card.app} data-year={year} data-platform={card.releases.map(r=>r.platform).join(' ')} data-kind={card.kind}>
@@ -55,7 +55,7 @@ const alternates=['ko','ja','en'].map(l=>({hreflang:l,href:`https://pifl-labs.co
          ? <>{wordTitleParts[0]}<wbr/><span class="archive-words-period">7日間</span>{wordTitleParts[1]}</>
          : card.title[lang]}</h3><p>{card.summary[lang]}</p>
         <div class="archive-platform-dates">{card.releases.map(r=><div data-release-platform={r.platform} class="archive-platform-date">
-         <span>{c.dates[r.publication.basis]}</span> <time datetime={r.publication.date}>{r.publication.date}</time>
+         <span>{c.dates[r.publication.basis]}{r.contentEvidence?.url==='/archive-ios-market-updates-20261202.json' && r.region && <> <span class="app-release-market">({r.region})</span></>}</span> <time datetime={r.publication.date}>{r.publication.date}</time>
         </div>)}</div>
         <details><summary>{c.source}</summary>
          {card.releases.map(r=><div class="archive-platform-source">

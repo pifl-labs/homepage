@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {liveApps,displayVersion,releaseVersionLabel} from '../src/data/apps.ts';
+import {liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
+import supplemental from '../public/archive-additional-releases-20261202.json' with {type:'json'};
+import marketUpdates from '../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 import {archiveReleaseCards} from '../src/data/archive-release-cards.mjs';
 import {previousPublicArchiveEvents, publicArchiveApps, publicArchiveEvents, publicArchiveEvidence, releaseDate} from '../src/data/archive-public.mjs';
 import storeReceipt from '../docs/release/homepage-store-recheck-20261118.json' with {type:'json'};
@@ -42,7 +44,7 @@ test('historical Play publishes keep actual date, build and change separately',(
   assert.equal(r.storeUpdated,storeUpdated);
   assert.equal(r.publication.basis,'play-console-published');
  }
- for(const [app,ver] of [['pipi-bridge','1.2.0'],['pipi-bridge','1.1.3'],['pipi-hello','1.1.1'],['pipi-hello','1.0.8']]) assert.equal(versions(app,'android',ver).length,0);
+ for(const [app,ver] of [['pipi-bridge','1.2.0'],['pipi-bridge','1.1.3'],['pipi-hello','1.0.8']]) assert.equal(versions(app,'android',ver).length,0);
  assert.equal(versions('pipi-sky','android','1.0.0').length,4);
  assert.equal(versions('pipi-sudoku','android','1.0.2').length,1);
  assert.deepEqual(versions('pipi-sudoku','android','1.0.2')[0].alternateBuilds.map(x=>x.build),['13','14']);
@@ -92,7 +94,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.publication.basis,'play-console-published');
    assert.equal(e.publication.date,'2026-12-01');
    assert.equal(versions('pipi-draw','android','1.2.8').length,1);
-   assert.equal(versions('pipi-draw','ios','1.2.8').length,0);
+   assert.equal(versions('pipi-draw','ios','1.2.8').length,1);
    assert.equal(versions('pipi-draw','ios','1.2.6').length,1);
    assert.equal(versions('pipi-draw','android','1.2.5').length,1);
    assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.updated,e.publication.date);
@@ -107,12 +109,41 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.match(p.releaseNotes.en,/7-day review forecast/);
    assert.equal(new URL(e.url).searchParams.get('id'),'com.pifl.pipi.words');
    assert.equal(versions('pipi-words','android','1.1.3').length,1);
-   assert.equal(versions('pipi-words','ios','1.1.3').length,0);
+   assert.equal(versions('pipi-words','ios','1.1.3').length,1);
    assert.equal(versions('pipi-words','ios','1.1.2').length,1);
    const a=liveApps.find(a=>a.slug==='pipi-words');
-   assert.equal(releaseVersionLabel(a),'iOS v1.1.2 · Android v1.1.3');
+   assert.equal(releaseVersionLabel(a),'iOS KR/US v1.1.3 · iOS JP v1.1.2 · Android v1.1.3');
    assert.equal(displayVersion(a),'');
    assert.equal(a.release.android.updated,e.publication.date);
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-ios-market-updates-20261202.json') {
+   const app=marketUpdates.apps[e.app];
+   assert.equal(e.id,app.id);
+   assert.equal(e.publication.timestamp,app.markets.KR.releasedAt);
+   assert.equal(e.publication.date,app.markets.KR.dateKST);
+   assert.equal(e.version,app.markets.US.version);
+   assert.notEqual(e.version,app.markets.JP.version);
+   assert.equal(e.region,'KR · US');
+   assert.deepEqual(e.summary,app.summary);
+   assert.equal(e.build,undefined,'consumer listing does not expose build');
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-additional-releases-20261202.json') {
+   const record=supplemental.records.find(r=>r.id===e.id);
+   assert.ok(record,e.id);
+   assert.equal(record.version,e.version);
+   assert.equal(record.platform,e.platform);
+   assert.equal(record.storeUrl,e.url);
+   assert.equal(record.date,e.publication.date);
+   assert.equal(record.dateBasis,e.publication.basis);
+   assert.match(record.notesSha256,/^[a-f0-9]{64}$/);
+   if(e.platform==='ios') assert.equal(e.publication.timestamp,record.timestamp);
+   else {
+    assert.equal(e.build,record.build);
+    assert.equal(e.storeUpdated??null,record.listingUpdated);
+    assert.equal(record.providerStatus,'published');
+   }
    continue;
   }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
@@ -150,4 +181,34 @@ for(const lang of ['ko','ja','en']) test(`${lang}: public HTML shows checked car
  } else {
   assert.doesNotMatch(html,/class="archive-words-period"/);
  }
+});
+
+test('regional landing, fleet and archive use the exact markets without a global version',()=>{
+ for(const [slug,proof] of Object.entries(marketUpdates.apps)) {
+  const app=liveApps.find(x=>x.slug===slug);
+  assert.deepEqual(releaseRows(app,'ios').map(row=>[row.market,row.version,row.updated]),[
+   ['KR/US',proof.markets.KR.version,proof.markets.KR.dateKST],
+   ['JP',proof.markets.JP.version,proof.markets.JP.dateKST],
+  ]);
+  assert.equal(displayVersion(app),'');
+  assert.equal(latestUpdate(app),'2026-12-02');
+  for(const lang of ['ko','ja','en']) {
+   const home=read(`dist/${lang}/index.html`);
+   const item=[...home.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(?:(?!<\/article>).)*<\/article>/gs)].find(m=>m[0].includes(`href="/${lang}/apps/${slug}/"`));
+   assert.ok(item,slug+' fleet '+lang);
+   const landing=read(`dist/${lang}/apps/${slug}/index.html`);
+   for(const html of [item[0],landing]) {
+    assert.match(html,/data-release-market="KR\/US"/);
+    assert.match(html,/data-release-market="JP"/);
+    assert.ok(html.includes(`iOS KR/US v${proof.markets.KR.version}`));
+    assert.ok(html.includes(`iOS JP v${proof.markets.JP.version}`));
+   }
+  }
+ }
+ assert.deepEqual(archiveReleaseCards.find(x=>x.id==='pipi-draw-shared-1.2.8').releases.map(x=>[x.platform,x.publication.date]),[['ios','2026-12-02'],['android','2026-12-01']]);
+ assert.equal(archiveReleaseCards.filter(x=>x.app==='pipi-words'&&x.version==='1.1.3').length,2);
+});
+
+test('the supplemental audit has a rendered record for every verified release',()=>{
+ for(const r of supplemental.records) assert.equal(all.filter(e=>e.id===r.id).length,1,r.id);
 });

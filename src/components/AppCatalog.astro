@@ -9,7 +9,7 @@ import { appIconSrc } from "../data/app-icons.mjs";
 import './app-catalog.css';
 import {
   homeReleaseApps, appName, previousNameLabels, previousNameOf, storeAppName,
-  storeLabels, liveApps, releaseObservationDates, formatDate,
+  storeLabels, liveApps, releaseObservationDates, releaseRows, formatDate,
 } from '../data/apps';
 import { catalogCopy } from '../data/app-catalog';
 import { APP_GROUPS, assertAppGroups, groupOf } from '../data/app-groups';
@@ -117,7 +117,6 @@ const groups = APP_GROUPS.map((g) => ({ ...g, count: homeReleaseApps.filter((a) 
     <div class="fleet-grid">
       {homeReleaseApps.map((app) => {
         const name = appName(app, lang);
-        const r = app.release!;
         return (
           <article id={app.slug === 'pipi-spend' ? 'app-pipi-spend' : undefined} class="fleet-card" data-group={groupOf(app.slug)}>
             <a class="fleet-card-main" href={`/${lang}/apps/${app.slug}/`}>
@@ -134,19 +133,21 @@ const groups = APP_GROUPS.map((g) => ({ ...g, count: homeReleaseApps.filter((a) 
                 {(['ios', 'android'] as const).filter((platform) => app.stores[platform]).map((platform) => {
                   const ios = platform === 'ios';
                   const storefront = ios ? app.iosStorefront : app.androidStorefront;
-                  const version = r[platform]?.version;
-                  const published = version ? publicDate(app, platform) : undefined;
+                  const rows = releaseRows(app, platform);
+                  const releases = rows.map(row => ({
+                    ...row, published: row.market ? {date:row.updated,basis:'ios-released-kst' as const} : publicDate(app, platform),
+                  }));
                   return (
                     <div class="fleet-card-platform">
                       <a class="fleet-card-store" href={storeUrl(app.stores[platform]!, campaign)} data-store-link={app.stores[platform]} target="_blank" rel="noopener" aria-label={`${storeAppName(app, platform, lang)} — ${ios ? sl.onIos : sl.onAndroid}${storefront ? ` (${storefront})` : ''}`}>
                         <i class={ios ? 'fab fa-apple' : 'fab fa-google-play'} aria-hidden="true"></i> {ios ? sl.ios : sl.android}{storefront && ` (${storefront})`}
                       </a>
-                      {version && (
-                        <span class="fleet-store-version" data-fleet-platform={platform}>
-                          <span class="fleet-chip">{ios ? 'iOS' : 'Android'} v{version}</span>
-                          {published && <time datetime={published.date} title={dateLabels[published.basis].replace(/^iOS|^Android · /, '').trim()}>{published.date}</time>}
+                      {releases.map(row => (
+                        <span class="fleet-store-version" data-fleet-platform={platform} data-release-market={row.market}>
+                          <span class="fleet-chip">{ios ? 'iOS' : 'Android'}{row.market && ` ${row.market}`} v{row.version}</span>
+                          {row.published && <time datetime={row.published.date} title={dateLabels[row.published.basis].replace(/^iOS|^Android · /, '').trim()}>{row.published.date}</time>}
                         </span>
-                      )}
+                      ))}
                     </div>
                   );
                 })}
