@@ -18,9 +18,14 @@ const historyDeltas=JSON.parse(readFileSync(new URL('../../docs/release/homepage
 const cssCleanupDeltas=JSON.parse(readFileSync(new URL('../../docs/release/homepage-css-cleanup-source-deltas-20261119.json',import.meta.url),'utf8'));
 /** Dialogos 1.1.1 (21) submitted listing: the symposium screen moves to the 2026-11-19 set (new round flow). */
 const dialogos111Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dialogos-111-screenshots-source-deltas-20261119.json',import.meta.url),'utf8'));
+export const draw126=JSON.parse(readFileSync(new URL('../../public/archive-draw-ios-126-20261126.json',import.meta.url),'utf8'));
+const draw126Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-ios126-source-deltas-20261126.json',import.meta.url),'utf8'));
+const dec1AndroidDeltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-words-android-source-deltas-20261201.json',import.meta.url),'utf8'));
+export const marketUpdates=JSON.parse(readFileSync(new URL('../../public/archive-ios-market-updates-20261202.json',import.meta.url),'utf8'));
+const marketDeltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-words-ios-market-source-deltas-20261202.json',import.meta.url),'utf8'));
 /** PR #96 adds only the English Focus activity and its stylesheet to AppLanding. */
 const focusStartDeltas=JSON.parse(readFileSync(new URL('./focus-start-resource-source-deltas.json',import.meta.url),'utf8'));
-export const laterLayers=[focusStartDeltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+export const laterLayers=[focusStartDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
@@ -54,15 +59,17 @@ export function beforeReleaseSync(file,text){
 }
 const suffixes={'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi'};
 export const packageFor=slug=>'com.pifl.pipi.'+(suffixes[slug]??slug.replace('pipi-',''));
-export const currentIOS=slug=>{const prior=refreshReceipt.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));const latest=historyLatest.ios.find(a=>a.app===slug);return latest?{...prior,...latest}:prior;};
-export const currentAndroid=slug=>{const prior=refreshReceipt.android.find(a=>a.package===packageFor(slug));const latest=historyLatest.android.find(a=>a.app===slug);return latest?{...prior,...latest}:slug==='pipi-dday'?{...prior,...storeRecheck.android.find(a=>a.package===packageFor(slug))}:prior;};
+export const currentIOS=slug=>{if(slug==='pipi-draw')return {...draw126.markets.KR,trackId:draw126.markets.KR.appId,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp};const prior=refreshReceipt.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));const latest=historyLatest.ios.find(a=>a.app===slug);return latest?{...prior,...latest}:prior;};
+const dec1Receipt = file => JSON.parse(readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'));
+export const dec1Android = {'pipi-draw':dec1Receipt('archive-draw-android-128-20261201.json'),'pipi-words':dec1Receipt('archive-words-android-113-20261201.json')};
+export const currentAndroid=slug=>{const prior=refreshReceipt.android.find(a=>a.package===packageFor(slug));const latest=historyLatest.android.find(a=>a.app===slug);return dec1Android[slug]?{...prior,...latest,...dec1Android[slug],updated:dec1Android[slug].date}:latest?{...prior,...latest}:slug==='pipi-dday'?{...prior,...storeRecheck.android.find(a=>a.package===packageFor(slug))}:prior;};
 export const androidDay=a=>a.updated.match(/\d+/g).map((s,i)=>i?s.padStart(2,'0'):s).join('-');
 
-export const checkedAtFor=(slug,platform)=>historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
+export const checkedAtFor=(slug,platform)=>platform==='android'&&dec1Android[slug]?dec1Android[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
 export const currentIOSName=(slug,lang)=>{const C={ko:'KR',ja:'JP',en:'US'}[lang];return syncReceipt.ios[C].apps.find(a=>a.bundleId===packageFor(slug))?.trackName??currentIOS(slug)?.trackName};
 export const currentAndroidName=(slug,lang)=>lang==='ko'||slug==='pipi-tide'?currentAndroid(slug)?.name:syncReceipt.nativeAndroidNames[{ja:'JP',en:'US'}[lang]].apps.find(a=>new URL(a.url).searchParams.get('id')===packageFor(slug))?.name;
 
 const kstDay = timestamp => new Intl.DateTimeFormat('sv-SE',{
 timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',
 }).format(new Date(timestamp));
-export const expectedRelease=(slug,platform)=>{const r=platform==='ios'?currentIOS(slug):currentAndroid(slug);return {version:r.version,updated:platform==='ios'?(historyLatest.ios.some(a=>a.app===slug)?kstDay(r.currentVersionReleaseDate):r.currentVersionReleaseDate.slice(0,10)):androidDay(r),checkedAt:checkedAtFor(slug,platform)};};
+export const expectedRelease=(slug,platform)=>{const r=platform==='ios'?currentIOS(slug):currentAndroid(slug);return {version:r.version,updated:platform==='ios'?(slug==='pipi-draw'||historyLatest.ios.some(a=>a.app===slug)?kstDay(r.currentVersionReleaseDate):r.currentVersionReleaseDate.slice(0,10)):androidDay(r),checkedAt:checkedAtFor(slug,platform)};};

@@ -19,25 +19,39 @@ const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-
 const recheckPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-store-recheck-20261118.json',import.meta.url),'utf8'));
 const packageFor=slug=>'com.pifl.pipi.'+({'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi'}[slug]??slug.replace('pipi-',''));
 const latest = JSON.parse(readFileSync(new URL('../docs/release/homepage-current-store-20261119.json',import.meta.url),'utf8'));
-const iosRecord = slug => latest.ios.find(a=>a.app===slug) ?? currentPublic.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));
-const androidRecord = slug => latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
+const draw126 = JSON.parse(readFileSync(new URL('../public/archive-draw-ios-126-20261126.json',import.meta.url),'utf8'));
+const iosRecord = slug => slug==='pipi-draw'
+  ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
+  : latest.ios.find(a=>a.app===slug) ?? currentPublic.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));
+const exactPlayReceipt = file => JSON.parse(readFileSync(new URL('../public/'+file,import.meta.url),'utf8'));
+const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-20261201.json'),'pipi-words':exactPlayReceipt('archive-words-android-113-20261201.json')};
+for (const [slug,row] of Object.entries(dec1Android)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
+const androidRecord = slug => (dec1Android[slug] ? {...dec1Android[slug],updated:dec1Android[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
+const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
+const marketFor = slug => marketUpdates.apps[slug]?.markets;
 const iosVersion = (slug) => iosRecord(slug)?.version;
 const androidVersion = (slug) => androidRecord(slug)?.version;
 const shared = (slug) => (iosVersion(slug) === androidVersion(slug) ? iosVersion(slug) : undefined);
 const iosDay = (slug) => {
   const t = iosRecord(slug).currentVersionReleaseDate;
-  return latest.ios.some(a => a.app === slug)
+  return slug==='pipi-draw' || latest.ios.some(a => a.app === slug)
     ? new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul', year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t))
     : t.slice(0, 10);
 };
 const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i?s.padStart(2,'0'):s).join('-');
-const latestDay = (slug) => [iosDay(slug), playDay(slug)].sort().at(-1);
+const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt];
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, draw126.checkedAt, marketUpdates.observedAt, ...Object.values(dec1Android).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {
+  const market = marketFor(slug);
+  if (market) {
+    assert.ok(html.includes(`iOS KR/US v${market.KR.version}`) && html.includes(`iOS JP v${market.JP.version}`), `${where}: iOS release separated by market`);
+    assert.match(html, versionToken('Android ', androidVersion(slug)), `${where}: Android version stays separate`);
+    return;
+  }
   const common = shared(slug);
   if (common) {
     assert.match(html, versionToken('', common), `${where}: one shared verified version`);
@@ -176,6 +190,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
   const words = read(lang, 'apps/pipi-words');
   expectVersionLabel(words.match(/class="app-rel-line"[^>]*>(.*?)<\/p>/s)?.[1] ?? '', 'pipi-words', `${lang}/pipi-words`);
   assert.equal(appSchema(words).softwareVersion,shared('pipi-words'));
+  assert.equal(appSchema(words).dateModified,latestDay('pipi-words'));
   assert.equal(homeItems.find(a => a.url.endsWith('/pipi-hello/')).softwareVersion, shared('pipi-hello'));
   assert.equal(appSchema(read(lang, 'apps/pipi-draw')).softwareVersion, shared('pipi-draw'));
   // Apps public on one platform only (or with differing versions) never get a shared version or both-store label.

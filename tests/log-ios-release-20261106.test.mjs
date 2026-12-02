@@ -95,7 +95,7 @@ test('every changed non-common platform chip uses the existing readable foregrou
       assert.ok(chips.length > 0);
       for (const chip of chips) {
         assert.doesNotMatch(chip[1], /style=/);
-        assert.match(chip[2], /(?:iOS|Android) v/);
+        assert.match(chip[2], /(?:iOS(?: [A-Z]{2}(?:\/[A-Z]{2})*)?|Android) v/);
         count++;
       }
     }

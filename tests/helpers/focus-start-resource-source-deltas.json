@@ -1,7 +1,7 @@
 {
   "src/components/AppLanding.astro": {
-    "beforeSHA256": "b0384add6fe1d85500528abab9d2eeb67b2a8f6d016534c2673ffd2c04e59971",
-    "afterSHA256": "1afe77e03d5b09c4b3ed6d049ef1835bbebd6b9da51125e61bc0a873e395b474",
+    "beforeSHA256": "9d5517931c1335f75fe9728d65eb196ee945891abeec36af29ae0a7925654a55",
+    "afterSHA256": "5c2ad4db8dd8205e19e7ecc86fec56dd44d937f86071cb1630e7e83f247a8c7c",
     "deltas": [
       {
         "old": "",

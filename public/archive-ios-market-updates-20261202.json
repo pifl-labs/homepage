@@ -1,0 +1,79 @@
+{
+  "observedAt": "2026-12-02",
+  "kind": "store-release-notes",
+  "source": "Apple Lookup, corroborated store developer and three storefronts",
+  "apps": {
+    "pipi-draw": {
+      "id": "pipi-draw-ios-128-20261202",
+      "bundle": "com.pifl.pipi.draw",
+      "markets": {
+        "KR": {
+          "version": "1.2.8",
+          "dateKST": "2026-12-02",
+          "releasedAt": "2026-12-01T19:15:45Z",
+          "storeUrl": "https://apps.apple.com/kr/app/%EB%B0%91%EA%B7%B8%EB%A6%BC-%EC%82%AC%EC%A7%84%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%83%89%EC%B9%A0%EA%B3%B5%EB%B6%80/id6779071131",
+          "releaseNotes": "보안을 강화했어요. 서버와 주고받는 연결을 최신 보안 기준으로 바꾸고, 앱 기반을 새로 다듬었어요. 화면과 사용 방법은 그대로예요."
+        },
+        "US": {
+          "version": "1.2.8",
+          "dateKST": "2026-12-02",
+          "releasedAt": "2026-12-01T19:15:45Z",
+          "storeUrl": "https://apps.apple.com/us/app/photo-outlines-coloring-book/id6779071131",
+          "releaseNotes": "Security update: connections to our servers now follow the latest security standards, and the app's foundation has been refreshed. Screens and how you use the app stay the same."
+        },
+        "JP": {
+          "version": "1.2.6",
+          "dateKST": "2026-11-26",
+          "releasedAt": "2026-11-25T21:57:34Z",
+          "storeUrl": "https://apps.apple.com/jp/app/%E4%B8%8B%E7%B5%B5%E3%81%A5%E3%81%8F%E3%82%8A-%E5%86%99%E7%9C%9F%E3%82%92%E3%81%AC%E3%82%8A%E3%81%88%E3%81%AB%E5%A4%89%E6%8F%9B/id6779071131"
+        }
+      },
+      "title": {
+        "ko": "서버 연결 보안 개선",
+        "ja": "サーバー通信のセキュリティを改善",
+        "en": "Server connection security update"
+      },
+      "summary": {
+        "ko": "서버와 주고받는 연결의 보안과 앱 기반을 갱신했어요. 화면과 사용법은 그대로예요.",
+        "ja": "サーバー通信のセキュリティを改善し、アプリの基盤を更新しました。画面や使い方は変わりません。",
+        "en": "This update refreshes server connection security and the app foundation. The screens and workflow stay the same."
+      }
+    },
+    "pipi-words": {
+      "id": "pipi-words-ios-113-20261202",
+      "bundle": "com.pifl.pipi.words",
+      "markets": {
+        "KR": {
+          "version": "1.1.3",
+          "dateKST": "2026-12-02",
+          "releasedAt": "2026-12-01T19:14:26Z",
+          "storeUrl": "https://apps.apple.com/kr/app/%EB%8B%A8%EC%96%B4%EB%A3%A8%ED%8B%B4-jlpt-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%8B%A8%EC%96%B4%EC%9E%A5/id6770267735",
+          "releaseNotes": "iPhone Duo·iPad·가로 화면을 더 잘 지원해요. 업적·학습 통계·퀴즈 유형 화면도 읽기 좋은 폭으로 모이고, 카메라·상태 표시 영역에 글자가 가려지지 않아요. 높이가 낮은 가로 화면에서는 퀴즈 문제와 보기, 플래시카드와 채점 버튼을 나란히 보여 줘요.\n학습 통계에 '앞으로 7일 복습' 예보와 최장 연속 기록이 생겼어요.\n학습을 마치면 내일 복습할 단어 수를 알려 줘요.\n플래시카드 뒷면의 유의어·반의어 중 단어장에 있는 단어는 뜻(일본어 단어는 읽기도)이 함께 보여요.\n'알림 허용'을 누르면 이 앱의 알림 설정 화면이 바로 열려요(iOS 16 이상).\n큰 글씨에서 한국어가 어절 중간에서 끊기던 문제, 퀴즈 정답 표시가 흐리게 보이던 문제를 고쳤어요."
+        },
+        "US": {
+          "version": "1.1.3",
+          "dateKST": "2026-12-02",
+          "releasedAt": "2026-12-01T19:14:26Z",
+          "storeUrl": "https://apps.apple.com/us/app/vocab-routine-jlpt-topik/id6770267735",
+          "releaseNotes": "Better support for iPhone Duo, iPad and landscape: more screens fit a readable column, clear of the camera and status bar. Short landscape screens put quiz questions beside the answers and flashcards beside the rating buttons.\nStats: 7-day review forecast and best streak.\nThe finish screen counts tomorrow's reviews.\nCard-back synonyms and antonyms found in the word packs show their meaning (plus reading for Japanese words).\n\"Allow notifications\" now opens this app's notification settings directly (iOS 16+).\nFixed Korean line breaks in large text and faint correct quiz answers."
+        },
+        "JP": {
+          "version": "1.1.2",
+          "dateKST": "2026-11-19",
+          "releasedAt": "2026-11-18T20:57:53Z",
+          "storeUrl": "https://apps.apple.com/jp/app/%E3%81%93%E3%81%A8%E3%81%B0%E7%BF%92%E6%85%A3-topik%E9%9F%93%E5%9B%BD%E8%AA%9E%E5%8D%98%E8%AA%9E%E5%B8%B3/id6770267735"
+        }
+      },
+      "title": {
+        "ko": "iPad 가로 학습과 7일 복습 예보",
+        "ja": "iPadの横向き学習と7日間の復習予定",
+        "en": "iPad landscape study and a seven-day review forecast"
+      },
+      "summary": {
+        "ko": "높이가 낮은 가로 화면에서는 퀴즈 문제와 보기가 나란히 보여요. 학습 통계에서 7일 복습 예보를 확인할 수 있고, 앱의 알림 설정을 바로 열 수 있어요(iOS 16 이상).",
+        "ja": "高さの低い横画面では、クイズの問題と選択肢を横に並べます。学習統計で今後7日間の復習を確認でき、通知設定へも直接移動できます（iOS 16以降）。",
+        "en": "Quiz prompts and choices sit side by side in short landscape layouts. Study Stats shows seven days of reviews, and the notification button opens this app’s settings on iOS 16 or later."
+      }
+    }
+  }
+}

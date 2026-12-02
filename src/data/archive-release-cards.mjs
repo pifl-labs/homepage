@@ -4,7 +4,17 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
-const sharedReleasePairs = auditedHistory.matchedPairs;
+const sharedReleasePairs = [
+ ...auditedHistory.matchedPairs,
+ // Store notes confirm the same Dialogue scope; timestamps remain platform-specific.
+ ['dialogos-android-1.1.1-dec02','dialogos-ios-1.1.1-dec02'],
+ ['dialogos-android-1.1.2-dec02','dialogos-ios-1.1.2-dec02'],
+ // Exact matching Korean store notes on both platforms.
+ ['pipi-hello-android-1.1.1-dec02','pipi-hello-ios-observed-20261117'],
+ // Same security-maintenance release per iOS KR/US and Play notes, not
+ // just a version match. The card still keeps both dates and source regions.
+ ['pipi-draw-android-128-20261201','pipi-draw-ios-128-20261202'],
+];
 
 export function buildReleaseCards(events, pairs = sharedReleasePairs) {
  const byId = new Map(events.filter(e=>e.publication).map(e=>[e.id,e]));

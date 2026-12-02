@@ -1,7 +1,17 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+import {beforeLaterEdits,laterLayers} from './helpers/release-sync-20261116.mjs';
 const source=readFileSync(new URL('../src/components/AppLanding.astro',import.meta.url),'utf8');
 const block=source.slice(source.indexOf("{app.slug === 'pipi-focus' && lang === 'en' && ("),source.indexOf("    {app.slug === 'pipi-words' && lang === 'en' && ("));
+test('Reversing the Focus delta restores the latest recorded release landing',()=>{
+ const file='src/components/AppLanding.astro';
+ const focus=JSON.parse(readFileSync(new URL('./helpers/focus-start-resource-source-deltas.json',import.meta.url),'utf8'))[file];
+ const market=JSON.parse(readFileSync(new URL('../docs/release/draw-words-ios-market-source-deltas-20261202.json',import.meta.url),'utf8'))[file];
+ const i=laterLayers.findIndex(layer=>layer[file]?.afterSHA256===focus.afterSHA256);
+ assert.notEqual(i,-1,'Focus delta must be in the release history');
+ const restored=beforeLaterEdits(file,source,{through:i+1});
+ assert.equal(createHash('sha256').update(restored).digest('hex'),market.afterSHA256);
+});
 test('Standalone resource is English Focus only and secondary to the product',()=>{
  assert.ok(block.startsWith("{app.slug === 'pipi-focus' && lang === 'en' && ("));
  assert.ok(source.indexOf('<!-- FEATURE GRID -->')<source.indexOf('id="focus-start-resource"'));

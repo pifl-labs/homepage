@@ -22,7 +22,7 @@ test('The built Focus check rejects missing and changed activity assets despite 
     mkdirSync(dirname(file), { recursive: true });
     copyFileSync(new URL(`../${source}`, import.meta.url), file);
   };
-  for (const file of ['package.json', script, 'scripts/built-app-pages.mjs', 'src/data/apps.ts']) stage(file);
+  for (const file of ['package.json', script, 'scripts/built-app-pages.mjs', 'src/data/apps.ts', 'public/archive-ios-market-updates-20261202.json']) stage(file);
   for (const asset of assets) {
     stage(`public/${asset}`);
     stage(`public/${asset}`, `dist/${asset}`);
@@ -30,7 +30,8 @@ test('The built Focus check rejects missing and changed activity assets despite 
 
   const { ios, android } = apps['pipi-focus'].stores;
   const stores = [ios, android].map((url) => `<a data-store-link="${url}"></a>`).join('');
-  for (const lang of ['ko', 'ja', 'en']) {
+  const langs = ['ko', 'ja', 'en'];
+  for (const lang of langs) {
     for (const slug of appSlugs) {
       const file = join(root, 'dist', lang, 'apps', slug, 'index.html');
       mkdirSync(dirname(file), { recursive: true });
@@ -45,6 +46,7 @@ test('The built Focus check rejects missing and changed activity assets despite 
 
   const runCheck = () => spawnSync(process.execPath, [join(root, script)], { encoding: 'utf8' });
   const clean = runCheck();
+  assert.match(clean.stdout, new RegExp(`^PASS: ${langs.length * appSlugs.length} localized app landings;`), clean.stderr || clean.stdout);
   assert.equal(clean.status, 0, clean.stderr);
   for (const asset of assets) {
     for (const problem of ['missing', 'changed']) {

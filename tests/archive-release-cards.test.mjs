@@ -8,7 +8,7 @@ import {matchesRecord} from '../public/archive-filters.mjs';
 const cards=(app,version)=>archiveReleaseCards.filter(c=>c.app===app&&c.version===version);
 test('paired records have the same confirmed scope, preserve per-platform facts and count once',()=>{
  assert.equal(archiveReleaseCards.length,publicArchiveEvents.length-archiveReleaseCards.filter(c=>c.releases.length===2).length);
- assert.equal(archiveReleaseCards.filter(c=>c.releases.length===2).length,68);
+ assert.equal(archiveReleaseCards.filter(c=>c.releases.length===2).length,72);
  assert.deepEqual(archiveReleaseCards.flatMap(c=>c.releases.map(e=>e.id)).sort(),publicArchiveEvents.map(e=>e.id).sort());
  const [log]=cards('pipi-log','1.0.15');
  assert.deepEqual(log.releases.map(e=>[e.platform,e.publication.basis,e.publication.date]),[
@@ -28,10 +28,10 @@ test('equal version alone or equal display summaries do not establish feature pa
   assert.equal(buildReleaseCards(releases).length,2);
  }
  assert.deepEqual(cards('pipi-dday','2.0.3')[0].releases.map(e=>e.platform),['ios','android']);
- assert.equal(cards('pipi-hello','1.1.1')[0].releases.length,1);
+ assert.deepEqual(cards('pipi-hello','1.1.1')[0].releases.map(r=>r.publication.date),['2026-11-17','2026-11-19']);
  assert.equal(cards('pipi-hello','1.1.0')[0].releases.length,2);
  const hello=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&['1.1.0','1.1.1'].includes(e.version));
- assert.equal(buildReleaseCards(hello,[['pipi-hello-android-observed-20261117','pipi-hello-ios-observed-20261117']]).length,3);
+ assert.equal(buildReleaseCards(hello,[['pipi-hello-android-observed-20261117','pipi-hello-ios-observed-20261117']]).length,4);
 });
 test('query date never becomes a displayed release date',()=>{
  const e={platform:'android',kind:'observed',date:'2026-11-18',observedAt:'2026-11-18',source:'public-store',timeBasis:'observation-date',version:'1.0.0'};

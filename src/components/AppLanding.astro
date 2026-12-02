@@ -10,7 +10,7 @@ import StoreNameNotice from './StoreNameNotice.astro';
 import DrawPhotoChecklist from './DrawPhotoChecklist.astro';
 import HelloLetterMatch from './HelloLetterMatch.astro';
 import { japaneseAppNameParts, japaneseReadingParts } from './app-name-parts.mjs';
-import { appName, apps, displayVersion, formatDate, latestUpdate, previousNameLabels, previousNameOf, releaseVersionLabel, storeAppName, storeLabels, updatedLabels } from '../data/apps';
+import { appName, apps, displayVersion, formatDate, latestUpdate, previousNameLabels, previousNameOf, releaseRows, releaseVersionLabel, storeAppName, storeLabels, updatedLabels } from '../data/apps';
 import { localeBase, type Lang } from '../i18n/ui';
 import { storeUrl, websiteCampaign } from '../../public/store-attribution.mjs';
 
@@ -66,6 +66,8 @@ const rel = app.release;
 const relUpdated = rel ? formatDate(latestUpdate(app), lang) : '';
 const relSince = rel?.since ? formatDate(rel.since, lang) : '';
 const relVersion = releaseVersionLabel(app);
+const marketRelease = rel?.iosMarkets ? releaseRows(app, 'ios') : undefined;
+const pairedRelease = marketRelease && rel?.android ? { ios: marketRelease, android: rel.android.version } : undefined;
 const ul = updatedLabels[lang];
 
 // 섹션 번호는 실제로 렌더되는 섹션만 센다(스크린샷 없는 앱은 기능이 01).
@@ -195,7 +197,16 @@ const jsonLd = {
             <p>{ddayDateHelp.note}</p>
           </div>}
 
-          {rel && (
+          {rel && (pairedRelease ? (
+              <p class="app-rel-line" data-release-pair>
+                <span class="app-rel-ver" data-release-platforms>
+                  {pairedRelease.ios.map(row => <span class="app-rel-platform" data-release-market={row.market}>iOS {row.market} v{row.version}</span>)}{' '}
+                  <span class="app-rel-platform">Android v{pairedRelease.android}</span>
+                </span>
+                <time datetime={latestUpdate(app)}>{relUpdated} {ul.updated}</time>
+                {relSince && <span>{ul.since} {relSince}</span>}
+              </p>
+            ) : (
             <p class="app-rel-line">
               <span class="app-rel-ver" data-bridge-release={app.slug === 'pipi-bridge' || undefined}>{app.slug === 'pipi-bridge' && rel.ios && rel.android && rel.ios.version !== rel.android.version
                 ? <><span class="bridge-platform-version">iOS v{rel.ios.version}</span>{' · '}<span class="bridge-platform-version">Android v{rel.android.version}</span></>
@@ -208,7 +219,7 @@ const jsonLd = {
                   ? <><span class="app-rel-sep" aria-hidden="true">·</span><span>{ul.since} <time datetime={rel.since} class="voyage-release-since-date">{relSince}</time></span></>
                   : <><span class="app-rel-sep" aria-hidden="true">·</span><span>{ul.since} {relSince}</span></>)}
             </p>
-          )}
+          ))}
         </div>
       </div>
     </section>
@@ -422,4 +433,19 @@ const jsonLd = {
     transition: transform 0.15s;
   }
   .app-srclib-link:hover { transform: translateY(-2px); }
+</style>
+
+<style>
+  .app-rel-line[data-release-pair] [data-release-platforms] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: .65rem;
+    row-gap: .25rem;
+    max-inline-size: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .app-rel-platform { white-space: nowrap; }
 </style>
