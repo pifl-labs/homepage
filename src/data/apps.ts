@@ -2,6 +2,7 @@
 // 모든 카피는 실제 출시 앱 기능에 근거. 과장·미구현 기능 언급 금지.
 // 스크린샷은 public/assets/apps/{slug}/{lang}/*.webp (언어별 캡션 박힘).
 import type { Lang } from '../i18n/ui';
+import iOSMarketEvidence from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 
 export interface AppShot {
   file: string;   // webp 파일명 (확장자 제외) — {slug}/{lang}/{file}.webp
@@ -30,6 +31,8 @@ export interface StoreLinks { ios?: string; android?: string }
 export interface StoreRelease { version: string; updated: string; checkedAt?: string } // updated = ISO yyyy-mm-dd
 export interface AppRelease {
   ios?: StoreRelease;
+  /** Same-day public evidence by storefront; not inferred from page language. */
+  iosMarkets?: Record<'KR' | 'US' | 'JP', StoreRelease>;
   android?: StoreRelease;
   /** 최초 공개일(양 스토어 중 빠른 쪽) */
   since?: string;
@@ -92,6 +95,16 @@ export const storeLabels: Record<Lang, { ios: string; android: string; soon: str
   ko: { ios: 'App Store', android: 'Google Play', soon: '출시 예정', onIos: 'App Store에서 받기', onAndroid: 'Google Play에서 받기' },
   ja: { ios: 'App Store', android: 'Google Play', soon: '公開予定', onIos: 'App Storeで入手', onAndroid: 'Google Playで入手' },
   en: { ios: 'App Store', android: 'Google Play', soon: 'Coming soon', onIos: 'Download on the App Store', onAndroid: 'Get it on Google Play' },
+};
+
+const observedIOSMarkets = (slug: keyof typeof iOSMarketEvidence.apps): AppRelease['iosMarkets'] => {
+  const markets = iOSMarketEvidence.apps[slug].markets;
+  const {observedAt: checkedAt} = iOSMarketEvidence;
+  return {
+    KR: {version: markets.KR.version, updated: markets.KR.dateKST, checkedAt},
+    US: {version: markets.US.version, updated: markets.US.dateKST, checkedAt},
+    JP: {version: markets.JP.version, updated: markets.JP.dateKST, checkedAt},
+  };
 };
 
 const focus: AppMeta = {
@@ -304,10 +317,11 @@ const words: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.words',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // 2026-11-19: both public stores show 1.1.2; retain separate dated evidence.
+  // Keep dated release evidence separate for Android and iOS.
   release: {
     ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },
-    android: { version: '1.1.2', updated: '2026-11-18', checkedAt: '2026-11-19' },
+    iosMarkets: observedIOSMarkets('pipi-words'),
+    android: { version: '1.1.3', updated: '2026-12-01', checkedAt: '2026-12-01' },
     since: '2026-05-29',
     checkedAt: '2026-11-02',
   },
@@ -676,9 +690,10 @@ const draw: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // updated는 iOS 공식 출시 시각의 UTC 날짜, Android는 Google Play 표시 날짜.
-    ios: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.
+    ios: { version: '1.2.6', updated: '2026-11-26', checkedAt: '2026-11-26' },
+    iosMarkets: observedIOSMarkets('pipi-draw'),
+    android: { version: '1.2.8', updated: '2026-12-01', checkedAt: '2026-12-01' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
   },
@@ -701,7 +716,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 라인 두께·디테일·대비·배경도 조절할 수 있어요.' },
-        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요.' },
+        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. iOS에서는 내가 그린 그림을 조각 퍼즐로 즐길 수 있어요.' },
         { icon: 'fa-ban',                 title: '드로잉 중 광고 없음', desc: '색칠에 빠져 있는 동안에는 광고를 띄우지 않습니다.' },
         { icon: 'fa-image',               title: 'AI 없이 사진에 바로 색칠', desc: '사진 위 그리기는 AI 변환 횟수를 쓰지 않는 무료 기능입니다. Android의 23종 무료 필터는 기기 안에서 처리해요. 필터 사진 저장 후 광고가 표시될 수 있고, AI 변환은 별도로 사진을 서버로 보냅니다.' },
       ],
@@ -723,7 +738,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選べます。線の太さ・細かさ・コントラスト・背景も調整できます。' },
-        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。' },
+        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。iOSでは、描いた絵をジグソーパズルにして遊べます。' },
         { icon: 'fa-ban',                 title: 'お絵かき中は広告なし', desc: '塗りに集中している間は広告を表示しません。' },
         { icon: 'fa-image',               title: 'AIなしで写真に直接お絵かき', desc: '写真を元の色のまま読み込み、その上に描くこともできます。AI変換の回数を使わない無料機能です。' },
       ],
@@ -745,7 +760,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Digital Comic, then adjust line thickness, detail, contrast and background.' },
-        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color.' },
+        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. On iOS, turn your artwork into a jigsaw puzzle.' },
         { icon: 'fa-ban',                 title: 'No ads while drawing',  desc: 'We never interrupt you with an ad while you are coloring.' },
         { icon: 'fa-image',               title: 'Draw on photos without AI', desc: 'Import a photo in its original colors and draw over it for free. This uses no AI conversion credits.' },
       ],
@@ -1593,9 +1608,27 @@ export const homeReleaseApps = liveApps.filter(app =>
   Boolean((app.stores.ios && app.release?.ios?.version) || (app.stores.android && app.release?.android?.version)),
 );
 
+/** Renders a market label only from a recorded storefront, not the page locale. */
+export function releaseRows(app: AppMeta, platform: 'ios' | 'android'): (StoreRelease & { market?: string })[] {
+  const r = app.release;
+  if (!r) return [];
+  if (platform === 'ios' && r.iosMarkets) {
+    const groups = new Map<string, StoreRelease & { market: string }>();
+    for (const [market, value] of Object.entries(r.iosMarkets)) {
+      const key = `${value.version}:${value.updated}`;
+      const previous = groups.get(key);
+      if (previous) previous.market += `/${market}`;
+      else groups.set(key, { ...value, market });
+    }
+    return [...groups.values()];
+  }
+  const data = r[platform];
+  return data ? [data] : [];
+}
+
 /** 앱의 최신 스토어 업데이트일(양 스토어 중 늦은 쪽). 릴리스 정보 없으면 빈 문자열. */
 export function latestUpdate(app: AppMeta): string {
-  const d = [app.release?.ios?.updated, app.release?.android?.updated].filter(Boolean) as string[];
+  const d = [...releaseRows(app, 'ios'), ...releaseRows(app, 'android')].map(r=>r.updated);
   return d.length ? d.sort().slice(-1)[0] : '';
 }
 
@@ -1603,7 +1636,8 @@ export function latestUpdate(app: AppMeta): string {
 export function displayVersion(app: AppMeta): string {
   const r = app.release;
   if (!r?.ios || !r.android) return '';
-  return r.ios.version === r.android.version ? r.ios.version : '';
+  const ios = releaseRows(app, 'ios');
+  return ios.every(row => row.version === r.android?.version) ? r.android.version : '';
 }
 
 /** 화면용 버전 — 서로 다르면 플랫폼 이름과 함께 둘 다 표시한다. */
@@ -1612,7 +1646,8 @@ export function releaseVersionLabel(app: AppMeta): string {
   if (!r) return '';
   const common = displayVersion(app);
   if (common) return `v${common}`;
-  return [r.ios ? `iOS v${r.ios.version}` : '', r.android ? `Android v${r.android.version}` : ''].filter(Boolean).join(' · ');
+  return [...releaseRows(app, 'ios').map(r => `iOS${r.market ? ` ${r.market}` : ''} v${r.version}`),
+    ...releaseRows(app, 'android').map(r => `Android v${r.version}`)].join(' · ');
 }
 
 /** 개명 전환기에는 버튼의 접근성 이름도 실제 목적지 표시명을 따른다. */
@@ -1627,7 +1662,7 @@ export const previousNameOf = (app: AppMeta, lang: Lang): string | undefined => 
 
 /** 공통 스냅샷과 플랫폼 재관측일을 함께 보존한다. 한 플랫폼 확인으로 다른 플랫폼을 오늘 확인했다고 하지 않는다. */
 export function releaseObservationDates(app: AppMeta): string[] {
-  return [...new Set([app.release?.checkedAt, app.release?.ios?.checkedAt, app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();
+  return [...new Set([app.release?.checkedAt, ...releaseRows(app, 'ios').map(r=>r.checkedAt), app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();
 }
 
 /** 함대 최신 업데이트일 / 첫 출항일 — 수동 숫자·날짜 하드코딩을 없애기 위한 파생값. */

@@ -3,12 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { runInNewContext } from 'node:vm';
+import { apps } from '../src/data/apps.ts';
 
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const source = read('../src/data/apps.ts');
-const block = source.match(/const words: AppMeta = \{[\s\S]*?\n\};/)[0];
-const words = runInNewContext(block.replace('const words: AppMeta = ', 'const words = ') + '\nwords');
+const words = apps['pipi-words'];
 
 test('EN download explains no daily study cap, ads and optional purchases', () => {
   assert.equal(words.content.en.ctaSub, 'Free download. Study without a daily cap. Ads and optional word-pack or lifetime purchases.');

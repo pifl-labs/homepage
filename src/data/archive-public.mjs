@@ -1,6 +1,11 @@
+import supplemental from './archive-additional-releases-20261202.json' with {type:'json'};
 import {archiveEvents} from './archive.mjs';
 import storeReceipt from '../../docs/release/homepage-store-recheck-20261118.json' with {type:'json'};
 import auditedHistory from './archive-history-20261119.json' with {type:'json'};
+import words113Evidence from '../../public/archive-words-android-113-20261201.json' with {type:'json'};
+import draw128Evidence from '../../public/archive-draw-android-128-20261201.json' with {type:'json'};
+import draw126Evidence from '../../public/archive-draw-ios-126-20261126.json' with {type:'json'};
+import marketUpdates from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -104,7 +109,21 @@ const dday203 = {
  contentEvidence:{id:'pipi-dday-android-203',kind:'store-release-notes',checkedAt:storeReceipt.observedAt,url:'/archive-release-notes-20261118.json'},
 };
 
-export const previousPublicArchiveEvents = [...archiveEvents,dday203]
+const draw126 = {
+ id:draw126Evidence.id,app:'pipi-draw',platform:'ios',kind:'released',source:'public-store',
+ version:draw126Evidence.markets.KR.version,region:'KR · JP · US',url:draw126Evidence.markets.KR.storeUrl,
+ date:draw126Evidence.checkedAt,observedAt:draw126Evidence.checkedAt,timeBasis:'public-store-update',
+ timestamp:draw126Evidence.markets.KR.releaseTimestamp,
+ title:l('내 그림이 조각 퍼즐로','自分の絵がジグソーパズルに','Turn your artwork into a jigsaw puzzle'),
+ summary:l(
+  draw126Evidence.markets.KR.releaseNotes,
+  draw126Evidence.markets.JP.releaseNotes,
+  draw126Evidence.markets.US.releaseNotes,
+ ),
+ contentEvidence:{id:draw126Evidence.id,kind:draw126Evidence.kind,checkedAt:draw126Evidence.checkedAt,url:'/'+"archive-draw-ios-126-20261126.json"},
+};
+
+export const previousPublicArchiveEvents = [...archiveEvents,dday203,draw126]
  .filter(e => ['released', 'observed'].includes(e.kind)
    && ['ios', 'android'].includes(e.platform) && e.version
    && ['public-store', 'store-check'].includes(e.source)
@@ -134,8 +153,50 @@ const historicalKey = e => {
  return [e.app,e.platform,[...parts,...Array(Math.max(0,3-parts.length)).fill('0')].join('.')].join(':');
 };
 const auditedKeys = new Set(auditedHistory.events.map(historicalKey));
+const draw128 = {
+ id:draw128Evidence.id,app:'pipi-draw',platform:'android',kind:'released',source:'play-console',
+ version:draw128Evidence.version,build:draw128Evidence.build,url:draw128Evidence.url,
+ date:draw128Evidence.date,observedAt:draw128Evidence.checkedAt,
+ publication:{date:draw128Evidence.date,basis:draw128Evidence.dateBasis},
+ title:l('보안과 앱 기반 업데이트','セキュリティとアプリ基盤の更新','Security and app foundation update'),
+ summary:draw128Evidence.releaseNotes,
+ contentEvidence:{id:draw128Evidence.id,kind:draw128Evidence.kind,checkedAt:draw128Evidence.checkedAt,url:'/archive-draw-android-128-20261201.json'},
+};
+
+const words113 = {
+ id:words113Evidence.id,app:'pipi-words',platform:'android',kind:'released',source:'play-console',
+ version:words113Evidence.version,build:words113Evidence.build,url:words113Evidence.url,
+ date:words113Evidence.date,observedAt:words113Evidence.checkedAt,
+ publication:{date:words113Evidence.date,basis:words113Evidence.dateBasis},
+ title:l('가로 학습과 7일 복습 예보','横向きの学習と7日間の復習予定','Landscape study and a seven-day review forecast'),
+ summary:l(
+  '높이가 낮은 가로 화면에서는 퀴즈 문제와 보기가 나란히 보여요. 학습 통계에서 앞으로 7일간의 복습량을 확인할 수 있어요.',
+  '高さの低い横画面ではクイズの問題と選択肢を横に並べます。学習統計で、今後7日間の復習予定を確認できます。',
+  'Quiz prompts and answer choices sit side by side on short landscape screens. Study Stats shows the next seven days of reviews.',
+ ),
+ contentEvidence:{id:words113Evidence.id,kind:words113Evidence.kind,checkedAt:words113Evidence.checkedAt,url:'/archive-words-android-113-20261201.json'},
+};
+
+const marketIOSReleases = Object.entries(marketUpdates.apps).map(([app, record]) => {
+ const {KR, US} = record.markets;
+ if (KR.version !== US.version || KR.releasedAt !== US.releasedAt)
+  throw new Error(`Review different iOS releases before grouping ${app}`);
+ return {
+  id:record.id,app,platform:'ios',kind:'released',source:'public-store',
+  version:KR.version, region:'KR · US', url:KR.storeUrl,
+  date:KR.dateKST, observedAt:marketUpdates.observedAt,
+  publication:{date:KR.dateKST,basis:'ios-released-kst',timestamp:KR.releasedAt},
+  title:record.title,summary:record.summary,
+  contentEvidence:{id:record.id,kind:marketUpdates.kind,checkedAt:marketUpdates.observedAt,url:'/archive-ios-market-updates-20261202.json'},
+ };
+});
+
 export const publicArchiveEvents = [
  ...auditedHistory.events,
+ ...marketIOSReleases,
+ ...supplemental.events,
+ words113,
+ draw128,
  ...previousPublicArchiveEvents.filter(e=>!auditedKeys.has(historicalKey(e))),
 ].sort((a,b) => releaseDate(b).localeCompare(releaseDate(a)) || a.id.localeCompare(b.id));
 
