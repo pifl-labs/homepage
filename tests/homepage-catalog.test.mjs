@@ -67,10 +67,19 @@ test('account union is represented and unreleased apps cannot advertise download
   const sudoku=appList.find(a=>a.slug==='pipi-sudoku');
   assert.equal(sudoku.stores.ios,`https://apps.apple.com/app/id${current.find(a=>a.slug==='pipi-sudoku').ios.en.trackViewUrl.match(/id(\d+)/)[1]}`);
   assert.match(readFileSync(new URL('../dist/en/apps/pipi-sudoku/index.html',import.meta.url),'utf8'),/"operatingSystem":"iOS, Android"/);
-  for(const slug of ['kkachi','pipi-spend','pipi-bp','pipi-sky','pipi-dream']) {
+  for(const slug of ['kkachi','pipi-spend','pipi-bp','pipi-dream']) {
     const app=appList.find(a=>a.slug===slug);assert.equal(app.status,'live');assert.ok(app.stores.android);assert.equal(app.stores.ios,undefined);
     const html=readFileSync(new URL(`../dist/en/apps/${slug}/index.html`,import.meta.url),'utf8');
     assert.match(html,/"operatingSystem":"Android"/);
     assert.doesNotMatch(html,/href="https:\/\/apps.apple.com\//);
   }
+  // 2026-12-07: Skylayer iOS 1.0.0 is public in KR/JP/US; the catalog copy no longer names one platform.
+  const skyReceipt=JSON.parse(readFileSync(new URL('../public/archive-sky-ios-100-20261207.json',import.meta.url)));
+  const sky=appList.find(a=>a.slug==='pipi-sky');
+  assert.equal(sky.status,'live');assert.ok(sky.stores.android);
+  assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${skyReceipt.markets.US.appId}`);
+  const skyHtml=readFileSync(new URL('../dist/en/apps/pipi-sky/index.html',import.meta.url),'utf8');
+  assert.match(skyHtml,/"operatingSystem":"iOS, Android"/);
+  assert.match(skyHtml,/href="https:\/\/apps.apple.com\/app\/id6797726159"/);
+  for(const lang of ['ko','ja','en'])assert.doesNotMatch(copy['pipi-sky'][lang],/Android/);
 });

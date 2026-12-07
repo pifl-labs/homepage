@@ -1,7 +1,40 @@
 {
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-07",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-sky-ios-100-20261207",
+      "app": "pipi-sky",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.0",
+      "region": "KR · JP · US",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159?uo=4",
+      "date": "2026-12-07",
+      "observedAt": "2026-12-07",
+      "publication": {
+        "date": "2026-12-07",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-07T05:41:00Z"
+      },
+      "title": {
+        "ko": "iPhone과 iPad 첫 공개",
+        "ja": "iPhone・iPad向け初公開",
+        "en": "First release for iPhone and iPad"
+      },
+      "summary": {
+        "ko": "오늘의 실제 대기를 지나 구름 위와 우주까지 올라가요. 지나는 층의 값은 NOAA GFS 모델과 가까운 공항의 METAR 구름 관측에서 오고, 모든 하늘 화면에 출처와 발표 시각을 보여 줘요.",
+        "ja": "今日の本物の大気を通り抜けて、雲の上から宇宙まで登れます。通り抜ける層の値はNOAA GFSのモデル値と近くの空港のMETAR雲観測にもとづき、すべての空の画面に出典と発表時刻を表示します。",
+        "en": "Climb through today’s real atmosphere to the sky above the clouds and on to space. Layer values come from NOAA GFS model data with nearby airport METAR cloud observations, and every sky screen shows its source and issue time."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-ios-100-20261207",
+        "kind": "store-check",
+        "checkedAt": "2026-12-07",
+        "url": "/archive-sky-ios-100-20261207.json"
+      }
+    },
     {
       "id": "pipi-draw-ios-128-20261202",
       "app": "pipi-draw",

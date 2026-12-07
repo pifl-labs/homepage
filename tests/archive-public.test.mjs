@@ -46,6 +46,7 @@ test('historical Play publishes keep actual date, build and change separately',(
  }
  for(const [app,ver] of [['pipi-bridge','1.2.0'],['pipi-bridge','1.1.3'],['pipi-hello','1.0.8']]) assert.equal(versions(app,'android',ver).length,0);
  assert.equal(versions('pipi-sky','android','1.0.0').length,4);
+ assert.equal(versions('pipi-sky','ios','1.0.0').length,1);
  assert.equal(versions('pipi-sudoku','android','1.0.2').length,1);
  assert.deepEqual(versions('pipi-sudoku','android','1.0.2')[0].alternateBuilds.map(x=>x.build),['13','14']);
 });
@@ -115,6 +116,44 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(releaseVersionLabel(a),'iOS KR/US v1.1.3 · iOS JP v1.1.2 · Android v1.1.3');
    assert.equal(displayVersion(a),'');
    assert.equal(a.release.android.updated,e.publication.date);
+   continue;
+  }
+  if(e.id==='pipi-sky-ios-100-20261207') {
+   // First public iOS version: the lookup has no release notes, so the summary follows the store description.
+   const proof=JSON.parse(read('public/archive-sky-ios-100-20261207.json'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.equal(e.contentEvidence.kind,'store-check');
+   assert.equal(e.contentEvidence.url,'/archive-sky-ios-100-20261207.json');
+   assert.equal(e.observedAt,proof.checkedAt);
+   assert.equal(e.publication.basis,'ios-released-kst');
+   assert.equal(e.publication.date,'2026-12-07');
+   assert.equal(e.region,'KR · JP · US');
+   assert.equal(e.build,undefined,'consumer listing does not expose build');
+   const names={KR:'하늘멍 - 구름층에서 우주까지',JP:'Skylayer - 雲の層から宇宙へ',US:'Skylayer: Clouds to Space'};
+   for(const [country,m] of Object.entries(proof.markets)) {
+    assert.equal(m.appId,6797726159);
+    assert.equal(m.bundleId,'com.pifl.pipi.sky');
+    assert.equal(m.sellerName,'PiFl Labs Co., Ltd.');
+    assert.equal(m.trackName,names[country]);
+    assert.equal(m.version,e.version);
+    assert.equal(m.releaseTimestamp,e.publication.timestamp);
+    assert.equal(m.releaseTimestamp,m.currentVersionReleaseDate);
+    assert.equal(m.releaseDate,'2026-12-06T08:00:00Z','Apple releaseDate kept as returned');
+    assert.match(m.descriptionSha256,/^[a-f0-9]{64}$/);
+    // "iPhone and iPad" title: universal app with iPad devices and iPad screenshots in the same response.
+    assert.ok(m.features.includes('iosUniversal'));
+    assert.ok(m.iPadSupportedDeviceCount>0 && m.iPadScreenshotCount>0);
+    // The summary paraphrases these saved description paragraphs (no release notes for a first version).
+    const excerpt=m.descriptionExcerpt.join('\n');
+    for(const claim of ['NOAA GFS','METAR','ISS'])assert.ok(excerpt.includes(claim),country+' '+claim);
+   }
+   assert.equal(proof.releaseNotes,null);
+   assert.match(proof.summaryBasis,/descriptionExcerpt/);
+   assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
+   const sky=liveApps.find(a=>a.slug==='pipi-sky');
+   assert.deepEqual(sky.release.ios,{version:e.version,updated:e.publication.date,checkedAt:proof.checkedAt});
+   assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
+   assert.equal(displayVersion(sky),'1.0.0');
    continue;
   }
   if(e.contentEvidence?.url==='/archive-ios-market-updates-20261202.json') {
