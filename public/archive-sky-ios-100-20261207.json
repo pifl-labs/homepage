@@ -4,11 +4,12 @@
   "checkedAt": "2026-12-07",
   "source": "Apple Lookup by bundle ID in the KR, JP and US storefronts",
   "dateConvention": "The publication date is the KST day of currentVersionReleaseDate. Apple's releaseDate is a Pacific-midnight calendar value and is kept as returned.",
-  "releaseNotes": "The lookup returns no release notes for this first version; the archive summary follows the public description (descriptionSha256).",
+  "releaseNotes": null,
+  "summaryBasis": "The lookup returns no release notes for this first version; the archive summary paraphrases descriptionExcerpt (paragraphs of the public description, whole text in descriptionSha256). The iPad wording rests on features and the iPad device and screenshot counts.",
   "markets": {
     "KR": {
       "sourceUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.sky&country=kr",
-      "observedAt": "2026-12-07T22:43:20.882018+09:00",
+      "observedAt": "2026-12-07T22:56:50.316089+09:00",
       "HTTP": 200,
       "appId": 6797726159,
       "bundleId": "com.pifl.pipi.sky",
@@ -20,11 +21,21 @@
       "releaseTimestamp": "2026-12-07T05:41:00Z",
       "currentVersionReleaseDate": "2026-12-07T05:41:00Z",
       "releaseDate": "2026-12-06T08:00:00Z",
-      "descriptionSha256": "cdc808c79f585f5a5095595e868ce9e6931933ad64aca9a2b907798c69842f3e"
+      "features": [
+        "iosUniversal"
+      ],
+      "iPadSupportedDeviceCount": 82,
+      "iPadScreenshotCount": 8,
+      "descriptionSha256": "cdc808c79f585f5a5095595e868ce9e6931933ad64aca9a2b907798c69842f3e",
+      "descriptionExcerpt": [
+        "흐린 날에도 구름 위의 하늘은 이어집니다. 하늘멍은 오늘의 실제 대기를 지나 그 하늘까지 올라가게 해 줍니다.",
+        "지나는 층의 값은 모두 내 지역의 최신 실제 모델값(NOAA GFS, 가까운 공항의 구름 관측 METAR를 섞음)이고, 하늘 그림은 그 값으로 고른 생성 이미지입니다. 모든 하늘 화면에 출처와 발표시각을 보여줍니다.",
+        "우주까지\n카르만 선, ISS 높이, 정지궤도를 지나 달에서 본 지구, 태양계와 보이저 1호까지 이어집니다. 아래의 지구는 오늘의 GFS 구름을 두르고, 천체는 모두 지금 계산된 자리에 있습니다."
+      ]
     },
     "JP": {
       "sourceUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.sky&country=jp",
-      "observedAt": "2026-12-07T22:43:21.099911+09:00",
+      "observedAt": "2026-12-07T22:56:50.400318+09:00",
       "HTTP": 200,
       "appId": 6797726159,
       "bundleId": "com.pifl.pipi.sky",
@@ -36,11 +47,21 @@
       "releaseTimestamp": "2026-12-07T05:41:00Z",
       "currentVersionReleaseDate": "2026-12-07T05:41:00Z",
       "releaseDate": "2026-12-06T08:00:00Z",
-      "descriptionSha256": "aac7adfd9edf39131bc5de8b8238e280221143103b78d3bfe65b63bb9273234b"
+      "features": [
+        "iosUniversal"
+      ],
+      "iPadSupportedDeviceCount": 82,
+      "iPadScreenshotCount": 8,
+      "descriptionSha256": "aac7adfd9edf39131bc5de8b8238e280221143103b78d3bfe65b63bb9273234b",
+      "descriptionExcerpt": [
+        "曇りの日でも、雲の上の空は続いています。Skylayer は、今日の本物の大気を通り抜けて、その空まで登らせてくれます。",
+        "通り抜ける層の値はすべて、あなたの地域の最新の実際のモデル値（NOAA GFS。近くの空港の雲の観測 METAR も反映）です。空の絵はその値で選んだ生成画像で、すべての空の画面に出典と発表時刻を表示します。",
+        "宇宙へ\nカーマン・ライン、ISS の高さ、静止軌道を越えて、月から見た地球、太陽系、ボイジャー1号まで続きます。下に見える地球は今日の GFS の雲をまとい、天体はすべていま計算された位置にあります。"
+      ]
     },
     "US": {
       "sourceUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.sky&country=us",
-      "observedAt": "2026-12-07T22:43:21.202178+09:00",
+      "observedAt": "2026-12-07T22:56:50.498434+09:00",
       "HTTP": 200,
       "appId": 6797726159,
       "bundleId": "com.pifl.pipi.sky",
@@ -52,7 +73,17 @@
       "releaseTimestamp": "2026-12-07T05:41:00Z",
       "currentVersionReleaseDate": "2026-12-07T05:41:00Z",
       "releaseDate": "2026-12-06T08:00:00Z",
-      "descriptionSha256": "256d1f5027f348c98a42305f1a37cfa541050cb9bdc98987e583c2c783bfb0c1"
+      "features": [
+        "iosUniversal"
+      ],
+      "iPadSupportedDeviceCount": 82,
+      "iPadScreenshotCount": 8,
+      "descriptionSha256": "256d1f5027f348c98a42305f1a37cfa541050cb9bdc98987e583c2c783bfb0c1",
+      "descriptionExcerpt": [
+        "On an overcast day, the sky above the clouds is still there. Skylayer lets you climb to it through today's real atmosphere.",
+        "Every layer you pass shows real model values for your area from the latest run — NOAA GFS, with nearby airport cloud observations (METAR) blended in. The sky pictures are generated scenes chosen by those values, and every sky screen shows its source and issue time.",
+        "On to space\nKeep going past the Kármán line, ISS altitude and geostationary orbit to Earth seen from the Moon, then the solar system and Voyager 1. The Earth below wears today's GFS clouds, and every body sits where it is computed to be right now."
+      ]
     }
   }
 }

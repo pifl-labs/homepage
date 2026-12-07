@@ -140,7 +140,15 @@ test('audit evidence preserves exact dates and version-specific changes without 
     assert.equal(m.releaseTimestamp,m.currentVersionReleaseDate);
     assert.equal(m.releaseDate,'2026-12-06T08:00:00Z','Apple releaseDate kept as returned');
     assert.match(m.descriptionSha256,/^[a-f0-9]{64}$/);
+    // "iPhone and iPad" title: universal app with iPad devices and iPad screenshots in the same response.
+    assert.ok(m.features.includes('iosUniversal'));
+    assert.ok(m.iPadSupportedDeviceCount>0 && m.iPadScreenshotCount>0);
+    // The summary paraphrases these saved description paragraphs (no release notes for a first version).
+    const excerpt=m.descriptionExcerpt.join('\n');
+    for(const claim of ['NOAA GFS','METAR','ISS'])assert.ok(excerpt.includes(claim),country+' '+claim);
    }
+   assert.equal(proof.releaseNotes,null);
+   assert.match(proof.summaryBasis,/descriptionExcerpt/);
    assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
    const sky=liveApps.find(a=>a.slug==='pipi-sky');
    assert.deepEqual(sky.release.ios,{version:e.version,updated:e.publication.date,checkedAt:proof.checkedAt});
