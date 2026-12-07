@@ -229,18 +229,26 @@ test('built cards: notes describe 1.1.2 practice and Skip tracing by version (li
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const guideText = plain(guide);
 
-// Button and screen names quoted exactly as the app's en strings (library_strings.dart, app_strings.dart).
+// Button and screen names quoted exactly as the app's en strings (library_strings.dart, app_strings.dart),
+// as renamed in app 1.2.0 (grown-up area → Parents & teachers, check → Adult check).
 const APP_EN = [
-  'Open the app on this activity', 'Who is playing', 'One learner', 'A pair, taking turns',
-  "A's turn · B helps", "B's turn · A helps", 'Together', 'End', 'Done! Show a grown-up',
-  'Skip tracing', 'Turn sound on', 'Grown-ups', 'Stop opening on this activity',
+  'Always open the app to this topic', 'Who is playing', 'One learner', 'A pair, taking turns',
+  'A’s turn · B helps', 'B’s turn · A helps', 'Together', 'End', 'Done! Show a grown-up',
+  'Skip tracing', 'Turn sound on', 'Parents & teachers', 'Adult check', 'Stop opening to this topic',
   'Shared session · not saved', 'Prepare this activity', 'Start a fresh shared session',
   'Session closed. Temporary progress cleared.', 'Hear Korean', 'Explore together',
-  'Try the whole conversation', 'Swap roles', '5 new items · up to 5 practice · includes letter tracing',
+  'Try the whole conversation', 'Swap roles', '5 new items · practice: up to 5 · includes letter tracing',
 ];
 
-test('built guide: 1.1.1 and 1.1.2 screens are named with the app wording', () => {
+test('built guide: screens are named with the app wording of 1.2.0 and later', () => {
   for (const name of APP_EN) assert.ok(guideText.includes(name), name);
+});
+
+test('built guide: no 1.1.x names that the app no longer shows', () => {
+  assert.doesNotMatch(
+    guideText,
+    /Grown-up dashboard|Grown-ups|grown-up check|grown-up \(family\) button|on this activity|End shared session \(grown-up\)|up to 5 practice/,
+  );
 });
 
 test('built guide: 1.1.0-only steps are gone', () => {
@@ -272,9 +280,9 @@ test('built guide: device mode has no family home, screen readers use the toolti
   assert.ok(guideText.includes('While the setting is on, the app does not show the family home screen at all'));
   assert.ok(guideText.includes('To use the app as a family tablet again, turn the setting off.'));
   assert.doesNotMatch(guideText, /family home screen and the grown-up area stay behind/);
-  assert.ok(guideText.includes('which screen readers announce as Talk and explore together and End shared session (grown-up)'));
+  assert.ok(guideText.includes('which screen readers announce as Talk and explore together and End shared session'));
   assert.doesNotMatch(guideText, /keep the same names for screen readers/);
-  assert.ok(guideText.includes('End , or on Android the system Back button or gesture, leads to the same grown-up check'));
+  assert.ok(guideText.includes('End , or on Android the system Back button or gesture, leads to the same adult check'));
   assert.ok(guideText.includes('on Android, the system Back button or gesture also asks for the check'));
   assert.doesNotMatch(guideText, /one way out|only way out|; the system Back button or gesture also asks/i);
 });
