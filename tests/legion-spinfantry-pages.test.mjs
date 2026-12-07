@@ -104,12 +104,51 @@ test('each store-linked policy URL serves its own language body', { skip }, () =
   assert.match(ja, /<article[^>]*lang="en"[\s\S]*Spinfantry Privacy Policy/);
 });
 
-test('the optional Full Version purchase is stated conditionally, never as a given', { skip }, () => {
-  assert.match(text(main(read('ko', 'privacy'))), /인앱 구매 \(제공하는 경우\)/);
-  assert.match(text(main(read('en', 'privacy'))), /In-app purchase \(where offered\)/);
-  assert.match(text(main(read('ko', ''))), /정식판[^.]*제공하는 버전/);
-  assert.match(text(main(read('en', ''))), /Full Version[^.]*versions that offer/);
+// 2026-12-07 대표 결정: 출시판(1.0)은 정식판 1회 구매와 선택형 순위표를 켜고 광고는 없다(게임 저장소 build10-spec §3·§5).
+test('the release policy states the Full Version purchase plainly and the stores handle payment', { skip }, () => {
+  const ko = text(main(read('ko', 'privacy')));
+  const en = text(main(read('en', 'privacy')));
+  assert.match(ko, /4\. 인앱 구매/);
+  assert.doesNotMatch(ko, /제공하는 경우/);
+  assert.match(ko, /결제는 Apple\(App Store\) 또는 Google\(Google Play\)이 직접 처리/);
+  assert.match(en, /4\. In-app purchase/);
+  assert.doesNotMatch(en, /where offered/);
+  assert.match(text(main(read('ko', ''))), /정식판\(1회 구매\)은 선택/);
+  assert.match(text(main(read('en', ''))), /Full Version is optional/);
   for (const prefix of LOCALES) assert.doesNotMatch(text(main(read(prefix, ''))), /인앱 구매 없음|No in-app purchases|課金なし/);
+});
+
+test('leaderboards are disclosed as opt-in, platform-run, and never routed through us', { skip }, () => {
+  const ko = text(main(read('ko', 'privacy'))).replace(/\s+/g, ' ');
+  const en = text(main(read('en', 'privacy'))).replace(/\s+/g, ' ');
+  assert.match(ko, /순위표마다 점수를 게시할지\s+이용자가 따로 고르며/);
+  assert.match(ko, /Game Center/);
+  assert.match(ko, /Google Play 게임즈 서비스/);
+  assert.match(ko, /회사 서버를 거치지 않습니다/);
+  assert.match(en, /You choose separately for each one/);
+  assert.match(en, /does not pass through our servers/);
+  // 순위표가 생겼으니 '인터넷에 연결하지 않음'·'데이터 수집 없음'을 단정하면 안 된다(Play 데이터 보안과 어긋남).
+  for (const prefix of LOCALES) {
+    for (const page of ['', 'privacy']) {
+      const body = `${head(read(prefix, page))}\n${text(main(read(prefix, page)))}`;
+      assert.doesNotMatch(body, /인터넷에 연결하지 않아요|does not connect to the internet|インターネットに接続しません|데이터 수집(이)? 없|no data collection|データ収集な/i, `${prefix} ${page || 'landing'}`);
+    }
+  }
+});
+
+test('email support discloses Google Workspace as processor and overseas transfer', { skip }, () => {
+  assert.match(text(main(read('ko', 'privacy'))), /Google LLC \(Google Workspace\)[\s\S]*이전 국가: 미국/);
+  assert.match(text(main(read('en', 'privacy'))), /Google LLC \(Google Workspace\)[\s\S]*Country: United States/);
+});
+
+test('the published policy has its effective date and no CEO placeholder left', { skip }, () => {
+  for (const prefix of ['ko', 'en', 'ja', '']) {
+    const html = read(prefix, 'privacy');
+    assert.doesNotMatch(html, /<mark class="ceo-fill"/, `${prefix || '(unprefixed)'} privacy`);
+    assert.doesNotMatch(text(html), /대표 확인|CEO to confirm/);
+  }
+  assert.match(text(read('ko', 'privacy')), /시행일: 2026년 12월 7일/);
+  assert.match(text(read('en', 'privacy')), /Effective: December 7, 2026/);
 });
 
 test('the landing stays an upcoming game: no store download link', { skip }, () => {

@@ -943,7 +943,8 @@ const bridge: AppMeta = {
 // 2026-11-19 같은 슬러그를 쓰던 해전 게임 '피피 군단전기'(스파이크 번들)는 폐기됐다. 개명이 아니라 다른 게임이라 previousName 을 두지 않는다.
 // 근거 = code/games/pipi_legion/game/ios/fastlane/metadata/{ko,en-US}/description.txt,
 //        docs/slot/impl/store/{review-notes,declarations,privacy-policy}.md. 게임 언어는 한국어·영어뿐이다.
-// 정식판(1회 구매)은 빌드 스위치로 켤 때만 있으므로 '제공하는 버전'으로 조건을 단다. 가격은 정해지지 않아 적지 않는다.
+// 2026-12-07 대표 결정: 출시판(1.0)은 정식판(1회 구매)과 선택형 순위표(Game Center·Google Play 게임즈)를 켜고 광고는 없다.
+// 그래서 '데이터 수집 없음'·'오프라인' 대신 '본편은 인터넷 없이'·'순위표는 원할 때만'으로 쓴다. 가격은 페이지에 적지 않는다.
 // 13세 이상 대상(어린이 대상 표현 금지, declarations.md §8). 금칙어(슬롯·코인·뽑기 등)는 tests/legion-spinfantry-pages.test.mjs 가 막는다.
 const legion: AppMeta = {
   slug: 'pipi-legion',
@@ -957,52 +958,52 @@ const legion: AppMeta = {
     ko: {
       tagline: '물레를 돌리면\n군단이 쏟아진다',
       lede: '성문 위 낡은 소환 물레를 돌려 병사를 부르고, 몰려오는 몬스터 떼에게서 성문을 지키는 픽셀 로그라이트예요. 주머니에 룬을 채우면 싸움은 군단이 알아서 해요. 한 판 12웨이브, 10분 안팎.',
-      metaDesc: '룬 물레를 돌려 병사를 부르고 12웨이브 동안 성문을 지키는 오프라인 픽셀 로그라이트. 확률은 늘 화면에 공개. 광고·데이터 수집 없음. 출시 준비 중.',
+      metaDesc: '룬 물레를 돌려 병사를 부르고 12웨이브 동안 성문을 지키는 픽셀 로그라이트. 확률은 늘 화면에 공개. 광고 없음. 출시 준비 중.',
       shotsTitle: '',
       featuresTitle: '왜 물레 군단인가',
       ctaTitle: '성문 위 물레를 손보는 중',
       ctaSub: '준비가 끝나면 스토어에 올려요.',
-      downloadNote: '인터넷 없이 플레이하고, 광고와 데이터 수집이 없어요. 선택형 정식판(1회 구매)은 그 구매를 제공하는 버전에만 있으며, 사지 않아도 엔딩까지 즐길 수 있어요.',
+      downloadNote: '본편은 인터넷 없이 즐기고, 광고가 없어요. 오늘의 판·주간 도전 순위표는 원할 때만 Game Center나 Google Play 게임즈에 점수를 보내요. 정식판(1회 구매)은 선택이고, 사지 않아도 엔딩까지 즐길 수 있어요.',
       shots: [],
       features: [
         { icon: 'fa-rotate',       title: '돌리고, 고르고, 지켜보기', desc: '같은 병사 얼굴이 3칸 이상 붙으면 그 병사가 달려 나와요. 웨이브가 끝나면 전리품 3장 중 1장을 골라 주머니를 키워요.' },
         { icon: 'fa-chess-rook',   title: '막마다 규칙을 비트는 대장', desc: '3막 12웨이브. 대장마다 물레 규칙을 하나씩 비틀고, 마지막엔 별을 삼킨 꿀꺽왕이 기다려요. 지면 처음부터지만 훈장은 남아요.' },
         { icon: 'fa-eye',          title: '확률은 늘 화면에',      desc: '주머니 보기에서 칸당 확률, 이번 스핀 보정, 다음 스핀 예측을 확인해요. 첫 판 연습 스핀 4번만 정해진 결과예요.' },
-        { icon: 'fa-shield-heart', title: '편하게, 걱정 없이',      desc: '광고·추적·계정이 없고 피 표현 없는 픽셀 판타지 전투예요. 오토·모션 줄이기·큰 글자를 지원하고, 45분이 넘으면 쉬어 가자고 해요.' },
+        { icon: 'fa-shield-heart', title: '편하게, 걱정 없이',      desc: '광고·추적이 없고 회원가입도 필요 없어요. 피 표현 없는 픽셀 판타지 전투에 오토·모션 줄이기·큰 글자를 지원하고, 45분이 넘으면 쉬어 가자고 해요.' },
       ],
     },
     ja: {
       tagline: '輪を回せば\n軍団があふれ出す',
       lede: '城門の上の古い召喚の輪を回して兵士を呼び、押し寄せるモンスターの群れから城門を守るピクセルのローグライトです。袋にルーンを詰めたら、戦いは軍団にまかせます。1回12ウェーブ、約10分。ゲームは韓国語と英語に対応しています。',
-      metaDesc: 'ルーンの輪を回して兵士を呼び、12ウェーブのあいだ城門を守るオフラインのピクセル・ローグライト。確率はいつも画面に表示。広告・データ収集なし。韓国語・英語対応。公開準備中。',
+      metaDesc: 'ルーンの輪を回して兵士を呼び、12ウェーブのあいだ城門を守るピクセル・ローグライト。確率はいつも画面に表示。広告なし。韓国語・英語対応。公開準備中。',
       shotsTitle: '',
       featuresTitle: 'Spinfantry の特長',
       ctaTitle: '城門の輪を整備中',
       ctaSub: '準備ができたらストアで公開します。',
-      downloadNote: 'インターネットなしで遊べて、広告とデータ収集はありません。任意の Full Version（一回限りの購入）はその購入を提供する版だけにあり、購入しなくてもエンディングまで遊べます。ゲームの表示は韓国語と英語です。',
+      downloadNote: '本編はインターネットなしで遊べて、広告はありません。今日の一戦・週間チャレンジのランキングは、選んだときだけ Game Center または Google Play ゲームにスコアを送ります。Full Version（一回限りの購入）は任意で、購入しなくてもエンディングまで遊べます。ゲームの表示は韓国語と英語です。',
       shots: [],
       features: [
         { icon: 'fa-rotate',       title: '回して、選んで、見守る',   desc: '同じ兵士の顔が3マス以上つながると、その兵士が駆けだします。ウェーブのあとは報酬3枚から1枚を選んで袋を育てます。' },
         { icon: 'fa-chess-rook',   title: '幕ごとにルールを変えるボス', desc: '3幕12ウェーブ。ボスごとに輪のルールがひとつ変わり、最後には星をのみこんだ大王が待っています。負けても勲章は残ります。' },
         { icon: 'fa-eye',          title: '確率はいつも画面に',       desc: '袋の画面で1マスごとの確率、今回の補正、次の予測を確認できます。決まった結果は最初の練習の4回だけです。' },
-        { icon: 'fa-shield-heart', title: '安心して、気楽に',         desc: '広告・トラッキング・アカウントはなく、血の表現のないピクセルのファンタジー戦闘です。オート・モーション軽減・大きな文字に対応。' },
+        { icon: 'fa-shield-heart', title: '安心して、気楽に',         desc: '広告・トラッキングはなく、会員登録も不要です。血の表現のないピクセルのファンタジー戦闘で、オート・モーション軽減・大きな文字に対応。' },
       ],
     },
     en: {
       tagline: 'Spin the wheel,\nunleash the legion',
       lede: 'Spin the old summoning wheel above the castle gate, call up soldiers and hold back waves of monsters in a pixel roguelite. Fill your bag with runes and let your army do the fighting. Twelve waves, about ten minutes a game.',
-      metaDesc: 'An offline pixel roguelite: spin a rune wheel to summon soldiers and hold the gate for 12 waves. Odds always on screen. No ads, no data collection. In development.',
+      metaDesc: 'A pixel roguelite: spin a rune wheel to summon soldiers and hold the gate for 12 waves. Odds always on screen. No ads. In development.',
       shotsTitle: '',
       featuresTitle: 'Why Spinfantry',
       ctaTitle: 'Tuning the wheel above the gate',
       ctaSub: 'When it is ready, it goes to the stores.',
-      downloadNote: 'Plays offline, with no ads and no data collection. The optional one-time Full Version exists only in versions that offer it, and the game plays through to the ending without it.',
+      downloadNote: 'The main game plays offline, with no ads. The Today\'s Game and Weekly Challenge leaderboards send your score to Game Center or Google Play Games only if you choose to. The one-time Full Version is optional, and the game plays through to the ending without it.',
       shots: [],
       features: [
         { icon: 'fa-rotate',       title: 'Spin, choose, watch',      desc: 'When 3 or more matching soldier faces touch, that soldier marches out. After each wave, pick 1 of 3 rewards to grow your bag.' },
         { icon: 'fa-chess-rook',   title: 'Bosses that bend the rules', desc: '3 acts, 12 waves. Every boss twists one wheel rule, and the Gulp King who swallowed the stars waits at the end. Lose, and your medals stay.' },
         { icon: 'fa-eye',          title: 'Odds always on screen',    desc: 'Open your bag to see the chance per cell, any assist on this spin and a forecast for the next. Only the first 4 practice spins are scripted.' },
-        { icon: 'fa-shield-heart', title: 'Easygoing by design',      desc: 'No ads, tracking or account, and pixel fantasy battles with no blood. Auto, Reduce Motion and large text, plus a break reminder after 45 minutes.' },
+        { icon: 'fa-shield-heart', title: 'Easygoing by design',      desc: 'No ads, no tracking and no sign-up, and pixel fantasy battles with no blood. Auto, Reduce Motion and large text, plus a break reminder after 45 minutes.' },
       ],
     },
   },

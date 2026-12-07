@@ -7,7 +7,7 @@ interface Props { lang?: Lang; homeHref?: string }
 // 근거: code/games/pipi_legion/game/ios/fastlane/metadata/{ko,en-US}/description.txt,
 // docs/slot/impl/store/review-notes.md(30초 안내·확률 위치·스핀 출처·구매 복원), 버튼·설정 이름은 lib/l10n/app_{ko,en}.arb.
 // 게임은 한국어·영어만 지원한다. ko = 한국어, en·무prefix = 영어, ja = 일본어 안내 + 영어 본문.
-// 정식판(1회 구매)은 빌드 스위치로 켜질 때만 있으므로 '제공하는 버전에서만'으로 조건을 단다.
+// 2026-12-07 대표 결정으로 출시판은 정식판(1회 구매)을 켠다 — 구매 복원 안내를 조건 없이 쓴다.
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 
 const BASE = 'https://pifl-labs.com';
@@ -106,7 +106,7 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <p>계정이나 자체 동기화 기능은 없어요. 기록은 기기 안에만 저장되고, 앱을 지우면 기기 백업으로 복원하는 경우가 아니면 다시 찾을 수 없어요.</p>
 
         <h3>정식판 구매를 복원하려면요?</h3>
-        <p>정식판(1회 구매)은 그 구매를 제공하는 버전에만 있어요. 해당 버전에서는 <strong>설정 &gt; 구매 복원</strong>이나 정식판 화면에서 복원해요. 가족 구매 승인 기능을 쓰면 승인될 때까지 '보호자 승인을 기다리고 있어요'가 보여요. 정식판이 없어도 엔딩까지 즐길 수 있고, 무작위로 나오는 상품은 팔지 않아요.</p>
+        <p>정식판(1회 구매)은 <strong>설정 &gt; 구매 복원</strong>이나 정식판 화면에서 복원해요. 가족 구매 승인 기능을 쓰면 승인될 때까지 '보호자 승인을 기다리고 있어요'가 보여요. 정식판이 없어도 엔딩까지 즐길 수 있고, 무작위로 나오는 상품은 팔지 않아요.</p>
       </article>
 
       <article class="legal-card support-card contact-card" lang="ko">
@@ -174,7 +174,7 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <p>There is no account or sync. Progress is saved only on your device, and once the app is deleted it can be recovered only from a device backup.</p>
 
         <h3>How do I restore the Full Version?</h3>
-        <p>The one-time Full Version purchase exists only in versions that offer it. In those versions, use <strong>Settings &gt; Restore Purchase</strong> or the Full Version screen. With family purchase approval, "Waiting for approval" shows until the purchase is approved. The game plays through to the ending without it, and nothing random is ever sold.</p>
+        <p>To restore the one-time Full Version purchase, use <strong>Settings &gt; Restore Purchase</strong> or the Full Version screen. With family purchase approval, "Waiting for approval" shows until the purchase is approved. The game plays through to the ending without it, and nothing random is ever sold.</p>
       </article>
 
       <article class="legal-card support-card contact-card" lang="en">
