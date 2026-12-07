@@ -78,5 +78,10 @@
     "file": "icon-abd1b332d593.webp",
     "sourceSha256": "abd1b332d5938449b21fdbd1d30231c304425ceee50ef910458ad3bdd6cfe6f2",
     "webpSha256": "190842e8530f79a0a61fbb5636bfc6cb7ce22bb0faca3009b09cf55971011bc9"
+  },
+  "pipi-legion": {
+    "file": "icon-4f2685e1fee1.webp",
+    "sourceSha256": "4f2685e1fee1d6214cefa0be08f630dd00726b6dfe2ef8bc21c4403630f92d56",
+    "webpSha256": "e7c95e6f527522fc3e50660504a31076b63aec28c8970689284a3dd3c76555a8"
   }
 }

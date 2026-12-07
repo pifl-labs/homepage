@@ -6,7 +6,7 @@ import icons from '../src/data/app-icons.json' with { type: 'json' };
 import { appIconSrc } from '../src/data/app-icons.mjs';
 
 test('official public-store and prerelease icons have source-versioned URLs and exact asset hashes', () => {
-  assert.equal(Object.keys(icons).length, 16);
+  assert.equal(Object.keys(icons).length, 17);
   for (const [slug, icon] of Object.entries(icons)) {
     assert.equal(icon.file, `icon-${icon.sourceSha256.slice(0, 12)}.webp`);
     assert.equal(appIconSrc(slug), `/assets/apps/${slug}/${icon.file}`);
@@ -15,9 +15,11 @@ test('official public-store and prerelease icons have source-versioned URLs and 
     assert.equal(bytes.subarray(8, 12).toString(), 'WEBP');
   }
 });
-test('unchanged icons retain their existing asset URLs', () => {
-  for (const slug of ['pipi-legion'])
-    assert.equal(appIconSrc(slug), `/assets/apps/${slug}/icon.webp`);
+test('Spinfantry uses its soldier-and-shield app icon, not the retired lantern-ship artwork', () => {
+  assert.equal(appIconSrc('pipi-legion'), `/assets/apps/pipi-legion/${icons['pipi-legion'].file}`);
+  // The retired ship stays on disk: the archive keeps it as the game's old icon.
+  const retired = readFileSync(new URL('../public/assets/apps/pipi-legion/icon.webp', import.meta.url));
+  assert.notEqual(createHash('sha256').update(retired).digest('hex'), icons['pipi-legion'].webpSha256);
 });
 test('Korean Bridge uses the mascot-free store icon, not the retired parrot artwork', () => {
   assert.equal(appIconSrc('pipi-bridge'), `/assets/apps/pipi-bridge/${icons['pipi-bridge'].file}`);

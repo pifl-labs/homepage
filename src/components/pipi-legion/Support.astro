@@ -3,96 +3,202 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../i18n/ui';
 
 interface Props { lang?: Lang; homeHref?: string }
-// 본문은 한국어 + 영어 병기 페이지다. 3언어 경로에서 모두 렌더하되
-// canonical 은 ko 한 곳으로 모아 중복 색인을 막는다(언어 전환 404 방지가 목적).
-const { lang = 'ko', homeHref = '/ko/' } = Astro.props;
+// 물레 군단 / Spinfantry 지원 페이지. 2026-11-19 폐기된 해전 게임 '피피 군단전기'의 지원 페이지를 대체한다.
+// 근거: code/games/pipi_legion/game/ios/fastlane/metadata/{ko,en-US}/description.txt,
+// docs/slot/impl/store/review-notes.md(30초 안내·확률 위치·스핀 출처·구매 복원), 버튼·설정 이름은 lib/l10n/app_{ko,en}.arb.
+// 게임은 한국어·영어만 지원한다. ko = 한국어, en·무prefix = 영어, ja = 일본어 안내 + 영어 본문.
+// 2026-12-07 대표 결정으로 출시판은 정식판(1회 구매)을 켠다 — 구매 복원 안내를 조건 없이 쓴다.
+const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 
-const canonical = 'https://pifl-labs.com/ko/apps/pipi-legion/support/';
+const BASE = 'https://pifl-labs.com';
+const PATH = '/apps/pipi-legion/support/';
+const canonical = `${BASE}/${lang}${PATH}`;
+const alternates = [
+  { hreflang: 'en', href: `${BASE}/en${PATH}` },
+  { hreflang: 'ko', href: `${BASE}/ko${PATH}` },
+  { hreflang: 'ja', href: `${BASE}/ja${PATH}` },
+  { hreflang: 'x-default', href: `${BASE}/ko${PATH}` },
+];
+
+const chrome = {
+  ko: {
+    docTitle: '물레 군단 지원 - PiFl Labs',
+    docDesc: '물레 군단 첫 30초 안내, 확률 보는 곳, 편의 설정, 자주 묻는 질문과 문의 방법입니다.',
+    back: '홈으로 돌아가기',
+    kicker: '물레 군단 · Spinfantry',
+    title: '게임 지원',
+    privacy: '개인정보처리방침 보기',
+  },
+  en: {
+    docTitle: 'Spinfantry Support - PiFl Labs',
+    docDesc: 'Spinfantry help: your first 30 seconds, where the odds are shown, comfort settings, common questions and how to contact us.',
+    back: 'Back to Home',
+    kicker: 'Spinfantry · 물레 군단',
+    title: 'Game support',
+    privacy: 'Read the privacy policy',
+  },
+  ja: {
+    docTitle: 'Spinfantry サポート - PiFl Labs',
+    docDesc: 'Spinfantry の遊び方、確率の見方、設定、よくある質問とお問い合わせ先です。',
+    back: 'ホームに戻る',
+    kicker: 'Spinfantry',
+    title: 'サポート',
+    privacy: 'プライバシーポリシーを見る',
+  },
+}[lang];
+const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
 ---
 <BaseLayout
   lang={lang}
-  title="피피 군단전기 지원 · PiPi Legion Chronicle Support"
-  description="피피 군단전기 조작 방법, 문제 해결, 접근성 설정과 지원 문의 안내입니다."
+  title={chrome.docTitle}
+  description={chrome.docDesc}
   canonical={canonical}
-  alternates={[{ hreflang: 'ko', href: canonical }, { hreflang: 'x-default', href: canonical }]}
+  alternates={alternates}
   extraCss={["/styles.css"]}
 >
   <section class="legal-hero legion-support-hero">
     <div class="container">
-      <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> PiFl Labs</a>
-      <p class="legion-kicker">PiPi Legion Chronicle · Captain's desk</p>
-      <h1><i class="fas fa-life-ring" aria-hidden="true"></i> <span class="text-gradient">게임 지원</span></h1>
-      <p class="legal-date">피피 군단전기 0.6.0 (20) 기준</p>
+      <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {chrome.back}</a>
+      <p class="legion-kicker">{chrome.kicker}</p>
+      <h1><i class="fas fa-life-ring" aria-hidden="true"></i> <span class="text-gradient">{chrome.title}</span></h1>
+      {lang === 'ko' && <p class="legal-date">물레 군단 1.0 기준</p>}
+      {lang !== 'ko' && <p class="legal-date" lang="en">For Spinfantry 1.0</p>}
     </div>
   </section>
 
-  <main class="legal-page">
+  <main id="main" class="legal-page">
     <div class="container support-grid">
+      {lang === 'ko' && (<>
       <article class="legal-card support-card" lang="ko">
-        <p class="section-label">전투 조작</p>
-        <h2>첫 출항 빠른 안내</h2>
+        <p class="section-label">처음 30초</p>
+        <h2>이렇게 시작해요</h2>
         <ol>
-          <li><strong>오늘 할 일:</strong> 항구의 <strong>다음 추천</strong>을 누르면 출석·훈련·보급·전쟁·보상 회수 중 지금 필요한 화면을 엽니다. iPad에서는 5단계 <strong>오늘의 함장 항로</strong>로 전체 순서를 확인할 수 있습니다.</li>
-          <li><strong>항해:</strong> 바다를 누른 채 드래그해 금빛 원으로 표시된 기함의 침로를 정합니다.</li>
-          <li><strong>표적:</strong> 적함을 눌러 표적을 바꾸고, 약점 포착 또는 포격 상쇄 안내를 확인합니다.</li>
-          <li><strong>현측 포격:</strong> 적을 기함의 왼쪽이나 오른쪽에 두고 사거리와 정렬이 맞으면 포술장 버튼을 누릅니다. 버튼이 <strong>완벽 조준 ×1.5</strong>로 빛날 때 발사하면 이상적 거리·현측 정렬 보너스를 얻습니다.</li>
-          <li><strong>회피 기동:</strong> 포격 예고가 나타나면 항해사 윤슬 버튼을 눌러 급가속·급선회하고 적 포격 피해를 줄입니다.</li>
-          <li><strong>함선 전환:</strong> 3:3·5:5 전투에서는 아군 함선을 눌러 직접 지휘할 기함을 바꿀 수 있습니다.</li>
-          <li><strong>함대 명령:</strong> 피해를 입었을 때 응급 수리, 결정적인 순간에는 일제 사격을 사용합니다.</li>
-          <li><strong>출항 전술:</strong> 2·3해 첫 출항에서 함장의 출신 전술과 세 장교의 합동 호위 중 하나를 고릅니다. 선택 효과는 전투 HUD에 표시됩니다.</li>
+          <li><strong>오프닝:</strong> 화면을 누르면 넘어가요. 첫 판 웨이브 1은 <strong>연습</strong>으로 표시되고, 손을 대지 않아도 30초쯤 스스로 진행돼요.</li>
+          <li><strong>돌려!:</strong> 아래 큰 버튼을 누르면 룬 바퀴 4개가 하나씩 멈춰요. 같은 병사 얼굴이 위아래나 옆으로 3칸 이상 붙으면 그 병사가 달려 나와요. 3칸이면 1명, 4칸이면 2명, 5~6칸이면 대성공으로 4명, 7칸 이상이면 금빛 영웅이 와요.</li>
+          <li><strong>전투!:</strong> 소환 스핀을 다 쓰면 버튼이 <strong>전투!</strong>로 바뀌어요. 싸움은 군단이 알아서 해요.</li>
+          <li><strong>증원!:</strong> 북이 둥 울리고 버튼이 빛나면 눌러 지원군을 불러요. 기다리면 저절로 나가요.</li>
+          <li><strong>기둥 밀기:</strong> 금빛으로 빛나는 기둥을 누르면 그 줄이 한 칸 내려가요. 다음 칸은 물레 위에 미리 보이니, 밀기 전에 결과를 알 수 있어요.</li>
+          <li><strong>주머니 채우기:</strong> 웨이브를 깨면 전리품 3장 중 1장을 골라요. 2웨이브마다 <strong>할멈의 장터</strong>가 열리고, 고르기 어려우면 <strong>할멈 추천</strong> 배지를 따라가도 돼요.</li>
         </ol>
+        <p>한 판은 3막 12웨이브, 1배속으로 10분 안팎이에요. 연습 웨이브가 끝나면 <strong>오토</strong>와 <strong>2x</strong> 버튼이 나와요.</p>
       </article>
 
       <article class="legal-card support-card" lang="ko">
-        <p class="section-label">빠른 해결</p>
-        <h2>자주 묻는 질문</h2>
-        <h3>포격 버튼을 눌러도 발사되지 않아요.</h3>
-        <p>버튼에 표시되는 상태를 확인하세요. <strong>사거리 밖</strong>이면 가까이 이동하고, <strong>현측을 맞추세요</strong>가 보이면 적을 기함의 옆쪽에 둡니다. 재장전 숫자가 끝나면 <strong>현측 포격</strong>으로 바뀝니다. <strong>완벽 조준 ×1.5</strong>는 발사 가능한 상태 중에서도 거리와 각도가 모두 이상적이라는 뜻입니다.</p>
+        <p class="section-label">자주 묻는 질문</p>
+        <h2>궁금한 점</h2>
 
-        <h3>기함에 생긴 전투 표식과 흉터는 무엇인가요?</h3>
-        <p>완벽 포격 횟수와 체력 35% 이하로 살아 돌아온 승리는 함선마다 영구 기록됩니다. 항구의 <strong>전투 표식</strong>에서 확인할 수 있으며, 능력치에는 영향을 주지 않는 기념 기록입니다(이 게임에는 인앱결제가 없습니다).</p>
+        <h3>확률은 어디서 보나요?</h3>
+        <p>전투 화면 오른쪽 위 <strong>주머니</strong> 버튼을 누르면 병사마다 칸당 확률, 이번 스핀에 붙은 보정, 다음 스핀 예측(소환·대성공·전설), 전설까지 남은 최대 스핀 수가 나와요. 장터 카드에는 바뀌는 확률이 먼저 보이고, <strong>진열 확률</strong>에서 장터에 나오는 물건의 확률을 볼 수 있어요. <strong>설정 &gt; 정보</strong>에도 확률이 정해지는 방식이 적혀 있어요.</p>
 
-        <h3>소리나 진동을 줄이고 싶어요.</h3>
-        <p>항구의 톱니바퀴에서 음악, 효과음, 음량과 진동을 각각 조절할 수 있습니다.</p>
+        <h3>첫 판 결과는 정해져 있나요?</h3>
+        <p>첫 판 웨이브 1의 연습 스핀 4번만 정해진 결과예요. 그 뒤는 모두 실제 확률이고, 결과는 누르는 순간 정해져 저장돼요. 빈손이면 다음 스핀에 행운 별 1칸이 얹히고, 두 번 연속 빈손이면 다음 스핀은 꼭 소환돼요.</p>
 
-        <h3>화면 움직임이 불편해요.</h3>
-        <p>설정에서 <strong>움직임 줄이기</strong>를 켜면 화면 흔들림과 일부 동적 효과를 완화합니다.</p>
+        <h3>스핀이나 별가루를 살 수 있나요?</h3>
+        <p>아니요. 스핀은 플레이로만 생겨요(웨이브마다 3번, 대장 웨이브 4번, 북과 증원 스핀). 별가루도 웨이브를 깨고 대장을 물리치는 등 플레이로만 얻어요. 둘 다 팔지 않고, 스핀 결과는 병사와 전투 효과뿐이에요.</p>
 
-        <h3>앱으로 돌아왔더니 전투가 멈춰 있어요.</h3>
-        <p>백그라운드에서 돌아오면 안전을 위해 자동으로 일시정지됩니다. <strong>항해 계속</strong>을 눌러 재개하세요.</p>
+        <h3>조작이 바쁘거나 화면 움직임이 불편해요.</h3>
+        <p><strong>설정</strong>에서 기본 속도, <strong>물레 빠르게</strong>(2x 이상), <strong>모션 줄이기</strong>, <strong>글자 크기</strong>, <strong>시각 신호 강하게</strong>, <strong>쉬운 손</strong>(8초 뒤 할멈이 대신 돌려요)을 켤 수 있어요. 효과음·음악·진동도 따로 조절해요. 45분 넘게 이어서 하면 할멈이 쉬어 가자고 해요.</p>
 
-        <h3>진행도를 다른 기기로 옮길 수 있나요?</h3>
-        <p>계정이나 자체 동기화 기능은 없습니다. 진행도는 기기에 저장되며, 앱을 삭제하면 운영체제의 백업·복원 범위를 제외하고 복구할 수 없습니다.</p>
+        <h3>지면 어떻게 되나요?</h3>
+        <p>처음부터 다시 시작하지만, 모은 훈장은 남아요. <strong>해금</strong> 화면에서 훈장으로 민병, 열쇠·폭탄 룬, 유물 묶음, 꾸미기를 열 수 있어요. 엔딩을 보면 적이 더 단단해지는 <strong>위협 1</strong>이 열려요.</p>
+
+        <h3>기록을 다른 기기로 옮길 수 있나요?</h3>
+        <p>계정이나 자체 동기화 기능은 없어요. 기록은 기기 안에만 저장되고, 앱을 지우면 기기 백업으로 복원하는 경우가 아니면 다시 찾을 수 없어요.</p>
+
+        <h3>정식판 구매를 복원하려면요?</h3>
+        <p>정식판(1회 구매)은 <strong>설정 &gt; 구매 복원</strong>이나 정식판 화면에서 복원해요. 가족 구매 승인 기능을 쓰면 승인될 때까지 '보호자 승인을 기다리고 있어요'가 보여요. 정식판이 없어도 엔딩까지 즐길 수 있고, 무작위로 나오는 상품은 팔지 않아요.</p>
       </article>
 
       <article class="legal-card support-card contact-card" lang="ko">
         <p class="section-label">문의</p>
         <h2>문제가 계속되나요?</h2>
-        <p>아래 정보를 포함해 문의하면 원인을 더 빠르게 확인할 수 있습니다.</p>
+        <p>아래 정보를 함께 보내 주시면 원인을 더 빨리 찾을 수 있어요.</p>
         <ul>
-          <li>기기 모델과 iOS 버전</li>
-          <li>앱 버전: 0.6.0 (20)</li>
-          <li>발생한 항로와 전투 규모</li>
-          <li>문제를 재현한 순서</li>
-          <li>가능한 경우 개인정보를 가린 화면 캡처</li>
+          <li>기기 모델과 운영체제 버전</li>
+          <li>앱 버전(<strong>설정 &gt; 정보</strong>에 나와요)</li>
+          <li>몇 막 몇 웨이브였는지, 어떤 물레와 위협 단계였는지</li>
+          <li>문제를 다시 만든 순서</li>
+          <li>가능하면 개인정보를 가린 화면 캡처</li>
         </ul>
         <p class="contact-link"><a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><i class="fas fa-envelope" aria-hidden="true"></i> <span class="email-text">support (at) pifl-labs.com</span></a></p>
-        <p>개인정보 관련 문의는 <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>로 보내주세요.</p>
-        <p><a href="/ko/apps/pipi-legion/privacy/">개인정보처리방침 보기 <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+        <p>개인정보 관련 문의는 <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>로 보내 주세요.</p>
+        <p><a href={privacyHref}>{chrome.privacy} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+      </article>
+      </>)}
+
+      {lang === 'ja' && (
+      <aside class="legal-card support-card" lang="ja">
+        <p class="section-label">ご案内</p>
+        <h2>Spinfantry について</h2>
+        <p>Spinfantry は、城門の上の召喚の輪を回して兵士を呼び、12ウェーブのあいだ城門を守るピクセル・ローグライトです（本編はオフラインで遊べます）。ゲームは韓国語と英語で提供しており、日本語表示はありません。遊び方とよくある質問は、下の英語の案内をご覧ください。</p>
+        <p>お問い合わせ: <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
+        <p><a href={privacyHref}>{chrome.privacy} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+      </aside>
+      )}
+
+      {lang !== 'ko' && (<>
+      <article class="legal-card support-card" lang="en">
+        <p class="section-label">Your first 30 seconds</p>
+        <h2>Getting started</h2>
+        <ol>
+          <li><strong>Opening:</strong> tap to move on. Wave 1 of your first game is marked <strong>Practice</strong>, and with no input it plays itself in about 30 seconds.</li>
+          <li><strong>Spin!:</strong> tap the big button at the bottom and the 4 rune wheels stop one by one. When 3 or more matching soldier faces touch, up and down or side by side, that soldier marches out. 3 faces = 1 soldier, 4 = 2, 5–6 = a Big Summon of 4, and 7 or more brings a golden hero.</li>
+          <li><strong>Fight!:</strong> when your summon spins are used up, the button becomes <strong>Fight!</strong> and your army fights on its own.</li>
+          <li><strong>Reinforce!:</strong> when the drum booms and the button glows, tap it to call extra help. If you wait, it fires by itself.</li>
+          <li><strong>Shift a pillar:</strong> tap a pillar that glows gold to move that column down one cell. The next cell is always visible above the wheel, so you know the result before you tap.</li>
+          <li><strong>Build your bag:</strong> after each wave, pick 1 of 3 rewards. Every 2 waves <strong>Granny's Market</strong> opens; if you are not sure, follow the <strong>Granny's Pick</strong> badge.</li>
+        </ol>
+        <p>A game is 3 acts and 12 waves, about 10 minutes at 1x. <strong>Auto</strong> and <strong>2x</strong> appear after the practice wave.</p>
       </article>
 
       <article class="legal-card support-card" lang="en">
-        <p class="section-label">English quick guide</p>
-        <h2>Battle controls</h2>
-        <p>Drag the sea to steer the highlighted flagship. Tap an enemy to change targets. Align the enemy with either side of your ship, move into range, and tap the gunner when <strong>현측 포격</strong> is shown. A gold <strong>완벽 조준 ×1.5</strong> state marks ideal range and broadside alignment. When an incoming-fire warning appears, tap navigator Yoonseul's <strong>회피 기동</strong> to accelerate, turn faster, and reduce cannon damage. In fleet battles, tap an allied ship to switch control. Use <strong>응급 수리</strong> after taking damage and <strong>일제사격</strong> for a fleet-wide attack boost.</p>
-        <p>For help, email <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a> with your device model, iOS version, app version and reproduction steps.</p>
+        <p class="section-label">Common questions</p>
+        <h2>Questions</h2>
+
+        <h3>Where are the odds shown?</h3>
+        <p>Tap the <strong>bag</strong> button at the top right of the battle screen to see each soldier's chance per cell, any assist on this spin, a forecast for the next spin (summon, Big Summon, Legend) and the most spins left until a legend. Every market card shows how your odds change before you buy, and <strong>Display odds</strong> lists the chance of each kind of item the market stocks. <strong>Settings &gt; About</strong> explains how odds work.</p>
+
+        <h3>Are the first results fixed?</h3>
+        <p>Only the 4 practice spins in wave 1 of your first game are scripted. Every spin after that uses real odds, and results are decided and saved the moment you tap. After an empty spin, a lucky star sits in the next spin, and after two empty spins in a row the next spin always summons.</p>
+
+        <h3>Can I buy spins or stardust?</h3>
+        <p>No. Spins come only from play (3 per wave, 4 on boss waves, plus drum and reinforce spins). Stardust is earned only by playing, for example by clearing waves and defeating bosses. Neither is ever sold, and a spin only ever produces soldiers and battle effects.</p>
+
+        <h3>It is too busy, or the motion is uncomfortable.</h3>
+        <p>In <strong>Settings</strong> you can set Default Speed and turn on <strong>Quick Spin</strong> (2x and up), <strong>Reduce Motion</strong>, <strong>Text Size</strong>, <strong>Strong Visual Signals</strong> and <strong>Easy Hand</strong> (Granny spins after 8 seconds). Sound effects, music and vibration have their own controls. After 45 minutes in a row, Granny suggests a short break.</p>
+
+        <h3>What happens when I lose?</h3>
+        <p>You start a new game, but your medals stay. On the <strong>Unlocks</strong> screen, medals open Militia, key and bomb runes, relic packs and decorations. Reach the ending and <strong>Threat 1</strong> opens, with tougher monsters.</p>
+
+        <h3>Can I move my progress to another device?</h3>
+        <p>There is no account or sync. Progress is saved only on your device, and once the app is deleted it can be recovered only from a device backup.</p>
+
+        <h3>How do I restore the Full Version?</h3>
+        <p>To restore the one-time Full Version purchase, use <strong>Settings &gt; Restore Purchase</strong> or the Full Version screen. With family purchase approval, "Waiting for approval" shows until the purchase is approved. The game plays through to the ending without it, and nothing random is ever sold.</p>
       </article>
+
+      <article class="legal-card support-card contact-card" lang="en">
+        <p class="section-label">Contact</p>
+        <h2>Still stuck?</h2>
+        <p>Including these details helps us find the cause faster:</p>
+        <ul>
+          <li>Device model and operating system version</li>
+          <li>App version (shown in <strong>Settings &gt; About</strong>)</li>
+          <li>The act and wave, and which wheel and Threat level you were playing</li>
+          <li>The steps that reproduce the problem</li>
+          <li>A screenshot with any personal information hidden, if you can</li>
+        </ul>
+        <p class="contact-link"><a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><i class="fas fa-envelope" aria-hidden="true"></i> <span class="email-text">support (at) pifl-labs.com</span></a></p>
+        <p>For privacy questions, email <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
+        {lang === 'en' && <p><a href={privacyHref}>{chrome.privacy} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>}
+      </article>
+      </>)}
     </div>
   </main>
 
   <style>
     .legion-support-hero { padding-bottom: 2rem; }
-    .legion-kicker { color: var(--text-secondary); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .legion-kicker { color: var(--text-secondary); font-weight: 800; letter-spacing: .05em; }
     .support-grid { display: grid; gap: 1.25rem; }
     .support-card h2 { margin-top: 0; }
     .support-card h3 { font-size: 1.08rem; margin-top: 1.6rem; }
@@ -101,5 +207,7 @@ const canonical = 'https://pifl-labs.com/ko/apps/pipi-legion/support/';
     .contact-card { border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--border)); }
     .contact-link a { align-items: center; background: var(--accent-primary); border-radius: 999px; color: var(--bg-primary); display: inline-flex; font-weight: 900; gap: .55rem; padding: .75rem 1.1rem; text-decoration: none; }
     .contact-link a:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    /* 한국어 본문만 어절 단위로 줄바꿈한다(영어·일본어는 기본 규칙). */
+    .legal-hero h1:lang(ko), .legal-card:lang(ko) { overflow-wrap: break-word; word-break: keep-all; }
   </style>
 </BaseLayout>
