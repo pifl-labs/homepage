@@ -6,11 +6,13 @@ import '../../../../components/pipi-bridge/library.css';
 
 // Korean Bridge 도서관·교실 모드 사서·교사용 안내 — 영어 전용 페이지(최신 앱 기준, 버전별 차이는 버전으로만 표기).
 // 색인 대상(자기 canonical, alternate 는 en 하나). ko/ja 판은 없다.
-// 사실 근거(code/pipi_bridge, 1.1.2 = feat/library-112):
+// 사실 근거(code/pipi_bridge, 1.1.2 = feat/library-112; 화면 이름은 1.2.0 이후 기준으로 2026-12-07 갱신 —
+//   보호자 영역 = 'Parents & teachers'(app_strings parent·library grownUps), 확인 화면 = 'Adult check'(parentGateTitle),
+//   deviceMode·deviceOff·finish·turnA/B·packMeta 는 1.2.x 문구):
 // lib/features/library/library_strings.dart(화면 문구 en 그대로: deviceMode·players·solo·pair·turnA/B·
 //   togetherShort·endShort·packMeta·soundOff·turnSoundOn·grownUps·deviceOff),
 // lib/features/library/library_screen.dart·library_launch_screen.dart·library_session_route.dart
-//   (기기 모드 = 길이·참여 인원과 함께 저장, 시작 화면의 Grown-ups 는 어른 확인, 연습 중엔 Together 숨김,
+//   (기기 모드 = 길이·참여 인원과 함께 저장, 시작 화면의 Parents & teachers(1.1.x 의 Grown-ups) 는 어른 확인, 연습 중엔 Together 숨김,
 //   끝 화면 버튼·End·뒤로가기 모두 어른 확인을 거쳐야 닫힘, 닫히면 시작 화면/준비 화면으로 복귀),
 // lib/domain/library/library_session.dart(새 항목 5개 + 연습 최대 5개, 1.1.2 부터 방문마다 유형별 1개 추첨,
 //   따라 쓰기 항상 포함, 소리 끔 시 소리 전용 연습 제외), lib/domain/library/library_device.dart(기기에만 저장),
@@ -66,7 +68,7 @@ const phrases = [
           ))}
           <a class="bl-btn bl-btn--primary bl-no-print" href="/en/apps/pipi-bridge/library/cards/"><i class="fas fa-print" aria-hidden="true"></i> Printable topic cards</a>
         </div>
-        <p class="bl-note">This guide follows the latest version of Korean Bridge. Library &amp; classroom mode needs version 1.1.0 or later. A start screen for one topic, pair turns, the <span class="bl-ui">Together</span> and <span class="bl-ui">End</span> buttons and the phrase list on the finish screen need version 1.1.1 or later. Practice that changes on each visit and <span class="bl-ui">Skip tracing</span> need version 1.1.2 or later. If your tablet does not show something described here, check for an app update.</p>
+        <p class="bl-note">This guide follows the latest version of Korean Bridge, and its button names match version 1.2.0 or later. Library &amp; classroom mode needs version 1.1.0 or later. A start screen for one topic, pair turns, the <span class="bl-ui">Together</span> and <span class="bl-ui">End</span> buttons and the phrase list on the finish screen need version 1.1.1 or later. Practice that changes on each visit and <span class="bl-ui">Skip tracing</span> need version 1.1.2 or later. If your tablet does not show something described here, check for an app update.</p>
         <p class="bl-note">Lessons play Korean audio generated before release and included in the app. Only when a bundled audio file is missing or cannot be played does the app use the device's own text-to-speech voice, which may need a download depending on the operating system.</p>
       </div>
     </section>
@@ -78,28 +80,28 @@ const phrases = [
           <ol class="bl-steps">
             <li>Install Korean Bridge from the App Store or Google Play.</li>
             <li>Open the app. On first launch, choose <span class="bl-ui">English</span>. Any starting path is fine.</li>
-            <li>On the home screen, tap the grown-up (family) button in the top-right corner and answer the grown-up check: a two-digit addition.</li>
-            <li>In the <span class="bl-ui">Grown-up dashboard</span>, tap <span class="bl-ui">Library &amp; classroom</span> at the top.</li>
-            <li>Choose <span class="bl-ui">Start here: greetings and asking for help</span>, or one of the 60 topics across four learning areas. Each topic in the list shows what a session holds, such as <span class="bl-ui">5 new items · up to 5 practice · includes letter tracing</span>.</li>
+            <li>On the Today screen, tap <span class="bl-ui">Parents &amp; teachers</span> (family icon, top right) and answer the <span class="bl-ui">Adult check</span>: adding two two-digit numbers.</li>
+            <li>On the <span class="bl-ui">Parents &amp; teachers</span> screen, tap <span class="bl-ui">Library &amp; classroom</span> at the top.</li>
+            <li>Choose <span class="bl-ui">Start here: greetings and asking for help</span>, or one of the 60 topics across four learning areas. Each topic in the list shows what a session holds, such as <span class="bl-ui">5 new items · practice: up to 5 · includes letter tracing</span>.</li>
             <li>On <span class="bl-ui">Prepare this activity</span>, under <span class="bl-ui">Session length</span>, choose <span class="bl-ui">5 new items only</span> or <span class="bl-ui">5 new items + practice</span>.</li>
             <li>Under <span class="bl-ui">Who is playing</span>, choose <span class="bl-ui">One learner</span> or <span class="bl-ui">A pair, taking turns</span>.</li>
-            <li>For a tablet that stays at a station, turn on <span class="bl-ui">Open the app on this activity</span>.</li>
+            <li>For a tablet that stays at a station, turn on <span class="bl-ui">Always open the app to this topic</span>.</li>
             <li>Tap <span class="bl-ui">Start a fresh shared session</span>.</li>
           </ol>
           <h3>A tablet that opens on one topic</h3>
-          <p>With <span class="bl-ui">Open the app on this activity</span> turned on, Korean Bridge opens on a start screen for that topic. It shows the session length and who is playing, and a large <span class="bl-ui">Start a fresh shared session</span> button, so a child can begin without a grown-up unlocking anything. While the setting is on, the app does not show the family home screen at all: <span class="bl-ui">Grown-ups</span> asks for the grown-up check and opens the <span class="bl-ui">Grown-up dashboard</span>. To use the app as a family tablet again, turn the setting off.</p>
+          <p>With <span class="bl-ui">Always open the app to this topic</span> turned on, Korean Bridge opens on a start screen for that topic. It shows the session length and who is playing, and a large <span class="bl-ui">Start a fresh shared session</span> button, so a child can begin without a grown-up unlocking anything. While the setting is on, the app does not show the family home screen at all: <span class="bl-ui">Parents &amp; teachers</span> asks for the adult check and opens the <span class="bl-ui">Parents &amp; teachers</span> screen. To use the app as a family tablet again, turn the setting off.</p>
           <ul>
             <li>Choose the session length and who is playing first. The tablet keeps the choices that were selected when you turned the setting on; if you change them later, turn it on again.</li>
             <li>To move the tablet to another topic, turn the setting on from that topic's preparation screen.</li>
-            <li>To turn it off, tap <span class="bl-ui">Grown-ups</span> on the start screen, answer the check, open <span class="bl-ui">Library &amp; classroom</span> and tap <span class="bl-ui">Stop opening on this activity</span>.</li>
+            <li>To turn it off, tap <span class="bl-ui">Parents &amp; teachers</span> on the start screen, answer the check, open <span class="bl-ui">Library &amp; classroom</span> and tap <span class="bl-ui">Stop opening to this topic</span>.</li>
             <li>The setting is stored only on this device. It holds the topic, the session length and whether one learner or a pair is playing, never a child's name.</li>
           </ul>
           <div class="bl-callout">
-            <p><strong>Keep sound on.</strong> Korean Bridge teaches Korean by listening. With sound off, the preparation and start screens show a warning: practice that works only by sound is left out, and listening questions show text instead. <span class="bl-ui">Turn sound on</span> appears only on the preparation screen, which is behind the grown-up check.</p>
+            <p><strong>Keep sound on.</strong> Korean Bridge teaches Korean by listening. With sound off, the preparation and start screens show a warning: practice that works only by sound is left out, and listening questions show text instead. <span class="bl-ui">Turn sound on</span> appears only on the preparation screen, which is behind the adult check.</p>
           </div>
           <h3>Optional</h3>
           <ul>
-            <li><span class="bl-ui">Open the app on this activity</span> decides where the app opens; it does not keep a child inside the app. For that, use an operating-system feature: <strong>Guided Access</strong> on iPad (Settings › Accessibility) or <strong>App pinning</strong> (also called Screen pinning) on Android. Where to find it varies by device.</li>
+            <li><span class="bl-ui">Always open the app to this topic</span> decides where the app opens; it does not keep a child inside the app. For that, use an operating-system feature: <strong>Guided Access</strong> on iPad (Settings › Accessibility) or <strong>App pinning</strong> (also called Screen pinning) on Android. Where to find it varies by device.</li>
             <li>A headphone splitter, if two children share one tablet.</li>
           </ul>
         </section>
@@ -107,9 +109,9 @@ const phrases = [
         <section class="legal-card" aria-labelledby="bl-during">
           <h2 id="bl-during">During a session</h2>
           <ul>
-            <li>The top of the screen reads <span class="bl-ui">Shared session · not saved</span>. In a pair session it shows whose turn it is instead, <span class="bl-ui">A's turn · B helps</span> or <span class="bl-ui">B's turn · A helps</span>, switching at each step.</li>
+            <li>The top of the screen reads <span class="bl-ui">Shared session · not saved</span>. In a pair session it shows whose turn it is instead, <span class="bl-ui">A’s turn · B helps</span> or <span class="bl-ui">B’s turn · A helps</span>, switching at each step.</li>
             <li><span class="bl-ui">Together</span> (top right) opens the <span class="bl-ui">Explore together</span> panel, with partner roles, ideas to try and an off-screen starting point. It is not shown while a practice activity is on screen.</li>
-            <li><span class="bl-ui">End</span> (top right) closes the session after the grown-up check. In version 1.1.2 and later, practice activities inside a shared session have no close button of their own; <span class="bl-ui">End</span>, or on Android the system Back button or gesture, leads to the same grown-up check. On a very narrow screen with enlarged text, <span class="bl-ui">Together</span> and <span class="bl-ui">End</span> become icon buttons, which screen readers announce as <span class="bl-ui">Talk and explore together</span> and <span class="bl-ui">End shared session (grown-up)</span>.</li>
+            <li><span class="bl-ui">End</span> (top right) closes the session after the adult check. In version 1.1.2 and later, practice activities inside a shared session have no close button of their own; <span class="bl-ui">End</span>, or on Android the system Back button or gesture, leads to the same adult check. On a very narrow screen with enlarged text, <span class="bl-ui">Together</span> and <span class="bl-ui">End</span> become icon buttons, which screen readers announce as <span class="bl-ui">Talk and explore together</span> and <span class="bl-ui">End shared session</span>.</li>
             <li>With <span class="bl-ui">5 new items + practice</span>, a break screen appears after five activities, and up to five practice activities follow. In version 1.1.2 and later, practice is chosen again on each visit. Each practice in a session is a different kind of activity, mixing listening and on-screen ones when sound is on, and over repeated visits every practice in the topic can appear.</li>
             <li>Letter tracing practice has a <span class="bl-ui">Skip tracing</span> button in version 1.1.2 and later, so a child who does not want to trace can move on.</li>
           </ul>
@@ -119,12 +121,12 @@ const phrases = [
           <h2 id="bl-handover">Pass the tablet to the next child</h2>
           <ol class="bl-steps">
             <li>The finish screen lists every phrase from the session with its meaning, plus an off-screen mission. With sound on, a speaker button next to each phrase plays it again. The child taps <span class="bl-ui">Done! Show a grown-up</span>.</li>
-            <li>Answer the grown-up check (a two-digit addition). To stop early, tap <span class="bl-ui">End</span> instead; on Android, the system Back button or gesture also asks for the check.</li>
+            <li>Answer the adult check (a two-digit addition). To stop early, tap <span class="bl-ui">End</span> instead; on Android, the system Back button or gesture also asks for the check.</li>
             <li>Look for <span class="bl-ui">Session closed. Temporary progress cleared.</span> The tablet goes back to where the session started: the topic's start screen or the preparation screen.</li>
             <li>Tap <span class="bl-ui">Start a fresh shared session</span> for the next child.</li>
           </ol>
           <div class="bl-callout">
-            <p>Three wrong answers pause the grown-up check for 30 seconds. If it locks again, the pause doubles each time, up to 5 minutes. A correct answer resets it. You can wait, or fully close and reopen the app.</p>
+            <p>Three wrong answers pause the adult check for 30 seconds. If it locks again, the pause doubles each time, up to 5 minutes. A correct answer resets it. You can wait, or fully close and reopen the app.</p>
             <p>Switching to another app does not clear a session, so it is not a way to hand over to the next child.</p>
           </div>
         </section>
@@ -136,7 +138,7 @@ const phrases = [
             <li>In <span class="bl-ui">Library &amp; classroom</span>, choose <span class="bl-ui">Start here: greetings and asking for help</span>. It opens with <span class="bl-ui">5 new items only</span> selected.</li>
             <li>If children will share the tablet, choose <span class="bl-ui">A pair, taking turns</span>.</li>
             <li>Keep sound on. On the preparation screen, use <span class="bl-ui">Hear Korean</span> to listen to the five phrases.</li>
-            <li>To have the tablet ready for each new pair, turn on <span class="bl-ui">Open the app on this activity</span>.</li>
+            <li>To have the tablet ready for each new pair, turn on <span class="bl-ui">Always open the app to this topic</span>.</li>
           </ul>
           <p>The times are a suggested plan, not measurements; children take different amounts of time.</p>
           <ol class="bl-timeline">
@@ -175,7 +177,7 @@ const phrases = [
               <span class="bl-time">3 min</span>
               <div>
                 <h3>Off the screen</h3>
-                <p>On the finish screen, play each phrase once more and read its meaning. After <span class="bl-ui">Done! Show a grown-up</span> and the grown-up check, put the device down and act out the situation together.</p>
+                <p>On the finish screen, play each phrase once more and read its meaning. After <span class="bl-ui">Done! Show a grown-up</span> and the adult check, put the device down and act out the situation together.</p>
               </div>
             </li>
           </ol>
@@ -197,7 +199,7 @@ const phrases = [
         <section class="legal-card" aria-labelledby="bl-privacy">
           <h2 id="bl-privacy">Privacy</h2>
           <p>When a grown-up starts a shared session, its progress is kept only in temporary memory, separate from the learning record saved on the device. Closing the session or ending the app discards it; switching to another app alone does not. A shared session starts with the device's grown-up language and sound setting, and does not read or change the progress saved on the device. No student names, accounts or recordings are requested.</p>
-          <p>The <span class="bl-ui">Open the app on this activity</span> setting stays on the device and names no child.</p>
+          <p>The <span class="bl-ui">Always open the app to this topic</span> setting stays on the device and names no child.</p>
           <p>Korean Bridge has no ads, purchases, accounts or analytics. <a href="/en/apps/pipi-bridge/privacy/">Read the privacy policy</a>.</p>
         </section>
 
