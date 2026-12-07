@@ -229,8 +229,10 @@ test('built cards: notes describe 1.1.2 practice and Skip tracing by version (li
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const guideText = plain(guide);
 
-// Button and screen names quoted exactly as the app's en strings (library_strings.dart, app_strings.dart),
-// as renamed in app 1.2.0 (grown-up area → Parents & teachers, check → Adult check).
+// Button and screen names quoted exactly as the app's en strings (library_strings.dart, app_strings.dart).
+// 1.2.0 renamed the grown-up area (Parents & teachers, Adult check); 1.2.2 renamed the device setting,
+// the turn line and the topic tags (app #87). The guide follows 1.2.2 and names the 1.2.0–1.2.1
+// device-setting and tag wording in its version note only.
 const APP_EN = [
   'Always open the app to this topic', 'Who is playing', 'One learner', 'A pair, taking turns',
   'A’s turn · B helps', 'B’s turn · A helps', 'Together', 'End', 'Done! Show a grown-up',
@@ -240,14 +242,17 @@ const APP_EN = [
   'Try the whole conversation', 'Swap roles', '5 new items · practice: up to 5 · includes letter tracing',
 ];
 
-test('built guide: screens are named with the app wording of 1.2.0 and later', () => {
+test('built guide: screens are named with the app wording of 1.2.2 and later', () => {
   for (const name of APP_EN) assert.ok(guideText.includes(name), name);
 });
 
-test('built guide: no 1.1.x names that the app no longer shows', () => {
+const VERSION_NOTE = 'In version 1.2.0 through 1.2.1 the device setting reads Open the app on this activity and Stop opening on this activity, and topic tags read 5 new items · up to 5 practice.';
+
+test('built guide: older names appear only in the version note', () => {
+  assert.ok(guideText.includes(VERSION_NOTE));
   assert.doesNotMatch(
-    guideText,
-    /Grown-up dashboard|Grown-ups|grown-up check|grown-up \(family\) button|on this activity|End shared session \(grown-up\)|up to 5 practice/,
+    guideText.replace(VERSION_NOTE, ''),
+    /Grown-up dashboard|Grown-ups|grown-up check|grown-up \(family\) button|on this activity|End shared session \(grown-up\)|up to 5 practice/i,
   );
 });
 

@@ -6,9 +6,9 @@ import '../../../../components/pipi-bridge/library.css';
 
 // Korean Bridge 도서관·교실 모드 사서·교사용 안내 — 영어 전용 페이지(최신 앱 기준, 버전별 차이는 버전으로만 표기).
 // 색인 대상(자기 canonical, alternate 는 en 하나). ko/ja 판은 없다.
-// 사실 근거(code/pipi_bridge, 1.1.2 = feat/library-112; 화면 이름은 1.2.0 이후 기준으로 2026-12-07 갱신 —
-//   보호자 영역 = 'Parents & teachers'(app_strings parent·library grownUps), 확인 화면 = 'Adult check'(parentGateTitle),
-//   deviceMode·deviceOff·finish·turnA/B·packMeta 는 1.2.x 문구):
+// 사실 근거(code/pipi_bridge, 1.1.2 = feat/library-112; 화면 이름은 2026-12-07 갱신 —
+//   1.2.0 부터: 보호자 영역 = 'Parents & teachers'(app_strings parent·library grownUps), 확인 화면 = 'Adult check'(parentGateTitle), finish;
+//   1.2.2 부터(#87 7310213): deviceMode·deviceOff·turnA/B·packMeta — 1.2.0~1.2.1 옛 이름은 버전 안내 문단에만):
 // lib/features/library/library_strings.dart(화면 문구 en 그대로: deviceMode·players·solo·pair·turnA/B·
 //   togetherShort·endShort·packMeta·soundOff·turnSoundOn·grownUps·deviceOff),
 // lib/features/library/library_screen.dart·library_launch_screen.dart·library_session_route.dart
@@ -68,7 +68,7 @@ const phrases = [
           ))}
           <a class="bl-btn bl-btn--primary bl-no-print" href="/en/apps/pipi-bridge/library/cards/"><i class="fas fa-print" aria-hidden="true"></i> Printable topic cards</a>
         </div>
-        <p class="bl-note">This guide follows the latest version of Korean Bridge, and its button names match version 1.2.0 or later. Library &amp; classroom mode needs version 1.1.0 or later. A start screen for one topic, pair turns, the <span class="bl-ui">Together</span> and <span class="bl-ui">End</span> buttons and the phrase list on the finish screen need version 1.1.1 or later. Practice that changes on each visit and <span class="bl-ui">Skip tracing</span> need version 1.1.2 or later. If your tablet does not show something described here, check for an app update.</p>
+        <p class="bl-note">This guide follows the latest version of Korean Bridge, and its button names match version 1.2.2 or later. In version 1.2.0 through 1.2.1 the device setting reads Open the app on this activity and Stop opening on this activity, and topic tags read 5 new items · up to 5 practice. Library &amp; classroom mode needs version 1.1.0 or later. A start screen for one topic, pair turns, the <span class="bl-ui">Together</span> and <span class="bl-ui">End</span> buttons and the phrase list on the finish screen need version 1.1.1 or later. Practice that changes on each visit and <span class="bl-ui">Skip tracing</span> need version 1.1.2 or later. If your tablet does not show something described here, check for an app update.</p>
         <p class="bl-note">Lessons play Korean audio generated before release and included in the app. Only when a bundled audio file is missing or cannot be played does the app use the device's own text-to-speech voice, which may need a download depending on the operating system.</p>
       </div>
     </section>
