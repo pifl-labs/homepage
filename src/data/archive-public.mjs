@@ -6,6 +6,7 @@ import words113Evidence from '../../public/archive-words-android-113-20261201.js
 import draw128Evidence from '../../public/archive-draw-android-128-20261201.json' with {type:'json'};
 import draw126Evidence from '../../public/archive-draw-ios-126-20261126.json' with {type:'json'};
 import marketUpdates from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
+import sky100Evidence from '../../public/archive-sky-ios-100-20261207.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -191,12 +192,36 @@ const marketIOSReleases = Object.entries(marketUpdates.apps).map(([app, record])
  };
 });
 
+// First public iOS version. The lookup has no release notes for it, so the summary
+// follows the public store description (hashed per market in the evidence file).
+const sky100 = (() => {
+ const {KR} = sky100Evidence.markets;
+ for (const m of Object.values(sky100Evidence.markets))
+  if (m.version !== KR.version || m.releaseTimestamp !== KR.releaseTimestamp)
+   throw new Error('Review different Skylayer iOS releases before grouping markets');
+ const date = koreaDay.format(new Date(KR.releaseTimestamp));
+ return {
+  id:sky100Evidence.id,app:'pipi-sky',platform:'ios',kind:'released',source:'public-store',
+  version:KR.version,region:'KR · JP · US',url:KR.storeUrl,
+  date,observedAt:sky100Evidence.checkedAt,
+  publication:{date,basis:'ios-released-kst',timestamp:KR.releaseTimestamp},
+  title:l('iPhone과 iPad 첫 공개','iPhone・iPad向け初公開','First release for iPhone and iPad'),
+  summary:l(
+   '오늘의 실제 대기를 지나 구름 위와 우주까지 올라가요. 지나는 층의 값은 NOAA GFS 모델과 가까운 공항의 METAR 구름 관측에서 오고, 모든 하늘 화면에 출처와 발표 시각을 보여 줘요.',
+   '今日の本物の大気を通り抜けて、雲の上から宇宙まで登れます。通り抜ける層の値はNOAA GFSのモデル値と近くの空港のMETAR雲観測にもとづき、すべての空の画面に出典と発表時刻を表示します。',
+   'Climb through today’s real atmosphere to the sky above the clouds and on to space. Layer values come from NOAA GFS model data with nearby airport METAR cloud observations, and every sky screen shows its source and issue time.',
+  ),
+  contentEvidence:{id:sky100Evidence.id,kind:sky100Evidence.kind,checkedAt:sky100Evidence.checkedAt,url:'/archive-sky-ios-100-20261207.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
  ...auditedHistory.events,
  ...marketIOSReleases,
  ...supplemental.events,
  words113,
  draw128,
+ sky100,
  ...previousPublicArchiveEvents.filter(e=>!auditedKeys.has(historicalKey(e))),
 ].sort((a,b) => releaseDate(b).localeCompare(releaseDate(a)) || a.id.localeCompare(b.id));
 

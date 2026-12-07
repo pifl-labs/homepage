@@ -1444,9 +1444,17 @@ const sky: AppMeta = {
   },
   "schemaCategory": "LifestyleApplication",
   "stores": {
+    "ios": "https://apps.apple.com/app/id6797726159",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky"
   },
+  // iOS 1.0.0: Apple Lookup KR/JP/US 2026-12-07 (public/archive-sky-ios-100-20261207.json).
+  // updated is the KST day of currentVersionReleaseDate; Android keeps its own 2026-11 observation.
   "release": {
+    "ios": {
+      "version": "1.0.0",
+      "updated": "2026-12-07",
+      "checkedAt": "2026-12-07"
+    },
     "android": {
       "version": "1.0.0",
       "updated": "2026-11-16",
@@ -1458,9 +1466,9 @@ const sky: AppMeta = {
   "content": {
     "ko": {
       "tagline": "구름층에서 우주까지",
-      "lede": "NOAA GFS 모델과 주변 공항의 METAR 자료로 그린 가상 하늘을 둘러보세요. 구름층·제트기류·차가운 고도를 살펴보고, 마음에 드는 길목을 기기에 남길 수 있어요. Android에서 이용할 수 있어요.",
+      "lede": "NOAA GFS 모델과 주변 공항의 METAR 자료로 그린 가상 하늘을 둘러보세요. 구름층·제트기류·차가운 고도를 살펴보고, 마음에 드는 길목을 기기에 남길 수 있어요. iOS · Android에서 이용할 수 있어요.",
       "featuresTitle": "하늘을 둘러보는 방법",
-      "ctaTitle": "Android에서 하늘을 만나세요",
+      "ctaTitle": "공식 스토어에서 만나세요",
       "ctaSub": "실시간 카메라 영상이나 일기예보가 아닌 모델 기반 시각화예요.",
       "shotsTitle": "",
       "shots": [],
@@ -1484,9 +1492,9 @@ const sky: AppMeta = {
     },
     "ja": {
       "tagline": "雲の層から宇宙へ",
-      "lede": "NOAA GFSモデルと近くの空港のMETAR資料から描いた仮想の空へ。雲の層、ジェット気流、冷たい高度を眺め、気になる場所を端末に記録できます。Androidで公開中です。",
+      "lede": "NOAA GFSモデルと近くの空港のMETAR資料から描いた仮想の空へ。雲の層、ジェット気流、冷たい高度を眺め、気になる場所を端末に記録できます。iOS・Androidで公開中です。",
       "featuresTitle": "空の楽しみ方",
-      "ctaTitle": "Androidで空を眺めよう",
+      "ctaTitle": "公式ストアで入手",
       "ctaSub": "ライブカメラや天気予報ではなく、モデルに基づく可視化です。",
       "shotsTitle": "",
       "shots": [],
@@ -1510,9 +1518,9 @@ const sky: AppMeta = {
     },
     "en": {
       "tagline": "From cloud layers to space",
-      "lede": "Explore a virtual sky drawn from NOAA GFS model data and nearby airport METAR reports. Look at cloud layers, jet streams and cold altitudes, then save a waypoint on your device. Available on Android.",
+      "lede": "Explore a virtual sky drawn from NOAA GFS model data and nearby airport METAR reports. Look at cloud layers, jet streams and cold altitudes, then save a waypoint on your device. Available on iOS and Android.",
       "featuresTitle": "Ways to explore the sky",
-      "ctaTitle": "Explore the sky on Android",
+      "ctaTitle": "Find it on the official stores",
       "ctaSub": "A model-based visualization, not a live camera feed or a weather forecast.",
       "shotsTitle": "",
       "shots": [],

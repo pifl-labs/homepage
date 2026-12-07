@@ -1,0 +1,58 @@
+{
+  "id": "pipi-sky-ios-100-20261207",
+  "kind": "store-check",
+  "checkedAt": "2026-12-07",
+  "source": "Apple Lookup by bundle ID in the KR, JP and US storefronts",
+  "dateConvention": "The publication date is the KST day of currentVersionReleaseDate. Apple's releaseDate is a Pacific-midnight calendar value and is kept as returned.",
+  "releaseNotes": "The lookup returns no release notes for this first version; the archive summary follows the public description (descriptionSha256).",
+  "markets": {
+    "KR": {
+      "sourceUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.sky&country=kr",
+      "observedAt": "2026-12-07T22:43:20.882018+09:00",
+      "HTTP": 200,
+      "appId": 6797726159,
+      "bundleId": "com.pifl.pipi.sky",
+      "artistId": 1893574694,
+      "sellerName": "PiFl Labs Co., Ltd.",
+      "trackName": "하늘멍 - 구름층에서 우주까지",
+      "version": "1.0.0",
+      "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159?uo=4",
+      "releaseTimestamp": "2026-12-07T05:41:00Z",
+      "currentVersionReleaseDate": "2026-12-07T05:41:00Z",
+      "releaseDate": "2026-12-06T08:00:00Z",
+      "descriptionSha256": "cdc808c79f585f5a5095595e868ce9e6931933ad64aca9a2b907798c69842f3e"
+    },
+    "JP": {
+      "sourceUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.sky&country=jp",
+      "observedAt": "2026-12-07T22:43:21.099911+09:00",
+      "HTTP": 200,
+      "appId": 6797726159,
+      "bundleId": "com.pifl.pipi.sky",
+      "artistId": 1893574694,
+      "sellerName": "PiFl Labs Co., Ltd.",
+      "trackName": "Skylayer - 雲の層から宇宙へ",
+      "version": "1.0.0",
+      "storeUrl": "https://apps.apple.com/jp/app/skylayer-%E9%9B%B2%E3%81%AE%E5%B1%A4%E3%81%8B%E3%82%89%E5%AE%87%E5%AE%99%E3%81%B8/id6797726159?uo=4",
+      "releaseTimestamp": "2026-12-07T05:41:00Z",
+      "currentVersionReleaseDate": "2026-12-07T05:41:00Z",
+      "releaseDate": "2026-12-06T08:00:00Z",
+      "descriptionSha256": "aac7adfd9edf39131bc5de8b8238e280221143103b78d3bfe65b63bb9273234b"
+    },
+    "US": {
+      "sourceUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.sky&country=us",
+      "observedAt": "2026-12-07T22:43:21.202178+09:00",
+      "HTTP": 200,
+      "appId": 6797726159,
+      "bundleId": "com.pifl.pipi.sky",
+      "artistId": 1893574694,
+      "sellerName": "PiFl Labs Co., Ltd.",
+      "trackName": "Skylayer: Clouds to Space",
+      "version": "1.0.0",
+      "storeUrl": "https://apps.apple.com/us/app/skylayer-clouds-to-space/id6797726159?uo=4",
+      "releaseTimestamp": "2026-12-07T05:41:00Z",
+      "currentVersionReleaseDate": "2026-12-07T05:41:00Z",
+      "releaseDate": "2026-12-06T08:00:00Z",
+      "descriptionSha256": "256d1f5027f348c98a42305f1a37cfa541050cb9bdc98987e583c2c783bfb0c1"
+    }
+  }
+}
