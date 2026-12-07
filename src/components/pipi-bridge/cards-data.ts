@@ -8,8 +8,11 @@
 // 연습은 방문마다 practicePool* 에서 새로 뽑는다(유형마다 1개, 듣기·화면 유형 교대, 따라 쓰기는 항상 포함).
 // practicePoolWithSound = 소리 켬 시 고를 수 있는 연습 전부, practicePoolWithoutSound = 소리 끔(requiresAudio 제외).
 // 개수 = min(5, 풀 크기)(practiceCount), 따라 쓰기 = 풀에 LetterTracePractice 존재(includesTracing).
-// 태그 첫 줄은 앱 주제 목록의 요약(packMeta '{lessons} new items · up to {practice} practice')과 같은 문구.
-// 앱은 따라 쓰기를 같은 줄에 ' · includes letter tracing' 으로 붙이고(_packSummary), 카드는 별도 태그로 나눈다.
+// 앞쪽 태그는 앱 1.2.2(d495661) 주제 목록 카드의 태그와 글자까지 같다. 앱은 packMeta
+// '{lessons} new items · practice: up to {practice}' 를 ' · ' 에서 나눠 태그 두 개로 보이고(_tagParts),
+// 따라 쓰기가 있으면 packTracing 'includes letter tracing' 을 세 번째 태그로 붙인다(_packSummary,
+// library_screen.dart). 1.2.2 의 lib/data·library_session.dart 는 1.1.2(43042aa)와 같음을 2026-12-07 대조했다.
+// 'Fewer practice activities with sound off' 는 앱에 없는 카드 전용 태그다.
 import topicsJson from '../../data/bridge-library-cards.json';
 
 export interface Lesson { korean: string; meaning: string; tip: string; mission: string }
@@ -64,9 +67,9 @@ const PRACTICE_LIMIT = 5; // LibrarySessionPlan.practiceLimit
 const practiceCount = (pool: string[]) => Math.min(PRACTICE_LIMIT, pool.length);
 export function sessionTags(t: Topic): string[] {
   const n = practiceCount(t.practicePoolWithSound);
-  // The app's own topic summary (sound on), word for word.
-  const tags = [`${t.lessons.length} new items · up to ${n} practice`];
-  if (t.practicePoolWithSound.includes('LetterTracePractice')) tags.push('Includes letter tracing');
+  // The tags the app shows on the topic (sound on), word for word.
+  const tags = [`${t.lessons.length} new items`, `practice: up to ${n}`];
+  if (t.practicePoolWithSound.includes('LetterTracePractice')) tags.push('includes letter tracing');
   // 소리를 끄면 연습 수가 실제로 줄어드는 주제만 표시한다.
   if (practiceCount(t.practicePoolWithoutSound) < n) tags.push('Fewer practice activities with sound off');
   return tags;

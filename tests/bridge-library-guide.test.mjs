@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const policy = read('src/components/pipi-bridge/PrivacyPolicy.astro');
@@ -36,12 +36,16 @@ for (const [lang, [date, section3, section4, paragraph]] of Object.entries(POLIC
 
 // 1.1.1 device mode stores one setting (library_device.dart `packId|practice|pair`, key library_device_v1).
 // setLibraryDevice(null) removes the key; resetProgress leaves it (library_device_test.dart).
+// The quoted setting name is the app's deviceMode string of 1.2.2 (app d495661, library_strings.dart).
+// 1.2.2 renamed it only in en and vi (app #87); ko/ja/zh kept theirs (ja added only invisible line-break
+// hints). A rename changes no data handling, so the policy keeps version 1.4 and its effective date,
+// as the app rename to Korean Bridge did (18b0470).
 const DEVICE = {
   ko: ['<li><strong>도서관·교실 시작 설정(기기 안에만 저장):</strong> 어른이 ‘앱을 열면 이 활동으로 시작’을 켜면', '도서관·교실 시작 설정은 앱을 고른 주제로 여는 데만 사용하며 어른이 이 설정을 끄면 지워집니다.'],
-  en: ['<li><strong>Library and classroom start setting (stored only in app storage):</strong> if a grown-up turns on “Open the app on this activity”', 'The library and classroom start setting is used only to open the app on the chosen topic and is removed when a grown-up turns it off.'],
+  en: ['<li><strong>Library and classroom start setting (stored only in app storage):</strong> if a grown-up turns on “Always open the app to this topic”', 'The library and classroom start setting is used only to open the app on the chosen topic and is removed when a grown-up turns it off.'],
   ja: ['<li><strong>図書館・教室の開始設定（端末内にのみ保存）：</strong>大人が「アプリを開くとこの活動から始める」をオンにすると', '図書館・教室の開始設定は、選んだテーマでアプリを開くためにのみ使用し、大人がこの設定をオフにすると消去されます。'],
   zh: ['<li><strong>图书馆与课堂开始设置（仅保存在应用本地）：</strong>成人开启“打开应用时从此活动开始”后', '图书馆与课堂开始设置仅用于让应用打开时进入所选主题，成人关闭该设置后即被清除。'],
-  vi: ['<li><strong>Cài đặt bắt đầu cho thư viện và lớp học (chỉ lưu trong bộ nhớ ứng dụng):</strong> khi người lớn bật “Mở ứng dụng vào hoạt động này”', 'Cài đặt bắt đầu cho thư viện và lớp học chỉ dùng để mở ứng dụng vào chủ đề đã chọn và bị xóa khi người lớn tắt cài đặt.'],
+  vi: ['<li><strong>Cài đặt bắt đầu cho thư viện và lớp học (chỉ lưu trong bộ nhớ ứng dụng):</strong> khi người lớn bật “Mở ứng dụng là vào thẳng hoạt động này”', 'Cài đặt bắt đầu cho thư viện và lớp học chỉ dùng để mở ứng dụng vào chủ đề đã chọn và bị xóa khi người lớn tắt cài đặt.'],
 };
 const HEADINGS = {
   ko: ['<h3>1. 앱에서 처리하는 정보</h3>', '<h3>2. 광고·추적·결제·권한</h3>'],
@@ -189,6 +193,19 @@ for (const [path, html] of [['library/', guide], ['library/cards/', cards]]) {
 
 const practiceCount = (pool) => Math.min(5, pool.length); // LibrarySessionPlan.practiceCount
 const cardOf = (t) => cardsPrint.match(new RegExp(`<article class="bl-card" id="${t.id}"[\\s\\S]*?</article>`))?.[0] ?? '';
+// App 1.2.2 (d495661): packMeta '{lessons} new items · practice: up to {practice}' split at ' · ' into
+// two tags (_tagParts), plus packTracing 'includes letter tracing' (_packSummary, library_screen.dart).
+const appTags = (t) => [
+  `${t.lessons.length} new items`,
+  `practice: up to ${practiceCount(t.practicePoolWithSound)}`,
+  ...(t.practicePoolWithSound.includes('LetterTracePractice') ? ['includes letter tracing'] : []),
+];
+// The cards add one tag of their own where sound off leaves out practice.
+const cardTags = (t) => [
+  ...appTags(t),
+  ...(practiceCount(t.practicePoolWithoutSound) < practiceCount(t.practicePoolWithSound) ? ['Fewer practice activities with sound off'] : []),
+];
+const tagsOf = (html) => [...(html.match(/<ul class="bl-tags"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '').matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]);
 
 test('built print-all cards: quick-start set plus every topic and item, practice classes summarized', () => {
   assert.equal(cardsPrint.split('class="bl-phrase-card"').length - 1, 5);
@@ -196,8 +213,8 @@ test('built print-all cards: quick-start set plus every topic and item, practice
   assert.equal(cardsPrint.split('class="bl-item"').length - 1, 300);
   const tracing = topics.filter((t) => t.practicePoolWithSound.includes('LetterTracePractice'));
   assert.equal(tracing.length, 4);
-  assert.equal(cardsPrint.split('<li>Includes letter tracing</li>').length - 1, tracing.length);
-  for (const t of tracing) assert.ok(cardOf(t).includes('<li>Includes letter tracing</li>'), t.id);
+  assert.equal(cardsPrint.split('<li>includes letter tracing</li>').length - 1, tracing.length);
+  for (const t of tracing) assert.ok(cardOf(t).includes('<li>includes letter tracing</li>'), t.id);
   // Only topics that actually lose practice with sound off carry the sound tag.
   const fewer = topics.filter((t) => practiceCount(t.practicePoolWithoutSound) < practiceCount(t.practicePoolWithSound));
   assert.equal(fewer.length, 12);
@@ -209,19 +226,24 @@ test('built print-all cards: quick-start set plus every topic and item, practice
   }
 });
 
-test('built cards: the first tag is the app topic summary (packMeta, sound on)', () => {
-  for (const t of topics) {
-    const tag = `<li>${t.lessons.length} new items · up to ${practiceCount(t.practicePoolWithSound)} practice</li>`;
-    assert.ok(cardOf(t).includes(tag), `${t.id}: ${tag}`);
-  }
+test('built cards: the first tags are the app 1.2.2 topic tags, then the card-only sound tag', () => {
+  for (const t of topics) assert.deepEqual(tagsOf(cardOf(t)), cardTags(t), t.id);
   assert.doesNotMatch(cardsPrint, /new items \+ up to \d+ practice activit/);
+});
+
+test('built cards list: each tile line joins the same tags', () => {
+  for (const t of topics) {
+    const tile = cards.match(new RegExp(`<li class="bl-tile" id="${t.id}"[^>]*>([\\s\\S]*?)</li>`))?.[1] ?? '';
+    const meta = tile.match(/<p class="bl-tile-meta"[^>]*>([^<]*)<\/p>/)?.[1];
+    assert.equal(meta, cardTags(t).join(' · '), t.id);
+  }
 });
 
 test('built cards: notes describe 1.1.2 practice and Skip tracing by version (list and print-all)', () => {
   for (const html of [cards, cardsPrint]) {
     assert.ok(html.includes('In version 1.1.2 and later, practice is chosen again on every visit'));
     assert.ok(html.includes('<span class="bl-ui">Skip tracing</span> button lets a child move on without tracing'));
-    assert.ok(html.includes('Topic content is the same from version 1.1.0 through 1.1.2'));
+    assert.ok(html.includes('Topic content is the same from version 1.1.0 through 1.2.2'));
     assert.doesNotMatch(html, /Korean Bridge 1\.1\.0 curriculum/);
   }
 });
@@ -292,8 +314,32 @@ test('built guide: device mode has no family home, screen readers use the toolti
   assert.doesNotMatch(guideText, /one way out|only way out|; the system Back button or gesture also asks/i);
 });
 
-test('built cards: the note says the app puts letter tracing on the same line', () => {
-  assert.ok(cards.includes('the app adds “· includes letter tracing” to the same line; the cards show it as a separate “Includes letter tracing” tag'));
+test('built cards: the note names the app 1.2.2 tags and the card-only tag (list and print-all)', () => {
+  for (const html of [cards, cardsPrint]) {
+    const text = plain(html);
+    assert.ok(text.includes('The first tags on each card are the tags the app shows on that topic in its Library & classroom list, with sound on and in the wording of version 1.2.2 or later'));
+    assert.ok(html.includes('<span class="bl-ui">5 new items</span> and <span class="bl-ui">practice: up to 5</span>, plus <span class="bl-ui">includes letter tracing</span> on the four topics with letter tracing'));
+    assert.ok(text.includes('The cards add their own “Fewer practice activities with sound off” tag'));
+  }
+});
+
+// Wording the app used before 1.2.2: topic tags (packMeta) and the en/vi device setting (deviceMode,
+// app 7505e32), and the old card note that described the 1.1.x single summary line. Only the guide's
+// version note may name the 1.2.0–1.2.1 wording.
+const OLD_WORDING = /up to \d+ practice|on this activity|Mở ứng dụng vào hoạt động này|to the same line|repeats the summary|Includes letter tracing/;
+const bridgePages = readdirSync(new URL('../dist/', import.meta.url), { recursive: true })
+  .filter((f) => /(^|\/)apps\/pipi-bridge\/(.+\/)?index\.html$/.test(f));
+
+test('built Korean Bridge pages: no pre-1.2.2 tag or setting wording outside the guide version note', () => {
+  assert.ok(bridgePages.length >= 70, `${bridgePages.length} pages`);
+  for (const f of bridgePages) {
+    let text = plain(read(`dist/${f}`));
+    if (f === 'en/apps/pipi-bridge/library/index.html') {
+      assert.equal(text.split(VERSION_NOTE).length - 1, 1, f);
+      text = text.replace(VERSION_NOTE, '');
+    }
+    assert.doesNotMatch(text, OLD_WORDING, f);
+  }
 });
 
 test('built guide: audio and recording wording match the app', () => {
@@ -386,8 +432,7 @@ for (const [i, t] of ordered.entries()) {
     assert.ok(html.includes(`<article class="bl-card" id="${t.id}"`));
     assert.equal(html.split('class="bl-item"').length - 1, 5);
     for (const l of t.lessons) assert.ok(html.includes(`<p class="bl-ko" lang="ko">${l.korean}</p>`), l.korean);
-    const tag = `<li>${t.lessons.length} new items · up to ${practiceCount(t.practicePoolWithSound)} practice</li>`;
-    assert.ok(html.includes(tag), tag);
+    assert.deepEqual(tagsOf(html), cardTags(t), t.id);
     const prev = ordered[i - 1], next = ordered[i + 1];
     assert.equal(html.includes('rel="prev"'), Boolean(prev));
     assert.equal(html.includes('rel="next"'), Boolean(next));
