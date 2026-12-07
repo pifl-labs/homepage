@@ -12,7 +12,7 @@ interface Props { lang?: Lang; homeHref?: string }
 // 정식판 1회 구매, 광고 없음. 보호책임자는 회사 표준(회사명 + privacy 메일, 하루의 계절·스도쿠와 같음),
 // 시행일 2026-12-07, 문의 메일(Google Workspace) 위탁·국외 이전 고지. 앱 동작 근거 = 게임 저장소
 // docs/slot/impl/build10-spec.md §3(공개 참여)·§5(정식판), 신고 방향 = docs/slot/impl/store/agent-report.md §5·§7.
-// 대표만 채울 수 있는 값이 다시 생기면 '(대표 확인: …)' 자리표시로 드러낸다(check_store_site.py 가 남은 자리표시를 막는다).
+// 대표만 채울 수 있는 값이 다시 생기면 <mark class="ceo-fill">(대표 확인: …)</mark> 로 드러낸다(테스트·check_store_site.py 가 남은 자리표시를 막는다).
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 
 const BASE = 'https://pifl-labs.com';
@@ -224,7 +224,7 @@ const supportHref = `/${lang}/apps/pipi-legion/support/`;
           <li>If you choose to post, the app sends that leaderboard's score to Apple's <strong>Game Center</strong> on iPhone and iPad, or to Google's <strong>Google Play Games services</strong> on Android. It does not pass through our servers.</li>
           <li>Other players see your name, profile picture, score and rank as registered with that service. Who can see your profile follows your Apple or Google profile settings.</li>
           <li>The app does not save original Apple or Google player IDs, names or profile pictures on your device or send them to us (only the derived keys in section 1 stay on the device). We do not collect leaderboard information ourselves.</li>
-          <li>On Android, even if you never post a score, Google Play Games may sign you in automatically when you open the app, depending on your Google account settings (the app itself does not ask you to sign in). As Google describes, Google Play Games services then processes your gamer ID, gamer profile (name and avatar), game activity such as scores, and analytics and diagnostics used to keep the service stable, and sends this information over encrypted connections. We do not receive this information.</li>
+          <li>On Android, even if you never post a score, Google Play Games may sign you in automatically when you open the app, depending on your Google account settings (the app itself does not ask you to sign in at launch). As Google describes, Google Play Games services then processes your gamer ID, gamer profile (name and avatar), game activity such as scores, and analytics and diagnostics used to keep the service stable, and sends this information over encrypted connections. We do not receive this information.</li>
           <li>Apple and Google handle this information under their own privacy policies. You can stop posting at any time in the app's settings, and you can manage or delete posted scores and your profile in Game Center settings, your Google Play Games profile or your Google account. The app cannot delete scores that have already been posted.</li>
         </ul>
 
