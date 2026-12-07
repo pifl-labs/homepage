@@ -139,6 +139,22 @@ test('leaderboards are disclosed as opt-in, platform-run, and never routed throu
 test('email support discloses Google Workspace as processor and overseas transfer', { skip }, () => {
   assert.match(text(main(read('ko', 'privacy'))), /Google LLC \(Google Workspace\)[\s\S]*이전 국가: 미국/);
   assert.match(text(main(read('en', 'privacy'))), /Google LLC \(Google Workspace\)[\s\S]*Country: United States/);
+  // 법 제28조의8 고지 항목: 이전받는 자의 연락처와 거부 방법(하루의 계절·스도쿠와 같은 항목).
+  assert.match(text(main(read('ko', 'privacy'))), /1600 Amphitheatre Parkway[\s\S]*이전 거부 방법과 효과/);
+  assert.match(text(main(read('en', 'privacy'))), /1600 Amphitheatre Parkway[\s\S]*How to refuse a transfer/);
+});
+
+// 빌드 10: 앱은 시작 때 로그인을 부르지 않지만 Play Games 가 자동 인증할 수 있다(게임 저장소 feat/b10-platform 093f6b1).
+test('internet use names Android Play Games auto sign-in, and "no collection" is scoped to the app', { skip }, () => {
+  const ko = text(main(read('ko', 'privacy'))).replace(/\s+/g, ' ');
+  const en = text(main(read('en', 'privacy'))).replace(/\s+/g, ' ');
+  assert.match(ko, /앱이 인터넷을 쓰는 때는 순위표 게시·조회와 Android의 Google Play 게임즈 자동 로그인/);
+  assert.match(ko, /게시를 고르지 않아도[^.]*자동으로 로그인될 수 있습니다/);
+  assert.match(en, /internet to post and view leaderboards and for Google Play Games' automatic sign-in on Android/);
+  assert.doesNotMatch(ko, /인터넷을 쓰는 때는[^.]*뿐입니다/);
+  assert.doesNotMatch(en, /uses the internet only/);
+  assert.match(ko, /회사는 앱을 통해 이름/);
+  assert.match(en, /location through the app/);
 });
 
 test('the published policy has its effective date and no CEO placeholder left', { skip }, () => {

@@ -88,7 +88,7 @@ for (const app of appList.filter(a=>current.some(s=>s.slug===a.slug))) {
 test('apps without a public listing use their App Store Connect registered name in each language', () => {
   const locale = { ko: 'ko', ja: 'ja', en: 'en-US' };
   // The receipt's Legion record (6791804605, spike bundle) belongs to the cancelled naval game. Since 2026-11-19 the
-  // slug names 물레 군단 / Spinfantry (com.pifl.pipi.legion), which has no App Store Connect record yet.
+  // slug names 물레 군단 / Spinfantry (com.pifl.pipi.legion). Its ASC record (6837967262) exists but is unreleased, so the receipt has no entry.
   const exceptions = { 'pipi-legion': ['ko', 'ja', 'en'] };
   for (const app of appList.filter((a) => a.status === 'soon')) {
     const registered = current.find((a) => a.slug === app.slug).appStoreConnectNames?.[0]?.names;

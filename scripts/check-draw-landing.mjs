@@ -90,7 +90,7 @@ for (const [lang, checks] of Object.entries(expected)) {
     if(file.includes('/pipi-bp/') || file.includes('/pipi-dream/') || file.includes('/pipi-legion/')) {
       const ownNotes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
       assert.equal(ownNotes.length,1,`${file}: one own factual boundary note`);
-      // Legion (물레 군단 / Spinfantry): offline, no ads, and the optional Full Version stated conditionally.
+      // Legion (물레 군단 / Spinfantry): main game offline, opt-in leaderboards, no ads, and the optional one-time Full Version.
       assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:file.includes('/pipi-legion/')?/(정식판|Full Version)/:/Android 13/);
       for(const text of [checks.note[0],checks.note[3]])assert.ok(!ownNotes[0][1].includes(text),`${file}: Draw-specific conversion claim leaked`);
     } else if(file.includes('/pipi-spend/')) {
