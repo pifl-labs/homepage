@@ -83,5 +83,10 @@
     "file": "icon-4f2685e1fee1.webp",
     "sourceSha256": "4f2685e1fee1d6214cefa0be08f630dd00726b6dfe2ef8bc21c4403630f92d56",
     "webpSha256": "e7c95e6f527522fc3e50660504a31076b63aec28c8970689284a3dd3c76555a8"
+  },
+  "haru": {
+    "file": "icon-f1c93654ce72.webp",
+    "sourceSha256": "f1c93654ce722067209b60ea30c1f616f4a4477a58c3ad18aab2af81c8d2f21e",
+    "webpSha256": "09df9ca18f28f7618456af73ae9a91c58c779e324af20a61471ec836f75c0853"
   }
 }

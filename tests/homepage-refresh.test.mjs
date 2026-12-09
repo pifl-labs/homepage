@@ -5,7 +5,7 @@ import {apps,liveApps,displayVersion} from '../src/data/apps.ts';
 import {archiveEvents,archiveApps,archiveCheckedAt} from '../src/data/archive.mjs';
 import {publicArchiveEvidence} from '../src/data/archive-public.mjs';
 import {refreshedEvents} from '../src/data/archive-refresh-20261117.mjs';
-import {refreshReceipt,packageFor,expectedRelease,androidDay,draw126,dec1Android,marketUpdates,sky100} from './helpers/release-sync-20261116.mjs';
+import {refreshReceipt,packageFor,expectedRelease,androidDay,draw126,dec1Android,marketUpdates,sky100,haru100,laterStore} from './helpers/release-sync-20261116.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('every live platform matches its independently rechecked public metadata',()=>{
  assert.equal(refreshReceipt.android.length,16);
@@ -25,14 +25,14 @@ test('27 observation records retain independent public URLs, versions and date s
   const actual=archiveEvents.find(a=>a.id===e.id);assert.equal(actual.timeBasis,'observation-date');
   for(const lang of ['ko','ja','en'])assert.ok(e.summary[lang]&&e.title[lang]);
  }
- assert.deepEqual([...archiveApps].sort(),Object.keys(apps).sort());
+ assert.deepEqual([...archiveApps].sort(),Object.keys(apps).filter(slug=>slug!=='haru').sort());
  for(const slug of ['pipi-spend','pipi-bp','pipi-dream'])assert.ok(archiveEvents.some(e=>e.app===slug&&e.platform==='android'));
 });
 test('archive adds to the prior 41 records without manufacturing releases for the upcoming app',()=>{
  const old=archiveEvents.filter(e=>!e.id.endsWith('-observed-20261117'));
  assert.equal(old.length,41);assert.equal(archiveEvents.length,68);
  assert.ok(archiveEvents.filter(e=>e.app==='pipi-legion').every(e=>e.kind==='asset'&&e.version===null));
- const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,[marketUpdates.observedAt,draw126.checkedAt,sky100.checkedAt,...Object.values(dec1Android).map(r=>r.checkedAt)].sort().at(-1));assert.deepEqual(published,publicArchiveEvidence);
+ const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,[laterStore.observedAt,marketUpdates.observedAt,draw126.checkedAt,sky100.checkedAt,haru100.checkedAt,...Object.values(dec1Android).map(r=>r.checkedAt)].sort().at(-1));assert.deepEqual(published,publicArchiveEvidence);
 });
 for(const lang of ['ko','ja','en'])test(`${lang}: crew stays complete and public archive starts with actual release records`,()=>{
  const home=read(`dist/${lang}/index.html`),archive=read(`dist/${lang}/archive/index.html`);

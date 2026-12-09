@@ -22,23 +22,28 @@ const latest = JSON.parse(readFileSync(new URL('../docs/release/homepage-current
 const draw126 = JSON.parse(readFileSync(new URL('../public/archive-draw-ios-126-20261126.json',import.meta.url),'utf8'));
 // 2026-12-07: Skylayer iOS 1.0.0 public in KR/JP/US (Apple Lookup receipt).
 const sky100 = JSON.parse(readFileSync(new URL('../public/archive-sky-ios-100-20261207.json',import.meta.url),'utf8'));
-const iosRecord = slug => slug==='pipi-draw'
+const haru100 = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json',import.meta.url),'utf8'));
+const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json',import.meta.url),'utf8'));
+const recentIOS=slug=>recent.ios[slug]?.markets.KR;
+const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
   ? {...sky100.markets.KR,currentVersionReleaseDate:sky100.markets.KR.releaseTimestamp}
+  : slug==='haru'
+  ? {...haru100.markets.KR,currentVersionReleaseDate:haru100.markets.KR.releaseTimestamp}
   : latest.ios.find(a=>a.app===slug) ?? currentPublic.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));
 const exactPlayReceipt = file => JSON.parse(readFileSync(new URL('../public/'+file,import.meta.url),'utf8'));
 const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-20261201.json'),'pipi-words':exactPlayReceipt('archive-words-android-113-20261201.json')};
 for (const [slug,row] of Object.entries(dec1Android)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
-const androidRecord = slug => (dec1Android[slug] ? {...dec1Android[slug],updated:dec1Android[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
+const androidRecord = slug => recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(dec1Android[slug] ? {...dec1Android[slug],updated:dec1Android[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
-const marketFor = slug => marketUpdates.apps[slug]?.markets;
+const marketFor = slug => !recentIOS(slug) ? marketUpdates.apps[slug]?.markets : undefined;
 const iosVersion = (slug) => iosRecord(slug)?.version;
 const androidVersion = (slug) => androidRecord(slug)?.version;
 const shared = (slug) => (iosVersion(slug) === androidVersion(slug) ? iosVersion(slug) : undefined);
 const iosDay = (slug) => {
   const t = iosRecord(slug).currentVersionReleaseDate;
-  return slug==='pipi-draw' || slug==='pipi-sky' || latest.ios.some(a => a.app === slug)
+  return recentIOS(slug) || slug==='pipi-draw' || slug==='pipi-sky' || slug==='haru' || latest.ios.some(a => a.app === slug)
     ? new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul', year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t))
     : t.slice(0, 10);
 };
@@ -46,7 +51,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, ...Object.values(dec1Android).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, ...Object.values(dec1Android).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {
@@ -108,7 +113,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
   const bridgeFleetRow = home.match(/<article\b[^>]*class="fleet-card"[^>]*>(?:(?!<\/article>).)*Korean Bridge(?:(?!<\/article>).)*<\/article>/s)?.[0];
   assert.ok(bridgeFleetRow, `${lang}: Bridge maintenance row`);
   assert.ok(bridgeFleetRow.includes(`v${iosVersion('pipi-bridge')}`), `${lang}: verified version is visible`);
-  assert.match(bridgeFleetRow, /data-fleet-platform="ios".*datetime="2026-11-19".*data-fleet-platform="android".*datetime="2026-11-13"/s, `${lang}: each store keeps its own date`);
+  assert.match(bridgeFleetRow, /data-fleet-platform="ios".*datetime="2026-11-23".*data-fleet-platform="android".*datetime="2026-12-07"/s, `${lang}: each store keeps its own date`);
   const focusItem = homeItems.find(a => a.url.endsWith('/pipi-focus/'));
   for (const item of [detailSchema, focusItem]) {
     assert.equal(item.name, name);
@@ -204,7 +209,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
     const page = read(lang, 'apps/pipi-sky');
     const item = homeItems.find((a) => a.url.endsWith('/pipi-sky/'));
     const country = { ko: 'KR', ja: 'JP', en: 'US' }[lang];
-    assert.equal(shared('pipi-sky'), '1.0.0', 'Skylayer iOS and Android receipts agree');
+    assert.equal(shared('pipi-sky'), '1.0.1', 'Skylayer iOS and Android receipts agree');
     for (const schema of [appSchema(page), item]) {
       assert.equal(schema.name, sky100.markets[country].trackName, `${lang}/pipi-sky: store name`);
       assert.equal(schema.operatingSystem, 'iOS, Android', `${lang}/pipi-sky: both platforms`);

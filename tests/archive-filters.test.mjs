@@ -5,7 +5,7 @@ const order=[...new Set(archiveReleaseCards.map(e=>e.app))];
 const filter=(apps,other={year:'all',platform:'all',kind:'all'})=>archiveReleaseCards.filter(e=>matchesRecord({...e,year:e.sortDate.slice(0,4),platform:e.releases.map(r=>r.platform).join(' ')},new Set(apps),other));
 test('single legacy, repeated and comma-separated app queries all resolve safely',()=>{
  assert.deepEqual([...readApps(new URLSearchParams('app=pipi-focus'),order)],['pipi-focus']);
- assert.deepEqual([...readApps(new URLSearchParams('app=pipi-legion'),order)],[]);
+ assert.deepEqual([...readApps(new URLSearchParams('app=pipi-legion'),order)],['pipi-legion']);
  assert.deepEqual([...readApps(new URLSearchParams('app=pipi-focus&app=pipi-draw&app=pipi-focus&app=invalid'),order)],['pipi-focus','pipi-draw']);
  assert.deepEqual([...readApps(new URLSearchParams('app=pipi-focus,pipi-draw'),order)],['pipi-focus','pipi-draw']);
 });
@@ -15,7 +15,7 @@ test('app union intersects platform/year/type; empty app selection means all',()
  assert.deepEqual(filter(['pipi-focus','pipi-draw'],{year:'2026',platform:'android',kind:'all'}),archiveReleaseCards.filter(c=>['pipi-focus','pipi-draw'].includes(c.app)&&c.sortDate.startsWith('2026')&&c.releases.some(r=>r.platform==='android')));
  assert.ok(filter(['pipi-focus']).length>6);
  // 2026-12-07: Skylayer's first iOS version (1.0.0) is public; the Android 1.0.0 builds stay separate cards.
- assert.deepEqual(filter(['pipi-sky'],{year:'all',platform:'ios',kind:'released'}).map(c=>[c.id,c.version]),[['pipi-sky-ios-100-20261207','1.0.0']]);
+ assert.deepEqual(filter(['pipi-sky'],{year:'all',platform:'ios',kind:'released'}).map(c=>[c.id,c.version]),[['pipi-sky-ios-1.0.1-dec09','1.0.1'],['pipi-sky-ios-100-20261207','1.0.0']]);
  assert.ok(filter(['pipi-sky'],{year:'all',platform:'android',kind:'released'}).length>0);
  assert.ok(archiveReleaseCards.every(e=>e.releases.every(r=>r.platform!=='web')));
 });

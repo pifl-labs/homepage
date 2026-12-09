@@ -167,11 +167,12 @@ test('the published policy has its effective date and no CEO placeholder left', 
   assert.match(text(read('en', 'privacy')), /Effective: December 7, 2026/);
 });
 
-test('the landing stays an upcoming game: no store download link', { skip }, () => {
+test('the landing promotes the Android release only', { skip }, () => {
   for (const prefix of LOCALES) {
     const html = read(prefix, '');
-    assert.doesNotMatch(html, /href="https:\/\/(apps\.apple\.com|play\.google\.com)\//);
-    assert.doesNotMatch(html, /"operatingSystem"|"offers"/);
+    assert.doesNotMatch(html, /href="https:\/\/apps\.apple\.com\//);
+    assert.match(html, /data-store-link="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.pifl\.pipi\.legion"/);
+    assert.match(html, /"operatingSystem":"Android"/);
     assert.match(html, /"applicationCategory":"GameApplication"/);
   }
 });
@@ -187,7 +188,7 @@ test('apps.ts names the game per language', async () => {
   assert.equal(appName(legion, 'ko'), '물레 군단');
   assert.equal(appName(legion, 'en'), 'Spinfantry');
   assert.equal(appName(legion, 'ja'), 'Spinfantry');
-  assert.equal(legion.status, 'soon');
-  assert.deepEqual(legion.stores, {});
+  assert.equal(legion.status, 'live');
+  assert.deepEqual(legion.stores,{android:'https://play.google.com/store/apps/details?id=com.pifl.pipi.legion'});
   assert.equal(legion.previousName, undefined, 'a different product, not a rename');
 });

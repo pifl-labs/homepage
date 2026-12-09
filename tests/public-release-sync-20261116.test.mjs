@@ -15,9 +15,9 @@ test('fresh evidence distinguishes complete KR inventory, partial anonymous resp
  for(const c of ['KR','JP','US']){assert.equal(syncReceipt.ios[c].HTTP,200);assert.equal(syncReceipt.anonymousAndroidInventory[c].HTTP,200);assert.equal(syncReceipt.anonymousAndroidInventory[c].apps.length,10);for(const a of syncReceipt.ios[c].apps){assert.equal(a.artistId,1893574694);assert.equal(a.sellerName,'PiFl Labs Co., Ltd.');}}
  for(const c of ['JP','US']){assert.equal(syncReceipt.nativeAndroidNames[c].apps.length,15);assert(!syncReceipt.ios[c].apps.some(a=>a.bundleId==='com.pifl.pipi.tide'));}
 });
-test('all sixteen observed Android products appear exactly once; Legion alone stays upcoming',()=>{
- assert.equal(appList.length,17);assert.equal(liveAppCount,16);assert.equal(new Set(appList.map(a=>a.slug)).size,17);
- assert.deepEqual(appList.filter(a=>a.status==='soon').map(a=>a.slug),['pipi-legion']);
+test('all historically observed Android products still appear once; Legion is live',()=>{
+ assert.equal(appList.length,18);assert.equal(liveAppCount,18);assert.equal(new Set(appList.map(a=>a.slug)).size,18);
+ assert.deepEqual(appList.filter(a=>a.status==='soon').map(a=>a.slug),[]);
  assert.deepEqual(new Set(publicPortfolioEvidence.packages),new Set(syncReceipt.android.apps.map(a=>a.package)));
  for(const row of syncReceipt.android.apps){const app=appList.find(a=>packageFor(a.slug)===row.package);assert.ok(app,row.package);assert.equal(app.status,'live');assert.equal(new URL(app.stores.android).searchParams.get('id'),row.package);assert.equal(app.release.android.version,currentAndroid(app.slug).version);assert.equal(app.release.android.updated,androidDay(currentAndroid(app.slug)));}
 });
@@ -26,7 +26,7 @@ test('each published iOS version is sourced from its own current public response
 });
 for(const lang of ['ko','ja','en'])test(lang+': displayed names and actual store labels respect current localized or explicitly KR destinations',()=>{
  for(const app of appList.filter(a=>a.status==='live')){
-  assert.equal(storeAppName(app,'android',lang),currentAndroidName(app.slug,lang),app.slug+' Android');
+  if(app.stores.android)assert.equal(storeAppName(app,'android',lang),currentAndroidName(app.slug,lang),app.slug+' Android');
   if(app.stores.ios)assert.equal(storeAppName(app,'ios',lang),currentIOSName(app.slug,lang),app.slug+' iOS');
   if(app.slug!=='pipi-tide')assert.equal(appName(app,lang),currentIOSName(app.slug,lang)??currentAndroidName(app.slug,lang),app.slug+' display');
  }

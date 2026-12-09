@@ -4,10 +4,12 @@ import { existsSync, readFileSync } from 'node:fs';
 
 // 하루의 계절 지원(/apps/haru/)·개인정보처리방침(/apps/haru/privacy/) 빌드 결과(dist/)를 검사한다.
 // npm run build 뒤에 실행해야 하며, 빌드 전이라 dist/ 가 없으면 이유를 남기고 건너뛴다.
-// 출시 전 앱이라 스토어 링크가 없고, 홈 카탈로그(apps.ts)에도 올리지 않는다.
+// 첫 공개 이후 소개/지원에만 KR iOS로 연결한다. 개인정보처리방침은 출시 홍보와 분리한다.
 const SITE = 'https://pifl-labs.com';
 const PAGES = { support: '', privacy: 'privacy/' };
 const LOCALES = ['ko', 'en', 'ja'];
+const proof = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json', import.meta.url), 'utf8'));
+const exactStore = proof.markets.KR.storeUrl;
 const file = (prefix, page) => new URL(`../dist/${prefix ? `${prefix}/` : ''}apps/haru/${PAGES[page]}index.html`, import.meta.url);
 const skip = !existsSync(file('ko', 'privacy')) && 'dist/ 가 없습니다 — npm run build 뒤에 실행하세요';
 const read = (prefix, page) => readFileSync(file(prefix, page), 'utf8');
@@ -43,14 +45,16 @@ for (const page of Object.keys(PAGES)) {
     assert.equal(alternates(html)['x-default'], url('ko', page));
   });
 
-  test(`${page}: emails stay obfuscated and no store link exists before launch`, { skip }, () => {
+  test(`${page}: emails stay obfuscated; only support exposes the single Korean App Store action`, { skip }, () => {
     for (const prefix of [...LOCALES, '']) {
       const html = read(prefix, page);
       assert.doesNotMatch(html, /mailto:/i);
       assert.match(html, /data-email-user="privacy" data-email-domain="pifl-labs\.com"/);
       assert.match(html, /data-email-user="support" data-email-domain="pifl-labs\.com"/);
       assert.doesNotMatch(main(html), /apps\.apple\.com|play\.google\.com|data-store-link/);
-      assert.doesNotMatch(html, /data-store-link|application\/ld\+json"[^>]*>[^<]*SoftwareApplication/);
+      const links = [...html.matchAll(/data-store-link="([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(links, page==='support' ? [exactStore] : []);
+      assert.doesNotMatch(html, /data-store-link="https:\/\/play\.google\.com/);
     }
   });
 }
@@ -92,15 +96,27 @@ test('privacy pages carry the verified facts in every locale', { skip }, () => {
   }
 });
 
-test('Haru stays off the homepage catalog before launch', () => {
-  const apps = readFileSync(new URL('../src/data/apps.ts', import.meta.url), 'utf8');
-  assert.doesNotMatch(apps, /slug: 'haru'/);
+test('Haru registers only the independently observed platform and storefront', async () => {
+  const { apps, appList } = await import('../src/data/apps.ts');
+  assert.equal(apps.haru.status, 'live');
+  assert.equal(apps.haru.iosStorefront, 'KR');
+  assert.deepEqual(apps.haru.stores, { ios: exactStore });
+  assert.equal(apps.haru.release.ios.version, '1.0.1');
+  assert.equal(apps.haru.release.ios.updated, '2026-12-08');
+  assert.equal(appList.filter(app=>app.slug==='haru').length, 1);
 });
 
-test('built homepages do not link to Haru before launch', { skip }, () => {
+test('homepages expose the Haru support route and the exact market; archive keeps the original release day', { skip }, () => {
   for (const locale of LOCALES) {
     const home = readFileSync(new URL(`../dist/${locale}/index.html`, import.meta.url), 'utf8');
-    assert.doesNotMatch(home, /\/apps\/haru\//, `${locale} home`);
+    const card = [...home.matchAll(/<article class="fleet-card"[^>]*>[\s\S]*?<\/article>/g)].map(match=>match[0]).find(html=>html.includes(`href="/${locale}/apps/haru/"`));
+    assert.ok(card, `${locale} Haru card`);
+    assert.ok(card.includes(`href="/${locale}/apps/haru/"`));
+    assert.ok(card.includes(`data-store-link="${exactStore}"`));
+    assert.doesNotMatch(card, /play\.google\.com|app-card-preview/);
+    const archive = readFileSync(new URL(`../dist/${locale}/archive/index.html`, import.meta.url), 'utf8');
+    assert.ok(archive.includes('data-event-id="haru-ios-10-20261208"'));
+    assert.ok(archive.includes('href="/archive-haru-ios-10-20261208.json"'));
   }
 });
 

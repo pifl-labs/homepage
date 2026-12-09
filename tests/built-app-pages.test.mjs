@@ -16,9 +16,10 @@ function fixture(t, routes) {
   return root;
 }
 test('catalog inventory is nonempty and includes formerly omitted Tide', () => {
-  assert.equal(appSlugs.length, 17);
+  assert.equal(appSlugs.length, 18);
   assert.ok(appSlugs.includes('pipi-draw'));
   assert.ok(appSlugs.includes('pipi-tide'));
+  assert.ok(appSlugs.includes('haru'));
 });
 test('registered app parsing rejects empty and duplicate inventory', () => {
   assert.throws(() => registeredAppSlugs(''), /must not be empty/);

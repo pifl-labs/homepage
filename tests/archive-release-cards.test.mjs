@@ -8,7 +8,7 @@ import {matchesRecord} from '../public/archive-filters.mjs';
 const cards=(app,version)=>archiveReleaseCards.filter(c=>c.app===app&&c.version===version);
 test('paired records have the same confirmed scope, preserve per-platform facts and count once',()=>{
  assert.equal(archiveReleaseCards.length,publicArchiveEvents.length-archiveReleaseCards.filter(c=>c.releases.length===2).length);
- assert.equal(archiveReleaseCards.filter(c=>c.releases.length===2).length,72);
+ assert.equal(archiveReleaseCards.filter(c=>c.releases.length===2).length,73);
  assert.deepEqual(archiveReleaseCards.flatMap(c=>c.releases.map(e=>e.id)).sort(),publicArchiveEvents.map(e=>e.id).sort());
  const [log]=cards('pipi-log','1.0.15');
  assert.deepEqual(log.releases.map(e=>[e.platform,e.publication.basis,e.publication.date]),[
@@ -44,7 +44,7 @@ test('query date never becomes a displayed release date',()=>{
 for(const l of ['ko','ja','en'])test(`${l}: landing list only features verified apps; grouped date display is in the card`,()=>{
  const home=readFileSync(`dist/${l}/index.html`,'utf8');
  const archive=readFileSync(`dist/${l}/archive/index.html`,'utf8');
- assert.doesNotMatch(home,/pipi-legion|app-card--soon/);
+ assert.doesNotMatch(home,/app-card--soon/);
  assert.match(home,/iOS v2\.0\.3.*Android v2\.0\.3/s);
  const pairs=[...archive.matchAll(/data-event-id="pipi-log-shared-1\.0\.15"[^>]*>(.*?)<\/li>/gs)];
  assert.equal(pairs.length,1);

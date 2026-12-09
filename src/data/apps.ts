@@ -2,6 +2,7 @@
 // 모든 카피는 실제 출시 앱 기능에 근거. 과장·미구현 기능 언급 금지.
 // 스크린샷은 public/assets/apps/{slug}/{lang}/*.webp (언어별 캡션 박힘).
 import type { Lang } from '../i18n/ui';
+import haru100Evidence from '../../public/archive-haru-ios-10-20261208.json' with {type:'json'};
 import iOSMarketEvidence from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 
 export interface AppShot {
@@ -126,8 +127,8 @@ const focus: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.2.4', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.2.4', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    ios: { version: '1.2.5', updated: '2026-12-09', checkedAt: '2026-12-09' },
+    android: { version: '1.2.5', updated: '2026-12-08', checkedAt: '2026-12-09' },
     // First release date unverified: May 15 was a review receipt, not launch.
     checkedAt: '2026-11-02',
   },
@@ -598,8 +599,8 @@ const dialogos: AppMeta = {
   category: { ko: '라이프스타일 · 철학', ja: 'ライフスタイル · 哲学', en: 'Lifestyle · Philosophy' },
   stores: { ios: 'https://apps.apple.com/app/id6780508628', android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.thus' },
   release: {
-    ios: { version: '1.1.0', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.1.0', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    ios: { version: '1.1.3', updated: '2026-12-09', checkedAt: '2026-12-09' },
+    android: { version: '1.1.3', updated: '2026-12-09', checkedAt: '2026-12-09' },
     checkedAt: '2026-11-02',
   },
   heroShot: 'home-20261116',
@@ -691,8 +692,7 @@ const draw: AppMeta = {
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
     // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.
-    ios: { version: '1.2.6', updated: '2026-11-26', checkedAt: '2026-11-26' },
-    iosMarkets: observedIOSMarkets('pipi-draw'),
+    ios: { version: '1.2.8', updated: '2026-12-02', checkedAt: '2026-12-09' },
     android: { version: '1.2.8', updated: '2026-12-01', checkedAt: '2026-12-01' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
@@ -880,10 +880,9 @@ const bridge: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // 2026-11-19: iOS 1.1.3 공개 확인. Android 프로덕션 공개 버전은 1.0.3 유지.
   release: {
-    ios: { version: '1.1.3', updated: '2026-11-19', checkedAt: '2026-11-19' },
-    android: { version: '1.0.3', updated: '2026-11-10', checkedAt: '2026-11-17' },
+    ios: { version: '1.2.2', updated: '2026-11-23', checkedAt: '2026-12-09' },
+    android: { version: '1.2.2', updated: '2026-12-02', checkedAt: '2026-12-09' },
     // 양 스토어 중 실제 최초 공개일은 확인되지 않아 since를 표시하지 않는다.
     checkedAt: '2026-11-02',
   },
@@ -950,20 +949,22 @@ const legion: AppMeta = {
   slug: 'pipi-legion',
   name: 'Spinfantry',
   nameByLang: { ko: '물레 군단' },
-  status: 'soon',
+  status: 'live',
   category: { ko: '게임 · 로그라이트 디펜스', ja: 'ゲーム · ローグライト防衛', en: 'Games · Roguelite defense' },
   schemaCategory: 'GameApplication',
-  stores: {},
+  stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.legion' },
+  release: { android: { version: '1.0.0', updated: '2026-12-08', checkedAt: '2026-12-09' }, since: '2026-12-08', checkedAt: '2026-12-09' },
+  catalogPreview: false,
   content: {
     ko: {
       tagline: '물레를 돌리면\n군단이 쏟아진다',
       lede: '성문 위 낡은 소환 물레를 돌려 병사를 부르고, 몰려오는 몬스터 떼에게서 성문을 지키는 픽셀 로그라이트예요. 주머니에 룬을 채우면 싸움은 군단이 알아서 해요. 한 판 12웨이브, 10분 안팎.',
-      metaDesc: '룬 물레를 돌려 병사를 부르고 12웨이브 동안 성문을 지키는 픽셀 로그라이트. 확률은 늘 화면에 공개. 광고 없음. 출시 준비 중.',
+      metaDesc: '룬 물레를 돌려 병사를 부르고 12웨이브 동안 성문을 지키는 픽셀 로그라이트. 확률은 늘 화면에 공개. 광고 없음. Google Play 공개.',
       shotsTitle: '',
       featuresTitle: '왜 물레 군단인가',
-      ctaTitle: '성문 위 물레를 손보는 중',
-      ctaSub: '준비가 끝나면 스토어에 올려요.',
-      downloadNote: '본편은 인터넷 없이 즐기고, 광고가 없어요. 오늘의 판·주간 도전 순위표는 원할 때만 Game Center나 Google Play 게임즈에 점수를 보내요. 정식판(1회 구매)은 선택이고, 사지 않아도 엔딩까지 즐길 수 있어요.',
+      ctaTitle: 'Google Play에서 받기',
+      ctaSub: 'Android에서 물레 군단의 첫 이야기를 시작해 보세요.',
+      downloadNote: '본편은 인터넷 없이 즐기고, 광고가 없어요. 오늘의 판·주간 도전 순위표는 원할 때만 Google Play 게임즈에 점수를 보내요. 정식판(1회 구매)은 선택이고, 사지 않아도 엔딩까지 즐길 수 있어요.',
       shots: [],
       features: [
         { icon: 'fa-rotate',       title: '돌리고, 고르고, 지켜보기', desc: '같은 병사 얼굴이 3칸 이상 붙으면 그 병사가 달려 나와요. 웨이브가 끝나면 전리품 3장 중 1장을 골라 주머니를 키워요.' },
@@ -975,12 +976,12 @@ const legion: AppMeta = {
     ja: {
       tagline: '輪を回せば\n軍団があふれ出す',
       lede: '城門の上の古い召喚の輪を回して兵士を呼び、押し寄せるモンスターの群れから城門を守るピクセルのローグライトです。袋にルーンを詰めたら、戦いは軍団にまかせます。1回12ウェーブ、約10分。ゲームは韓国語と英語に対応しています。',
-      metaDesc: 'ルーンの輪を回して兵士を呼び、12ウェーブのあいだ城門を守るピクセル・ローグライト。確率はいつも画面に表示。広告なし。韓国語・英語対応。公開準備中。',
+      metaDesc: 'ルーンの輪を回して兵士を呼び、12ウェーブのあいだ城門を守るピクセル・ローグライト。確率はいつも画面に表示。広告なし。韓国語・英語対応。Google Playで公開中。',
       shotsTitle: '',
       featuresTitle: 'Spinfantry の特長',
-      ctaTitle: '城門の輪を整備中',
-      ctaSub: '準備ができたらストアで公開します。',
-      downloadNote: '本編はインターネットなしで遊べて、広告はありません。今日の一戦・週間チャレンジのランキングは、選んだときだけ Game Center または Google Play ゲームにスコアを送ります。Full Version（一回限りの購入）は任意で、購入しなくてもエンディングまで遊べます。ゲームの表示は韓国語と英語です。',
+      ctaTitle: 'Google Playで入手',
+      ctaSub: 'Androidで最初の物語を始めましょう。',
+      downloadNote: '本編はインターネットなしで遊べて、広告はありません。今日の一戦・週間チャレンジのランキングは、選んだときだけ Google Play ゲームにスコアを送ります。Full Version（一回限りの購入）は任意で、購入しなくてもエンディングまで遊べます。ゲームの表示は韓国語と英語です。',
       shots: [],
       features: [
         { icon: 'fa-rotate',       title: '回して、選んで、見守る',   desc: '同じ兵士の顔が3マス以上つながると、その兵士が駆けだします。ウェーブのあとは報酬3枚から1枚を選んで袋を育てます。' },
@@ -992,12 +993,12 @@ const legion: AppMeta = {
     en: {
       tagline: 'Spin the wheel,\nunleash the legion',
       lede: 'Spin the old summoning wheel above the castle gate, call up soldiers and hold back waves of monsters in a pixel roguelite. Fill your bag with runes and let your army do the fighting. Twelve waves, about ten minutes a game.',
-      metaDesc: 'A pixel roguelite: spin a rune wheel to summon soldiers and hold the gate for 12 waves. Odds always on screen. No ads. In development.',
+      metaDesc: 'A pixel roguelite: spin a rune wheel to summon soldiers and hold the gate for 12 waves. Odds always on screen. No ads. Available on Google Play.',
       shotsTitle: '',
       featuresTitle: 'Why Spinfantry',
-      ctaTitle: 'Tuning the wheel above the gate',
-      ctaSub: 'When it is ready, it goes to the stores.',
-      downloadNote: 'The main game plays offline, with no ads. The Today\'s Game and Weekly Challenge leaderboards send your score to Game Center or Google Play Games only if you choose to. The one-time Full Version is optional, and the game plays through to the ending without it.',
+      ctaTitle: 'Get it on Google Play',
+      ctaSub: 'Start the first story on Android.',
+      downloadNote: 'The main game plays offline, with no ads. The Today\'s Game and Weekly Challenge leaderboards send your score to Google Play Games only if you choose to. The one-time Full Version is optional, and the game plays through to the ending without it.',
       shots: [],
       features: [
         { icon: 'fa-rotate',       title: 'Spin, choose, watch',      desc: 'When 3 or more matching soldier faces touch, that soldier marches out. After each wave, pick 1 of 3 rewards to grow your bag.' },
@@ -1447,19 +1448,9 @@ const sky: AppMeta = {
     "ios": "https://apps.apple.com/app/id6797726159",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky"
   },
-  // iOS 1.0.0: Apple Lookup KR/JP/US 2026-12-07 (public/archive-sky-ios-100-20261207.json).
-  // updated is the KST day of currentVersionReleaseDate; Android keeps its own 2026-11 observation.
   "release": {
-    "ios": {
-      "version": "1.0.0",
-      "updated": "2026-12-07",
-      "checkedAt": "2026-12-07"
-    },
-    "android": {
-      "version": "1.0.0",
-      "updated": "2026-11-16",
-      "checkedAt": "2026-11-17"
-    },
+    "ios": { version: '1.0.1', updated: '2026-12-09', checkedAt: '2026-12-09' },
+    "android": { version: '1.0.1', updated: '2026-12-08', checkedAt: '2026-12-09' },
     "checkedAt": "2026-11-16"
   },
   "catalogPreview": false,
@@ -1611,9 +1602,29 @@ const dream: AppMeta = {
   },
 };
 
-export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp };
+const haru: AppMeta = {
+  slug: 'haru',
+  schemaCategory: 'GameApplication',
+  name: '하루의 계절',
+  status: 'live',
+  category: { ko: '게임 · 육성', ja: 'ゲーム · 育成', en: 'Games · Life simulation' },
+  stores: { ios: haru100Evidence.markets.KR.storeUrl },
+  iosStorefront: 'KR',
+  release: {
+    ios: { version: '1.0.1', updated: '2026-12-08', checkedAt: '2026-12-09' },
+    since: haru100Evidence.markets.KR.dateKST, checkedAt: haru100Evidence.checkedAt,
+  },
+  catalogPreview: false,
+  content: {
+    ko: {"tagline": "바닷가 마을의 계절을 함께 보내요", "lede": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. 한국 App Store에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "하루의 계절 받기", "ctaSub": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. 한국 App Store에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shots": [], "features": []},
+    ja: {"tagline": "海辺の町で、ハルと季節を重ねる", "lede": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。韓国語のみ。韓国のApp Storeで最初の物語をエンディングまで無料で遊べます。", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "韓国のApp Storeで入手", "ctaSub": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。韓国語のみ。韓国のApp Storeで最初の物語をエンディングまで無料で遊べます。", "shots": [], "features": []},
+    en: {"tagline": "Grow up a season at a time", "lede": "Choose three activities each season and see what Haru grows up to become. Korean-language game, on the Korean App Store. The first story is free through its ending.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "Get it on the Korean App Store", "ctaSub": "Choose three activities each season and see what Haru grows up to become. Korean-language game, on the Korean App Store. The first story is free through its ending.", "shots": [], "features": []},
+  },
+};
+
+export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru };
 // 출시 앱을 먼저, 출시 예정 앱을 뒤에 둔다. Bridge는 공개 앱이다.
-export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, legion];
+export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion];
 /** 출시 완료 앱 수 — 카피·구조화 데이터가 수동 숫자를 들고 있지 않게 파생시킨다. */
 export const liveAppCount: number = appList.filter((a) => a.status === 'live').length;
 /** 출시 완료 앱만 — 함대 정비 기록·구조화 데이터가 공유한다. */
