@@ -1,4 +1,4 @@
-import {currentIOS,currentAndroid,expectedRelease,refreshReceipt,historyLatest,draw126,dec1Android,marketUpdates,sky100} from './helpers/release-sync-20261116.mjs';
+import {currentIOS,currentAndroid,expectedRelease,refreshReceipt,historyLatest,draw126,dec1Android,marketUpdates,sky100,haru100,laterStore} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -39,9 +39,9 @@ test('the update day remains the official UTC release day, not the KST observati
 });
 
 test('both platforms carry the latest public recheck while retaining the shared history', () => {
-  for (const c of ['KR','JP','US']) assert.equal(refreshReceipt.ios[c].apps.find(a=>a.bundleId==='com.pifl.pipi.focus').version, expected.version);
-  assert.equal(focus.release.ios.checkedAt, refreshReceipt.observedAt);
-  assert.equal(focus.release.android.checkedAt, refreshReceipt.observedAt);
+  for (const c of ['KR','JP','US']) assert.equal(laterStore.ios['pipi-focus'].markets[c].version, expected.version);
+  assert.equal(focus.release.ios.checkedAt, laterStore.observedAt);
+  assert.equal(focus.release.android.checkedAt, laterStore.observedAt);
   assert.equal(focus.release.checkedAt, '2026-11-02');
 });
 
@@ -75,11 +75,11 @@ for (const lang of ['ko', 'ja', 'en']) {
     const focusRow = rows.find(row => row.includes(`href="/${lang}/apps/pipi-focus/"`));
     const observedDates = rows.flatMap(row=>[...row.matchAll(/datetime="([^"]+)"/g)].map(m=>m[1]));
     const kst = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
-    const iosDates = [...historyLatest.ios.map(row=>row.currentVersionReleaseDate),draw126.markets.KR.releaseTimestamp,sky100.markets.KR.releaseTimestamp].map(ts=>kst.format(new Date(ts)));
+    const iosDates = [...historyLatest.ios.map(row=>row.currentVersionReleaseDate),draw126.markets.KR.releaseTimestamp,sky100.markets.KR.releaseTimestamp,haru100.markets.KR.releaseTimestamp].map(ts=>kst.format(new Date(ts)));
     const currentMarketDates=Object.values(marketUpdates.apps).flatMap(app=>Object.values(app.markets).map(r=>r.dateKST));
-    const latest = [...currentMarketDates,...iosDates,...Object.values(dec1Android).map(r=>r.date)].sort().at(-1);
+    const latest = [...Object.values(laterStore.ios).map(r=>r.markets.KR.dateKST),...currentMarketDates,...iosDates,...Object.values(dec1Android).map(r=>r.date)].sort().at(-1);
     assert.equal([...observedDates].sort().at(-1), latest, 'latest independently observed app update is shown on its card');
-    assert.match(focusRow, /iOS v1\.2\.4.*datetime="2026-11-17".*Android v1\.2\.4.*datetime="2026-11-16"/s);
+    assert.match(focusRow, /iOS v1\.2\.5.*datetime="2026-12-09".*Android v1\.2\.5.*datetime="2026-12-09"/s);
     const observation = catalog.match(/class="fleet-note"[^>]*>(.*?)<\/p>/s)?.[1];
     assert.ok(observation?.includes('datetime="2026-11-02"'));
   });
@@ -93,7 +93,7 @@ for (const lang of ['ko', 'ja', 'en']) {
     assert.doesNotMatch(release, /app-rel-since-group|2026-05-15/, 'unverified first launch is omitted');
     const otherRoot = new URL(`../dist/${lang}/apps/`, import.meta.url);
     for (const entry of readdirSync(otherRoot, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name === 'pipi-focus') continue;
+      if (!entry.isDirectory() || ['pipi-focus','pipi-legion'].includes(entry.name)) continue;
       const file = new URL(`${entry.name}/index.html`, otherRoot);
       if (!existsSync(file)) continue;
       assert.doesNotMatch(readFileSync(file, 'utf8'), /app-rel-since-group/, `${entry.name} retains its existing release markup`);

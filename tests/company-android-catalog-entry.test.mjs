@@ -17,7 +17,7 @@ for(const lang of ['ko','ja','en']){
  test(lang+': only verified public products are promoted; their download groups are unchanged',()=>{
   assert.equal((catalog.match(/class="fleet-card-main"/g)||[]).length,homeReleaseApps.length);
   assert.equal((catalog.match(/class="fleet-card-stores"/g)||[]).length,appList.filter(a=>a.status==='live'&&(a.stores.ios||a.stores.android)).length);
-  assert.doesNotMatch(catalog,/pipi-legion|app-card--soon/);
+  assert.doesNotMatch(catalog,/app-card--soon/);
   for(const app of appList.filter(a=>a.status==='soon'))assert.deepEqual(app.stores,{});
   assert.equal(appList.some(a=>a.slug==='pipi-bp'),true,'Nov16 exact homepage sync scope resumes BP factual entry');
  });

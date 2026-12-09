@@ -5,6 +5,10 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ ['dialogos-android-1.1.3-dec09','dialogos-ios-1.1.3-dec09'],
+ // Skylayer's iOS approximate-location change is platform-specific. Focus also
+ // has different store-noted changes, so both keep separate platform cards.
+
  ...auditedHistory.matchedPairs,
  // Store notes confirm the same Dialogue scope; timestamps remain platform-specific.
  ['dialogos-android-1.1.1-dec02','dialogos-ios-1.1.1-dec02'],

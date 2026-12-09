@@ -60,7 +60,8 @@ for (const lang of ['ko', 'ja', 'en']) {
         .map((m) => JSON.parse(m[1]));
       const software = jsonLd.find((data) => data['@type'] === 'SoftwareApplication');
       const platformCount = software?.operatingSystem?.split(', ').length ?? 0;
-      assert.equal(pageLinks, platformCount * 2, `${file}: ${pageLinks}`);
+      const isHaru = file.endsWith(join('apps', 'haru', 'index.html'));
+      assert.equal(pageLinks, isHaru ? 1 : platformCount * 2, `${file}: ${pageLinks}`);
     }
     pages++;
     links += pageLinks;

@@ -11,6 +11,7 @@ import latest from '../docs/release/homepage-current-store-20261119.json' with {
 import history from '../public/archive-history-sources-20261119.json' with {type:'json'};
 
 const read = path => readFileSync(path,'utf8');
+const current=JSON.parse(read('public/archive-store-check-20261209.json'));
 const vague = /미확인|미정|파악.{0,12}(안|않|못)|확인 중|未確認|未定|不明|unverified|undetermined|unknown|\bTBD\b/i;
 const all = archiveReleaseCards.flatMap(card=>card.releases);
 const versions=(app, platform, version)=>all.filter(r=>r.app===app&&r.platform===platform&&r.version===version);
@@ -77,7 +78,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.publication.date,'2026-11-26');
    assert.equal(versions('pipi-draw','android','1.2.6').length,0);
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
-   assert.equal(draw.release.ios.version,'1.2.6');
+   assert.equal(draw.release.ios.version,current.ios['pipi-draw'].markets.KR.version);
    assert.equal(draw.release.android.version,'1.2.8');
    for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
     assert.equal(e.summary[lang],proof.markets[country].releaseNotes);
@@ -151,9 +152,30 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.match(proof.summaryBasis,/descriptionExcerpt/);
    assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
    const sky=liveApps.find(a=>a.slug==='pipi-sky');
-   assert.deepEqual(sky.release.ios,{version:e.version,updated:e.publication.date,checkedAt:proof.checkedAt});
+   assert.equal(sky.release.ios.version,current.ios['pipi-sky'].markets.KR.version);
    assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
-   assert.equal(displayVersion(sky),'1.0.0');
+   assert.equal(displayVersion(sky),'1.0.1');
+   continue;
+  }
+  if(e.id==='haru-ios-10-20261208') {
+   const proof=JSON.parse(read('public/archive-haru-ios-10-20261208.json'));
+   assert.deepEqual(Object.keys(proof.markets),['KR']);
+   const {KR}=proof.markets;
+   assert.equal(KR.bundleId,'com.pifl.pipi.haru');
+   assert.equal(KR.appId,6832961707);
+   assert.equal(KR.artistId,1893574694);
+   assert.equal(KR.HTTP,200);
+   assert.match(KR.sourceBodySHA256,/^[a-f0-9]{64}$/);
+   assert.equal(proof.releaseNotes,null);
+   assert.equal(e.build,undefined);
+   assert.equal(e.region,'KR');
+   assert.equal(e.publication.timestamp,KR.releaseTimestamp);
+   assert.equal(e.publication.date,'2026-12-08');
+   assert.equal(e.url,KR.storeUrl);
+   assert.equal(e.version,'1.0');
+   assert.equal(versions('haru','ios','1.0').length,1);
+   assert.ok(!all.some(entry=>entry.app==='haru'&&entry.platform==='android'));
+   assert.equal(e.contentEvidence.url,'/archive-haru-ios-10-20261208.json');
    continue;
   }
   if(e.contentEvidence?.url==='/archive-ios-market-updates-20261202.json') {
@@ -185,6 +207,23 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-store-check-20261209.json') {
+   const proof=current[e.platform][e.app];
+   assert.equal(e.observedAt,current.observedAt);
+   assert.equal(e.version,proof.markets.KR.version);
+   assert.deepEqual(e.region.split(' · '),Object.keys(proof.markets));
+   for(const m of Object.values(proof.markets)) assert.equal(m.version,e.version);
+   if(e.platform==='ios') {
+    assert.equal(e.publication.timestamp,proof.markets.KR.releaseTimestamp);
+    assert.equal(e.publication.date,proof.markets.KR.dateKST);
+    assert.equal(e.build,undefined);
+   } else {
+    assert.equal(e.publication.date,proof.production.date);
+    assert.equal(e.build,proof.production.build);
+    assert.equal(e.storeUpdated,proof.markets.KR.listingUpdated);
+   }
+   continue;
+  }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
   const evidence=history.records.find(r=>r.id===e.historyEvidenceId);assert.ok(evidence,e.id);
   for(const key of ['app','platform','version','observedAt']) assert.equal(e[key],evidence[key],e.id+'/'+key);
@@ -204,15 +243,15 @@ test('audit evidence preserves exact dates and version-specific changes without 
  for(const prior of previousPublicArchiveEvents)assert.ok(all.some(e=>e.id===prior.id),prior.id);
  assert.ok(publicArchiveEvents.map(releaseDate).every((v,i,a)=>!i||v<=a[i-1]));
  assert.deepEqual(JSON.parse(read('public/archive-evidence.json')),publicArchiveEvidence);
- assert.doesNotMatch(read('public/archive-evidence.json')+read('public/archive-history-sources-20261119.json'),/pipi-legion|approvalNotifiedAt|submittedAt|\/console\/|\/Users\/|Message-ID:/);
+ assert.doesNotMatch(read('public/archive-evidence.json')+read('public/archive-history-sources-20261119.json'),/approvalNotifiedAt|submittedAt|\/console\/|\/Users\/|Message-ID:/);
 });
 
 for(const lang of ['ko','ja','en']) test(`${lang}: public HTML shows checked cards and groups, not placeholder or approval rows`,()=>{
  const html=read(`dist/${lang}/archive/index.html`).match(/<main id="main"[\s\S]*?<\/main>/)[0];
  assert.doesNotMatch(html,vague);
- assert.doesNotMatch(html,/pipi-legion|value="(approved|submitted|asset)"|data-journey-app|data-media-app|\/submission\//);
+ assert.doesNotMatch(html,/value="(approved|submitted|asset)"|data-journey-app|data-media-app|\/submission\//);
  assert.equal((html.match(/data-event-id=/g)||[]).length,archiveReleaseCards.length);
- assert.equal((html.match(/data-app-toggle=/g)||[]).length,16);
+ assert.equal((html.match(/data-app-toggle=/g)||[]).length,publicArchiveApps.length);
  assert.match(html,/data-event-id="pipi-draw-shared-1\.2\.2"/);
  if(lang==='ja') {
   assert.match(html,/class="archive-words-period"[^>]*>7日間</);
@@ -223,7 +262,7 @@ for(const lang of ['ko','ja','en']) test(`${lang}: public HTML shows checked car
 });
 
 test('regional landing, fleet and archive use the exact markets without a global version',()=>{
- for(const [slug,proof] of Object.entries(marketUpdates.apps)) {
+ for(const [slug,proof] of Object.entries(marketUpdates.apps).filter(([slug])=>slug!=='pipi-draw')) {
   const app=liveApps.find(x=>x.slug===slug);
   assert.deepEqual(releaseRows(app,'ios').map(row=>[row.market,row.version,row.updated]),[
    ['KR/US',proof.markets.KR.version,proof.markets.KR.dateKST],

@@ -55,7 +55,7 @@ const alternates=['ko','ja','en'].map(l=>({hreflang:l,href:`https://pifl-labs.co
          ? <>{wordTitleParts[0]}<wbr/><span class="archive-words-period">7日間</span>{wordTitleParts[1]}</>
          : card.title[lang]}</h3><p>{card.summary[lang]}</p>
         <div class="archive-platform-dates">{card.releases.map(r=><div data-release-platform={r.platform} class="archive-platform-date">
-         <span>{c.dates[r.publication.basis]}{r.contentEvidence?.url==='/archive-ios-market-updates-20261202.json' && r.region && <> <span class="app-release-market">({r.region})</span></>}</span> <time datetime={r.publication.date}>{r.publication.date}</time>
+         <span>{c.dates[r.publication.basis]}{['/archive-ios-market-updates-20261202.json','/archive-store-check-20261209.json','/archive-haru-ios-10-20261208.json'].includes(r.contentEvidence?.url) && r.region && <> <span class="app-release-market">({r.region})</span></>}</span> <time datetime={r.publication.date}>{r.publication.date}</time>
         </div>)}</div>
         <details><summary>{c.source}</summary>
          {card.releases.map(r=><div class="archive-platform-source">
