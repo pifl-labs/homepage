@@ -13,8 +13,11 @@ const SOURCES = new Set([
   'pifl-labs', 'pipi-worlds', 'instagram', 'youtube', 'threads', 'tiktok', 'naver', 'medium', 'brunch',
   // Launch-post channels (2026-10); medium per channel is documented in docs/campaign-attribution.md.
   'x', 'reddit', 'producthunt', 'geeknews', 'disquiet', 'note',
+  // In-app share links (2026-12, pipi_tide 1.3.0 sea road share). Shipped binaries
+  // send utm_source=app&utm_medium=share, so these labels must stay accepted.
+  'app',
 ]);
-const MEDIUMS = new Set(['website', 'social', 'video', 'referral', 'blog']);
+const MEDIUMS = new Set(['website', 'social', 'video', 'referral', 'blog', 'share']);
 const CAMPAIGN = /^[a-z0-9][a-z0-9_-]{0,29}$/;
 const KEYS = ['utm_source', 'utm_medium', 'utm_campaign'];
 
