@@ -79,7 +79,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(versions('pipi-draw','android','1.2.6').length,0);
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
    assert.equal(draw.release.ios.version,current.ios['pipi-draw'].markets.KR.version);
-   assert.equal(draw.release.android.version,'1.2.8');
+   assert.equal(draw.release.android.version,'1.3.0');
    for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
     assert.equal(e.summary[lang],proof.markets[country].releaseNotes);
     assert.equal(proof.markets[country].version,e.version);
@@ -99,7 +99,38 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(versions('pipi-draw','ios','1.2.8').length,1);
    assert.equal(versions('pipi-draw','ios','1.2.6').length,1);
    assert.equal(versions('pipi-draw','android','1.2.5').length,1);
-   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.updated,e.publication.date);
+   // 1.3.0 (Dec 11) replaced 1.2.8 as the current Android release; this record keeps its own date.
+   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.version,'1.3.0');
+   continue;
+  }
+  if(e.id==='pipi-draw-android-130-20261211') {
+   const proof=JSON.parse(read('public/archive-draw-android-130-20261211.json'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.equal(e.contentEvidence.url,'/archive-draw-android-130-20261211.json');
+   assert.equal(e.build,'65');
+   assert.equal(e.publication.basis,'play-console-published');
+   assert.equal(e.publication.date,'2026-12-11');
+   assert.equal(new URL(e.url).searchParams.get('id'),'com.pifl.pipi.draw');
+   for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    const m=proof.publicListing.markets[country];
+    assert.equal(m.version,e.version);
+    assert.equal(new URL(m.url).searchParams.get('id'),'com.pifl.pipi.draw');
+    assert.equal(m.releaseNotesLanguage,lang);
+   }
+   // The card summarizes the exact Play notes kept in the evidence file.
+   for(const [lang,terms] of Object.entries({ko:['네 칸 만화','6가지','8가지','AI 변환 1회','그림 카드'],ja:['4コマまんが','6種','8つ','AI変換を1回','絵のカード'],en:['four-panel comic','6 comic styles','8 stories','1 AI conversion','picture cards']})) {
+    for(const t of terms) assert.ok(e.summary[lang].includes(t),lang+' summary '+t);
+    // Cost per comic and the picture cards are quoted from the store notes themselves.
+    for(const t of terms.slice(-2)) assert.ok(proof.releaseNotes[lang].includes(t),lang+' notes '+t);
+   }
+   // iOS 1.3.0 was still in review: no iOS record and the landing keeps iOS 1.2.8.
+   assert.equal(versions('pipi-draw','ios','1.3.0').length,0);
+   assert.equal(versions('pipi-draw','android','1.3.0').length,1);
+   const draw=liveApps.find(a=>a.slug==='pipi-draw');
+   assert.equal(draw.release.android.version,e.version);
+   assert.equal(draw.release.android.updated,e.publication.date);
+   assert.equal(draw.release.ios.version,'1.2.8');
+   assert.equal(archiveReleaseCards.find(c=>c.releases.some(r=>r.id===e.id)).releases.length,1);
    continue;
   }
   if(e.id==='pipi-words-android-113-20261201') {

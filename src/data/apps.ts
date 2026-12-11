@@ -693,7 +693,8 @@ const draw: AppMeta = {
   release: {
     // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.
     ios: { version: '1.2.8', updated: '2026-12-02', checkedAt: '2026-12-09' },
-    android: { version: '1.2.8', updated: '2026-12-01', checkedAt: '2026-12-01' },
+    // 2026-12-11: Android 1.3.0 (65) available in Play production; KO/JA/EN listings show 1.3.0. iOS 1.3.0 is still in review.
+    android: { version: '1.3.0', updated: '2026-12-11', checkedAt: '2026-12-11' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
   },
@@ -715,9 +716,9 @@ const draw: AppMeta = {
         { file: 'home',      label: '작품 보관함',           desc: '그린 작품이 홈에 차곡차곡 — 이어 그리기도 한 번에.' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 라인 두께·디테일·대비·배경도 조절할 수 있어요.' },
+        { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 배경은 ‘주인공만’ 또는 ‘배경도 함께’로 고르고, 선 굵기는 결과 화면에서 조절해요.' },
         { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. iOS에서는 내가 그린 그림을 조각 퍼즐로 즐길 수 있어요.' },
-        { icon: 'fa-ban',                 title: '드로잉 중 광고 없음', desc: '색칠에 빠져 있는 동안에는 광고를 띄우지 않습니다.' },
+        { icon: 'fa-table-cells-large',   title: 'AI 네컷 만화', desc: '사진 속 주인공(사진이 없으면 이야기 속 아이)이 나오는 네 칸 만화를 만들어요. 만화체 6가지, 이야기 8가지 또는 직접 쓰기, 대사는 AI·직접·없이 중에서 골라요. 만화 한 편에 AI 변환 1회를 쓰며, 현재 Android에서 이용할 수 있어요.' },
         { icon: 'fa-image',               title: 'AI 없이 사진에 바로 색칠', desc: '사진 위 그리기는 AI 변환 횟수를 쓰지 않는 무료 기능입니다. Android의 23종 무료 필터는 기기 안에서 처리해요. 필터 사진 저장 후 광고가 표시될 수 있고, AI 변환은 별도로 사진을 서버로 보냅니다.' },
       ],
     },
@@ -737,9 +738,9 @@ const draw: AppMeta = {
         { file: 'home',      label: '作品コレクション',       desc: '描いた作品がホームに整列 — 続きを描くのもワンタップ。' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選べます。線の太さ・細かさ・コントラスト・背景も調整できます。' },
+        { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選べます。背景は「主役だけ」か「背景も一緒に」を選び、線の太さは結果画面で調整できます。' },
         { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。iOSでは、描いた絵をジグソーパズルにして遊べます。' },
-        { icon: 'fa-ban',                 title: 'お絵かき中は広告なし', desc: '塗りに集中している間は広告を表示しません。' },
+        { icon: 'fa-table-cells-large',   title: 'AI 4コマまんが', desc: '写真の主人公（写真がなければおはなしの中の子）が登場する4コマまんがを作れます。絵柄6種、おはなし8つか自分で書く、セリフはAI・自分で・なしから選べます。1作でAI変換を1回使います。現在はAndroidで利用できます。' },
         { icon: 'fa-image',               title: 'AIなしで写真に直接お絵かき', desc: '写真を元の色のまま読み込み、その上に描くこともできます。AI変換の回数を使わない無料機能です。' },
       ],
     },
@@ -759,9 +760,9 @@ const draw: AppMeta = {
         { file: 'home',      label: 'Your gallery',                desc: 'Every piece lined up on the home screen — pick up where you left off.' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Digital Comic, then adjust line thickness, detail, contrast and background.' },
+        { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Digital Comic, and pick “Subject only” or “With background”. Adjust line thickness on the result screen.' },
         { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. On iOS, turn your artwork into a jigsaw puzzle.' },
-        { icon: 'fa-ban',                 title: 'No ads while drawing',  desc: 'We never interrupt you with an ad while you are coloring.' },
+        { icon: 'fa-table-cells-large',   title: 'AI 4-Panel Comics', desc: 'Make a four-panel comic starring the person in your photo, or a child from the story. Choose from 6 comic styles and 8 stories or write your own, with AI lines, your own lines or no text. Each comic uses 1 AI conversion. Currently available on Android.' },
         { icon: 'fa-image',               title: 'Draw on photos without AI', desc: 'Import a photo in its original colors and draw over it for free. This uses no AI conversion credits.' },
       ],
     },
