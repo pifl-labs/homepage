@@ -4,6 +4,7 @@ import storeReceipt from '../../docs/release/homepage-store-recheck-20261118.jso
 import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 import words113Evidence from '../../public/archive-words-android-113-20261201.json' with {type:'json'};
 import draw128Evidence from '../../public/archive-draw-android-128-20261201.json' with {type:'json'};
+import draw130Evidence from '../../public/archive-draw-android-130-20261211.json' with {type:'json'};
 import draw126Evidence from '../../public/archive-draw-ios-126-20261126.json' with {type:'json'};
 import marketUpdates from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 import sky100Evidence from '../../public/archive-sky-ios-100-20261207.json' with {type:'json'};
@@ -168,6 +169,22 @@ const draw128 = {
  contentEvidence:{id:draw128Evidence.id,kind:draw128Evidence.kind,checkedAt:draw128Evidence.checkedAt,url:'/archive-draw-android-128-20261201.json'},
 };
 
+// Android only: iOS 1.3.0 was still in review when Play production published 1.3.0 (65).
+// The evidence file keeps the full Play notes; the card summarizes them.
+const draw130 = {
+ id:draw130Evidence.id,app:'pipi-draw',platform:'android',kind:'released',source:'play-console',
+ version:draw130Evidence.version,build:draw130Evidence.build,url:draw130Evidence.url,
+ date:draw130Evidence.date,observedAt:draw130Evidence.checkedAt,
+ publication:{date:draw130Evidence.date,basis:draw130Evidence.dateBasis},
+ title:l('AI 네컷 만화와 그림 카드','AI 4コマまんがと絵のカード','AI 4-Panel Comics and picture cards'),
+ summary:l(
+  '사진 속 주인공이나 이야기 속 아이가 나오는 네 칸 만화를 만들어요. 만화체 6가지와 이야기 8가지(또는 직접 쓰기)를 고르고, 대사는 AI·직접·없이 중에서 골라요. 만화 한 편에 AI 변환 1회를 쓰며, AI 스케치 화면의 선택지는 그림 카드로 바뀌었어요.',
+  '写真の主人公や、おはなしの中の子が登場する4コマまんがを作れます。絵柄6種とおはなし8つ（自分で書くことも）を選び、セリフはAI・自分で書く・なしから選べます。1作でAI変換を1回使い、AIスケッチ画面の選択肢は絵のカードになりました。',
+  'Make a four-panel comic starring the person in your photo or a child from the story. Pick one of 6 comic styles and 8 stories (or write your own), with AI lines, your own lines or no text. Each comic uses 1 AI conversion, and AI Sketch choices are now picture cards.',
+ ),
+ contentEvidence:{id:draw130Evidence.id,kind:draw130Evidence.kind,checkedAt:draw130Evidence.checkedAt,url:'/archive-draw-android-130-20261211.json'},
+};
+
 const words113 = {
  id:words113Evidence.id,app:'pipi-words',platform:'android',kind:'released',source:'play-console',
  version:words113Evidence.version,build:words113Evidence.build,url:words113Evidence.url,
@@ -316,6 +333,7 @@ export const publicArchiveEvents = [
  ...supplemental.events.map(e=>e.id==='pipi-bridge-ios-1.2.2-dec02' ? refreshRegions(e,e.app) : e),
  words113,
  draw128,
+ draw130,
  sky100,
  haru100,
  ...previousPublicArchiveEvents.filter(e=>!auditedKeys.has(historicalKey(e))),

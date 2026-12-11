@@ -13,10 +13,14 @@ import { createHash } from 'node:crypto';
 
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json', import.meta.url), 'utf8'));
 const drawIOS = JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json', import.meta.url), 'utf8')).ios['pipi-draw'].markets;
-const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-128-20261201.json',import.meta.url),'utf8'));
+// 2026-12-11: Android 1.3.0 (65) is in Play production; iOS 1.3.0 is still in review.
+const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-130-20261211.json',import.meta.url),'utf8'));
 assert.equal(new URL(drawAndroid.url).searchParams.get('id'),'com.pifl.pipi.draw');
 const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(drawIOS.KR.releaseTimestamp));
 const puzzle = {ko:'iOS에서는 내가 그린 그림을 조각 퍼즐로',ja:'iOSでは、描いた絵をジグソーパズルに',en:'On iOS, turn your artwork into a jigsaw puzzle'};
+// The comic card names the platform where 1.3.0 is public; controls removed in 1.2.2 are not advertised.
+const comic = {ko:['AI 네컷 만화','현재 Android에서 이용할 수 있어요'],ja:['AI 4コマまんが','現在はAndroidで利用できます'],en:['AI 4-Panel Comics','Currently available on Android']};
+const removedControls = /디테일·대비|細かさ・コントラスト|detail, contrast/;
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const focusCss = readFileSync(new URL('../public/styles-focus-web-trial.css', import.meta.url));
 const focusCssUrl = `/styles-focus-web-trial.css?v=${createHash('sha256').update(focusCss).digest('hex').slice(0, 12)}`;
@@ -71,11 +75,18 @@ for (const [lang, checks] of Object.entries(expected)) {
   assert.ok(html.includes('app-media-note'));
   const jsonLd = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
     .map((match) => JSON.parse(match[1])).find((value) => value['@type'] === 'SoftwareApplication');
-  // 2026-11-02: both stores publish 1.2.3, so one shared version is shown.
+  // One shared version only when both stores publish it; otherwise each platform keeps its own.
   const versionLine = html.match(/class="app-rel-line"[^>]*>(.*?)<\/p>/s)?.[1];
-  assert.equal(jsonLd.softwareVersion, drawIOS.KR.version, 'all checked markets and both platforms share this version');
-  assert.ok(versionLine?.includes(`>v${drawIOS.KR.version}</span>`), `${lang}: independent public versions`);
+  if (drawIOS.KR.version === drawAndroid.version) {
+    assert.equal(jsonLd.softwareVersion, drawIOS.KR.version, 'all checked markets and both platforms share this version');
+    assert.ok(versionLine?.includes(`>v${drawIOS.KR.version}</span>`), `${lang}: shared public version`);
+  } else {
+    assert.equal(jsonLd.softwareVersion, undefined, `${lang}: differing public versions are not collapsed`);
+    assert.ok(versionLine?.includes(`iOS v${drawIOS.KR.version}`) && versionLine.includes(`Android v${drawAndroid.version}`), `${lang}: independent public versions`);
+  }
   assert.equal((versionLine?.match(/class="app-rel-ver"/g)??[]).length,1);
+  for (const text of comic[lang]) assert.ok(html.includes(text), `${lang}: comic card ${text}`);
+  assert.doesNotMatch(html, removedControls, `${lang}: no pre-1.2.2 detail/contrast controls`);
   assert.ok(html.includes(puzzle[lang]), `${lang}: puzzle description is iOS-specific`);
   assert.equal(jsonLd.dateModified, [kstDate,drawAndroid.date].sort().at(-1));
   assert.equal(jsonLd.datePublished, undefined);
