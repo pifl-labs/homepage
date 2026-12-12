@@ -373,7 +373,9 @@ test('December 13 audit keeps Play listing dates and iOS releases distinct',()=>
  assert.match(versions('pipi-tide','ios','1.3.0')[0].summary.en,/VoiceOver/);
  assert.doesNotMatch(versions('pipi-tide','android','1.3.0')[0].summary.en,/VoiceOver/);
  assert.equal(versions('pipi-sky','ios','1.1.0').length,0);
- assert.equal(versions('haru','ios','1.0.5').length,0);
+ assert.deepEqual(byCard('haru-ios-105-20261213'),[['ios','2026-12-13','ios-released-kst']]);
+ assert.equal(versions('haru','ios','1.0.5')[0].region,'KR');
+ assert.equal(versions('haru','ios','1.0.5')[0].publication.timestamp,'2026-12-12T23:13:24Z');
 });
 
 test('the supplemental audit has a rendered record for every verified release',()=>{
