@@ -1,4 +1,4 @@
-import {currentIOS,currentAndroid,expectedRelease,refreshReceipt,historyLatest,draw126,playReceipts,marketUpdates,sky100,haru100,laterStore} from './helpers/release-sync-20261116.mjs';
+import {currentIOS,currentAndroid,expectedRelease,refreshReceipt,historyLatest,draw126,playReceipts,marketUpdates,sky100,haru100,laterStore,newestIOS} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -77,7 +77,7 @@ for (const lang of ['ko', 'ja', 'en']) {
     const kst = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
     const iosDates = [...historyLatest.ios.map(row=>row.currentVersionReleaseDate),draw126.markets.KR.releaseTimestamp,sky100.markets.KR.releaseTimestamp,haru100.markets.KR.releaseTimestamp].map(ts=>kst.format(new Date(ts)));
     const currentMarketDates=Object.values(marketUpdates.apps).flatMap(app=>Object.values(app.markets).map(r=>r.dateKST));
-    const latest = [...Object.values(laterStore.ios).map(r=>r.markets.KR.dateKST),...currentMarketDates,...iosDates,...Object.values(playReceipts).map(r=>r.date)].sort().at(-1);
+    const latest = [...Object.values({...laterStore.ios,...newestIOS.ios}).map(r=>r.markets.KR.dateKST),...currentMarketDates,...iosDates,...Object.values(playReceipts).map(r=>r.date)].sort().at(-1);
     assert.equal([...observedDates].sort().at(-1), latest, 'latest independently observed app update is shown on its card');
     assert.match(focusRow, /iOS v1\.2\.5.*datetime="2026-12-09".*Android v1\.2\.5.*datetime="2026-12-09"/s);
     const observation = catalog.match(/class="fleet-note"[^>]*>(.*?)<\/p>/s)?.[1];

@@ -5,6 +5,8 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // Both stores document the AI four-panel comic and AI Sketch picture cards.
+ ['pipi-draw-android-130-20261211','pipi-draw-ios-130-20261212'],
  ['dialogos-android-1.1.3-dec09','dialogos-ios-1.1.3-dec09'],
  // Skylayer's iOS approximate-location change is platform-specific. Focus also
  // has different store-noted changes, so both keep separate platform cards.

@@ -12,14 +12,14 @@ import { ddayDateHelpFor } from '../src/data/dday-date-help.mjs';
 import { createHash } from 'node:crypto';
 
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json', import.meta.url), 'utf8'));
-const drawIOS = JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json', import.meta.url), 'utf8')).ios['pipi-draw'].markets;
-// 2026-12-11: Android 1.3.0 (65) is in Play production; iOS 1.3.0 is still in review.
+const drawIOS = JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json', import.meta.url), 'utf8')).ios['pipi-draw'].markets;
+// The Play receipt and App Store receipt preserve separate publication dates.
 const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-130-20261211.json',import.meta.url),'utf8'));
 assert.equal(new URL(drawAndroid.url).searchParams.get('id'),'com.pifl.pipi.draw');
 const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(drawIOS.KR.releaseTimestamp));
 const puzzle = {ko:'iOS에서는 내가 그린 그림을 조각 퍼즐로',ja:'iOSでは、描いた絵をジグソーパズルに',en:'On iOS, turn your artwork into a jigsaw puzzle'};
 // The comic card names the platform where 1.3.0 is public; controls removed in 1.2.2 are not advertised.
-const comic = {ko:['AI 네컷 만화','현재 Android에서 이용할 수 있어요'],ja:['AI 4コマまんが','現在はAndroidで利用できます'],en:['AI 4-Panel Comics','Currently available on Android']};
+const comic = {ko:['AI 네컷 만화','iOS와 Android에서 이용할 수 있어요'],ja:['AI 4コマまんが','iOSとAndroidで利用できます'],en:['AI 4-Panel Comics','Available on iOS and Android']};
 const removedControls = /디테일·대비|細かさ・コントラスト|detail, contrast/;
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const focusCss = readFileSync(new URL('../public/styles-focus-web-trial.css', import.meta.url));
