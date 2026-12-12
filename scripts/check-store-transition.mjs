@@ -24,7 +24,8 @@ const draw126 = JSON.parse(readFileSync(new URL('../public/archive-draw-ios-126-
 const sky100 = JSON.parse(readFileSync(new URL('../public/archive-sky-ios-100-20261207.json',import.meta.url),'utf8'));
 const haru100 = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json',import.meta.url),'utf8'));
 const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json',import.meta.url),'utf8'));
-const recentIOS=slug=>recent.ios[slug]?.markets.KR;
+const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
+const recentIOS=slug=>(newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -34,7 +35,7 @@ const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionRele
   : latest.ios.find(a=>a.app===slug) ?? currentPublic.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));
 const exactPlayReceipt = file => JSON.parse(readFileSync(new URL('../public/'+file,import.meta.url),'utf8'));
 const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-20261201.json'),'pipi-words':exactPlayReceipt('archive-words-android-113-20261201.json')};
-// 2026-12-11: Photo Outlines Android 1.3.0 (65) supersedes its Dec 1 receipt; iOS 1.3.0 is still in review.
+// 2026-12-11: Photo Outlines Android 1.3.0 (65) supersedes its Dec 1 receipt.
 const playReceipts = {...dec1Android,'pipi-draw':exactPlayReceipt('archive-draw-android-130-20261211.json')};
 for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
@@ -53,7 +54,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, ...Object.values(playReceipts).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, newestIOS.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, ...Object.values(playReceipts).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {

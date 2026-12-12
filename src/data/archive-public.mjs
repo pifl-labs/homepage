@@ -13,6 +13,8 @@ import haru100Evidence from '../../public/archive-haru-ios-10-20261208.json' wit
 
 import current from '../../public/archive-store-check-20261209.json' with {type:'json'};
 
+import newestIOS from '../../public/archive-ios-store-check-20261212.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -325,7 +327,39 @@ const refreshRegions = (e, slug) => {
   contentEvidence:{...e.contentEvidence,url:checkedUrl,checkedAt:current.observedAt}};
 };
 
+const iosDec12Copy = {
+ 'pipi-draw': {title:draw130.title,summary:draw130.summary},
+ dialogos: {
+  title:l('철학자의 이야기 계속 듣기','哲学者の話の続きを聞く','Keep listening to a philosopher'),
+  summary:l(
+   '입력창이 비었을 때 ▶를 누르면 메시지를 쓰지 않고 이야기를 계속 들을 수 있어요. 일대일 대화에서는 인용한 원전 구절을 되짚고, 향연에서는 다른 철학자가 생각을 덧붙여요. 한 번 누르면 대화 1회로 세어요.',
+   '入力欄が空のときに▶を押すと、文字を入力せず話の続きを聞けます。1対1では引用した原典を振り返り、饗宴では別の哲学者が考えを加えます。1回押すと会話1回として数えます。',
+   'Tap ▶ in an empty message box to keep listening. One-to-one chats revisit a quoted passage, while the Symposium lets the other philosopher add a thought. A tap counts as one message.',
+  ),
+ },
+ haru: {
+  title:l('선물·일정·옷장·기록 화면 정리','贈り物・予定・服・記録の画面を改善','Clearer gifts, schedule, wardrobe and records'),
+  summary:l(
+   '목록 카드와 버튼을 보기 쉽게 정리했어요. 지출 전에는 남는 용돈과 다음 수업비를 확인할 수 있어요. 부엌 일과 봉투 장면에서 하루가 소품을 직접 들어요.',
+   'カードの大きさをそろえ、押せるボタンを見分けやすくしました。支払う前に残りのおこづかいと次の授業料を確認できます。台所と封筒の場面ではハルが小物を手に持ちます。',
+   'Cards and buttons are easier to scan. Check the remaining allowance and next lesson fee before spending. Haru now holds the props in the kitchen and envelope scenes.',
+  ),
+ },
+};
+const newestIOSEvents = Object.entries(newestIOS.ios).map(([app,{markets}]) => {
+ const kr = checkMarkets(markets);
+ const id = `${app}-ios-${kr.version.replaceAll('.','')}-20261212`;
+ return {
+  id,app,platform:'ios',kind:'released',source:'public-store',
+  version:kr.version,url:kr.storeUrl,date:kr.dateKST,observedAt:newestIOS.observedAt,region:archivedMarkets(markets),
+  publication:{date:kr.dateKST,basis:'ios-released-kst',timestamp:kr.releaseTimestamp},
+  ...iosDec12Copy[app],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:newestIOS.observedAt,url:'/archive-ios-store-check-20261212.json'},
+ };
+});
+
 export const publicArchiveEvents = [
+ ...newestIOSEvents,
  ...iosDecember,
  ...androidDecember,
  ...auditedHistory.events,

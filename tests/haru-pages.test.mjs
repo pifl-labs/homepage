@@ -101,8 +101,8 @@ test('Haru registers only the independently observed platform and storefront', a
   assert.equal(apps.haru.status, 'live');
   assert.equal(apps.haru.iosStorefront, 'KR');
   assert.deepEqual(apps.haru.stores, { ios: exactStore });
-  assert.equal(apps.haru.release.ios.version, '1.0.1');
-  assert.equal(apps.haru.release.ios.updated, '2026-12-08');
+  assert.equal(apps.haru.release.ios.version, '1.0.4');
+  assert.equal(apps.haru.release.ios.updated, '2026-12-12');
   assert.equal(appList.filter(app=>app.slug==='haru').length, 1);
 });
 

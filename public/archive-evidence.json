@@ -1,7 +1,106 @@
 {
-  "checkedAt": "2026-12-11",
+  "checkedAt": "2026-12-12",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "haru-ios-104-20261212",
+      "app": "haru",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.4",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88/id6832961707",
+      "date": "2026-12-12",
+      "observedAt": "2026-12-12",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-12",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-12T03:43:10Z"
+      },
+      "title": {
+        "ko": "선물·일정·옷장·기록 화면 정리",
+        "ja": "贈り物・予定・服・記録の画面を改善",
+        "en": "Clearer gifts, schedule, wardrobe and records"
+      },
+      "summary": {
+        "ko": "목록 카드와 버튼을 보기 쉽게 정리했어요. 지출 전에는 남는 용돈과 다음 수업비를 확인할 수 있어요. 부엌 일과 봉투 장면에서 하루가 소품을 직접 들어요.",
+        "ja": "カードの大きさをそろえ、押せるボタンを見分けやすくしました。支払う前に残りのおこづかいと次の授業料を確認できます。台所と封筒の場面ではハルが小物を手に持ちます。",
+        "en": "Cards and buttons are easier to scan. Check the remaining allowance and next lesson fee before spending. Haru now holds the props in the kitchen and envelope scenes."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-104-20261212",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-12",
+        "url": "/archive-ios-store-check-20261212.json"
+      }
+    },
+    {
+      "id": "pipi-draw-ios-130-20261212",
+      "app": "pipi-draw",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.3.0",
+      "url": "https://apps.apple.com/kr/app/%EB%B0%91%EA%B7%B8%EB%A6%BC-%EC%82%AC%EC%A7%84%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%83%89%EC%B9%A0%EA%B3%B5%EB%B6%80/id6779071131",
+      "date": "2026-12-12",
+      "observedAt": "2026-12-12",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-12",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-11T16:35:32Z"
+      },
+      "title": {
+        "ko": "AI 네컷 만화와 그림 카드",
+        "ja": "AI 4コマまんがと絵のカード",
+        "en": "AI 4-Panel Comics and picture cards"
+      },
+      "summary": {
+        "ko": "사진 속 주인공이나 이야기 속 아이가 나오는 네 칸 만화를 만들어요. 만화체 6가지와 이야기 8가지(또는 직접 쓰기)를 고르고, 대사는 AI·직접·없이 중에서 골라요. 만화 한 편에 AI 변환 1회를 쓰며, AI 스케치 화면의 선택지는 그림 카드로 바뀌었어요.",
+        "ja": "写真の主人公や、おはなしの中の子が登場する4コマまんがを作れます。絵柄6種とおはなし8つ（自分で書くことも）を選び、セリフはAI・自分で書く・なしから選べます。1作でAI変換を1回使い、AIスケッチ画面の選択肢は絵のカードになりました。",
+        "en": "Make a four-panel comic starring the person in your photo or a child from the story. Pick one of 6 comic styles and 8 stories (or write your own), with AI lines, your own lines or no text. Each comic uses 1 AI conversion, and AI Sketch choices are now picture cards."
+      },
+      "contentEvidence": {
+        "id": "pipi-draw-ios-130-20261212",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-12",
+        "url": "/archive-ios-store-check-20261212.json"
+      }
+    },
+    {
+      "id": "dialogos-ios-114-20261212",
+      "app": "dialogos",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.1.4",
+      "url": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628",
+      "date": "2026-12-11",
+      "observedAt": "2026-12-12",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-11",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-11T14:36:16Z"
+      },
+      "title": {
+        "ko": "철학자의 이야기 계속 듣기",
+        "ja": "哲学者の話の続きを聞く",
+        "en": "Keep listening to a philosopher"
+      },
+      "summary": {
+        "ko": "입력창이 비었을 때 ▶를 누르면 메시지를 쓰지 않고 이야기를 계속 들을 수 있어요. 일대일 대화에서는 인용한 원전 구절을 되짚고, 향연에서는 다른 철학자가 생각을 덧붙여요. 한 번 누르면 대화 1회로 세어요.",
+        "ja": "入力欄が空のときに▶を押すと、文字を入力せず話の続きを聞けます。1対1では引用した原典を振り返り、饗宴では別の哲学者が考えを加えます。1回押すと会話1回として数えます。",
+        "en": "Tap ▶ in an empty message box to keep listening. One-to-one chats revisit a quoted passage, while the Symposium lets the other philosopher add a thought. A tap counts as one message."
+      },
+      "contentEvidence": {
+        "id": "dialogos-ios-114-20261212",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-12",
+        "url": "/archive-ios-store-check-20261212.json"
+      }
+    },
     {
       "id": "pipi-draw-android-130-20261211",
       "app": "pipi-draw",

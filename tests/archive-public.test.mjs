@@ -78,7 +78,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.publication.date,'2026-11-26');
    assert.equal(versions('pipi-draw','android','1.2.6').length,0);
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
-   assert.equal(draw.release.ios.version,current.ios['pipi-draw'].markets.KR.version);
+   assert.equal(draw.release.ios.version,'1.3.0');
    assert.equal(draw.release.android.version,'1.3.0');
    for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
     assert.equal(e.summary[lang],proof.markets[country].releaseNotes);
@@ -123,14 +123,14 @@ test('audit evidence preserves exact dates and version-specific changes without 
     // Cost per comic and the picture cards are quoted from the store notes themselves.
     for(const t of terms.slice(-2)) assert.ok(proof.releaseNotes[lang].includes(t),lang+' notes '+t);
    }
-   // iOS 1.3.0 was still in review: no iOS record and the landing keeps iOS 1.2.8.
-   assert.equal(versions('pipi-draw','ios','1.3.0').length,0);
+   // Both stores document that the 1.3.0 comic update is public.
+   assert.equal(versions('pipi-draw','ios','1.3.0').length,1);
    assert.equal(versions('pipi-draw','android','1.3.0').length,1);
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
    assert.equal(draw.release.android.version,e.version);
    assert.equal(draw.release.android.updated,e.publication.date);
-   assert.equal(draw.release.ios.version,'1.2.8');
-   assert.equal(archiveReleaseCards.find(c=>c.releases.some(r=>r.id===e.id)).releases.length,1);
+   assert.equal(draw.release.ios.version,'1.3.0');
+   assert.deepEqual(archiveReleaseCards.find(c=>c.releases.some(r=>r.id===e.id)).releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-12'],['android','2026-12-11']]);
    continue;
   }
   if(e.id==='pipi-words-android-113-20261201') {
@@ -235,6 +235,30 @@ test('audit evidence preserves exact dates and version-specific changes without 
     assert.equal(e.build,record.build);
     assert.equal(e.storeUpdated??null,record.listingUpdated);
     assert.equal(record.providerStatus,'published');
+   }
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-ios-store-check-20261212.json') {
+   const proof=JSON.parse(read('public/archive-ios-store-check-20261212.json'));
+   const expected={
+    'pipi-draw':[6779071131,'1.3.0','2026-12-12',['KR','JP','US']],
+    dialogos:[6780508628,'1.1.4','2026-12-11',['KR','JP','US']],
+    haru:[6832961707,'1.0.4','2026-12-12',['KR']],
+   }[e.app];
+   const [id,version,date,regions]=expected;
+   const {markets}=proof.ios[e.app];
+   assert.deepEqual(Object.keys(markets),regions);
+   assert.equal(e.region,regions.join(' · '));
+   assert.deepEqual(e.publication,{date,basis:'ios-released-kst',timestamp:markets.KR.releaseTimestamp});
+   assert.equal(e.version,version);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.build,undefined);
+   for(const [region,m] of Object.entries(markets)) {
+    assert.equal(m.appId,id);
+    assert.equal(m.version,version);
+    assert.equal(new URL(m.lookupUrl).searchParams.get('country'),region.toLowerCase());
+    assert.match(m.storeUrl,new RegExp('/id'+id+'$'));
+    assert.ok(m.releaseNotes);
    }
    continue;
   }

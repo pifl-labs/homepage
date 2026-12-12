@@ -8,7 +8,7 @@ import {matchesRecord} from '../public/archive-filters.mjs';
 const cards=(app,version)=>archiveReleaseCards.filter(c=>c.app===app&&c.version===version);
 test('paired records have the same confirmed scope, preserve per-platform facts and count once',()=>{
  assert.equal(archiveReleaseCards.length,publicArchiveEvents.length-archiveReleaseCards.filter(c=>c.releases.length===2).length);
- assert.equal(archiveReleaseCards.filter(c=>c.releases.length===2).length,73);
+ assert.equal(archiveReleaseCards.filter(c=>c.releases.length===2).length,74);
  assert.deepEqual(archiveReleaseCards.flatMap(c=>c.releases.map(e=>e.id)).sort(),publicArchiveEvents.map(e=>e.id).sort());
  const [log]=cards('pipi-log','1.0.15');
  assert.deepEqual(log.releases.map(e=>[e.platform,e.publication.basis,e.publication.date]),[
