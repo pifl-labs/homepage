@@ -1,7 +1,107 @@
 {
-  "checkedAt": "2026-12-12",
+  "checkedAt": "2026-12-13",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-sudoku-ios-103-20261213",
+      "app": "pipi-sudoku",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.3",
+      "url": "https://apps.apple.com/kr/app/%ED%95%9C%EC%B9%B8%EC%94%A9-%EC%8A%A4%EB%8F%84%EC%BF%A0/id6820125053",
+      "date": "2026-12-13",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-13",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-12T20:56:41Z"
+      },
+      "title": {
+        "ko": "숫자 먼저 입력과 처음부터 다시 풀기",
+        "ja": "数字を先に選ぶ入力と解き直し",
+        "en": "Number-first input and a fresh start"
+      },
+      "summary": {
+        "ko": "숫자를 먼저 고른 뒤 빈칸을 연달아 채울 수 있어요. 다시 시작, 되돌린 수 다시 실행, 힌트 범위 선택, 키보드 입력을 지원해요.",
+        "ja": "数字を先に選び、空きマスを続けて埋められます。解き直し、取り消した操作のやり直し、ヒント範囲の選択やキーボード入力にも対応しました。",
+        "en": "Pick a digit first, then fill empty cells in succession. Start over, redo a move, choose a hint area, or solve with a keyboard."
+      },
+      "contentEvidence": {
+        "id": "pipi-sudoku-ios-103-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
+    {
+      "id": "pipi-words-android-114-20261213",
+      "app": "pipi-words",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.1.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=KR&hl=ko",
+      "date": "2026-12-13",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-13",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-13",
+      "title": {
+        "ko": "퀴즈 이어 풀기와 학습 다시 시작",
+        "ja": "クイズの再開と学習の再スタート",
+        "en": "Resume a quiz and restart a study streak"
+      },
+      "summary": {
+        "ko": "풀다 나간 퀴즈는 다음에 이어서 풀 수 있어요. 첫 알림 요청을 거절해도 앱에 머물고, 연속 학습이 끊기면 홈에서 다시 시작하도록 안내해요.",
+        "ja": "途中で離れたクイズを続きから解けます。最初の通知を許可しなくてもアプリ内にとどまり、連続学習が途切れたらホームで再開を案内します。",
+        "en": "Pick up an unfinished quiz where you left off. Declining the first notification prompt keeps you in the app, and Home helps you restart after a broken streak."
+      },
+      "contentEvidence": {
+        "id": "pipi-words-android-114-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
+    {
+      "id": "pipi-words-ios-114-20261213",
+      "app": "pipi-words",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.1.4",
+      "url": "https://apps.apple.com/kr/app/%EB%8B%A8%EC%96%B4%EB%A3%A8%ED%8B%B4-jlpt-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%8B%A8%EC%96%B4%EC%9E%A5/id6770267735",
+      "date": "2026-12-13",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-13",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-12T23:01:16Z"
+      },
+      "title": {
+        "ko": "퀴즈 이어 풀기와 학습 다시 시작",
+        "ja": "クイズの再開と学習の再スタート",
+        "en": "Resume a quiz and restart a study streak"
+      },
+      "summary": {
+        "ko": "풀다 나간 퀴즈는 다음에 이어서 풀 수 있어요. 첫 알림 요청을 거절해도 앱에 머물고, 연속 학습이 끊기면 홈에서 다시 시작하도록 안내해요.",
+        "ja": "途中で離れたクイズを続きから解けます。最初の通知を許可しなくてもアプリ内にとどまり、連続学習が途切れたらホームで再開を案内します。",
+        "en": "Pick up an unfinished quiz where you left off. Declining the first notification prompt keeps you in the app, and Home helps you restart after a broken streak."
+      },
+      "contentEvidence": {
+        "id": "pipi-words-ios-114-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
     {
       "id": "haru-ios-104-20261212",
       "app": "haru",
@@ -69,6 +169,74 @@
       }
     },
     {
+      "id": "pipi-legion-android-104-20261213",
+      "app": "pipi-legion",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "date": "2026-12-12",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-12",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-12",
+      "title": {
+        "ko": "장터 추천과 전리품 안내 개선",
+        "ja": "市場のおすすめと戦利品の案内を改善",
+        "en": "Better shop picks and clearer loot previews"
+      },
+      "summary": {
+        "ko": "성문이 가득할 땐 회복 카드를 추천하지 않아요. 장터에서 구매 뒤 바뀔 확률을, 전리품에서 실제 추가 칸 수를 보여요. 화면 읽기로 전설 카드와 설정을 고를 수 있어요.",
+        "ja": "城門が満タンなら回復カードをすすめません。市場では購入後の確率を、戦利品では実際に増える枠数を表示します。スクリーンリーダーで伝説カードと設定を選べます。",
+        "en": "The shop no longer recommends healing a full gate. It previews the odds after a purchase, and loot shows the actual number of slots it adds. Screen readers can select legendary cards and settings."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-104-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
+    {
+      "id": "dialogos-android-114-20261213",
+      "app": "dialogos",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.1.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=KR&hl=ko",
+      "date": "2026-12-11",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-11",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-11",
+      "title": {
+        "ko": "철학자의 이야기 계속 듣기",
+        "ja": "哲学者の話の続きを聞く",
+        "en": "Keep listening to a philosopher"
+      },
+      "summary": {
+        "ko": "입력창이 비었을 때 ▶를 누르면 메시지를 쓰지 않고 이야기를 계속 들을 수 있어요. 일대일 대화에서는 인용한 원전 구절을 되짚고, 향연에서는 다른 철학자가 생각을 덧붙여요. 한 번 누르면 대화 1회로 세어요.",
+        "ja": "入力欄が空のときに▶を押すと、文字を入力せず話の続きを聞けます。1対1では引用した原典を振り返り、饗宴では別の哲学者が考えを加えます。1回押すと会話1回として数えます。",
+        "en": "Tap ▶ in an empty message box to keep listening. One-to-one chats revisit a quoted passage, while the Symposium lets the other philosopher add a thought. A tap counts as one message."
+      },
+      "contentEvidence": {
+        "id": "dialogos-android-114-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
+    {
       "id": "dialogos-ios-114-20261212",
       "app": "dialogos",
       "platform": "ios",
@@ -131,6 +299,107 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-11",
         "url": "/archive-draw-android-130-20261211.json"
+      }
+    },
+    {
+      "id": "pipi-sky-android-110-20261213",
+      "app": "pipi-sky",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.1.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+      "date": "2026-12-11",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-11",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-11",
+      "title": {
+        "ko": "새로 그린 구름 비행과 밤하늘",
+        "ja": "雲の上の飛行と夜空を刷新",
+        "en": "Redrawn cloud flight and night skies"
+      },
+      "summary": {
+        "ko": "구름 사이로 땅과 강, 바다가 드러나고 밤에는 도시 불빛이 구름 밑을 비춰요. 날씨 자료에 맞춰 구름이 그려지며, 성층권에서 둥근 지평선을 내려다볼 수 있어요.",
+        "ja": "雲の隙間から大地や川、海が見え、夜は街の明かりが雲の下を照らします。気象データに合わせた雲が広がり、成層圏から丸い地平線を見下ろせます。",
+        "en": "See land, rivers and sea through gaps in the clouds, and city lights illuminating them from below at night. Clouds follow weather data, and a stratosphere view shows the curved horizon."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-android-110-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
+    {
+      "id": "pipi-sudoku-android-103-20261213",
+      "app": "pipi-sudoku",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.3",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=KR&hl=ko",
+      "date": "2026-12-11",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-11",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-11",
+      "title": {
+        "ko": "숫자 먼저 입력과 처음부터 다시 풀기",
+        "ja": "数字を先に選ぶ入力と解き直し",
+        "en": "Number-first input and a fresh start"
+      },
+      "summary": {
+        "ko": "숫자를 먼저 고른 뒤 빈칸을 연달아 채울 수 있어요. 다시 시작, 되돌린 수 다시 실행, 힌트 범위 선택, 키보드 입력을 지원해요.",
+        "ja": "数字を先に選び、空きマスを続けて埋められます。解き直し、取り消した操作のやり直し、ヒント範囲の選択やキーボード入力にも対応しました。",
+        "en": "Pick a digit first, then fill empty cells in succession. Start over, redo a move, choose a hint area, or solve with a keyboard."
+      },
+      "contentEvidence": {
+        "id": "pipi-sudoku-android-103-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
+    {
+      "id": "pipi-tide-ios-130-20261213",
+      "app": "pipi-tide",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.3.0",
+      "url": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "date": "2026-12-10",
+      "observedAt": "2026-12-13",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-10",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-10T05:53:24Z"
+      },
+      "title": {
+        "ko": "장소와 날짜가 담긴 바닷길 공유",
+        "ja": "場所と日付つきで海の道を共有",
+        "en": "Share a sea crossing with its date"
+      },
+      "summary": {
+        "ko": "바닷길 상세에서 장소와 날짜를 함께 보낼 수 있어요. 홈에서 누른 바닷길이 목록 맨 위로 오고, 갯벌 체험이 불가능한 날은 시간 대신 날씨만 보여요. iOS에서는 VoiceOver의 화면 제목 읽기도 개선했어요.",
+        "ja": "海の道の詳細から、場所と日付を一緒に送れます。ホームで選んだ海の道が一覧の先頭に並び、干潟体験ができない日は時間の代わりに天気を表示します。 iOSではVoiceOverによる画面タイトルの読み上げも改善しました。",
+        "en": "Share a crossing’s place and date from its details. A crossing picked on Home moves to the top of the list. When a mudflat visit isn’t available, the app shows weather instead of a time range. On iOS, VoiceOver also reads screen titles more clearly."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-ios-130-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
       }
     },
     {
@@ -298,6 +567,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-09",
         "url": "/archive-store-check-20261209.json"
+      }
+    },
+    {
+      "id": "pipi-tide-android-130-20261213",
+      "app": "pipi-tide",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.3.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "date": "2026-12-09",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-09",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-09",
+      "title": {
+        "ko": "장소와 날짜가 담긴 바닷길 공유",
+        "ja": "場所と日付つきで海の道を共有",
+        "en": "Share a sea crossing with its date"
+      },
+      "summary": {
+        "ko": "바닷길 상세에서 장소와 날짜를 함께 보낼 수 있어요. 홈에서 누른 바닷길이 목록 맨 위로 오고, 갯벌 체험이 불가능한 날은 시간 대신 날씨만 보여요.",
+        "ja": "海の道の詳細から、場所と日付を一緒に送れます。ホームで選んだ海の道が一覧の先頭に並び、干潟体験ができない日は時間の代わりに天気を表示します。",
+        "en": "Share a crossing’s place and date from its details. A crossing picked on Home moves to the top of the list. When a mudflat visit isn’t available, the app shows weather instead of a time range."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-android-130-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
       }
     },
     {

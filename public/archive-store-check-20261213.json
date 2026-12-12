@@ -1,0 +1,236 @@
+{
+  "observedAt": "2026-12-13",
+  "ios": {
+    "pipi-sudoku": {
+      "source": "Apple public store lookup",
+      "markets": {
+        "KR": {
+          "appId": 6820125053,
+          "bundleId": "com.pifl.pipi.sudoku",
+          "version": "1.0.3",
+          "storeUrl": "https://apps.apple.com/kr/app/%ED%95%9C%EC%B9%B8%EC%94%A9-%EC%8A%A4%EB%8F%84%EC%BF%A0/id6820125053",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6820125053&country=kr&entity=software",
+          "releaseTimestamp": "2026-12-12T20:56:41Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "한 칸씩, 더 편하게.\n• 처음부터 다시 풀기: 게임 메뉴에서 숫자·메모·시간을 한 번에 지우고 새로 시작해요. 오늘의 퍼즐은 입력만 지워요.\n• 숫자 키를 길게 누르면 메모 모드에서는 정답으로, 숫자 모드에서는 메모로 들어가요.\n• 숫자 먼저 입력: 숫자를 골라 두고 빈칸을 차례로 눌러 채워요.\n• 다시 실행이 되돌리기 옆에 생겼고, 힌트 범위는 보드 위에서 바로 골라요.\n• 키보드로도 풀 수 있어요.\n• 접는 폰이나 창 크기를 바꿀 때 화면이 잘리던 곳을 고쳤어요.\n• 고친 점: 저장에 실패해도 완료 기록이 남아요. 내 퍼즐에서 지운 퍼즐은 내 기록에서도 빠져요. 안내 문구를 다듬었어요."
+        },
+        "JP": {
+          "appId": 6820125053,
+          "bundleId": "com.pifl.pipi.sudoku",
+          "version": "1.0.3",
+          "storeUrl": "https://apps.apple.com/jp/app/%E3%81%B2%E3%81%A8%E3%83%9E%E3%82%B9%E3%81%9A%E3%81%A4%E3%83%8A%E3%83%B3%E3%83%97%E3%83%AC/id6820125053",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6820125053&country=jp&entity=software",
+          "releaseTimestamp": "2026-12-12T20:56:41Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "もっと解きやすくなりました。\n• 最初から解き直す：ゲームメニューから数字・メモ・時間をまとめて消して、やり直せます。今日のパズルは入力だけを消します。\n• 数字キーを長押しすると、メモモードでは答えとして、数字モードではメモとして入ります。\n• 数字を先に選んで入力：数字を選んでおき、空いたマスを続けてタップして埋められます。\n• 「やり直す」が「取り消す」の隣に来ました。ヒントの範囲は盤面の上ですぐ選べます。\n• キーボードでも遊べます。\n• 折りたたみ端末や画面サイズの変更にも合わせて表示します。\n• 修正：保存に失敗しても完了記録が残ります。マイパズルから消したパズルはマイ記録からも外れます。案内の文言を見直しました。"
+        },
+        "US": {
+          "appId": 6820125053,
+          "bundleId": "com.pifl.pipi.sudoku",
+          "version": "1.0.3",
+          "storeUrl": "https://apps.apple.com/us/app/cell-by-cell-sudoku/id6820125053",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6820125053&country=us&entity=software",
+          "releaseTimestamp": "2026-12-12T20:56:41Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "Smoother solving.\n• Start Over in the game menu clears digits, notes and the timer (daily puzzles: entries only).\n• Long-press a digit: in Notes it enters the answer, in Digit mode a note.\n• Number-first input: pick a digit, then tap empty cells.\n• Redo sits next to Undo; pick the hint area above the board.\n• Play with a keyboard.\n• Fits foldables and resized windows better.\n• Fixes: finished records survive a failed save; puzzles deleted from My Puzzles leave My Stats; clearer wording."
+        }
+      }
+    },
+    "pipi-words": {
+      "source": "Apple public store lookup",
+      "markets": {
+        "KR": {
+          "appId": 6770267735,
+          "bundleId": "com.pifl.pipi.words",
+          "version": "1.1.4",
+          "storeUrl": "https://apps.apple.com/kr/app/%EB%8B%A8%EC%96%B4%EB%A3%A8%ED%8B%B4-jlpt-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%8B%A8%EC%96%B4%EC%9E%A5/id6770267735",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6770267735&country=kr&entity=software",
+          "releaseTimestamp": "2026-12-12T23:01:16Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "풀다 나간 퀴즈를 다음에 '이어서 풀기'로 이어 풀 수 있어요.\n처음 뜬 알림 권한 창에서 '허용 안 함'을 골라도 앱에 그대로 머물러요. 아직 묻기 전에는 '꺼져 있어요' 대신 알림을 받을지 물어봐요.\n연속 학습이 끊긴 뒤 돌아오면 홈에서 다시 시작하도록 도와줘요.\n일부 단어의 뜻풀이 오역을 고쳤어요.\niPhone Duo·iPad 분할 화면에서 창 크기가 바뀔 때 광고·진도 화면 시트·손글씨 입력이 흐트러지던 문제를 고쳤어요.\n업적 화면의 학습한 단어 수를 홈과 맞췄어요.\n결제·구매 복원 안정성, 큰 글씨의 복습 배지, 어절 줄바꿈, 라이트 테마 글자 대비를 개선했어요."
+        },
+        "JP": {
+          "appId": 6770267735,
+          "bundleId": "com.pifl.pipi.words",
+          "version": "1.1.4",
+          "storeUrl": "https://apps.apple.com/jp/app/%E3%81%93%E3%81%A8%E3%81%B0%E7%BF%92%E6%85%A3-topik%E9%9F%93%E5%9B%BD%E8%AA%9E%E5%8D%98%E8%AA%9E%E5%B8%B3/id6770267735",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6770267735&country=jp&entity=software",
+          "releaseTimestamp": "2026-12-12T23:01:16Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "途中でやめたクイズを「続きから解く」で再開できます。\n初めての通知の許可で「許可しない」を選んでも、アプリから離れません。まだ確認していないときは「オフになっています」ではなく、通知を受け取るかをおたずねします。\n連続学習が途切れたあとに戻ると、ホームで再スタートをご案内します。\n一部の単語の意味の誤訳を修正しました。\niPhone Duo・iPadの分割画面でウィンドウの大きさが変わったときに、広告・進捗画面のシート・手書き入力が乱れる問題を修正しました。\n実績画面の学習済み単語数をホームと揃えました。\n購入・復元の安定性、大きな文字での復習バッジ、改行位置、ライトテーマの文字のコントラストを改善しました。"
+        },
+        "US": {
+          "appId": 6770267735,
+          "bundleId": "com.pifl.pipi.words",
+          "version": "1.1.4",
+          "storeUrl": "https://apps.apple.com/us/app/vocab-routine-jlpt-topik/id6770267735",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6770267735&country=us&entity=software",
+          "releaseTimestamp": "2026-12-12T23:01:16Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "Left a quiz halfway? Pick it up later with \"Continue\".\n\"Don't Allow\" on the first notification prompt now keeps you in the app, and Settings asks before calling reminders off.\nAfter a broken streak, Home helps you restart.\nFixed some mistranslated meanings.\niPhone Duo and iPad split view: ads, the Progress sheet and handwriting survive resizing.\nAchievements count learned words like Home.\nSteadier purchases and restores; large-text review badge, line-break and contrast fixes."
+        }
+      }
+    },
+    "pipi-tide": {
+      "source": "Apple public store lookup",
+      "markets": {
+        "KR": {
+          "appId": 6820126418,
+          "bundleId": "com.pifl.pipi.tide",
+          "version": "1.3.0",
+          "storeUrl": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6820126418&country=kr&entity=software",
+          "releaseTimestamp": "2026-12-10T05:53:24Z",
+          "dateKST": "2026-12-10",
+          "releaseNotes": "1.3.0 새 기능\n- 바닷길 공유: 바닷길 상세에서 장소와 날짜를 가족·친구에게 보낼 수 있어요\n- 홈 바닷길 카드에서 누른 곳이 목록 맨 위에 보여요\n- 달력에서 고른 날짜로 날짜 줄이 따라가요\n- 갯벌 체험불가인 날은 '00:00 ~ 00:00' 대신 날씨만 보여요\n- 어종 정보가 없는 낚시 카드가 간결해졌어요\n- 설정에서 활동을 바꿀 때 취소·저장으로 고를 수 있어요\n- 보안 업데이트, VoiceOver 화면 제목 읽기 개선"
+        }
+      }
+    }
+  },
+  "android": {
+    "pipi-sudoku": {
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.sudoku",
+          "version": "1.0.3",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=KR&hl=ko",
+          "releaseNotes": "한 칸씩, 더 편하게.\n• 처음부터 다시 풀기: 게임 메뉴에서 숫자·메모·시간을 한 번에 지우고 새로 시작해요. 오늘의 퍼즐은 입력만 지워요.\n• 숫자 키를 길게 누르면 메모 모드에서는 정답으로, 숫자 모드에서는 메모로 들어가요.\n• 숫자 먼저 입력: 숫자를 골라 두고 빈칸을 차례로 눌러 채워요.\n• 다시 실행이 되돌리기 옆에 생겼고, 힌트 범위는 보드 위에서 바로 골라요.\n• 키보드로도 풀 수 있어요.\n• 접는 폰이나 창 크기를 바꿀 때 화면이 잘리던 곳을 고쳤어요.\n• 고친 점: 저장에 실패해도 완료 기록이 남아요. 내 퍼즐에서 지운 퍼즐은 내 기록에서도 빠져요. 안내 문구를 다듬었어요.",
+          "listingUpdated": "2026-12-11"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.sudoku",
+          "version": "1.0.3",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=JP&hl=ja",
+          "releaseNotes": "もっと解きやすくなりました。\n• 最初から解き直す：ゲームメニューから数字・メモ・時間をまとめて消して、やり直せます。今日のパズルは入力だけを消します。\n• 数字キーを長押しすると、メモモードでは答えとして、数字モードではメモとして入ります。\n• 数字を先に選んで入力：数字を選んでおき、空いたマスを続けてタップして埋められます。\n• 「やり直す」が「取り消す」の隣に来ました。ヒントの範囲は盤面の上ですぐ選べます。\n• キーボードでも遊べます。\n• 折りたたみ端末や画面サイズの変更にも合わせて表示します。\n• 修正：保存に失敗しても完了記録が残ります。マイパズルから消したパズルはマイ記録からも外れます。案内の文言を見直しました。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.sudoku",
+          "version": "1.0.3",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=US&hl=en",
+          "releaseNotes": "Smoother solving.\n• Start Over in the game menu clears digits, notes and the timer (daily puzzles: entries only).\n• Long-press a digit: in Notes it enters the answer, in Digit mode a note.\n• Number-first input: pick a digit, then tap empty cells.\n• Redo sits next to Undo; pick the hint area above the board.\n• Play with a keyboard.\n• Fits foldables and resized windows better.\n• Fixes: finished records survive a failed save; puzzles deleted from My Puzzles leave My Stats; clearer wording."
+        }
+      }
+    },
+    "pipi-words": {
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.words",
+          "version": "1.1.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=KR&hl=ko",
+          "releaseNotes": "풀다 나간 퀴즈를 다음에 '이어서 풀기'로 이어 풀 수 있어요.\n처음 뜬 알림 권한 창에서 '허용 안 함'을 골라도 앱에 그대로 머물러요. 아직 묻기 전에는 '꺼져 있어요' 대신 알림을 받을지 물어봐요.\n연속 학습이 끊긴 뒤 돌아오면 홈에서 다시 시작하도록 도와줘요.\n일부 단어의 뜻풀이 오역을 고쳤어요.\n접이식·분할 화면에서 창 크기가 바뀔 때 광고·진도 화면 시트·손글씨 입력이 흐트러지던 문제를 고쳤어요.\n업적 화면의 학습한 단어 수를 홈과 맞췄어요.\n결제·구매 복원 안정성, 큰 글씨의 복습 배지, 어절 줄바꿈, 라이트 테마 글자 대비를 개선했어요.",
+          "listingUpdated": "2026-12-13"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.words",
+          "version": "1.1.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=JP&hl=ja",
+          "releaseNotes": "途中でやめたクイズを「続きから解く」で再開できます。\n初めての通知の許可で「許可しない」を選んでも、アプリから離れません。まだ確認していないときは「オフになっています」ではなく、通知を受け取るかをおたずねします。\n連続学習が途切れたあとに戻ると、ホームで再スタートをご案内します。\n一部の単語の意味の誤訳を修正しました。\n折りたたみ端末・分割画面でウィンドウの大きさが変わったときに、広告・進捗画面のシート・手書き入力が乱れる問題を修正しました。\n実績画面の学習済み単語数をホームと揃えました。\n購入・復元の安定性、大きな文字での復習バッジ、改行位置、ライトテーマの文字のコントラストを改善しました。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.words",
+          "version": "1.1.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=US&hl=en",
+          "releaseNotes": "Left a quiz halfway? Pick it up later with \"Continue\".\n\"Don't Allow\" on the first notification prompt now keeps you in the app, and Settings asks before calling reminders off.\nAfter a broken streak, Home helps you restart.\nFixed some mistranslated meanings.\nFoldable/split screens: ads, the Progress sheet and handwriting survive resizing.\nAchievements count learned words like Home.\nSteadier purchases and restores; large-text review badge, line-break and contrast fixes."
+        }
+      }
+    },
+    "pipi-tide": {
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.tide",
+          "version": "1.3.0",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+          "releaseNotes": "1.3.0 새 기능\n- 바닷길 공유: 바닷길 상세에서 장소와 날짜를 가족·친구에게 보낼 수 있어요\n- 홈 바닷길 카드에서 누른 곳이 목록 맨 위에 보여요\n- 달력에서 고른 날짜로 날짜 줄이 따라가요\n- 갯벌 체험불가인 날은 '00:00 ~ 00:00' 대신 날씨만 보여요\n- 어종 정보가 없는 낚시 카드가 간결해졌어요\n- 설정에서 활동을 바꿀 때 취소·저장으로 고를 수 있어요\n- 보안 업데이트(Firebase·Flutter)",
+          "listingUpdated": "2026-12-09"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.tide",
+          "version": "1.3.0",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=JP&hl=ja",
+          "releaseNotes": "What's new in 1.3.0\n- Share a sea road: send the place and date to family and friends from the sea road page\n- The sea road you tap on Home now comes first in the list\n- The date strip follows the day you pick in the calendar\n- On days when the mudflat is closed, we show just the weather instead of \"00:00 ~ 00:00\"\n- Fishing cards without species details are now simpler\n- Editing your activities in Settings now has Cancel and Save\n- Security update (Firebase and Flutter)"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.tide",
+          "version": "1.3.0",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=US&hl=en",
+          "releaseNotes": "What's new in 1.3.0\n- Share a sea road: send the place and date to family and friends from the sea road page\n- The sea road you tap on Home now comes first in the list\n- The date strip follows the day you pick in the calendar\n- On days when the mudflat is closed, we show just the weather instead of \"00:00 ~ 00:00\"\n- Fishing cards without species details are now simpler\n- Editing your activities in Settings now has Cancel and Save\n- Security update (Firebase and Flutter)"
+        }
+      }
+    },
+    "dialogos": {
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.thus",
+          "version": "1.1.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=KR&hl=ko",
+          "releaseNotes": "· 새 기능 '계속 듣기'(▶). 입력창이 비어 있을 때 ▶를 누르면, 아무것도 적지 않아도 철학자가 이어서 말해요. 대화창에 따로 말이 남지 않고, 한 번에 대화 1회로 세요.\n· 1:1에서 원전 구절을 인용한 답 뒤에 ▶를 누르면, 철학자가 그 구절을 되짚어 줘요. 어디서 나온 말인지, 왜 그렇게 생각했는지, 어디서 오해되기 쉬운지.\n· 향연의 '한마디 더 듣기'가 입력창의 ▶로 바뀌었어요. 다른 철학자가 생각을 하나 보태고, 당신에게 묻지는 않아요.\n· 입력창을 다듬었어요. 둥근 입력칸과, 글줄에 맞춘 조금 작은 버튼.",
+          "listingUpdated": "2026-12-11"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.thus",
+          "version": "1.1.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=JP&hl=ja",
+          "releaseNotes": "・新機能「続きを聞く」(▶)。入力欄が空のとき▶を押すと、何も書かなくても哲学者が話を続けます。トークに余計な言葉は残りません(1回の会話として数えます)。\n・1対1では、原典の一節を引いた答えのあとに▶を押すと、哲学者がその一節を振り返ります。どこから来た言葉か、なぜそう考えたか、どこで誤解されやすいか。\n・饗宴の「もう一言聞く」が入力欄の▶になりました。もう一人の哲学者が考えを一つ加え、あなたに問いかけはしません。\n・入力欄を整えました。角の丸い入力欄と、文字の行にそろう小さめのボタン。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.thus",
+          "version": "1.1.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=US&hl=en",
+          "releaseNotes": "• New: Keep listening (▶). With the message box empty, tap ▶ and the philosopher goes on without you typing. Nothing extra appears in the chat; a tap counts as one message.\n• In a one-to-one chat, after a reply quoting a passage, ▶ revisits it: its source, the reasoning behind it, and where it is easily misread.\n• In the Symposium, \"Hear one more\" is now ▶: the other philosopher adds a thought and asks you nothing.\n• A refined message box: rounded, with a smaller button in line with your text."
+        }
+      }
+    },
+    "pipi-sky": {
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.sky",
+          "version": "1.1.0",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+          "releaseNotes": "• ‘구름 위를 날기’를 새로 그렸어요. 구름이 더 또렷하고, 빠르게 둘러볼 때도 더 매끄러워요.\n• 구름 아래나 구름 틈으로 땅과 강, 바다가 보여요. 밤에는 도시 불빛과 그 빛을 받은 구름 밑면이 보여요.\n• 해 질 녘과 밤에도 노을빛과 달빛, 별과 은하수를 보며 날 수 있어요.\n• ‘성층권으로’를 누르면 30 km 위에서 둥근 지평선과 구름 무리를 내려다봐요.\n• 비행 화면의 구름 양이 날씨 자료의 구름 양에 맞게 그려져요.",
+          "listingUpdated": "2026-12-11"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.sky",
+          "version": "1.1.0",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=JP&hl=ja",
+          "releaseNotes": "• 「雲の上を飛ぶ」を新しく描き直しました。雲がよりくっきりし、すばやく見回してもなめらかです。\n• 雲の下や雲のすき間から、地面や川、海が見えます。夜は街の明かりと、その光を受けた雲の底が見えます。\n• 夕暮れや夜も、夕焼けの光や月明かり、星と天の川を見ながら飛べます。\n• 「成層圏へ」を押すと、30 km の高さから丸い地平線と雲の群れを見下ろせます。\n• 飛行画面の雲の量が、気象データの雲量に合わせて描かれます。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.sky",
+          "version": "1.1.0",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=US&hl=en",
+          "releaseNotes": "• “Fly over the clouds” has been redrawn. Clouds are sharper and stay smooth as you look around quickly.\n• Below the clouds and through gaps you see land, rivers and the sea. At night you see city lights and the cloud undersides they light.\n• Fly at dusk and at night with sunset glow, moonlight, stars and the Milky Way.\n• Tap “To the stratosphere” to look down from 30 km on the curved horizon and the clouds.\n• The amount of cloud in flight now follows the weather data."
+        }
+      }
+    },
+    "pipi-legion": {
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.legion",
+          "version": "1.0.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "releaseNotes": "할멈 추천을 손봤어요. 성문이 가득할 때는 회복 카드를, 남은 웨이브에 효과가 없는 보물과 다음 웨이브에 어차피 가득 찰 밀기는 권하지 않아요. 장터 화살표는 실제로 살 때 바뀌는 확률을, 전리품 제목은 실제로 들어가는 칸 수를 보여 줘요. 새 병사는 소환할 때 빈 자리에 부대가 선다고 알려 줘요. 연습 칸이 꼭 나와야 할 소환을 가리던 드문 문제, 가격을 못 불러오면 구매 복원이 숨던 문제, 성문이 낮을 때 숫자까지 깜박이던 문제를 고쳤어요. 화면 읽기 기능으로 전설 카드와 설정을 고를 수 있어요.",
+          "listingUpdated": "2026-12-12"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.legion",
+          "version": "1.0.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "releaseNotes": "Granny's picks are sharper: no heal card when the gate is full, and no treasure that can't fire in the waves left or shift the next wave fills anyway. Shop arrows show what buying really changes; loot titles say how many cells go in. New soldiers say their squad forms when summoned. Fixed a rare practice cell hiding a guaranteed summon, Restore Purchases hiding when prices fail to load, and the gate number blinking at low health. Screen readers can pick legend cards and settings."
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.legion",
+          "version": "1.0.4",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "releaseNotes": "Granny's picks are sharper: no heal card when the gate is full, and no treasure that can't fire in the waves left or shift the next wave fills anyway. Shop arrows show what buying really changes; loot titles say how many cells go in. New soldiers say their squad forms when summoned. Fixed a rare practice cell hiding a guaranteed summon, Restore Purchases hiding when prices fail to load, and the gate number blinking at low health. Screen readers can pick legend cards and settings."
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,7 @@ import haru100Evidence from '../../public/archive-haru-ios-10-20261208.json' wit
 import current from '../../public/archive-store-check-20261209.json' with {type:'json'};
 
 import newestIOS from '../../public/archive-ios-store-check-20261212.json' with {type:'json'};
+import dec13 from '../../public/archive-store-check-20261213.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -358,7 +359,76 @@ const newestIOSEvents = Object.entries(newestIOS.ios).map(([app,{markets}]) => {
  };
 });
 
+const dec13Copy = {
+ 'pipi-sudoku': {
+  title:l('숫자 먼저 입력과 처음부터 다시 풀기','数字を先に選ぶ入力と解き直し','Number-first input and a fresh start'),
+  summary:l(
+   '숫자를 먼저 고른 뒤 빈칸을 연달아 채울 수 있어요. 다시 시작, 되돌린 수 다시 실행, 힌트 범위 선택, 키보드 입력을 지원해요.',
+   '数字を先に選び、空きマスを続けて埋められます。解き直し、取り消した操作のやり直し、ヒント範囲の選択やキーボード入力にも対応しました。',
+   'Pick a digit first, then fill empty cells in succession. Start over, redo a move, choose a hint area, or solve with a keyboard.',
+  ),
+ },
+ 'pipi-words': {
+  title:l('퀴즈 이어 풀기와 학습 다시 시작','クイズの再開と学習の再スタート','Resume a quiz and restart a study streak'),
+  summary:l(
+   '풀다 나간 퀴즈는 다음에 이어서 풀 수 있어요. 첫 알림 요청을 거절해도 앱에 머물고, 연속 학습이 끊기면 홈에서 다시 시작하도록 안내해요.',
+   '途中で離れたクイズを続きから解けます。最初の通知を許可しなくてもアプリ内にとどまり、連続学習が途切れたらホームで再開を案内します。',
+   'Pick up an unfinished quiz where you left off. Declining the first notification prompt keeps you in the app, and Home helps you restart after a broken streak.',
+  ),
+ },
+ 'pipi-tide': {
+  title:l('장소와 날짜가 담긴 바닷길 공유','場所と日付つきで海の道を共有','Share a sea crossing with its date'),
+  summary:l(
+   '바닷길 상세에서 장소와 날짜를 함께 보낼 수 있어요. 홈에서 누른 바닷길이 목록 맨 위로 오고, 갯벌 체험이 불가능한 날은 시간 대신 날씨만 보여요.',
+   '海の道の詳細から、場所と日付を一緒に送れます。ホームで選んだ海の道が一覧の先頭に並び、干潟体験ができない日は時間の代わりに天気を表示します。',
+   'Share a crossing’s place and date from its details. A crossing picked on Home moves to the top of the list. When a mudflat visit isn’t available, the app shows weather instead of a time range.',
+  ),
+ },
+ dialogos: iosDec12Copy.dialogos,
+ 'pipi-sky': {
+  title:l('새로 그린 구름 비행과 밤하늘','雲の上の飛行と夜空を刷新','Redrawn cloud flight and night skies'),
+  summary:l(
+   '구름 사이로 땅과 강, 바다가 드러나고 밤에는 도시 불빛이 구름 밑을 비춰요. 날씨 자료에 맞춰 구름이 그려지며, 성층권에서 둥근 지평선을 내려다볼 수 있어요.',
+   '雲の隙間から大地や川、海が見え、夜は街の明かりが雲の下を照らします。気象データに合わせた雲が広がり、成層圏から丸い地平線を見下ろせます。',
+   'See land, rivers and sea through gaps in the clouds, and city lights illuminating them from below at night. Clouds follow weather data, and a stratosphere view shows the curved horizon.',
+  ),
+ },
+ 'pipi-legion': {
+  title:l('장터 추천과 전리품 안내 개선','市場のおすすめと戦利品の案内を改善','Better shop picks and clearer loot previews'),
+  summary:l(
+   '성문이 가득할 땐 회복 카드를 추천하지 않아요. 장터에서 구매 뒤 바뀔 확률을, 전리품에서 실제 추가 칸 수를 보여요. 화면 읽기로 전설 카드와 설정을 고를 수 있어요.',
+   '城門が満タンなら回復カードをすすめません。市場では購入後の確率を、戦利品では実際に増える枠数を表示します。スクリーンリーダーで伝説カードと設定を選べます。',
+   'The shop no longer recommends healing a full gate. It previews the odds after a purchase, and loot shows the actual number of slots it adds. Screen readers can select legendary cards and settings.',
+  ),
+ },
+};
+
+const tideVoiceover = l(
+ 'iOS에서는 VoiceOver의 화면 제목 읽기도 개선했어요.',
+ 'iOSではVoiceOverによる画面タイトルの読み上げも改善しました。',
+ 'On iOS, VoiceOver also reads screen titles more clearly.',
+);
+const dec13Events = Object.entries(dec13).filter(([p])=>p==='ios'||p==='android').flatMap(([platform,items])=>
+ Object.entries(items).map(([app,{markets}])=>{
+  const ios=platform==='ios';
+  const kr=checkMarkets(markets);
+  const id=`${app}-${platform}-${kr.version.replaceAll('.','')}-20261213`;
+  const date=ios ? kr.dateKST : kr.listingUpdated;
+  const copy=dec13Copy[app];
+  return {
+   id,app,platform,kind:'released',source:'public-store',version:kr.version,url:kr.storeUrl,
+   date,observedAt:dec13.observedAt,region:archivedMarkets(markets),
+   publication:ios ? {date,basis:'ios-released-kst',timestamp:kr.releaseTimestamp} : {date,basis:'play-updated',region:'KR'},
+   ...(!ios && {storeUpdated:date}),
+   title:copy.title,
+   summary:ios && app==='pipi-tide' ? Object.fromEntries(Object.entries(copy.summary).map(([lang,value])=>[lang,value+' '+tideVoiceover[lang]])) : copy.summary,
+   contentEvidence:{id,kind:'store-release-notes',checkedAt:dec13.observedAt,url:'/archive-store-check-20261213.json'},
+  };
+ })
+);
+
 export const publicArchiveEvents = [
+ ...dec13Events,
  ...newestIOSEvents,
  ...iosDecember,
  ...androidDecember,

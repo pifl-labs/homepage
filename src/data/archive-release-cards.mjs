@@ -5,6 +5,11 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // Same store-noted changes; retain a separate date and source for each platform.
+ ['pipi-sudoku-android-103-20261213','pipi-sudoku-ios-103-20261213'],
+ ['pipi-words-android-114-20261213','pipi-words-ios-114-20261213'],
+ ['dialogos-android-114-20261213','dialogos-ios-114-20261212'],
+ // Tidewalk’s VoiceOver change is iOS-specific, so its two cards stay separate.
  // Both stores document the AI four-panel comic and AI Sketch picture cards.
  ['pipi-draw-android-130-20261211','pipi-draw-ios-130-20261212'],
  ['dialogos-android-1.1.3-dec09','dialogos-ios-1.1.3-dec09'],
