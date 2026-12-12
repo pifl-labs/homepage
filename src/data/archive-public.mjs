@@ -384,6 +384,14 @@ const dec13Copy = {
    'Share a crossing’s place and date from its details. A crossing picked on Home moves to the top of the list. When a mudflat visit isn’t available, the app shows weather instead of a time range.',
   ),
  },
+ haru: {
+  title:l('선물한 옷 그대로, 더 정확한 일정 미리보기','贈った服のまま、予定の見通しも正確に','Gifted outfits stay on, with clearer schedule previews'),
+  summary:l(
+   '선물한 옷을 장면이 바뀌어도 그대로 입어요. 일정은 앞 활동을 마친 뒤의 성공률과 수업비를 보여 주고, 꿈 목록의 ‘지금이라면’에는 실제로 만날 엔딩이 표시돼요.',
+   '場面が変わっても贈った服をそのまま着ます。予定には前の活動を終えた後の成功率と授業料が表示され、夢の一覧では今の状態で迎えるエンディングが分かります。',
+   'Gifted outfits stay on across scenes. The schedule previews success rates and lesson costs after earlier activities, and the dream list shows the ending you would reach from your current state.',
+  ),
+ },
  dialogos: iosDec12Copy.dialogos,
  'pipi-sky': {
   title:l('새로 그린 구름 비행과 밤하늘','雲の上の飛行と夜空を刷新','Redrawn cloud flight and night skies'),

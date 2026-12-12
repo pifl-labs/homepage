@@ -3,6 +3,39 @@
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
     {
+      "id": "haru-ios-105-20261213",
+      "app": "haru",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.5",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88/id6832961707",
+      "date": "2026-12-13",
+      "observedAt": "2026-12-13",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-13",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-12T23:13:24Z"
+      },
+      "title": {
+        "ko": "선물한 옷 그대로, 더 정확한 일정 미리보기",
+        "ja": "贈った服のまま、予定の見通しも正確に",
+        "en": "Gifted outfits stay on, with clearer schedule previews"
+      },
+      "summary": {
+        "ko": "선물한 옷을 장면이 바뀌어도 그대로 입어요. 일정은 앞 활동을 마친 뒤의 성공률과 수업비를 보여 주고, 꿈 목록의 ‘지금이라면’에는 실제로 만날 엔딩이 표시돼요.",
+        "ja": "場面が変わっても贈った服をそのまま着ます。予定には前の活動を終えた後の成功率と授業料が表示され、夢の一覧では今の状態で迎えるエンディングが分かります。",
+        "en": "Gifted outfits stay on across scenes. The schedule previews success rates and lesson costs after earlier activities, and the dream list shows the ending you would reach from your current state."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-105-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-store-check-20261213.json"
+      }
+    },
+    {
       "id": "pipi-sudoku-ios-103-20261213",
       "app": "pipi-sudoku",
       "platform": "ios",

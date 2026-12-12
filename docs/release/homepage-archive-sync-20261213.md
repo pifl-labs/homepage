@@ -9,6 +9,7 @@
 | Dialogos | 1.1.4 | Play KR/JP/US, KR listing updated Dec 11; paired with the already recorded iOS release |
 | Tidewalk | 1.3.0 | Apple KR Dec 10 KST; Play KR/JP/US, KR listing updated Dec 9 |
 | Skylayer | 1.1.0 | Play KR/JP/US, KR listing updated Dec 11 |
+| Haru | 1.0.5 | Apple KR Dec 13 KST at 08:13:24; added after public readback |
 | Spinfantry | 1.0.4 | Play KR/JP/US, KR listing updated Dec 12 |
 
-An Android listing date is not a rollout timestamp or a device-level install check. Tidewalk has separate cards because the Apple release notes document a VoiceOver change. Haru iOS 1.0.5 and Skylayer iOS 1.1.0 are not included: the Korean Apple lookup still returned Haru 1.0.4 and Skylayer 1.0.1 at check time. This update does not change store listings, app intro pages or app binaries.
+An Android listing date is not a rollout timestamp or a device-level install check. Tidewalk has separate cards because the Apple release notes document a VoiceOver change. Haru 1.0.5 appeared after the initial audit and was added from the public Apple lookup. Skylayer iOS 1.1.0 was not included because the Apple lookup returned 1.0.1 at check time. This update does not change store listings, app intro pages or app binaries.
