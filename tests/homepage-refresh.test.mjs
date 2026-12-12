@@ -1,3 +1,5 @@
+import dec13Store from '../public/archive-store-check-20261213.json' with {type:'json'};
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -32,7 +34,7 @@ test('archive adds to the prior 41 records without manufacturing releases for th
  const old=archiveEvents.filter(e=>!e.id.endsWith('-observed-20261117'));
  assert.equal(old.length,41);assert.equal(archiveEvents.length,68);
  assert.ok(archiveEvents.filter(e=>e.app==='pipi-legion').every(e=>e.kind==='asset'&&e.version===null));
- const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,[newestIOS.observedAt,laterStore.observedAt,marketUpdates.observedAt,draw126.checkedAt,sky100.checkedAt,haru100.checkedAt,...Object.values(playReceipts).map(r=>r.checkedAt)].sort().at(-1));assert.deepEqual(published,publicArchiveEvidence);
+ const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,[dec13Store.observedAt,newestIOS.observedAt,laterStore.observedAt,marketUpdates.observedAt,draw126.checkedAt,sky100.checkedAt,haru100.checkedAt,...Object.values(playReceipts).map(r=>r.checkedAt)].sort().at(-1));assert.deepEqual(published,publicArchiveEvidence);
 });
 for(const lang of ['ko','ja','en'])test(`${lang}: crew stays complete and public archive starts with actual release records`,()=>{
  const home=read(`dist/${lang}/index.html`),archive=read(`dist/${lang}/archive/index.html`);

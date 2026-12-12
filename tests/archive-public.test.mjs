@@ -238,6 +238,27 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-store-check-20261213.json') {
+   const proof=JSON.parse(read('public/archive-store-check-20261213.json'));
+   const {markets}=proof[e.platform][e.app];
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,Object.keys(markets).join(' · '));
+   assert.equal(e.url,markets.KR.storeUrl);
+   for(const m of Object.values(markets)) {
+    assert.equal(m.version,e.version);
+    assert.ok(m.releaseNotes);
+   }
+   assert.equal(e.build,undefined,'public listings do not prove build codes');
+   if (e.platform==='ios') {
+    assert.deepEqual(e.publication,{date:markets.KR.dateKST,basis:'ios-released-kst',timestamp:markets.KR.releaseTimestamp});
+    for(const m of Object.values(markets)) assert.equal(m.releaseTimestamp,e.publication.timestamp);
+   } else {
+    assert.equal(e.publication.basis,'play-updated');
+    assert.equal(e.publication.date,markets.KR.listingUpdated);
+    assert.equal(new URL(e.url).searchParams.get('id'),markets.KR.packageId);
+   }
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-ios-store-check-20261212.json') {
    const proof=JSON.parse(read('public/archive-ios-store-check-20261212.json'));
    const expected={
@@ -340,6 +361,19 @@ test('regional landing, fleet and archive use the exact markets without a global
  }
  assert.deepEqual(archiveReleaseCards.find(x=>x.id==='pipi-draw-shared-1.2.8').releases.map(x=>[x.platform,x.publication.date]),[['ios','2026-12-02'],['android','2026-12-01']]);
  assert.equal(archiveReleaseCards.filter(x=>x.app==='pipi-words'&&x.version==='1.1.3').length,2);
+});
+
+test('December 13 audit keeps Play listing dates and iOS releases distinct',()=>{
+ const byCard=id=>archiveReleaseCards.find(c=>c.id===id).releases.map(r=>[r.platform,r.publication.date,r.publication.basis]);
+ assert.deepEqual(byCard('pipi-sudoku-shared-1.0.3'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-11','play-updated']]);
+ assert.deepEqual(byCard('pipi-words-shared-1.1.4'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-13','play-updated']]);
+ assert.deepEqual(byCard('dialogos-shared-1.1.4'),[['ios','2026-12-11','ios-released-kst'],['android','2026-12-11','play-updated']]);
+ assert.deepEqual(byCard('pipi-sky-android-110-20261213'),[['android','2026-12-11','play-updated']]);
+ assert.deepEqual(byCard('pipi-legion-android-104-20261213'),[['android','2026-12-12','play-updated']]);
+ assert.match(versions('pipi-tide','ios','1.3.0')[0].summary.en,/VoiceOver/);
+ assert.doesNotMatch(versions('pipi-tide','android','1.3.0')[0].summary.en,/VoiceOver/);
+ assert.equal(versions('pipi-sky','ios','1.1.0').length,0);
+ assert.equal(versions('haru','ios','1.0.5').length,0);
 });
 
 test('the supplemental audit has a rendered record for every verified release',()=>{
