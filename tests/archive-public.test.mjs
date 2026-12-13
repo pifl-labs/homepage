@@ -238,6 +238,21 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.id==='pipi-legion-android-105-20261213') {
+   const {markets,observedAt}=JSON.parse(read('public/archive-spinfantry-android-105-20261213.json'));
+   assert.equal(e.observedAt,observedAt);
+   assert.equal(e.region,'KR · JP · US');
+   assert.equal(e.platform,'android');
+   assert.equal(e.version,'1.0.5');
+   assert.equal(e.build,undefined,'public listing does not expose a build code');
+   assert.deepEqual(e.publication,{date:'2026-12-13',basis:'play-updated',region:'KR'});
+   assert.equal(markets.KR.listingUpdated,e.publication.date);
+   for(const m of Object.values(markets)) assert.equal(m.version,e.version);
+   assert.equal(e.url,markets.KR.storeUrl);
+   assert.equal(versions('pipi-legion','android','1.0.4').length,1);
+   assert.equal(versions('pipi-legion','ios','1.0.5').length,0);
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-store-check-20261213.json') {
    const proof=JSON.parse(read('public/archive-store-check-20261213.json'));
    const {markets}=proof[e.platform][e.app];

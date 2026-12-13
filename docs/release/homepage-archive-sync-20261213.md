@@ -13,3 +13,5 @@
 | Spinfantry | 1.0.4 | Play KR/JP/US, KR listing updated Dec 12 |
 
 An Android listing date is not a rollout timestamp or a device-level install check. Tidewalk has separate cards because the Apple release notes document a VoiceOver change. Haru 1.0.5 appeared after the initial audit and was added from the public Apple lookup. Skylayer iOS 1.1.0 was not included because the Apple lookup returned 1.0.1 at check time. This update does not change store listings, app intro pages or app binaries.
+
+Spinfantry 1.0.5 was confirmed later on Google Play in KR, JP and US. The fresh KR listing displayed December 13 (see [1.0.5 receipts](../../public/archive-spinfantry-android-105-20261213.json)). This is a listing date, not a replication or device-install claim. Its 1.0.4 record remains unchanged.
