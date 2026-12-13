@@ -36,6 +36,40 @@
       }
     },
     {
+      "id": "pipi-legion-android-105-20261213",
+      "app": "pipi-legion",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.5",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "date": "2026-12-13",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-13",
+      "publication": {
+        "date": "2026-12-13",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "title": {
+        "ko": "공개 순위·첫 장터·저장 다시 시도",
+        "ja": "公開ランキング・最初の市場・保存の再試行",
+        "en": "Public rankings, early shop tips and a save retry"
+      },
+      "summary": {
+        "ko": "공개 순위를 켠 채 앱을 다시 열고 바로 플레이해도 점수가 반영돼요. 빛나는 기둥을 고르는 동안 자동 진행을 멈추고, 초반 장터에서 살 만한 룬을 안내해요. 판 기록 저장에 실패하면 다시 시도할 수 있어요.",
+        "ja": "公開ランキングに参加していれば、アプリを開き直してすぐ遊んでもスコアが反映されます。光る柱を選ぶ間は自動進行せず、序盤の市場ではおすすめが表示されます。記録の保存に失敗したら再試行できます。",
+        "en": "Scores count for opted-in players who reopen the app and start immediately. The game waits while you choose a glowing pillar, Granny points out a useful early shop pick, and you can retry a failed run save."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-105-20261213",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-spinfantry-android-105-20261213.json"
+      }
+    },
+    {
       "id": "pipi-sudoku-ios-103-20261213",
       "app": "pipi-sudoku",
       "platform": "ios",

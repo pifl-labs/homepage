@@ -15,6 +15,7 @@ import current from '../../public/archive-store-check-20261209.json' with {type:
 
 import newestIOS from '../../public/archive-ios-store-check-20261212.json' with {type:'json'};
 import dec13 from '../../public/archive-store-check-20261213.json' with {type:'json'};
+import legion105 from '../../public/archive-spinfantry-android-105-20261213.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -435,7 +436,26 @@ const dec13Events = Object.entries(dec13).filter(([p])=>p==='ios'||p==='android'
  })
 );
 
+const legion105Event = (() => {
+ const {markets,observedAt}=legion105;
+ const kr=checkMarkets(markets);
+ const id='pipi-legion-android-105-20261213', date=kr.listingUpdated;
+ return {
+  id, app:'pipi-legion', platform:'android', kind:'released', source:'public-store',
+  version:kr.version, url:kr.storeUrl, date, observedAt, region:archivedMarkets(markets), storeUpdated:date,
+  publication:{date,basis:'play-updated',region:'KR'},
+  title:l('공개 순위·첫 장터·저장 다시 시도','公開ランキング・最初の市場・保存の再試行','Public rankings, early shop tips and a save retry'),
+  summary:l(
+   '공개 순위를 켠 채 앱을 다시 열고 바로 플레이해도 점수가 반영돼요. 빛나는 기둥을 고르는 동안 자동 진행을 멈추고, 초반 장터에서 살 만한 룬을 안내해요. 판 기록 저장에 실패하면 다시 시도할 수 있어요.',
+   '公開ランキングに参加していれば、アプリを開き直してすぐ遊んでもスコアが反映されます。光る柱を選ぶ間は自動進行せず、序盤の市場ではおすすめが表示されます。記録の保存に失敗したら再試行できます。',
+   'Scores count for opted-in players who reopen the app and start immediately. The game waits while you choose a glowing pillar, Granny points out a useful early shop pick, and you can retry a failed run save.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-spinfantry-android-105-20261213.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ legion105Event,
  ...dec13Events,
  ...newestIOSEvents,
  ...iosDecember,
