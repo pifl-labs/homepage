@@ -3,6 +3,40 @@
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
     {
+      "id": "haru-android-10-20261213",
+      "app": "haru",
+      "platform": "android",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "date": "2026-12-13",
+      "observedAt": "2026-12-13",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-07",
+      "publication": {
+        "date": "2026-12-13",
+        "basis": "play-first-observed",
+        "region": "KR"
+      },
+      "title": {
+        "ko": "Google Play 첫 출시",
+        "ja": "Google Playで初公開",
+        "en": "First release on Google Play"
+      },
+      "summary": {
+        "ko": "바닷가 마을에서 하루의 일정을 짜고, 여섯 살 봄부터 열일곱 살 겨울까지 48계절을 보낼 수 있어요.",
+        "ja": "海辺の町でハルの予定を立て、6歳の春から17歳の冬までの48の季節を過ごせます。",
+        "en": "Plan Haru’s days in a seaside town and play through 48 seasons, from spring at age six to winter at age seventeen."
+      },
+      "contentEvidence": {
+        "id": "haru-android-10-20261213",
+        "kind": "store-check",
+        "checkedAt": "2026-12-13",
+        "url": "/archive-haru-android-10-20261213.json"
+      }
+    },
+    {
       "id": "haru-ios-105-20261213",
       "app": "haru",
       "platform": "ios",
