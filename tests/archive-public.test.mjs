@@ -205,7 +205,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.url,KR.storeUrl);
    assert.equal(e.version,'1.0');
    assert.equal(versions('haru','ios','1.0').length,1);
-   assert.ok(!all.some(entry=>entry.app==='haru'&&entry.platform==='android'));
+   assert.equal(versions('haru','android','1.0.5').length,0);
    assert.equal(e.contentEvidence.url,'/archive-haru-ios-10-20261208.json');
    continue;
   }
@@ -236,6 +236,24 @@ test('audit evidence preserves exact dates and version-specific changes without 
     assert.equal(e.storeUpdated??null,record.listingUpdated);
     assert.equal(record.providerStatus,'published');
    }
+   continue;
+  }
+  if(e.id==='haru-android-10-20261213') {
+   const {markets,checkedAt}=JSON.parse(read('public/archive-haru-android-10-20261213.json'));
+   assert.equal(e.version,'1.0');
+   assert.equal(e.build,undefined);
+   assert.equal(e.contentEvidence.kind,'store-check');
+   assert.equal(e.url,markets.KR.storeUrl);
+   assert.equal(e.observedAt,checkedAt);
+   assert.equal(e.storeUpdated,'2026-12-07');
+   assert.deepEqual(e.publication,{date:'2026-12-13',basis:'play-first-observed',region:'KR'});
+   for(const m of Object.values(markets)) {
+    assert.equal(m.httpStatus,200);
+    assert.equal(m.version,e.version);
+    assert.match(m.sourceBodySHA256,/^[a-f0-9]{64}$/);
+   }
+   assert.equal(versions('haru','android','1.0.5').length,0);
+   assert.equal(versions('haru','ios','1.0.5').length,1);
    continue;
   }
   if(e.id==='pipi-legion-android-105-20261213') {

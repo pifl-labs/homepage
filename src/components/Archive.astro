@@ -64,7 +64,7 @@ const alternates=['ko','ja','en'].map(l=>({hreflang:l,href:`https://pifl-labs.co
            {r.contentEvidence&&<div><dt>{c.detailSource}</dt><dd>{c.sources[r.contentEvidence.kind]} · {r.version}<br/><a href={r.contentEvidence.url}>{c.saved}</a></dd></div>}
            {r.historyEvidenceId&&r.contentEvidence?.url!=='/archive-history-sources-20261119.json'&&<div><dt>{c.detailSource}</dt><dd><a href="/archive-history-sources-20261119.json">{c.saved}</a></dd></div>}
            {r.build&&<div><dt>{c.build}</dt><dd>{r.build}</dd></div>}
-           {r.storeUpdated&&r.publication.basis==='play-console-published'&&r.storeUpdated!==r.publication.date&&<div><dt>{c.dates['play-updated']}</dt><dd><time datetime={r.storeUpdated}>{r.storeUpdated}</time></dd></div>}
+           {r.storeUpdated&&['play-console-published','play-first-observed'].includes(r.publication.basis)&&r.storeUpdated!==r.publication.date&&<div><dt>{c.dates['play-updated']}</dt><dd><time datetime={r.storeUpdated}>{r.storeUpdated}</time></dd></div>}
            {r.releaseNotesReference&&<div><dt>{c.detailSource}</dt><dd>{c.sources['version-release-document']} · {r.releaseNotesReference.commit.slice(0,8)}</dd></div>}
            {r.publication.reference&&<div><dt>{c.dates['play-production']}</dt><dd>Git {r.publication.reference}</dd></div>}
            {r.publication.timestamp&&<div><dt>{c.updated} (UTC)</dt><dd><time datetime={r.publication.timestamp}>{r.publication.timestamp.slice(0,10)} {r.publication.timestamp.slice(11,19)}</time></dd></div>}

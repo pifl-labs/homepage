@@ -17,6 +17,8 @@ import newestIOS from '../../public/archive-ios-store-check-20261212.json' with 
 import dec13 from '../../public/archive-store-check-20261213.json' with {type:'json'};
 import legion105 from '../../public/archive-spinfantry-android-105-20261213.json' with {type:'json'};
 
+import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -454,7 +456,25 @@ const legion105Event = (() => {
  };
 })();
 
+const haruAndroid10Event = (() => {
+ const {id, kind, checkedAt:date, markets}=haruAndroid10;
+ const kr=checkMarkets(markets);
+ return {
+  id, app:'haru', platform:'android', kind:'released', source:'public-store',
+  version:kr.version, url:kr.storeUrl, date, observedAt:date, region:archivedMarkets(markets),
+  storeUpdated:kr.listingUpdated, publication:{date,basis:'play-first-observed',region:'KR'},
+  title:l('Google Play 첫 출시','Google Playで初公開','First release on Google Play'),
+  summary:l(
+   '바닷가 마을에서 하루의 일정을 짜고, 여섯 살 봄부터 열일곱 살 겨울까지 48계절을 보낼 수 있어요.',
+   '海辺の町でハルの予定を立て、6歳の春から17歳の冬までの48の季節を過ごせます。',
+   'Plan Haru’s days in a seaside town and play through 48 seasons, from spring at age six to winter at age seventeen.',
+  ),
+  contentEvidence:{id,kind,checkedAt:date,url:'/archive-haru-android-10-20261213.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ haruAndroid10Event,
  legion105Event,
  ...dec13Events,
  ...newestIOSEvents,
