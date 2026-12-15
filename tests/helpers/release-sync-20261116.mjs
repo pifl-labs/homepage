@@ -38,7 +38,13 @@ export const draw130=JSON.parse(readFileSync(new URL('../../public/archive-draw-
 const draw130Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-android130-source-deltas-20261211.json',import.meta.url),'utf8'));
 export const newestIOS = JSON.parse(readFileSync(new URL('../../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
 const newestIOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/ios-store-check-source-deltas-20261212.json',import.meta.url),'utf8'));
-export const laterLayers=[newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+/** 2026-12-15: Dialogos Android 1.1.4 (24) is in Play production (published 2026-12-11 08:01 KST); dialogos block only.
+ *  Kept apart from playReceipts so the archive's evidence date stays with the receipts the archive itself uses. */
+export const dialogos114Android=JSON.parse(readFileSync(new URL('../../public/archive-dialogos-android-114-20261215.json',import.meta.url),'utf8'));
+const dialogos114Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dialogos-android114-source-deltas-20261215.json',import.meta.url),'utf8'));
+/** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
+const newestPlay={dialogos:dialogos114Android};
+export const laterLayers=[dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
@@ -80,10 +86,11 @@ const dec1Receipt = file => JSON.parse(readFileSync(new URL('../../public/'+file
 export const dec1Android = {'pipi-draw':dec1Receipt('archive-draw-android-128-20261201.json'),'pipi-words':dec1Receipt('archive-words-android-113-20261201.json')};
 /** Newest Play production receipt per app; Draw moved from the Dec 1 receipt to 1.3.0 on Dec 11. */
 export const playReceipts = {...dec1Android,'pipi-draw':draw130};
-export const currentAndroid=slug=>{const m=laterStore.android[slug]?.markets.KR;if(m)return {...refreshReceipt.android.find(a=>a.package===packageFor(slug)),...m,package:m.packageId,updated:m.listingUpdated};const prior=refreshReceipt.android.find(a=>a.package===packageFor(slug));const latest=historyLatest.android.find(a=>a.app===slug);return playReceipts[slug]?{...prior,...latest,...playReceipts[slug],updated:playReceipts[slug].date}:latest?{...prior,...latest}:slug==='pipi-dday'?{...prior,...storeRecheck.android.find(a=>a.package===packageFor(slug))}:prior;};
+const currentAndroidBefore=slug=>{const m=laterStore.android[slug]?.markets.KR;if(m)return {...refreshReceipt.android.find(a=>a.package===packageFor(slug)),...m,package:m.packageId,updated:m.listingUpdated};const prior=refreshReceipt.android.find(a=>a.package===packageFor(slug));const latest=historyLatest.android.find(a=>a.app===slug);return playReceipts[slug]?{...prior,...latest,...playReceipts[slug],updated:playReceipts[slug].date}:latest?{...prior,...latest}:slug==='pipi-dday'?{...prior,...storeRecheck.android.find(a=>a.package===packageFor(slug))}:prior;};
+export const currentAndroid=slug=>{const base=currentAndroidBefore(slug);const n=newestPlay[slug];return n?{...base,version:n.version,updated:n.date}:base;};
 export const androidDay=a=>a.updated.match(/\d+/g).map((s,i)=>i?s.padStart(2,'0'):s).join('-');
 
-export const checkedAtFor=(slug,platform)=>platform==='ios'&&newestIOS.ios[slug]?newestIOS.observedAt:laterStore[platform][slug]?laterStore.observedAt:platform==='android'&&playReceipts[slug]?playReceipts[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:platform==='ios'&&laterIOSMarkets[slug]?laterIOSMarkets[slug].checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
+export const checkedAtFor=(slug,platform)=>platform==='ios'&&newestIOS.ios[slug]?newestIOS.observedAt:platform==='android'&&newestPlay[slug]?newestPlay[slug].checkedAt:laterStore[platform][slug]?laterStore.observedAt:platform==='android'&&playReceipts[slug]?playReceipts[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:platform==='ios'&&laterIOSMarkets[slug]?laterIOSMarkets[slug].checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
 export const currentIOSName=(slug,lang)=>{const C={ko:'KR',ja:'JP',en:'US'}[lang];if(laterIOSMarkets[slug])return (marketIOS(slug,C)??marketIOS(slug)).trackName;return syncReceipt.ios[C].apps.find(a=>a.bundleId===packageFor(slug))?.trackName??currentIOS(slug)?.trackName};
 export const currentAndroidName=(slug,lang)=>slug==='pipi-legion'?{ko:'물레 군단',en:'Spinfantry',ja:'Spinfantry'}[lang]:lang==='ko'||slug==='pipi-tide'?currentAndroid(slug)?.name:syncReceipt.nativeAndroidNames[{ja:'JP',en:'US'}[lang]].apps.find(a=>new URL(a.url).searchParams.get('id')===packageFor(slug))?.name;
 

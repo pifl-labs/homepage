@@ -38,7 +38,10 @@ const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-2026
 // 2026-12-11: Photo Outlines Android 1.3.0 (65) supersedes its Dec 1 receipt.
 const playReceipts = {...dec1Android,'pipi-draw':exactPlayReceipt('archive-draw-android-130-20261211.json')};
 for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
-const androidRecord = slug => recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
+// 2026-12-15: Dialogos Android 1.1.4 (24) — a Play production receipt newer than the Dec 9 store check.
+const newestPlay = {dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
+const androidRecord = slug => newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
 const marketFor = slug => !recentIOS(slug) ? marketUpdates.apps[slug]?.markets : undefined;
 const iosVersion = (slug) => iosRecord(slug)?.version;
@@ -54,7 +57,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, newestIOS.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, ...Object.values(playReceipts).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, newestIOS.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {

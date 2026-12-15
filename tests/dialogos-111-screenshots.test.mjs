@@ -4,7 +4,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { apps } from '../src/data/apps.ts';
 
-// Dialogos 1.1.1 (21) was submitted on 2026-11-19 and is waiting for App Store review; 1.1.0 is public.
+// Dialogos 1.1.1 (21) was submitted on 2026-11-19 (1.1.0 public then). The current record (1.1.4 (24), public, same
+// four images) is checked in dialogos-114-listing.test.mjs; this file keeps the 1.1.1 receipt and the images it made.
 // App Store Connect was not read for this record (the read-only call was not permitted in that session), so the
 // receipt rests on the pipi-thus submission record and the committed store set (main 00af258, set 20261119).
 // Only the symposium screen is new in that set; the other screens have the bytes App Store Connect reported for
@@ -93,17 +94,12 @@ test('kept WebPs are unchanged and re-derive from the 1.1.1 set to the same byte
   for (const path of Object.keys(receipt.retired)) assert.equal(existsSync(new URL(`public${path}`, root)), false, path);
 });
 
-test('submission media shows the submitted 1.1.1 listing in review, selection screen first', () => {
-  assert.equal(media.version, '1.1.1 (21)');
-  assert.equal(media.pending, true);
-  assert.equal(media.observedAt, '2026-11-19');
+test('submission media keeps the 1.1.1 images, selection screen first', () => {
   assert.equal(media.previewIndex, 0);
   assert.deepEqual(media.shots.map(s => s.src), submitted);
-  assert.deepEqual(media.shots.map(s => s.source), receipt.listingMedia.shotSources);
-  // Shots 1-2: the App Store asset URLs of the same bytes in the 1.1.0 listing.
-  assert.deepEqual(media.shots.slice(0, 2).map(s => token(s.source)), before.listingMedia.firstThree.slice(0, 2).map(token));
-  // Shot 3: the committed pipi-thus file it was made from, pinned to the receipt's commit.
-  assert.equal(media.shots[2].source, `https://github.com/pifl-labs/pipi-thus/blob/${receipt.pipiThusCommit}/${receipt.derived[submitted[2]].from}`);
+  // The 1.1.1 receipt's sources: shots 1-2 the 1.1.0 listing asset URLs of the same bytes, shot 3 the committed file.
+  assert.deepEqual(receipt.listingMedia.shotSources.slice(0, 2).map(token), before.listingMedia.firstThree.slice(0, 2).map(token));
+  assert.equal(receipt.listingMedia.shotSources[2], `https://github.com/pifl-labs/pipi-thus/blob/${receipt.pipiThusCommit}/${receipt.derived[submitted[2]].from}`);
   for (const s of media.shots) assert.ok(receipt.derived[s.src] || receipt.kept[s.src], s.src);
   const labels = JSON.stringify(media.shots.map(s => s.label));
   assert.doesNotMatch(labels, stale);
@@ -126,14 +122,12 @@ for (const lang of ['ko', 'ja', 'en']) test(`${lang}: landing fallback shots des
   assert.match(`${symposium.label} ${symposium.desc}`, { ko: /이어받다.*이어 말하고.*묻습니다/, ja: /受けて語る.*受けて話を続け.*問いかけます/, en: /takes it up.*takes up what he said.*turns to you/ }[lang]);
 });
 
-for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built landing shows the 1.1.1 listing in review; home and archive stay as they were`, () => {
+for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built landing keeps the 1.1.1 images; home and archive stay as they were`, () => {
   const landing = bytes(`dist/${lang}/apps/dialogos/index.html`).toString('utf8');
   for (const src of submitted) assert.ok(landing.includes(src), `${lang}: ${src}`);
   assert.match(landing, /<meta property="og:image" content="[^"]*\/assets\/apps\/dialogos\/submission\/20261116-1\.webp"/);
-  assert.ok(landing.includes('iOS 1.1.1 (21)'));
   assert.ok(!landing.includes('iOS 1.1.0 (20)'));
   assert.ok(landing.includes(media.shots[2].label[lang]), `${lang}: new symposium label`);
-  assert.ok(landing.includes({ ko: '심사 중인 화면은', ja: '審査中の画面は', en: 'Screens under review' }[lang]), `${lang}: review notice`);
   assert.doesNotMatch(landing, oldRound);
   assert.doesNotMatch(landing, /dialogos\/submission\/20261116-3|dialogos\/(ko|ja|en)\/symposium-20261116/);
   const home = bytes(`dist/${lang}/index.html`).toString('utf8');

@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "8a11648d7edcf807c485649c0684d58e932c9ed1b3dce3bf3817352783b83f92",
+    "afterSHA256": "81ab8bbcfbf8fb90bdf3c31760fc2053eb1c7dcefa76eb032ea270c7abb50607",
+    "deltas": [
+      {
+        "old": "    android: { version: '1.1.3', updated: '2026-12-09', checkedAt: '2026-12-09' },\n    checkedAt: '2026-11-02',\n  },\n  heroShot: 'home-20261116',",
+        "new": "    android: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-15' },\n    checkedAt: '2026-11-02',\n  },\n  heroShot: 'home-20261116',"
+      }
+    ]
+  }
+}
