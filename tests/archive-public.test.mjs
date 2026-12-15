@@ -292,6 +292,24 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-dialogos-android-114-20261215.json') {
+   // Play Console production receipt (published 2026-12-11 08:01 KST); the Dec 13 listing date stays as storeUpdated.
+   const proof=JSON.parse(read('public/archive-dialogos-android-114-20261215.json'));
+   const listing=JSON.parse(read('public/archive-store-check-20261213.json')).android.dialogos.markets;
+   assert.equal(e.id,'dialogos-android-114-20261213');
+   assert.deepEqual([e.app,e.platform,e.source,e.version,e.build],['dialogos','android','play-console',proof.version,proof.build]);
+   assert.deepEqual(e.publication,{date:proof.date,basis:'play-console-published'});
+   assert.equal(proof.playConsole.publishedKST.slice(0,10),proof.date);
+   assert.equal(e.observedAt,proof.checkedAt);
+   assert.equal(e.storeUpdated,listing.KR.listingUpdated);
+   for(const m of Object.values(proof.publicListing.markets)) assert.equal(m.version,proof.version);
+   assert.equal(new URL(e.url).searchParams.get('id'),new URL(proof.url).searchParams.get('id'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.deepEqual(e.region.split(' · '),Object.keys(proof.publicListing.markets));
+   assert.equal(e.url,listing.KR.storeUrl);
+   for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang],lang);
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-ios-store-check-20261212.json') {
    const proof=JSON.parse(read('public/archive-ios-store-check-20261212.json'));
    const expected={
@@ -400,7 +418,8 @@ test('December 13 audit keeps Play listing dates and iOS releases distinct',()=>
  const byCard=id=>archiveReleaseCards.find(c=>c.id===id).releases.map(r=>[r.platform,r.publication.date,r.publication.basis]);
  assert.deepEqual(byCard('pipi-sudoku-shared-1.0.3'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-11','play-updated']]);
  assert.deepEqual(byCard('pipi-words-shared-1.1.4'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-13','play-updated']]);
- assert.deepEqual(byCard('dialogos-shared-1.1.4'),[['ios','2026-12-11','ios-released-kst'],['android','2026-12-11','play-updated']]);
+ // Dialogos Android 1.1.4 moved to its Play Console receipt on 2026-12-15 (same day as the listing).
+ assert.deepEqual(byCard('dialogos-shared-1.1.4'),[['ios','2026-12-11','ios-released-kst'],['android','2026-12-11','play-console-published']]);
  assert.deepEqual(byCard('pipi-sky-android-110-20261213'),[['android','2026-12-11','play-updated']]);
  assert.deepEqual(byCard('pipi-legion-android-104-20261213'),[['android','2026-12-12','play-updated']]);
  assert.match(versions('pipi-tide','ios','1.3.0')[0].summary.en,/VoiceOver/);

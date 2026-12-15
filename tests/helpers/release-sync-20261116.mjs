@@ -39,7 +39,8 @@ const draw130Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-and
 export const newestIOS = JSON.parse(readFileSync(new URL('../../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
 const newestIOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/ios-store-check-source-deltas-20261212.json',import.meta.url),'utf8'));
 /** 2026-12-15: Dialogos Android 1.1.4 (24) is in Play production (published 2026-12-11 08:01 KST); dialogos block only.
- *  Kept apart from playReceipts so the archive's evidence date stays with the receipts the archive itself uses. */
+ *  Kept apart from playReceipts (whose Draw/Words receipts drive other checks); homepage-refresh adds its checkedAt
+ *  to the archive evidence date itself, since the archive card dialogos-android-114-20261213 rests on it. */
 export const dialogos114Android=JSON.parse(readFileSync(new URL('../../public/archive-dialogos-android-114-20261215.json',import.meta.url),'utf8'));
 const dialogos114Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dialogos-android114-source-deltas-20261215.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */

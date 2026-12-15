@@ -18,6 +18,7 @@ import dec13 from '../../public/archive-store-check-20261213.json' with {type:'j
 import legion105 from '../../public/archive-spinfantry-android-105-20261213.json' with {type:'json'};
 
 import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' with {type:'json'};
+import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -438,6 +439,18 @@ const dec13Events = Object.entries(dec13).filter(([p])=>p==='ios'||p==='android'
  })
 );
 
+// 2026-12-15: Dialogos Android 1.1.4 (24) — the Play Console production release shows it published
+// 2026-12-11 08:01 KST, so its card rests on that receipt rather than on the Dec 13 listing date (the same day).
+const consolePublished = {'dialogos-android-114-20261213': dialogos114Android};
+const dec13Cards = dec13Events.map(e => {
+ const r = consolePublished[e.id];
+ if (!r) return e;
+ if (r.platform !== e.platform || r.version !== e.version || r.date !== e.date) throw new Error(`${e.id}: Play Console receipt does not match the card`);
+ return {...e, source:'play-console', build:r.build, observedAt:r.checkedAt,
+  publication:{date:r.date,basis:'play-console-published'},
+  contentEvidence:{id:r.id,kind:r.kind,checkedAt:r.checkedAt,url:'/archive-dialogos-android-114-20261215.json'}};
+});
+
 const legion105Event = (() => {
  const {markets,observedAt}=legion105;
  const kr=checkMarkets(markets);
@@ -476,7 +489,7 @@ const haruAndroid10Event = (() => {
 export const publicArchiveEvents = [
  haruAndroid10Event,
  legion105Event,
- ...dec13Events,
+ ...dec13Cards,
  ...newestIOSEvents,
  ...iosDecember,
  ...androidDecember,

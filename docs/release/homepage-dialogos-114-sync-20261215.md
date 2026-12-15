@@ -18,3 +18,7 @@ What changed on the site:
 - App description: unchanged. Keep listening (▶) is a control inside a conversation and does not change what the app is; the archive card already describes it.
 
 Archive cards and their dates are unchanged. The Android card keeps its `play-updated` basis; the Play Console production date checked here is the same day.
+
+## Follow-up the same day: Android card basis
+
+The archive card `dialogos-android-114-20261213` now rests on the Play Console production receipt (`public/archive-dialogos-android-114-20261215.json`) instead of the Dec 13 listing check: source `play-console`, publication basis `play-console-published` (2026-12-11, published 08:01 KST), build 24, checked Dec 15. The date is unchanged; the Dec 13 listing date stays as `storeUpdated`. `public/archive-evidence.json` is regenerated from the data, so its `checkedAt` moves to Dec 15.
