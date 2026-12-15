@@ -8,5 +8,15 @@
         "new": "    android: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-15' },\n    checkedAt: '2026-11-02',\n  },\n  heroShot: 'home-20261116',"
       }
     ]
+  },
+  "src/components/AppLanding.astro": {
+    "beforeSHA256": "9d5517931c1335f75fe9728d65eb196ee945891abeec36af29ae0a7925654a55",
+    "afterSHA256": "5ec648ae3e59c086776b200aad13d8c82cc62c3978db729711a3c1f3df8b71b7",
+    "deltas": [
+      {
+        "old": "          {slug === \"pipi-draw\" && <p>{({ ko: `예시 도안입니다. 등록정보에는 이전 화면이 남아 있어 ${submitted.version.split(\" \")[0]}의 모든 화면 변경을 보여주지는 않습니다.`, ja: `サンプル図案です。登録情報に以前の画面が残っており、${submitted.version.split(\" \")[0]}のすべての画面変更を示すものではありません。`, en: `Sample page shown. The listing still contains earlier screens and does not show every interface change in ${submitted.version.split(\" \")[0]}.` })[lang]}</p>}",
+        "new": "          {slug === \"pipi-draw\" && <p>{({ ko: `예시 도안입니다. 등록정보에는 이전 화면이 남아 있어 ${submitted.version.split(\" \")[0]}의 모든 화면 변경을 보여주지는 않습니다.`, ja: `サンプル図案です。登録情報に以前の画面が残っており、${submitted.version.split(\" \")[0]}のすべての画面変更を示すものではありません。`, en: `Sample page shown. The listing still contains earlier screens and does not show every interface change in ${submitted.version.split(\" \")[0]}.` })[lang]}</p>}\n          {slug === \"dialogos\" && submitted.version === \"1.1.4 (24)\" && <p>{({ ko: '등록정보에는 1.1.1 화면이 그대로 있어 1.1.4에서 바뀐 입력창(▶ 계속 듣기)은 보이지 않습니다.', ja: '登録情報には1.1.1の画面が残っており、1.1.4で変わった入力欄（▶ 続きを聞く）は表示されていません。', en: 'The listing still shows the 1.1.1 screens, so the 1.1.4 message box (▶ Keep listening) is not shown.' })[lang]}</p>}"
+      }
+    ]
   }
 }

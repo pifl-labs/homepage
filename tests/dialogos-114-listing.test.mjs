@@ -34,6 +34,12 @@ test('submission media is the public 1.1.4 listing with its App Store asset URLs
   assert.equal(media.observedAt, receipt.observedAt);
   assert.deepEqual(media.shots.map(s => s.source), receipt.listingMedia.shotSources);
   assert.deepEqual(media.shots.map(s => s.src), ['/assets/apps/dialogos/submission/20261116-1.webp', '/assets/apps/dialogos/submission/20261116-2.webp', '/assets/apps/dialogos/submission/20261119-3.webp']);
+  // Each WebP was made from the very file the 1.1.4 listing carries (1.1.1 receipt: derived or kept from it).
+  for (const [i, shot] of media.shots.entries()) {
+    const made = earlier.derived[shot.src] ?? earlier.kept[shot.src];
+    assert.ok(made, shot.src);
+    assert.equal(made.from, receipt.listingMedia.screenshots[i].sameFileAs, shot.src);
+  }
 });
 
 test('the app page lists 1.1.4 on both platforms, matching the archive', () => {
@@ -52,4 +58,6 @@ for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built landing shows the sh
   // Both platforms on 1.1.4: one shared version label, no platform split.
   assert.match(landing, /<span class="app-rel-ver"[^>]*>v1\.1\.4<\/span>/);
   assert.ok(!landing.includes('Android v1.1.3'), `${lang}: no stale Android version`);
+  // The listing still holds the 1.1.1 screens: say so, so they are not read as the 1.1.4 message box.
+  assert.ok(landing.includes({ ko: '1.1.4에서 바뀐 입력창(▶ 계속 듣기)은 보이지 않습니다', ja: '1.1.4で変わった入力欄（▶ 続きを聞く）は表示されていません', en: 'the 1.1.4 message box (▶ Keep listening) is not shown' }[lang]), `${lang}: older-screens note`);
 });

@@ -13,6 +13,8 @@ What changed on the site:
 
 - App page release line: Android moves from 1.1.3 (Dec 9) to 1.1.4 (Dec 11), so both platforms now share one `v1.1.4` label. Source delta: [dialogos-android114-source-deltas-20261215.json](dialogos-android114-source-deltas-20261215.json).
 - “Screens submitted to the store”: the record moves from 1.1.1 (21), still marked under review, to the public 1.1.4 (24) listing. App Store Connect shows that the 1.1.4 en-US iPhone 6.9" listing carries the same four images as the 1.1.1 set (each `sourceFileChecksum` equals the md5 in the 1.1.1 receipt), so the WebP files stay; only the version, the review notice and the asset URLs change.
+- A one-line note under the listing images says they are still the 1.1.1 screens, so the 1.1.4 message box (▶ Keep listening) is not shown (shown only while the record is 1.1.4 (24); source delta in the same file).
+- The home page's store-observation range now ends on Dec 15 (this receipt).
 - App description: unchanged. Keep listening (▶) is a control inside a conversation and does not change what the app is; the archive card already describes it.
 
 Archive cards and their dates are unchanged. The Android card keeps its `play-updated` basis; the Play Console production date checked here is the same day.
