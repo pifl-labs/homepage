@@ -304,6 +304,10 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.storeUpdated,listing.KR.listingUpdated);
    for(const m of Object.values(proof.publicListing.markets)) assert.equal(m.version,proof.version);
    assert.equal(new URL(e.url).searchParams.get('id'),new URL(proof.url).searchParams.get('id'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.deepEqual(e.region.split(' · '),Object.keys(proof.publicListing.markets));
+   assert.equal(e.url,listing.KR.storeUrl);
+   for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang],lang);
    continue;
   }
   if(e.contentEvidence?.url==='/archive-ios-store-check-20261212.json') {

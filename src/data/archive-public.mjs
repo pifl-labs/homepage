@@ -448,7 +448,7 @@ const dec13Cards = dec13Events.map(e => {
  if (r.platform !== e.platform || r.version !== e.version || r.date !== e.date) throw new Error(`${e.id}: Play Console receipt does not match the card`);
  return {...e, source:'play-console', build:r.build, observedAt:r.checkedAt,
   publication:{date:r.date,basis:'play-console-published'},
-  contentEvidence:{id:e.id,kind:r.kind,checkedAt:r.checkedAt,url:'/archive-dialogos-android-114-20261215.json'}};
+  contentEvidence:{id:r.id,kind:r.kind,checkedAt:r.checkedAt,url:'/archive-dialogos-android-114-20261215.json'}};
 });
 
 const legion105Event = (() => {
