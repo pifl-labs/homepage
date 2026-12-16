@@ -28,10 +28,18 @@ test('the public handout is the exact one-page sample; paid files and forms are 
   assert.doesNotMatch(article, /<form|<input|\.xlsx|\.zip|<script/);
 });
 
-test('only the two live books appear after the seller and price disclosure', () => {
+test('only the two live books use the seller’s public Kmong links after disclosure', () => {
   const anchors = [...article.matchAll(/href="(https?:[^"]+)"/g)];
-  assert.deepEqual(anchors.map(m => m[1]), ['https://kmong.com/gig/839466', 'https://kmong.com/gig/851136']);
-  assert.match(article.slice(0, anchors[0].index), /피플랩스가 크몽에서 판매하는[\s\S]*유료 자료/);
+  assert.deepEqual(anchors.map(m => m[1]), [
+    'https://kmong.com/self-marketing/839466/RuGZYSbYTr',
+    'https://kmong.com/self-marketing/851136/QjlBUAvKSQ',
+  ]);
+  const notice = article.slice(0, anchors[0].index);
+  assert.match(notice, /피플랩스가 크몽에서 판매하는[\s\S]*유료 자료[\s\S]*수수료/);
+  const outbound = article.match(/<a\b[^>]*href="https?:[^>]*>/g) ?? [];
+  assert.equal(outbound.length, 2);
+  for (const link of outbound) assert.match(link, /\brel="sponsored"/);
+  assert.doesNotMatch(article, /utm_|<iframe|<form|<script/);
   assert.match(article, /Mac과 Xcode/);
   assert.match(article, /편집용 SVG/);
 });
