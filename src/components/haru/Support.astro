@@ -2,11 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../i18n/ui';
 import { apps } from '../../data/apps';
-import { storeUrl, websiteCampaign } from '../../../public/store-attribution.mjs';
+import Hero from './Hero.astro';
+import Showcase from './Showcase.astro';
 
 interface Props { lang?: Lang; homeHref?: string }
-// 하루의 계절(com.pifl.pipi.haru, App Store 6832961707) 지원 페이지 — 앱 주소(/apps/haru/) 자체가 지원 페이지다.
-// The store uses this existing support URL. Keep its FAQ and add the verified Korean iOS entry.
+// 하루의 계절(com.pifl.pipi.haru, App Store 6832961707) 소개·지원 페이지 — App Store 의 마케팅 주소와 지원 주소가 모두 이 주소(/apps/haru/)다.
+// 위는 소개(Hero·Showcase), 아래 #support 는 원래 있던 지원 안내다. 두 쪽 다 지우지 않는다.
 // 게임은 한국어 전용이지만 지원·방침은 형제 앱처럼 ko·en·ja 로케일 경로마다 그 언어 본문 하나만 서빙한다
 // (자기 canonical + ko/en/ja alternate, x-default 는 사이트 규칙대로 /ko/). 무prefix 경로는 영어 본문(canonical /en/).
 // 앱 화면 문구(버튼·메뉴)는 haru 저장소 season/scripts/app 의 글자 그대로 쓴다:
@@ -17,12 +18,11 @@ interface Props { lang?: Lang; homeHref?: string }
 // 그때 사면 지금 판에 바로 열린다(b19 fcd2b83 tab_purchase.gd · dream_gate.gd sync · DESIGN §13.5).
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 const release = apps.haru;
-const ios = release.stores.ios!;
-const downloadLabel = { ko: '한국 App Store에서 받기', ja: '韓国のApp Storeで入手', en: 'Get it on the Korean App Store' }[lang];
-const storefront = { ko: '한국', ja: '韓国', en: 'Korea' }[lang];
+const stores = [release.stores.ios, release.stores.android].filter((url): url is string => Boolean(url));
 
 const BASE = 'https://pifl-labs.com';
 const PATH = '/apps/haru/';
+const OG_IMAGE = `${BASE}/assets/apps/haru/og-75817f48185f.jpg`;
 const canonical = `${BASE}/${lang}${PATH}`;
 const alternates = [
   { hreflang: 'en', href: `${BASE}/en${PATH}` },
@@ -33,33 +33,28 @@ const alternates = [
 
 const chrome = {
   ko: {
-    docTitle: '하루의 계절 지원 - PiFl Labs',
-    docDesc: '육성 시뮬레이션 게임 하루의 계절의 게임 소개, 자주 묻는 질문과 지원 문의 안내입니다.',
-    back: '홈으로 돌아가기',
-    titleTail: '지원',
-    sub: '게임 소개와 이용 안내',
+    docTitle: '하루의 계절: 육성 시뮬레이션 게임 - PiFl Labs',
+    docDesc: '여섯 살 하루의 보호자가 되어 마흔여덟 번의 계절을 함께 보내는 육성 시뮬레이션 게임. 첫 이야기는 엔딩까지 무료, 광고 없음. 게임 화면과 영상, 이용 안내를 볼 수 있어요.',
+    support: '이용 안내·문의',
   },
   en: {
-    docTitle: '하루의 계절 Support - PiFl Labs',
-    docDesc: 'About 하루의 계절, a Korean-language life-sim game: frequently asked questions and how to contact support.',
-    back: 'Back to Home',
-    titleTail: 'Support',
-    sub: 'About the game · FAQ · Contact',
+    docTitle: '하루의 계절: Korean Life-Sim Game - PiFl Labs',
+    docDesc: 'Raise Haru from age six through 48 seasons in a seaside town. A Korean-language life-sim game, free through the first ending, with no ads. Screens, video, FAQ and support.',
+    support: 'Help and contact',
   },
   ja: {
-    docTitle: '하루의 계절 サポート - PiFl Labs',
-    docDesc: '韓国語の育成シミュレーションゲーム「하루의 계절」のゲーム紹介、よくある質問、サポートへのお問い合わせ方法のご案内です。',
-    back: 'ホームに戻る',
-    titleTail: 'サポート',
-    sub: 'ゲーム紹介 · よくある質問 · お問い合わせ',
+    docTitle: '하루의 계절：育成シミュレーション（韓国語版） - PiFl Labs',
+    docDesc: '6歳のハルの保護者になり、海辺の町で48の季節を過ごす育成シミュレーション（韓国語版）。最初の物語はエンディングまで無料、広告なし。画面・動画・よくある質問はこちら。',
+    support: '使い方・お問い合わせ',
   },
 }[lang];
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication',
   name: release.name, applicationCategory: release.schemaCategory, description: chrome.docDesc,
-  url: canonical, inLanguage: 'ko', operatingSystem: 'iOS',
+  url: canonical, inLanguage: 'ko', operatingSystem: [release.stores.ios && 'iOS', release.stores.android && 'Android'].filter(Boolean).join(', '),
+  image: OG_IMAGE, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
   publisher: { '@id': `${BASE}/#organization` },
-  installUrl: [ios], datePublished: release.release?.since,
+  installUrl: stores, datePublished: release.release?.since,
 };
 ---
 <BaseLayout
@@ -68,22 +63,18 @@ const jsonLd = {
   description={chrome.docDesc}
   canonical={canonical}
   alternates={alternates}
+  ogImage={OG_IMAGE}
   extraCss={["/styles.css"]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <section class="legal-hero">
-    <div class="container">
-      <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {chrome.back}</a>
-      <h1><i class="fas fa-life-ring" aria-hidden="true"></i> <span class="text-gradient"><span lang="ko">하루의 계절</span> {chrome.titleTail}</span></h1>
-      <p class="legal-date">{chrome.sub}</p>
-      <div class="haru-store">
-        <a href={storeUrl(ios, websiteCampaign(lang))} data-store-link={ios} aria-label={downloadLabel} target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
-        <span>{storefront} · iOS v{release.release!.ios!.version}</span>
-      </div>
-    </div>
-  </section>
+  <main id="main">
+  <Hero lang={lang} homeHref={homeHref} />
 
-  <main id="main" class="legal-page">
+  <div class="legal-page haru-main">
+    <div class="container">
+      <Showcase lang={lang} />
+      <h2 id="support" class="support-title">{chrome.support}</h2>
+    </div>
     <div class="container support-grid">
       {lang === 'ko' && (
       <>
@@ -116,7 +107,7 @@ const jsonLd = {
         <p>받은 팩은 기기의 임시 저장 공간(캐시)에 있어요. 저장 공간이 모자라 시스템이 이 공간을 비우면 다음에 켤 때 다시 물어봐요.</p>
 
         <h3>구매를 복원하고 싶어요.</h3>
-        <p><strong>기록 → 설정 → 구매</strong>에서 <strong>'구매 복원'</strong>을 누르세요. 앱을 다시 설치했거나 다른 기기에서 '새 꿈 묶음'을 되찾을 수 있어요. 구매할 때 쓴 스토어 계정으로 로그인되어 있어야 하며, App Store 계정 확인 창이 뜰 수 있어요.</p>
+        <p><strong>기록 → 설정 → 구매</strong>에서 <strong>'구매 복원'</strong>을 누르세요. 앱을 다시 설치했거나 다른 기기에서 '새 꿈 묶음'을 되찾을 수 있어요. 구매할 때 쓴 스토어 계정으로 로그인되어 있어야 하며, 스토어 계정 확인 창이 뜰 수 있어요.</p>
       </article>
 
       <article class="legal-card support-card contact-card">
@@ -166,7 +157,7 @@ const jsonLd = {
         <p>Downloaded packs are kept in your device's cache. If the system clears the cache because storage is low, the game will ask again the next time you open it.</p>
 
         <h3>How do I restore my purchase?</h3>
-        <p>Go to <strong><span lang="ko">기록</span> (Records) → <span lang="ko">설정</span> (Settings) → <span lang="ko">구매</span> (Purchases)</strong> and tap <strong lang="ko">구매 복원</strong> (Restore Purchases). This recovers the <span lang="ko">새 꿈 묶음</span> after you reinstall the app or on another device. You need to be signed in with the store account you used to buy it, and an App Store account prompt may appear.</p>
+        <p>Go to <strong><span lang="ko">기록</span> (Records) → <span lang="ko">설정</span> (Settings) → <span lang="ko">구매</span> (Purchases)</strong> and tap <strong lang="ko">구매 복원</strong> (Restore Purchases). This recovers the <span lang="ko">새 꿈 묶음</span> after you reinstall the app or on another device. You need to be signed in with the store account you used to buy it, and a store account prompt may appear.</p>
       </article>
 
       <article class="legal-card support-card contact-card">
@@ -216,7 +207,7 @@ const jsonLd = {
         <p>ダウンロードしたパックは端末のキャッシュに保存されます。空き容量が足りずシステムがキャッシュを消去した場合は、次に起動したときにもう一度聞かれます。</p>
 
         <h3>購入を復元したいです。</h3>
-        <p><strong><span lang="ko">기록</span>（記録）→ <span lang="ko">설정</span>（設定）→ <span lang="ko">구매</span>（購入）</strong>で<strong>「<span lang="ko">구매 복원</span>」</strong>（購入の復元）を押してください。アプリを再インストールしたときや別の端末で「<span lang="ko">새 꿈 묶음</span>」を取り戻せます。購入時と同じストアのアカウントでサインインしている必要があり、App Storeのアカウント確認画面が表示されることがあります。</p>
+        <p><strong><span lang="ko">기록</span>（記録）→ <span lang="ko">설정</span>（設定）→ <span lang="ko">구매</span>（購入）</strong>で<strong>「<span lang="ko">구매 복원</span>」</strong>（購入の復元）を押してください。アプリを再インストールしたときや別の端末で「<span lang="ko">새 꿈 묶음</span>」を取り戻せます。購入時と同じストアのアカウントでサインインしている必要があり、ストアのアカウント確認画面が表示されることがあります。</p>
       </article>
 
       <article class="legal-card support-card contact-card">
@@ -235,16 +226,16 @@ const jsonLd = {
       </>
       )}
     </div>
+  </div>
   </main>
 
   <style>
     /* 한국어 본문만 어절 단위로 줄바꿈한다(영어·일본어는 기본 규칙). */
-    .legal-hero h1:lang(ko), .legal-card:lang(ko) { overflow-wrap: break-word; word-break: keep-all; }
-    .haru-store { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.5rem; }
-    .haru-store a { display: inline-block; min-height: 44px; padding: .55em .95em; border: 1px solid var(--border-default); border-radius: .6rem; background: var(--bg-card); color: var(--text-primary); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
-    .haru-store a:hover { border-color: var(--border-strong); text-decoration: underline; text-underline-offset: .18em; }
-    .haru-store a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .haru-store span { color: var(--text-secondary); }
+    .legal-card:lang(ko) { overflow-wrap: break-word; word-break: keep-all; }
+    .haru-main { padding-top: 1rem; }
+    /* 공용 script.js 는 offsetTop 으로 스크롤한다. 컨테이너가 기준이 되면 #support 가 중간에서 멈추므로 문서 기준으로 둔다. */
+    .haru-main .container { position: static; }
+    .support-title { margin: 0 0 1rem; padding-top: 1rem; color: var(--text-primary); font-size: 1.5rem; scroll-margin-top: 6rem; }
     /* Keep long contact labels from setting the FAQ grid's minimum width at enlarged text sizes. */
     .support-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .support-card { padding: clamp(16px, 4vw, var(--s-md)); overflow-wrap: anywhere; }
@@ -260,7 +251,7 @@ const jsonLd = {
     .contact-link a { align-items: center; background: var(--navy); border: 1px solid var(--border-strong); border-radius: var(--radius-pill); color: var(--text-primary); display: inline-flex; font-weight: 800; gap: .55rem; padding: .75rem 1.1rem; text-decoration: none; }
     .contact-link a:hover { border-color: var(--accent-warm); transform: translateY(-1px); }
     @media (max-width: 600px) {
-      .legal-hero .container, .support-grid { padding-inline: clamp(16px, 5vw, 24px); }
+      .haru-main .container { padding-inline: clamp(16px, 5vw, 24px); }
       .contact-link a { display: inline; padding: 0; background: none; border: 0; border-radius: 0; text-decoration: underline; text-underline-offset: .18em; }
       .contact-link a i { display: none; }
     }

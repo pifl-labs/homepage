@@ -31,8 +31,10 @@ const androidCatalogUrl = companyAndroidCatalogUrl(lang);
 const iosCatalogUrl = companyIosCatalogUrl(lang);
 
 // 앱별 플랫폼 공개일: 기록관 공개 이벤트 중 현재 버전과 같은 것(이전 FleetLog 와 같은 규칙).
+// 기록관에 아직 그 버전이 없으면 apps.ts 의 공개 확인일(iOS 는 KST 공개일, Android 는 Play 업데이트일)을 쓴다.
 const publicDate = (app, platform) =>
-  publicArchiveEvents.find(e => e.app===app.slug && e.platform===platform && e.version===app.release?.[platform]?.version)?.publication;
+  publicArchiveEvents.find(e => e.app===app.slug && e.platform===platform && e.version===app.release?.[platform]?.version)?.publication
+  ?? (app.release?.[platform] && { date: app.release[platform].updated, basis: platform==='ios' ? 'ios-released-kst' as const : 'play-updated' as const });
 const dateLabels = archiveCopy[lang].dates;
 
 // 서로 다른 앱의 관측일을 모두 오늘 확인한 것처럼 보이지 않게 범위로 표시한다.

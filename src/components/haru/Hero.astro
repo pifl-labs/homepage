@@ -1,0 +1,76 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { apps } from '../../data/apps';
+import { storeUrl, websiteCampaign } from '../../../public/store-attribution.mjs';
+
+// 하루의 계절 소개 머리 — App Store 마케팅 주소로 들어온 사람이 게임 그림과 두 스토어를 먼저 본다.
+// 그림은 App Store 헤더로 낸 승인 그림을 줄인 것이다(새 그림 없음). 스토어 링크는 플랫폼마다 여기 한 번만 둔다.
+interface Props { lang: Lang; homeHref: string }
+const { lang, homeHref } = Astro.props;
+const { ios, android } = apps.haru.stores;
+const ART = '/assets/apps/haru';
+const copy = {
+  ko: {
+    back: '홈으로 돌아가기', genre: '육성 시뮬레이션 게임', title: '여섯 살 하루와 보내는 마흔여덟 번의 계절',
+    lede: '바닷가 마을로 이사 온 하루의 보호자가 되어 주세요. 수업·일하기·쉬기를 함께 고르면 열여덟 살의 꿈이 달라져요.',
+    facts: ['첫 이야기는 엔딩까지 무료', '광고·로그인 없음', '한국어', 'iOS는 한국 App Store'], help: '이용 안내·문의 보기',
+    iosAria: '한국 App Store에서 받기', androidAria: 'Google Play에서 받기',
+    alt: '해 질 녘 바닷가 파란 우체통 옆 벤치에 앉아 웃는 하루',
+  },
+  en: {
+    back: 'Back to Home', genre: 'A life-sim game in Korean', title: 'Forty-eight seasons with Haru, from age six',
+    lede: 'Become the guardian of Haru, who has just moved to a seaside town. The classes, work and rest you choose together shape her dream at eighteen.',
+    facts: ['First story free, ending included', 'No ads or login', 'Korean only', 'iOS: Korean App Store'], help: 'Help and contact',
+    iosAria: 'Get it on the Korean App Store', androidAria: 'Get it on Google Play',
+    alt: 'Haru smiling on a bench beside a blue mailbox by the sea at sunset',
+  },
+  ja: {
+    back: 'ホームに戻る', genre: '育成シミュレーション（韓国語版）', title: '6歳のハルと過ごす48の季節',
+    lede: '海辺の町に引っ越してきたハルの保護者になってください。授業・仕事・休みを一緒に選ぶと、18歳の夢が変わります。',
+    facts: ['最初の物語はエンディングまで無料', '広告・ログインなし', '韓国語のみ', 'iOSは韓国のApp Store'], help: '使い方・お問い合わせ',
+    iosAria: '韓国のApp Storeで入手', androidAria: 'Google Playで入手',
+    alt: '夕暮れの海辺、青いポストの横のベンチに座って笑うハル',
+  },
+}[lang];
+const campaign = websiteCampaign(lang);
+---
+<section class="haru-hero">
+  <div class="container">
+    <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {copy.back}</a>
+    <picture>
+      <source media="(max-width: 600px)" srcset={`${ART}/hero-sm-d1bf46c9a2d9.webp`} />
+      <img class="haru-art" src={`${ART}/hero-6166fcef1f5d.webp`} alt={copy.alt} width="1600" height="686" fetchpriority="high" />
+    </picture>
+    <p class="haru-name"><span lang="ko">하루의 계절</span> <span class="haru-genre">{copy.genre}</span></p>
+    <h1>{copy.title}</h1>
+    <p class="haru-lede">{copy.lede}</p>
+    <div class="haru-store">
+      <a href={storeUrl(ios!, campaign)} data-store-link={ios} aria-label={copy.iosAria} target="_blank" rel="noopener"><i class="fab fa-apple" aria-hidden="true"></i> App Store</a>
+      <a href={storeUrl(android!, campaign)} data-store-link={android} aria-label={copy.androidAria} target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Google Play</a>
+    </div>
+    <ul class="haru-facts">{copy.facts.map((fact) => <li>{fact}</li>)}</ul>
+    <p class="haru-help"><a href="#support">{copy.help} <i class="fas fa-arrow-down" aria-hidden="true"></i></a></p>
+  </div>
+</section>
+
+<style>
+  .haru-hero { padding: 80px 0 2rem; }
+  .haru-hero .container { max-width: 800px; } /* 아래 .legal-page 와 같은 너비 — 왼쪽 선을 맞춘다 */
+  .haru-hero:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+  .haru-art { display: block; width: 100%; height: auto; margin: .25rem 0 1.25rem; border-radius: 1rem; }
+  .haru-name { margin: 0 0 .35rem; color: var(--text-primary); font-size: 1.15rem; font-weight: 800; }
+  .haru-genre { margin-left: .5rem; color: var(--text-secondary); font-size: .95rem; font-weight: 600; }
+  .haru-hero h1 { margin: 0 0 .75rem; color: var(--text-primary); font-size: clamp(1.7rem, 4.4vw, 2.2rem); line-height: 1.25; text-wrap: balance; }
+  .haru-lede { max-width: 40em; margin: 0 0 1.5rem; color: var(--text-secondary); font-size: 1.08rem; line-height: 1.7; }
+  .haru-store { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .haru-store a { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: .6rem 1.15rem; border: 1px solid var(--border-strong); border-radius: .75rem; background: var(--bg-card); color: var(--text-primary); font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .haru-store a:hover { border-color: var(--accent-warm); }
+  .haru-store a:focus-visible, .haru-help a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .haru-facts { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: 1.1rem 0 0; padding: 0; color: var(--text-secondary); list-style: none; }
+  .haru-help { margin: 1rem 0 0; }
+  .haru-help a { display: inline-block; padding: .5rem 0; color: var(--text-primary); text-decoration: underline; text-underline-offset: .18em; }
+  @media (max-width: 600px) {
+    .haru-hero .container { padding-inline: clamp(16px, 5vw, 24px); }
+    .haru-store a { flex: 1 1 9rem; justify-content: center; }
+  }
+</style>

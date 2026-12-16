@@ -61,7 +61,8 @@ for (const lang of ['ko', 'ja', 'en']) {
       const software = jsonLd.find((data) => data['@type'] === 'SoftwareApplication');
       const platformCount = software?.operatingSystem?.split(', ').length ?? 0;
       const isHaru = file.endsWith(join('apps', 'haru', 'index.html'));
-      assert.equal(pageLinks, isHaru ? 1 : platformCount * 2, `${file}: ${pageLinks}`);
+      // Haru's own intro page places each store once, in its hero.
+      assert.equal(pageLinks, isHaru ? platformCount : platformCount * 2, `${file}: ${pageLinks}`);
     }
     pages++;
     links += pageLinks;

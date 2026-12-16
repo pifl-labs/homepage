@@ -1,15 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
-// 하루의 계절 지원(/apps/haru/)·개인정보처리방침(/apps/haru/privacy/) 빌드 결과(dist/)를 검사한다.
+// 하루의 계절 소개·지원(/apps/haru/)·개인정보처리방침(/apps/haru/privacy/) 빌드 결과(dist/)를 검사한다.
 // npm run build 뒤에 실행해야 하며, 빌드 전이라 dist/ 가 없으면 이유를 남기고 건너뛴다.
-// 첫 공개 이후 소개/지원에만 KR iOS로 연결한다. 개인정보처리방침은 출시 홍보와 분리한다.
+// 소개 머리에만 두 스토어(KR iOS · Google Play)를 한 번씩 연결한다. 개인정보처리방침은 출시 홍보와 분리한다.
 const SITE = 'https://pifl-labs.com';
 const PAGES = { support: '', privacy: 'privacy/' };
 const LOCALES = ['ko', 'en', 'ja'];
 const proof = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json', import.meta.url), 'utf8'));
 const exactStore = proof.markets.KR.storeUrl;
+const store = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261217.json', import.meta.url), 'utf8'));
+const playStore = `https://play.google.com/store/apps/details?id=${store.android.KR.packageId}`;
 const file = (prefix, page) => new URL(`../dist/${prefix ? `${prefix}/` : ''}apps/haru/${PAGES[page]}index.html`, import.meta.url);
 const skip = !existsSync(file('ko', 'privacy')) && 'dist/ 가 없습니다 — npm run build 뒤에 실행하세요';
 const read = (prefix, page) => readFileSync(file(prefix, page), 'utf8');
@@ -45,16 +48,15 @@ for (const page of Object.keys(PAGES)) {
     assert.equal(alternates(html)['x-default'], url('ko', page));
   });
 
-  test(`${page}: emails stay obfuscated; only support exposes the single Korean App Store action`, { skip }, () => {
+  test(`${page}: emails stay obfuscated; only the intro hero links each public store once`, { skip }, () => {
     for (const prefix of [...LOCALES, '']) {
       const html = read(prefix, page);
       assert.doesNotMatch(html, /mailto:/i);
       assert.match(html, /data-email-user="privacy" data-email-domain="pifl-labs\.com"/);
       assert.match(html, /data-email-user="support" data-email-domain="pifl-labs\.com"/);
-      assert.doesNotMatch(main(html), /apps\.apple\.com|play\.google\.com|data-store-link/);
+      if (page === 'privacy') assert.doesNotMatch(main(html), /apps\.apple\.com|play\.google\.com|data-store-link/);
       const links = [...html.matchAll(/data-store-link="([^"]+)"/g)].map(match => match[1]);
-      assert.deepEqual(links, page==='support' ? [exactStore] : []);
-      assert.doesNotMatch(html, /data-store-link="https:\/\/play\.google\.com/);
+      assert.deepEqual(links, page==='support' ? [exactStore, playStore] : []);
     }
   });
 }
@@ -64,6 +66,29 @@ test('support and privacy link to each other in the same locale', { skip }, () =
     assert.ok(hrefs(read(locale, 'support')).includes(`/${locale}/apps/haru/privacy/`), `${locale} support → privacy`);
     assert.ok(hrefs(read(locale, 'privacy')).includes(`/${locale}/apps/haru/`), `${locale} privacy → support`);
     assert.ok(hrefs(read(locale, 'privacy')).includes(`/${locale}/privacy/`), `${locale} privacy → company policy`);
+  }
+});
+
+// 소개 쪽: 그림·영상은 파일이 있어야 하고(주소에 내용 해시), 영상은 누르기 전에 받지 않으며, 지원 안내로 바로 갈 수 있다.
+test('intro shows real game media and keeps support one tap away', { skip }, () => {
+  for (const prefix of [...LOCALES, '']) {
+    const html = read(prefix, 'support');
+    const media = [...new Set(html.match(/\/assets\/apps\/haru\/(?:hero|shot|poster|preview|og)-[\w-]+\.(?:webp|mp4|jpg)/g))];
+    assert.equal(media.length, 11, `${prefix || 'root'}: hero 2, shots 6, poster, video, og`);
+    for (const path of media) {
+      const bytes = readFileSync(new URL(`../dist${path}`, import.meta.url));
+      assert.equal(path.match(/-([0-9a-f]{12})\.\w+$/)[1], createHash('sha256').update(bytes).digest('hex').slice(0, 12), path);
+    }
+    assert.match(html, /<video[^>]*\bcontrols\b[^>]*preload="none"/);
+    assert.doesNotMatch(html, /<video[^>]*\bautoplay\b/);
+    assert.match(html, /href="#support"/);
+    assert.match(html, /id="support"/);
+    // 공용 script.js 는 offsetTop 으로 스크롤한다 — 감싼 컨테이너가 위치 기준이면 #support 가 중간에서 멈춘다(2026-12-17 리뷰).
+    const css = [...html.matchAll(/<style>(.*?)<\/style>/gs)].map(m => m[1]).join('') + [...html.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map(m => readFileSync(new URL(`../dist${m[1]}`, import.meta.url), 'utf8')).join('');
+    assert.match(css, /\.haru-main\[data-astro-cid-[\w-]+\] \.container\[data-astro-cid-[\w-]+\]\{position:static\}/);
+    const app = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1])).find(d => d['@type'] === 'SoftwareApplication');
+    assert.equal(app.operatingSystem, 'iOS, Android');
+    assert.deepEqual(app.installUrl, [exactStore, playStore]);
   }
 });
 
@@ -96,13 +121,15 @@ test('privacy pages carry the verified facts in every locale', { skip }, () => {
   }
 });
 
-test('Haru registers only the independently observed platform and storefront', async () => {
+test('Haru registers only the independently observed platforms and storefront', async () => {
   const { apps, appList } = await import('../src/data/apps.ts');
   assert.equal(apps.haru.status, 'live');
   assert.equal(apps.haru.iosStorefront, 'KR');
-  assert.deepEqual(apps.haru.stores, { ios: exactStore });
-  assert.equal(apps.haru.release.ios.version, '1.0.4');
-  assert.equal(apps.haru.release.ios.updated, '2026-12-12');
+  assert.equal(store.ios.KR.appId, 6832961707);
+  for (const market of ['KR', 'JP', 'US']) assert.equal(store.android[market].httpStatus, 200, market);
+  assert.deepEqual(apps.haru.stores, { ios: exactStore, android: playStore });
+  assert.deepEqual(apps.haru.release.ios, { version: store.ios.KR.version, updated: store.ios.KR.dateKST, checkedAt: store.observedAt });
+  assert.deepEqual(apps.haru.release.android, { version: store.android.KR.version, updated: store.android.KR.listingUpdated, checkedAt: store.observedAt });
   assert.equal(appList.filter(app=>app.slug==='haru').length, 1);
 });
 
@@ -113,7 +140,9 @@ test('homepages expose the Haru support route and the exact market; archive keep
     assert.ok(card, `${locale} Haru card`);
     assert.ok(card.includes(`href="/${locale}/apps/haru/"`));
     assert.ok(card.includes(`data-store-link="${exactStore}"`));
-    assert.doesNotMatch(card, /play\.google\.com|app-card-preview/);
+    assert.ok(card.includes(`data-store-link="${playStore}"`));
+    assert.doesNotMatch(card, /app-card-preview/);
+    for (const day of [store.ios.KR.dateKST, store.android.KR.listingUpdated]) assert.ok(card.includes(`<time datetime="${day}"`), `${locale}: ${day}`);
     const archive = readFileSync(new URL(`../dist/${locale}/archive/index.html`, import.meta.url), 'utf8');
     assert.ok(archive.includes('data-event-id="haru-ios-10-20261208"'));
     assert.ok(archive.includes('href="/archive-haru-ios-10-20261208.json"'));

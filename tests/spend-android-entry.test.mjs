@@ -5,7 +5,7 @@ import {appList,apps,liveAppCount} from '../src/data/apps.ts';
 import {archiveJourneys} from '../src/data/archive-journeys.mjs';
 const evidence=JSON.parse(readFileSync('docs/release/spend-android-public-20261105.json','utf8'));
 test('Spend joins the original fourteen without inventing an iOS launch or binary version',()=>{
- assert.equal(appList.filter(a=>a.stores.android).length,17);assert.equal(liveAppCount,18);
+ assert.equal(appList.filter(a=>a.stores.android).length,18);assert.equal(liveAppCount,18);
  assert.equal(appList.find(a=>a.slug==='pipi-spend'),apps['pipi-spend']);
  const app=apps['pipi-spend'];assert.equal(app.status,'live');assert.deepEqual(app.stores,{android:'https://play.google.com/store/apps/details?id=com.pifl.pipi.spend'});
  assert.deepEqual(app.release,{android:{version:'1.0.0',updated:'2026-10-28',checkedAt:'2026-11-17'},checkedAt:'2026-11-16'});assert.equal(app.catalogPreview,false);assert.equal(app.heroShot,undefined);
