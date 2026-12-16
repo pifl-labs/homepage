@@ -11,7 +11,7 @@ test('new four public Android products count, internal Sky/Legion do not',()=>{
  assert(Object.isFrozen(e));assert(Object.isFrozen(e.packages));
 });
 test('all curated live app Android destinations are a subset; no BP page or unreleased store invented',()=>{
- const known=[...e.packages,...laterAndroidPublicProducts];const ids=appList.filter(a=>a.status==='live'&&a.stores.android).map(a=>new URL(a.stores.android).searchParams.get('id'));assert.equal(ids.length,17);for(const id of ids)assert(known.includes(id));assert.deepEqual(known.filter(id=>!ids.includes(id)),[]);
+ const known=[...e.packages,...laterAndroidPublicProducts];const ids=appList.filter(a=>a.status==='live'&&a.stores.android).map(a=>new URL(a.stores.android).searchParams.get('id'));assert.equal(ids.length,18);for(const id of ids)assert(known.includes(id));assert.deepEqual(known.filter(id=>!ids.includes(id)),[]);
  assert(appList.some(a=>a.slug==='pipi-bp'));for(const a of appList.filter(a=>a.status==='soon'))assert.deepEqual(a.stores,{});
 });
 for(const lang of ['ko','ja','en'])test(lang+': company homepage uses public count; existing app catalog source unchanged',()=>{
