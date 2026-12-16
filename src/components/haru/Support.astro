@@ -43,8 +43,8 @@ const chrome = {
     support: 'Help and contact',
   },
   ja: {
-    docTitle: '하루의 계절：韓国語の育成シミュレーション - PiFl Labs',
-    docDesc: '6歳のハルの保護者になり、海辺の町で48の季節を過ごす韓国語の育成シミュレーション。最初の物語はエンディングまで無料、広告なし。画面・動画・よくある質問はこちら。',
+    docTitle: '하루의 계절：育成シミュレーション（韓国語版） - PiFl Labs',
+    docDesc: '6歳のハルの保護者になり、海辺の町で48の季節を過ごす育成シミュレーション（韓国語版）。最初の物語はエンディングまで無料、広告なし。画面・動画・よくある質問はこちら。',
     support: '使い方・お問い合わせ',
   },
 }[lang];
@@ -67,9 +67,10 @@ const jsonLd = {
   extraCss={["/styles.css"]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <main id="main">
   <Hero lang={lang} homeHref={homeHref} />
 
-  <main id="main" class="legal-page haru-main">
+  <div class="legal-page haru-main">
     <div class="container">
       <Showcase lang={lang} />
       <h2 id="support" class="support-title">{chrome.support}</h2>
@@ -225,13 +226,16 @@ const jsonLd = {
       </>
       )}
     </div>
+  </div>
   </main>
 
   <style>
     /* 한국어 본문만 어절 단위로 줄바꿈한다(영어·일본어는 기본 규칙). */
     .legal-card:lang(ko) { overflow-wrap: break-word; word-break: keep-all; }
     .haru-main { padding-top: 1rem; }
-    .support-title { margin: 0 0 1rem; color: var(--text-primary); font-size: 1.5rem; scroll-margin-top: 6rem; }
+    /* 공용 script.js 는 offsetTop 으로 스크롤한다. 컨테이너가 기준이 되면 #support 가 중간에서 멈추므로 문서 기준으로 둔다. */
+    .haru-main .container { position: static; }
+    .support-title { margin: 0 0 1rem; padding-top: 1rem; color: var(--text-primary); font-size: 1.5rem; scroll-margin-top: 6rem; }
     /* Keep long contact labels from setting the FAQ grid's minimum width at enlarged text sizes. */
     .support-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
     .support-card { padding: clamp(16px, 4vw, var(--s-md)); overflow-wrap: anywhere; }

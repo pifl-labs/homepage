@@ -54,7 +54,7 @@ for (const page of Object.keys(PAGES)) {
       assert.doesNotMatch(html, /mailto:/i);
       assert.match(html, /data-email-user="privacy" data-email-domain="pifl-labs\.com"/);
       assert.match(html, /data-email-user="support" data-email-domain="pifl-labs\.com"/);
-      assert.doesNotMatch(main(html), /apps\.apple\.com|play\.google\.com|data-store-link/);
+      if (page === 'privacy') assert.doesNotMatch(main(html), /apps\.apple\.com|play\.google\.com|data-store-link/);
       const links = [...html.matchAll(/data-store-link="([^"]+)"/g)].map(match => match[1]);
       assert.deepEqual(links, page==='support' ? [exactStore, playStore] : []);
     }
@@ -83,6 +83,9 @@ test('intro shows real game media and keeps support one tap away', { skip }, () 
     assert.doesNotMatch(html, /<video[^>]*\bautoplay\b/);
     assert.match(html, /href="#support"/);
     assert.match(html, /id="support"/);
+    // 공용 script.js 는 offsetTop 으로 스크롤한다 — 감싼 컨테이너가 위치 기준이면 #support 가 중간에서 멈춘다(2026-12-17 리뷰).
+    const css = [...html.matchAll(/<style>(.*?)<\/style>/gs)].map(m => m[1]).join('') + [...html.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map(m => readFileSync(new URL(`../dist${m[1]}`, import.meta.url), 'utf8')).join('');
+    assert.match(css, /\.haru-main\[data-astro-cid-[\w-]+\] \.container\[data-astro-cid-[\w-]+\]\{position:static\}/);
     const app = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1])).find(d => d['@type'] === 'SoftwareApplication');
     assert.equal(app.operatingSystem, 'iOS, Android');
     assert.deepEqual(app.installUrl, [exactStore, playStore]);
@@ -139,6 +142,7 @@ test('homepages expose the Haru support route and the exact market; archive keep
     assert.ok(card.includes(`data-store-link="${exactStore}"`));
     assert.ok(card.includes(`data-store-link="${playStore}"`));
     assert.doesNotMatch(card, /app-card-preview/);
+    for (const day of [store.ios.KR.dateKST, store.android.KR.listingUpdated]) assert.ok(card.includes(`<time datetime="${day}"`), `${locale}: ${day}`);
     const archive = readFileSync(new URL(`../dist/${locale}/archive/index.html`, import.meta.url), 'utf8');
     assert.ok(archive.includes('data-event-id="haru-ios-10-20261208"'));
     assert.ok(archive.includes('href="/archive-haru-ios-10-20261208.json"'));
