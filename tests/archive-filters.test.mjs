@@ -14,8 +14,8 @@ test('app union intersects platform/year/type; empty app selection means all',()
  assert.deepEqual(filter(['pipi-focus','pipi-draw']),archiveReleaseCards.filter(c=>['pipi-focus','pipi-draw'].includes(c.app)));
  assert.deepEqual(filter(['pipi-focus','pipi-draw'],{year:'2026',platform:'android',kind:'all'}),archiveReleaseCards.filter(c=>['pipi-focus','pipi-draw'].includes(c.app)&&c.sortDate.startsWith('2026')&&c.releases.some(r=>r.platform==='android')));
  assert.ok(filter(['pipi-focus']).length>6);
- // 2026-12-07: Skylayer's first iOS version (1.0.0) is public; the Android 1.0.0 builds stay separate cards.
- assert.deepEqual(filter(['pipi-sky'],{year:'all',platform:'ios',kind:'released'}).map(c=>[c.id,c.version]),[['pipi-sky-ios-1.0.1-dec09','1.0.1'],['pipi-sky-ios-100-20261207','1.0.0']]);
+ // The shared 1.1.0 card is eligible under either platform; Play-only 1.1.1 is not an iOS result.
+ assert.deepEqual(filter(['pipi-sky'],{year:'all',platform:'ios',kind:'released'}).map(c=>[c.id,c.version]),[['pipi-sky-shared-1.1.0','1.1.0'],['pipi-sky-ios-1.0.1-dec09','1.0.1'],['pipi-sky-ios-100-20261207','1.0.0']]);
  assert.ok(filter(['pipi-sky'],{year:'all',platform:'android',kind:'released'}).length>0);
  assert.ok(archiveReleaseCards.every(e=>e.releases.every(r=>r.platform!=='web')));
 });

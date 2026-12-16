@@ -5,6 +5,9 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // The Korean storefront notes document matching changes for these pairs.
+ ['haru-android-108-20261216','haru-ios-108-20261216'],
+ ['pipi-sky-android-110-20261213','pipi-sky-ios-110-20261216'],
  // Same store-noted changes; retain a separate date and source for each platform.
  ['pipi-sudoku-android-103-20261213','pipi-sudoku-ios-103-20261213'],
  ['pipi-words-android-114-20261213','pipi-words-ios-114-20261213'],
