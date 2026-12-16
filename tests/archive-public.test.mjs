@@ -310,6 +310,24 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang],lang);
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-store-check-20261216.json') {
+   const proof=JSON.parse(read('public/archive-store-check-20261216.json'));
+   const {app,platform,markets}=proof.releases[e.id];
+   assert.equal(e.app,app);
+   assert.equal(e.platform,platform);
+   assert.equal(e.version,markets.KR.version);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,Object.keys(markets).join(' · '));
+   for(const m of Object.values(markets)) {
+    assert.equal(m.version,e.version);
+    assert.ok(m.releaseNotes);
+   }
+   assert.deepEqual(e.publication,platform==='ios'
+     ? {date:markets.KR.dateKST,basis:'ios-released-kst',timestamp:markets.KR.releaseTimestamp}
+     : {date:markets.KR.listingUpdated,basis:'play-updated',region:'KR'});
+   assert.equal(e.build,undefined);
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-ios-store-check-20261212.json') {
    const proof=JSON.parse(read('public/archive-ios-store-check-20261212.json'));
    const expected={
@@ -420,11 +438,11 @@ test('December 13 audit keeps Play listing dates and iOS releases distinct',()=>
  assert.deepEqual(byCard('pipi-words-shared-1.1.4'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-13','play-updated']]);
  // Dialogos Android 1.1.4 moved to its Play Console receipt on 2026-12-15 (same day as the listing).
  assert.deepEqual(byCard('dialogos-shared-1.1.4'),[['ios','2026-12-11','ios-released-kst'],['android','2026-12-11','play-console-published']]);
- assert.deepEqual(byCard('pipi-sky-android-110-20261213'),[['android','2026-12-11','play-updated']]);
+ assert.deepEqual(byCard('pipi-sky-shared-1.1.0'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-11','play-updated']]);
  assert.deepEqual(byCard('pipi-legion-android-104-20261213'),[['android','2026-12-12','play-updated']]);
  assert.match(versions('pipi-tide','ios','1.3.0')[0].summary.en,/VoiceOver/);
  assert.doesNotMatch(versions('pipi-tide','android','1.3.0')[0].summary.en,/VoiceOver/);
- assert.equal(versions('pipi-sky','ios','1.1.0').length,0);
+
  assert.deepEqual(byCard('haru-ios-105-20261213'),[['ios','2026-12-13','ios-released-kst']]);
  assert.equal(versions('haru','ios','1.0.5')[0].region,'KR');
  assert.equal(versions('haru','ios','1.0.5')[0].publication.timestamp,'2026-12-12T23:13:24Z');
@@ -432,4 +450,15 @@ test('December 13 audit keeps Play listing dates and iOS releases distinct',()=>
 
 test('the supplemental audit has a rendered record for every verified release',()=>{
  for(const r of supplemental.records) assert.equal(all.filter(e=>e.id===r.id).length,1,r.id);
+});
+
+test('December 16 storefront updates pair only matching notes and preserve regional and platform evidence',()=>{
+ const byCard=id=>archiveReleaseCards.find(c=>c.id===id).releases.map(r=>[r.platform,r.publication.date,r.publication.basis]);
+ assert.deepEqual(byCard('haru-shared-1.0.8'),[['ios','2026-12-16','ios-released-kst'],['android','2026-12-15','play-updated']]);
+ assert.deepEqual(byCard('haru-ios-106-20261216'),[['ios','2026-12-14','ios-released-kst']]);
+ assert.deepEqual(byCard('pipi-sky-android-111-20261216'),[['android','2026-12-14','play-updated']]);
+ assert.equal(versions('pipi-sky','ios','1.1.1').length,0);
+ assert.equal(versions('haru','ios','1.0.8')[0].region,'KR');
+ assert.equal(versions('haru','android','1.0.8')[0].region,'KR · JP · US');
+ assert.equal(versions('pipi-sky','ios','1.1.0')[0].region,'KR · JP · US');
 });

@@ -20,6 +20,8 @@ import legion105 from '../../public/archive-spinfantry-android-105-20261213.json
 import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' with {type:'json'};
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
 
+import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -486,7 +488,50 @@ const haruAndroid10Event = (() => {
  };
 })();
 
+const haru108Copy = {
+ title:l('엔딩 다시 보기와 이야기 화면 멈춤 수정','エンディングの見直しと物語画面の修正','Replay endings and reopen story outcomes'),
+ summary:l(
+  '엔딩 앨범에서 만난 결말을 다시 보고, 아직 못 본 결말의 단서를 확인해요. 홈에서 하루와 계절 이야기를 나눌 수 있어요. 일부 화면 크기에서 이야기 결과를 다시 열면 멈추던 문제를 고쳤어요.',
+  'アルバムで見たエンディングを振り返り、未到達の結末のヒントも確認できます。ホームではハルと季節の会話ができます。一部の画面サイズで物語の結果を開き直すと止まる不具合を修正しました。',
+  'Replay unlocked endings and see clues for undiscovered ones. Tap Haru at home for a seasonal conversation. This version fixes a freeze when reopening story outcomes at some screen sizes.',
+ ),
+};
+const dec16Copy = {
+ 'haru-ios-108-20261216':haru108Copy,
+ 'haru-android-108-20261216':haru108Copy,
+ 'haru-ios-106-20261216':{
+  title:l('첫 봄, 축제 그림과 밤 텐트','最初の春、祭りの絵と夜のテント','First spring, festival art and a night at camp'),
+  summary:l(
+   '첫 봄에 다음 랭크와 축하 용돈을 보고, 첫 이야기의 세 번째 길도 열 수 있어요. 가을 축제 이젤과 밤 텐트 장면을 새로 그렸어요.',
+   '最初の春に次のランクとお祝いのおこづかいが表示され、最初の物語の3つ目の道も開けます。秋の祭りのイーゼルと夜のテントの絵を更新しました。',
+   'The first spring shows the next rank and bonus allowance and lets you open a third path in the first story. The autumn festival easel and nighttime tent have new artwork.',
+  ),
+ },
+ 'pipi-sky-ios-110-20261216':dec13Copy['pipi-sky'],
+ 'pipi-sky-android-111-20261216':{
+  title:l('비행 바로가기와 구름층별 비행','飛行ショートカットと雲の層に合わせた飛行','Flight shortcut and layered cloud routes'),
+  summary:l(
+   '상단 비행 아이콘으로 날 수 있는 도시를 찾아요. 구름층에 따라 높은 구름 위나 낮은 구름 위로 올라가요. 지난 자료는 ‘저장된 하늘’로 표시하고, 일부 기기의 비행 중 종료를 고쳤어요.',
+   '上部の飛行アイコンで飛べる都市を探せます。雲の層に合わせて高い雲または低い雲の上へ。期限切れのデータを「保存した空」と表示し、一部端末で飛行中にアプリが閉じる問題を修正しました。',
+   'The flight shortcut finds a city where you can fly. Climb above high or low clouds depending on the layers. Expired data is marked as saved sky, and a crash during flight on some devices was fixed.',
+  ),
+ },
+};
+const dec16Events = Object.entries(dec16.releases).map(([id,{app,platform,markets}])=>{
+ const ios=platform==='ios', kr=checkMarkets(markets);
+ const date=ios ? kr.dateKST : kr.listingUpdated;
+ return {
+  id,app,platform,kind:'released',source:'public-store',
+  version:kr.version,url:kr.storeUrl,date,observedAt:dec16.observedAt,region:archivedMarkets(markets),
+  publication:ios ? {date,basis:'ios-released-kst',timestamp:kr.releaseTimestamp} : {date,basis:'play-updated',region:'KR'},
+  ...(!ios && {storeUpdated:date}),
+  ...dec16Copy[id],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:dec16.observedAt,url:'/archive-store-check-20261216.json'},
+ };
+});
+
 export const publicArchiveEvents = [
+ ...dec16Events,
  haruAndroid10Event,
  legion105Event,
  ...dec13Cards,
