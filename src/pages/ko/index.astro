@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppHandoffEntry from '../../components/AppHandoffEntry.astro';
 import AppCatalog from '../../components/AppCatalog.astro';
 import AppsJsonLd from '../../components/AppsJsonLd.astro';
 import { fleetLastUpdated, formatDate } from '../../data/apps';
@@ -257,6 +258,8 @@ const lang = 'ko' as const;
         </div>
       </article>
     </div>
+
+    <AppHandoffEntry />
 
     <div class="join-cta">
       <a class="btn btn-primary btn-large" href="#" data-email-user="hello" data-email-domain="pifl-labs.com"><i class="fas fa-envelope" aria-hidden="true"></i> 인사 남기기</a>
