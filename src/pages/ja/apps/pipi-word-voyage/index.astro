@@ -1,4 +1,68 @@
 ---
 import AppLanding from '../../../../components/AppLanding.astro';
+import { apps } from '../../../../data/apps';
+
+const slug = 'pipi-word-voyage';
+const examples = [
+  { clue: 'お菓子', hint: 'ㄱㅈ', letters: '자 식 과 추', answer: '과자' },
+  { clue: 'うさぎ', hint: 'ㅌㄲ', letters: '목 끼 풍 토', answer: '토끼' },
+  { clue: '空港', hint: 'ㄱㅎ', letters: '공 지 도 항', answer: '공항' },
+];
 ---
-<AppLanding lang="ja" slug="pipi-word-voyage" />
+<AppLanding lang="ja" slug={slug}>
+  {apps[slug].status === 'live' && (
+    <aside class="container sample" slot="before-showcase" data-voyage-sample aria-label="ハングルの練習問題">
+      <details class="trial">
+        <summary><span>初声パズルを試す</span> <span class="count">無料で3問</span></summary>
+        <p><span>日本語と初声</span><span>（最初の子音）が</span><span>ヒントです。</span><span>4文字から</span><span>2つを選んで、</span><span>韓国語で</span><span>言ってみましょう。</span></p>
+        <ol role="list">
+          {examples.map(({ clue, hint, letters, answer }) => (
+            <li>
+              <p class="clue">{clue} <span class="hint" lang="ko">{hint}</span></p>
+              <p class="letters" lang="ko">{letters}</p>
+              <details>
+                <summary aria-label={clue + 'の答え'}>答え</summary>
+                <strong lang="ko">{answer}</strong>
+              </details>
+            </li>
+          ))}
+        </ol>
+        <p><span>ここでの解答は</span><span>アプリに</span><span>引き継がれません。</span></p>
+      </details>
+    </aside>
+  )}
+</AppLanding>
+
+<style>
+  .sample { padding-inline: max(var(--page-gutter), 12px); }
+  .trial { border-block: 1px solid var(--border-strong); padding-block: .5rem; }
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    min-height: 44px;
+    padding-block: .55rem;
+    scroll-margin-block-start: 7rem;
+    scroll-margin-block-end: 4rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  summary::marker, .hint { color: var(--accent-highlight); }
+  summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+  summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+  summary span, .trial > p > span { display: inline-block; max-width: 100%; }
+  .count { color: var(--text-secondary); font-weight: 500; }
+  .trial > p { color: var(--text-secondary); margin-block: .75rem; line-height: 1.7; text-wrap: pretty; }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.25rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin-block: 1rem;
+  }
+  li { min-width: 0; padding: .85rem; border-radius: var(--radius-sm); background: var(--bg-raised); }
+  .clue { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5em; font-weight: 700; }
+  .letters { font-size: 1.3rem; word-spacing: .27em; margin-block: .25rem; }
+  strong { display: block; color: var(--text-primary); font-size: 1.25rem; }
+</style>
