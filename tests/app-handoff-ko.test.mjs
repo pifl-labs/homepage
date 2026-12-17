@@ -43,3 +43,48 @@ test('only the two live books use the seller’s public Kmong links after disclo
   assert.match(article, /Mac과 Xcode/);
   assert.match(article, /편집용 SVG/);
 });
+
+const noteFile = 'assets/printables/app-handoff-notes-ko.txt';
+
+test('the reusable phone checklist is free, downloadable and independent of the paid files', () => {
+  const downloads = [...article.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*\bdownload\b[^>]*>/g)];
+  assert.deepEqual(downloads.map(m => m[1]), ['/' + asset + '.pdf', '/' + noteFile]);
+  assert.ok(downloads[1].index < article.indexOf('<aside'));
+  assert.match(article, /인쇄용 PDF 받기/);
+  assert.match(article, /메모장용 TXT 받기/);
+  assert.match(article, /무료[\s\S]*가입 없이/);
+  const body = built(noteFile);
+  assert.deepEqual(body, readFileSync(new URL('../public/' + noteFile, import.meta.url)));
+  const text = new TextDecoder('utf-8', {fatal:true}).decode(body);
+  assert.equal(text.normalize('NFC'), text);
+  assert.doesNotMatch(text, /https?:|@|\.zip|\.xlsx|크몽|구매|<\/?\w|\u0000|\uFFFD/);
+  assert.match(text, /시험 환경[\s\S]*개인정보/);
+  assert.match(text, /통과[^\n]*수정[^\n]*재검[^\n]*제외[\s\S]*빈칸/);
+  assert.equal(text.match(/^결과: *$/gm)?.length, 5);
+  assert.equal(text.match(/^근거 또는 제외 이유: *$/gm)?.length, 5);
+  const titles = [...text.matchAll(/^\d\. (.+)$/gm)].map(m => m[1]);
+  assert.deepEqual(titles, [...article.matchAll(/<li\b[^>]*><strong\b[^>]*>([^<]+)<\/strong>/g)].map(m => m[1]));
+  assert.match(text, /재검 날짜:[\s\S]*새 빌드 번호:[\s\S]*재검 결과:/);
+});
+
+test('the example distinguishes what was observed from what to request and retest', () => {
+  const section = article.slice(article.indexOf('개발사에 수정 요청'), article.indexOf('<aside'));
+  assert.match(section, /예약이 두 건 보였습니다/);
+  assert.match(section, /결제도 두 번 됐다고 단정할 수는 없습니다/);
+  assert.match(section, /필수 칸[\s\S]*인원수가 사라졌습니다/);
+  assert.match(section, /글자를 키웠을 때[\s\S]*저장 버튼/);
+  assert.equal(section.match(/<details\b/g)?.length, 3);
+  assert.equal(section.match(/<summary\b/g)?.length, 3);
+  assert.doesNotMatch(section, /<textarea|<select|contenteditable|onclick\b|<iframe|tabindex/);
+  assert.match(section, /이름과 연락처를 먼저 가리세요/);
+});
+
+test('the select-and-copy request block matches the blank version of the downloaded notes', () => {
+  const block = article.match(/<p\b[^>]*class="request-lines"[^>]*>([^<]+)<\/p>/)?.[1];
+  assert.ok(block);
+  assert.ok(built(noteFile).toString().includes(block));
+  for (const label of ['시험 기기', '빌드 번호', '시작 상태', '누른 순서', '실제 결과', '기대 결과', '재검']) {
+    assert.ok(block.includes(label), label);
+  }
+  assert.doesNotMatch(block, /105|시험폰 A|두 건|예약|결제/);
+});
