@@ -7,7 +7,7 @@ import { storeUrl, websiteCampaign } from '../../../public/store-attribution.mjs
 // 그림은 App Store 헤더로 낸 승인 그림을 줄인 것이다(새 그림 없음). 스토어 링크는 플랫폼마다 여기 한 번만 둔다.
 // 1.2.0 부터 게임이 한국어·영어·일본어로 나오고 중국 본토·베트남을 뺀 모든 App Store·Google Play 국가에서 판다.
 // en·ja 판은 그 언어의 이름(en 'Haru Seasons' · ja 'ハルの季節')을 앞에 두고 한국어 원제를 lang="ko" 로 함께 적는다.
-// 한국어 판은 원제 하나다. 한국어 판(ko) 문구는 아직 1.2.0 전 내용(한국어·한국 App Store)이라 따로 고친다.
+// 한국어 판은 원제 하나다.
 interface Props { lang: Lang; homeHref: string }
 const { lang, homeHref } = Astro.props;
 const { ios, android } = apps.haru.stores;
@@ -17,8 +17,8 @@ const copy = {
   ko: {
     back: '홈으로 돌아가기', genre: '육성 시뮬레이션 게임', title: '여섯 살 하루와 보내는 마흔여덟 번의 계절',
     lede: '바닷가 마을로 이사 온 하루의 보호자가 되어 주세요. 수업·일하기·쉬기를 함께 고르면 열여덟 살의 꿈이 달라져요.',
-    facts: ['첫 이야기는 엔딩까지 무료', '광고·로그인 없음', '한국어', 'iOS는 한국 App Store'], help: '이용 안내·문의 보기',
-    iosAria: '한국 App Store에서 받기', androidAria: 'Google Play에서 받기',
+    facts: ['첫 이야기는 엔딩까지 무료', '광고·로그인 없음', '한국어·영어·일본어', '대부분의 나라에서 출시'], help: '이용 안내·문의 보기',
+    iosAria: 'App Store에서 받기', androidAria: 'Google Play에서 받기',
     alt: '해 질 녘 바닷가 파란 우체통 옆 벤치에 앉아 웃는 하루',
   },
   en: {
