@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const canonical = 'https://pifl-labs.com/ko/app-handoff/';
+const trial = '/assets/printables/app-handoff-trial-ko-ff56db9826.xlsx';
 const sample = '/assets/printables/app-handoff-sample-ko.pdf';
 const phoneNotes = '/assets/printables/app-handoff-notes-ko.txt';
 const request = `[수정 요청]
@@ -27,7 +28,7 @@ const checks = [
     url: 'https://pifl-labs.com/assets/share/app-handoff-ko-9e438d3d55.png',
     alt: '체크리스트와 연필 사이에 적힌 앱 외주 검수표. 인수 전 확인할 다섯 가지를 담은 피플랩스 무료 양식.',
   }}
-  description="앱을 납품받을 때 확인할 다섯 가지와 개발사에 보낼 수정 요청 예시 세 가지입니다. 무료 검수표를 인쇄용 PDF나 메모장용 TXT로 받으세요."
+  description="앱을 납품받을 때 확인할 다섯 가지와 개발사에 보낼 수정 요청 예시 세 가지입니다. 무료 검수표를 엑셀 견본, 인쇄용 PDF, 메모장용 TXT로 받으세요."
   keywords="앱 외주 검수표, 앱 개발 체크리스트, 앱 인수인계, 수정 요청서, 피플랩스"
   canonical={canonical}
   alternates={[{ hreflang: 'ko', href: canonical }]}
@@ -40,15 +41,16 @@ const checks = [
           <p class="eyebrow">발주자를 위한 실무 자료</p>
           <h1>앱 외주 검수표</h1>
           <p class="lead">시험용 앱에서 예약 저장을 두&nbsp;번 눌러 보세요. 목록에 한&nbsp;건이 남나요, 두&nbsp;건이 남나요?</p>
-          <p>검수 결과와 수정 요청을 종이 한&nbsp;장이나 휴대폰 메모장에 적어 보세요.</p>
+          <p>엑셀 견본에 검수 결과와 근거를 적어 보세요. 수정과 재검이 몇 건씩 남았는지 보여 줍니다.</p>
           <div class="downloads">
-            <a class="download" href={sample} download>인쇄용 PDF 받기</a>
+            <a class="download" href={trial} download>엑셀 견본 받기</a>
+            <a class="download notes" href={sample} download>인쇄용 PDF 받기</a>
             <a class="download notes" href={phoneNotes} download>메모장용 TXT 받기</a>
           </div>
-          <p class="format">두 양식 모두 무료입니다. 가입 없이 받으세요.</p>
+          <p class="format">세 양식 모두 무료입니다. 가입 없이 받으세요.</p>
         </div>
         <img src="/assets/printables/app-handoff-sample-ko.png" width="680" height="962"
-          alt="검수표 미리보기. 항목마다 결과를 쓰고 아래에 재현 순서와 다음 확인일을 적습니다." />
+          alt="인쇄용 PDF 미리보기. 항목마다 결과를 쓰고 아래에 재현 순서와 다음 확인일을 적습니다." />
       </header>
 
       <div class="reading">
@@ -59,6 +61,7 @@ const checks = [
             {checks.map(([step, detail]) => <li><strong>{step}</strong><p>{detail}</p></li>)}
           </ol>
           <p>결과는 <strong>통과, 수정, 재검, 제외</strong> 중에서 고르세요. 약속한 범위 밖이라면 제외한 이유를 적고, 아직 확인하지 못했다면 빈칸으로 남겨 두세요.</p>
+          <p>엑셀에서 수정을 선택하고 근거를 비워 두면 <strong>입력&nbsp;보완</strong>으로 집계됩니다. 같은 시간에 예약이 두 줄로 보였다고 적으면 <strong>수정&nbsp;요청</strong>으로 바뀝니다.</p>
         </section>
 
         <section>
@@ -128,7 +131,7 @@ const checks = [
     padding-bottom: 3rem;
     border-bottom: 1px solid var(--border-strong);
   }
-  .intro > div { flex: 1 1 21rem; min-width: 0; }
+  .intro > div { flex: 1 1 21rem; min-width: 0; container-type: inline-size; }
   .intro img {
     display: block;
     width: clamp(224px, 29%, 380px);
@@ -144,9 +147,12 @@ const checks = [
   .lead { text-wrap: balance; max-width: 29em; margin-bottom: .8rem; font-size: 1.2rem; color: var(--text-primary); }
   .handoff a { scroll-margin-top: 8rem; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .23em; font-weight: 700; }
   .handoff a:focus-visible, summary:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
-  .downloads { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem .65rem; }
+  .downloads { display: grid; gap: .75rem; margin-block: 1.5rem .65rem; }
+  @container (min-width: 32rem) {
+    .downloads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .download {
-    padding: .75rem 1.1rem;
+    padding: .75rem .4rem;
     border: 2px solid var(--text-primary);
     border-radius: var(--radius-sm);
     background: var(--text-primary);
@@ -216,7 +222,6 @@ const checks = [
     .reading { font-size: 1rem; }
     h2 { font-size: 1.45rem; }
     .lead { font-size: 1.08rem; }
-    .download { width: 100%; padding-inline: .4rem; }
     blockquote, .request-lines { padding: .9em .6em; }
     ol { padding-left: 1.25em; }
     li { padding-left: .12em; }
