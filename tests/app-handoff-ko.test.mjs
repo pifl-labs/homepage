@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const built = path => readFileSync(new URL('../dist/' + path, import.meta.url));
@@ -9,6 +9,8 @@ const article = page.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1];
 const route = '/ko/app-handoff/';
 const absolute = 'https://pifl-labs.com' + route;
 const asset = 'assets/printables/app-handoff-sample-ko';
+const trialHash = 'ff56db982653a8b566f36c17b67ae05d11a5ded4334729588ef6a4a5da927818';
+const trial = 'assets/printables/app-handoff-trial-ko-' + trialHash.slice(0, 10) + '.xlsx';
 
 test('Korean homepage leads to the free worksheet and the article is indexed', () => {
   assert.equal(built('ko/index.html').toString().split('href="' + route + '"').length, 2);
@@ -25,7 +27,20 @@ test('the public handout is the exact one-page sample; paid files and forms are 
   assert.equal(built(asset + '.png').readUInt32BE(16), 680);
   assert.ok(article.includes('href="/' + asset + '.pdf" download'));
   assert.equal((article.match(/<li\b/g) ?? []).length, 5);
-  assert.doesNotMatch(article, /<form|<input|\.xlsx|\.zip|<script/);
+  assert.doesNotMatch(article.replace('href="/' + trial + '"', ''), /<form|<input|\.xls|\.zip|<script/i);
+});
+
+test('the five-check trial is the only workbook and the buyer bundle stays private', () => {
+  assert.ok(article.includes('href="/' + trial + '" download'));
+  assert.match(article, /엑셀 견본 받기/);
+  assert.match(article, /근거[\s\S]*입력(?:&nbsp;|\u00a0)보완[\s\S]*수정(?:&nbsp;|\u00a0)요청/);
+  assert.doesNotMatch(article, /935024|심사 중|판매 예정/);
+  const files = readdirSync(new URL('../dist/assets/printables/', import.meta.url), {recursive:true});
+  assert.deepEqual(files.filter(name => /\.(?:xls\w*|zip)$/i.test(name)), [trial.split('/').at(-1)]);
+  const data = built(trial);
+  assert.equal(createHash('sha256').update(data).digest('hex'), trialHash);
+  assert.deepEqual(data, readFileSync(new URL('../public/' + trial, import.meta.url)));
+  assert.match(page, /name="description" content="[^"]*엑셀[^"]*PDF[^"]*TXT/);
 });
 
 test('only the two live books use the seller’s public Kmong links after disclosure', () => {
@@ -48,8 +63,8 @@ const noteFile = 'assets/printables/app-handoff-notes-ko.txt';
 
 test('the reusable phone checklist is free, downloadable and independent of the paid files', () => {
   const downloads = [...article.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*\bdownload\b[^>]*>/g)];
-  assert.deepEqual(downloads.map(m => m[1]), ['/' + asset + '.pdf', '/' + noteFile]);
-  assert.ok(downloads[1].index < article.indexOf('<aside'));
+  assert.deepEqual(downloads.map(m => m[1]), ['/' + trial, '/' + asset + '.pdf', '/' + noteFile]);
+  assert.ok(downloads.every(link => link.index < article.indexOf('<aside')));
   assert.match(article, /인쇄용 PDF 받기/);
   assert.match(article, /메모장용 TXT 받기/);
   assert.match(article, /무료[\s\S]*가입 없이/);
