@@ -19,7 +19,7 @@ const expected = [
   'https://pifl-labs.com/assets/printables/one-square-at-a-time-ja-a4.pdf',
   'https://pifl-labs.com/assets/printables/payday-spending-log-en-a4.pdf',
 ];
-const publicationDates = ['2026-10-11', '2026-10-11', '2026-10-11', '2026-10-12', '2026-10-12T21:30:29Z', '2026-10-13T04:58:57Z', '2026-10-13T12:30:42Z'];
+const publicationDates = ['2026-12-17', '2026-10-11', '2026-10-11', '2026-10-12', '2026-10-12T21:30:29Z', '2026-10-13T04:58:57Z', '2026-10-13T12:30:42Z'];
 const validateResourceXML = input => {
   assert.deepEqual([...input.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]), expected);
   assert.deepEqual([...input.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]), publicationDates);
@@ -86,9 +86,10 @@ test('the XML endpoint has XML MIME and short-cache policy, without noindex', ()
   assert.ok(headers.includes('X-Content-Type-Options: nosniff'));
 });
 
-test('the journal PDF is byte-identical to the accepted public resource', () => {
+test('the corrected journal A4 from document QA is the canonical resource', () => {
+  assert.match(xml, /one-line-journal-en\.pdf<\/loc>\s+<lastmod>2026-12-17<\/lastmod>/);
   const pdf = read('public/assets/printables/one-line-journal-en.pdf');
-  assert.equal(createHash('sha256').update(pdf).digest('hex'), '4ba5dac07e719266d5619cfd5cefe3e63d160321c9bb6233b64790f518fb3aa8');
+  assert.equal(createHash('sha256').update(pdf).digest('hex'), 'ecfc1be9b8f7856155acf9ba9e4fdc35652b81012b7fe0731edfcfc9582cdd85');
 });
 
 test('the portfolio PDF is byte-identical to the accepted public overview', () => {
