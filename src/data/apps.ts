@@ -1039,40 +1039,46 @@ const tide: AppMeta = {
     "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
-  // iOS public KR lookup 2026-11-16; absent in queried JP/US storefronts. Android observation remains independent.
+  // KR public App Store + Play production, 2026-12-17. See public/archive-tide-131-20261217.json.
   release: {
-    ios: { version: '1.2.0', updated: '2026-11-13', checkedAt: '2026-11-17' },
-    android: { version: '1.2.0', updated: '2026-10-31', checkedAt: '2026-11-17' },
+    ios: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
+    android: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
     checkedAt: '2026-11-02',
   },
   "content": {
     "ko": {
       "tagline": "날씨 · 물때",
-      "lede": "갯벌·바닷길에서 '건너가기 시작'이나 '지금 들어가요'를 누르면 나올 시각까지 남은 시간을 알림창에서 카운트다운해 줘요. 전국 바닷길 13곳의 열림 시간과 물때표, 간조 전 알림도 확인해요. Android 앱의 기능 안내입니다. Android·iOS 모두 한국 스토어에서 이용할 수 있어요.",
+      "lede": "전국 바닷길 13곳이 언제 열리는지 확인하고 물때표를 살펴보세요. '건너가기 시작'이나 '지금 들어가요'를 누르면 돌아올 때까지 남은 시간이 보여요. Android는 알림창에서, iOS 16.2 이상은 실시간 현황을 켜면 잠금 화면에서 볼 수 있어요.",
+      "metaDesc": "바닷길은 언제 열리고, 갯벌에서는 언제 나와야 할까요? 물시계로 전국 바닷길 13곳의 시간표와 물때, 돌아올 시각까지 남은 시간을 확인하세요. 한국 App Store와 Google Play에서 제공해요.",
+      "downloadNote": "예보로 계산한 시각은 참고용이에요. 현장 통제와 안내를 먼저 따르세요.",
       "shotsTitle": "",
       "featuresTitle": "앱 소개",
       "ctaTitle": "공식 스토어에서 만나세요",
-      "ctaSub": "갯벌·바닷길에서 '건너가기 시작'이나 '지금 들어가요'를 누르면 나올 시각까지 남은 시간을 알림창에서 카운트다운해 줘요. 전국 바닷길 13곳의 열림 시간과 물때표, 간조 전 알림도 확인해요. Android 앱의 기능 안내입니다. Android·iOS 모두 한국 스토어에서 이용할 수 있어요.",
+      "ctaSub": "한국 스토어에서 받아요. 멀리 이동한 뒤에는 ‘내 위치로’ 버튼을 눌러 가까운 곳부터 확인하세요.",
       "shots": [],
       "features": []
     },
     "ja": {
       "tagline": "天気 · 潮汐",
-      "lede": "干潟や海の道に入るときにボタンを押すと、戻る時刻までの残り時間を通知でカウントダウンします。韓国の海の道13か所の通れる時間、潮汐表、干潮前の通知も確認できます。Android版の機能案内です。Android・iOSとも韓国のストアで公開中です。",
+      "lede": "韓国の海の道13か所の通行時間と潮汐表を確認できます。干潟や海の道でタイマーを始めると、引き返すまでの残り時間がAndroidの通知に表示されます。iOS 16.2以降ではライブアクティビティをオンにするとロック画面で確認できます。",
+      "metaDesc": "韓国の海の道13か所の通行時間と潮汐表を確認。干潟や海の道から引き返すまでの残り時間を、Androidの通知やiPhoneのロック画面で確認できます。韓国のApp StoreとGoogle Playで配信中。",
+      "downloadNote": "予報に基づく時刻は目安です。現地の規制や案内を優先してください。",
       "shotsTitle": "",
       "featuresTitle": "アプリについて",
       "ctaTitle": "公式ストアで入手",
-      "ctaSub": "干潟や海の道に入るときにボタンを押すと、戻る時刻までの残り時間を通知でカウントダウンします。韓国の海の道13か所の通れる時間、潮汐表、干潮前の通知も確認できます。Android版の機能案内です。Android・iOSとも韓国のストアで公開中です。",
+      "ctaSub": "遠くまで移動したら、現在地を更新して近い順に見直せます。韓国のApp StoreとGoogle Playで配信中です。",
       "shots": [],
       "features": []
     },
     "en": {
       "tagline": "Weather · Tides",
-      "lede": "Tap “Start crossing” or “I’m going in” on a mudflat or sea road and a notification counts down to your head-back time. Check open times for 13 Korean sea roads, tide tables and low-tide alerts. This describes the Android app. Android and iOS versions are available in the Korean stores.",
+      "lede": "Check tide tables and opening times for 13 Korean sea roads. Tap “Start crossing” or “I’m going in” to see how long you have before heading back. Look in Android notifications or on your Lock Screen with Live Activities enabled on iOS 16.2 or later.",
+      "metaDesc": "Check tide tables and opening times for 13 Korean sea roads. Count down to your return time on a mudflat walk. Available in the Korean app stores.",
+      "downloadNote": "Times are estimates based on forecasts. Follow local closures and on-site instructions first.",
       "shotsTitle": "",
       "featuresTitle": "About the app",
       "ctaTitle": "Find it on the official stores",
-      "ctaSub": "Tap “Start crossing” or “I’m going in” on a mudflat or sea road and a notification counts down to your head-back time. Check open times for 13 Korean sea roads, tide tables and low-tide alerts. This describes the Android app. Android and iOS versions are available in the Korean stores.",
+      "ctaSub": "After a long trip, refresh your location to see nearby places first. Get Tidewalk from the App Store or Google Play in Korea.",
       "shots": [],
       "features": []
     }

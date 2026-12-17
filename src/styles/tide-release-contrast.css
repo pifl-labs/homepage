@@ -1,0 +1,7 @@
+/* Imported only by the three Tidewalk pages. Keep the original responsive type scale. */
+.app-page :is(.app-cta-sub, .store-badge-sm, .app-media-note) { color: var(--text-secondary); }
+:lang(ko) .app-page :is(.store-badge-sm, .kicker) { word-break: keep-all; overflow-wrap: anywhere; }
+/* Keep “submitted” together at 320 CSS pixels and 200% text zoom. */
+@media (max-width: 360px) {
+  :lang(en) .app-page .app-section .section-title { letter-spacing: -.055em; line-height: 1.1; }
+}
