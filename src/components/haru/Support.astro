@@ -8,12 +8,21 @@ import Showcase from './Showcase.astro';
 interface Props { lang?: Lang; homeHref?: string }
 // 하루의 계절(com.pifl.pipi.haru, App Store 6832961707) 소개·지원 페이지 — App Store 의 마케팅 주소와 지원 주소가 모두 이 주소(/apps/haru/)다.
 // 위는 소개(Hero·Showcase), 아래 #support 는 원래 있던 지원 안내다. 두 쪽 다 지우지 않는다.
-// 게임은 한국어 전용이지만 지원·방침은 형제 앱처럼 ko·en·ja 로케일 경로마다 그 언어 본문 하나만 서빙한다
+// 지원·방침은 형제 앱처럼 ko·en·ja 로케일 경로마다 그 언어 본문 하나만 서빙한다
 // (자기 canonical + ko/en/ja alternate, x-default 는 사이트 규칙대로 /ko/). 무prefix 경로는 영어 본문(canonical /en/).
-// 앱 화면 문구(버튼·메뉴)는 haru 저장소 season/scripts/app 의 글자 그대로 쓴다:
-//   기록 → 설정 → 구매 → '구매 복원'(tab_purchase.gd) · 팩 안내 '더 고운 그림을 받을게요' [받기] [나중에](pack_prompt.gd).
-// en·ja 판은 한국어 화면 문구를 그대로 두고 괄호로 뜻을 붙인다(앱이 한국어로만 표시되므로). 한국어 문구는 lang="ko" 로 감싸
-// 화면 읽기 기능이 한국어로 읽게 한다. 앱 이름은 '하루의 계절' 하나라 번역 이름을 붙이지 않고, 제목의 뜻은 소개에서 한 번만 풀이한다.
+// 1.2.0 부터 게임 화면은 한국어·영어·일본어다. 첫 실행 때 기기 언어를 따르고(한국어 기기 → 한국어, 일본어 → 일본어, 그 밖 → 영어),
+// 1.2.0 전 저장이 있던 사람은 한국어 그대로다. 언제든 기록 → 설정 → '언어 · Language'(language_row.gd, 모든 판에서 이 글자)에서 바꾼다.
+// 판매국은 중국 본토·베트남을 뺀 모든 App Store·Google Play 국가다. 값은 한국어 판만 ₩5,500 으로 적고,
+// en·ja 판은 한 번 사는 앱 내 구매이며 스토어가 그 나라 통화로 값을 보여 준다고만 쓴다.
+// 앱 화면 문구(버튼·메뉴)는 haru 저장소의 글자 그대로 쓴다. 한국어는 season/scripts/app:
+//   기록 → 설정 → 구매 → '구매 복원'(tab_purchase.gd) · 팩 안내 '이야기 그림을 더 받을까요?' [받기] [나중에](pack_prompt.gd).
+// 영어·일본어는 season/assets/l10n/en.json·ja.json 에서 그 한국어 글자를 열쇠로 찾은 값이다
+//   (Records/記録 → Settings/設定 → Purchases/購入 → Restore Purchases/購入を復元, New Dreams Bundle/新しい夢セット,
+//    'Download more story art?'/'物語のイラストを追加でダウンロードしますか？' [Get Art/ダウンロード] [Later/あとで]).
+// en·ja 판은 그 언어판 글자를 먼저 쓰고, 한국어로 노는 사람을 위해 한국어판 글자를 괄호(Korean version: / 韓国語版：)에
+// lang="ko" 로 붙인다. 앱 이름은 en 'Haru Seasons'(스토어 'Haru Seasons: Cozy Life Sim'), ja 'ハルの季節'(스토어
+// 'ハルの季節：ほのぼの育成ゲーム')이고, 한국어 원제 '하루의 계절'은 lang="ko" 로 함께 적는다.
+// 한국어 판(ko) 본문은 아직 1.2.0 전 내용('한국어로만 제공'·예전 팩 안내 제목 '더 고운 그림을 받을게요')이라 따로 고친다.
 // 구매: 엔딩 화면·새 이야기 시트의 사기 버튼은 첫 엔딩 뒤, 기록 → 설정 → 구매의 사기 버튼은 첫 엔딩 전에도 보이고
 // 그때 사면 지금 판에 바로 열린다(b19 fcd2b83 tab_purchase.gd · dream_gate.gd sync · DESIGN §13.5).
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
@@ -38,20 +47,23 @@ const chrome = {
     support: '이용 안내·문의',
   },
   en: {
-    docTitle: '하루의 계절: Korean Life-Sim Game - PiFl Labs',
-    docDesc: 'Raise Haru from age six through 48 seasons in a seaside town. A Korean-language life-sim game, free through the first ending, with no ads. Screens, video, FAQ and support.',
+    docTitle: 'Haru Seasons: Cozy Life Sim - PiFl Labs',
+    docDesc: 'Raise Haru from age six through 48 seasons in a seaside town. A life-sim game in English, Japanese and Korean, free through the first ending, with no ads. Screens, video, FAQ and support.',
     support: 'Help and contact',
   },
   ja: {
-    docTitle: '하루의 계절：育成シミュレーション（韓国語版） - PiFl Labs',
-    docDesc: '6歳のハルの保護者になり、海辺の町で48の季節を過ごす育成シミュレーション（韓国語版）。最初の物語はエンディングまで無料、広告なし。画面・動画・よくある質問はこちら。',
+    docTitle: 'ハルの季節：ほのぼの育成ゲーム - PiFl Labs',
+    docDesc: '6歳のハルの保護者になり、海辺の町で48の季節を過ごす育成シミュレーション。日本語・英語・韓国語に対応。最初の物語はエンディングまで無料、広告なし。画面・動画・よくある質問はこちら。',
     support: '使い方・お問い合わせ',
   },
 }[lang];
+// en·ja 판의 구조화 데이터는 그 언어의 스토어 이름과 1.2.0 의 세 언어를 적는다. 한국어 판은 본문과 함께 따로 고친다.
+const ldName = { ko: release.name, en: 'Haru Seasons: Cozy Life Sim', ja: 'ハルの季節：ほのぼの育成ゲーム' }[lang];
+const ldLanguage = lang === 'ko' ? 'ko' : ['ko', 'en', 'ja'];
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-  name: release.name, applicationCategory: release.schemaCategory, description: chrome.docDesc,
-  url: canonical, inLanguage: 'ko', operatingSystem: [release.stores.ios && 'iOS', release.stores.android && 'Android'].filter(Boolean).join(', '),
+  name: ldName, applicationCategory: release.schemaCategory, description: chrome.docDesc,
+  url: canonical, inLanguage: ldLanguage, operatingSystem: [release.stores.ios && 'iOS', release.stores.android && 'Android'].filter(Boolean).join(', '),
   image: OG_IMAGE, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
   publisher: { '@id': `${BASE}/#organization` },
   installUrl: stores, datePublished: release.release?.since,
@@ -130,19 +142,20 @@ const jsonLd = {
       <>
       <article class="legal-card support-card">
         <p class="section-label">About the game</p>
-        <h2 lang="ko">하루의 계절</h2>
+        <h2>Haru Seasons</h2>
         <p>A life-sim game in which you spend 48 seasons in a seaside town with Haru, from the spring she is six to the winter she is seventeen.</p>
         <p>Each season, you raise Haru by filling three schedule slots with classes, work and rest. In autumn she enters festival contests, and the choices you make in each story help decide her path.</p>
         <p>At eighteen she reaches an ending shaped by how she has grown. Endings you have seen stay in the Ending Album even when you start a new story.</p>
-        <p class="support-note">The game is available in Korean only. Its Korean title, <span lang="ko">하루의 계절</span>, means “Haru's seasons.”</p>
+        <p class="support-note">From version 1.2.0 the game is available in English, Japanese and Korean. The first time you open it, it follows your device language: Korean on a Korean device, Japanese on a Japanese device and English for any other language. If you already had a save from before 1.2.0, the game stays in Korean. You can switch at any time in <strong>Records → Settings → <span lang="ko">언어</span> · Language</strong> (Korean version: <span lang="ko">기록 → 설정 → 언어 · Language</span>).</p>
+        <p class="support-note">The original Korean title is <span lang="ko">하루의 계절</span>. The game is sold on the App Store and Google Play in every country except mainland China and Vietnam.</p>
       </article>
 
       <article class="legal-card support-card">
         <p class="section-label">Purchases</p>
         <h2>The first story is free</h2>
         <p>Play the first story all the way to its ending for free. There are no ads.</p>
-        <p>After your first ending, a one-time purchase of the <strong lang="ko">새 꿈 묶음</strong> (“New Dreams” bundle, ₩5,500) lets you choose from 6 hidden dreams from your second story on.</p>
-        <p>You can also buy it before your first ending in <strong><span lang="ko">기록</span> (Records) → <span lang="ko">설정</span> (Settings) → <span lang="ko">구매</span> (Purchases)</strong>. If you do, the hidden dreams open right away in your current story.</p>
+        <p>After your first ending, the <strong>New Dreams Bundle</strong> (Korean version: <span lang="ko">새 꿈 묶음</span>), a one-time in-app purchase, lets you choose from 6 hidden dreams from your second story on. The store shows the price in your currency.</p>
+        <p>You can also buy it before your first ending in <strong>Records → Settings → Purchases</strong> (Korean version: <span lang="ko">기록 → 설정 → 구매</span>). If you do, the hidden dreams open right away in your current story.</p>
       </article>
 
       <article class="legal-card support-card">
@@ -150,14 +163,14 @@ const jsonLd = {
         <h2>Frequently Asked Questions</h2>
 
         <h3>Where is my progress saved?</h3>
-        <p>Your current story, Ending Album and settings are saved only on this device. They are not stored on our servers or synced to other devices, so deleting the app also deletes your progress, and we cannot restore it. A <span lang="ko">새 꿈 묶음</span> purchase can be recovered with Restore Purchases (see below).</p>
+        <p>Your current story, Ending Album and settings are saved only on this device. They are not stored on our servers or synced to other devices, so deleting the app also deletes your progress, and we cannot restore it. A New Dreams Bundle purchase can be recovered with Restore Purchases (see below).</p>
 
         <h3>The game asks whether to download artwork when I first open it.</h3>
-        <p>Much of the game's artwork comes in additional resource packs that are downloaded separately. The first time you open the game, a prompt titled <strong lang="ko">더 고운 그림을 받을게요</strong> (“Let's get nicer artwork”) shows the download size and recommends Wi-Fi. Tap <strong lang="ko">받기</strong> (Download) to start; you can keep playing while it downloads. Tap <strong lang="ko">나중에</strong> (Later) to keep playing with the current artwork, and the game will ask again the next time you open it.</p>
+        <p>Much of the game's artwork comes in additional resource packs that are downloaded separately. The first time you open the game, a prompt titled <strong>Download more story art?</strong> (Korean version: <span lang="ko">이야기 그림을 더 받을까요?</span>) shows the download size and recommends Wi-Fi. Tap <strong>Get Art</strong> (Korean version: <span lang="ko">받기</span>) to start; you can keep playing while it downloads. Tap <strong>Later</strong> (Korean version: <span lang="ko">나중에</span>) to keep playing with the current artwork, and the game will ask again the next time you open it.</p>
         <p>Downloaded packs are kept in your device's cache. If the system clears the cache because storage is low, the game will ask again the next time you open it.</p>
 
         <h3>How do I restore my purchase?</h3>
-        <p>Go to <strong><span lang="ko">기록</span> (Records) → <span lang="ko">설정</span> (Settings) → <span lang="ko">구매</span> (Purchases)</strong> and tap <strong lang="ko">구매 복원</strong> (Restore Purchases). This recovers the <span lang="ko">새 꿈 묶음</span> after you reinstall the app or on another device. You need to be signed in with the store account you used to buy it, and a store account prompt may appear.</p>
+        <p>Go to <strong>Records → Settings → Purchases</strong> and tap <strong>Restore Purchases</strong> (Korean version: <span lang="ko">기록 → 설정 → 구매 → 구매 복원</span>). This recovers the New Dreams Bundle after you reinstall the app or on another device. You need to be signed in with the store account you used to buy it, and a store account prompt may appear.</p>
       </article>
 
       <article class="legal-card support-card contact-card">
@@ -180,19 +193,20 @@ const jsonLd = {
       <>
       <article class="legal-card support-card">
         <p class="section-label">ゲーム紹介</p>
-        <h2 lang="ko">하루의 계절</h2>
+        <h2>ハルの季節</h2>
         <p>6歳の春から17歳の冬まで、海辺の町でハルと48の季節を過ごす育成シミュレーションです。</p>
         <p>季節ごとに授業・仕事・休みから3つの予定を組んで、ハルを育てます。秋には祭りの大会に出場し、物語の中の選択でハルの進む道を一緒に決めていきます。</p>
         <p>18歳になると、それまでの成長に応じたエンディングを迎えます。見たエンディングは、新しい物語を始めてもエンディングアルバムに残ります。</p>
-        <p class="support-note">ゲームは韓国語のみの対応です。タイトルの「<span lang="ko">하루의 계절</span>」は「ハルの季節」という意味です。</p>
+        <p class="support-note">バージョン1.2.0から、ゲームは日本語・英語・韓国語で遊べます。初めて起動したときは端末の言語に合わせて表示されます（日本語の端末なら日本語、韓国語の端末なら韓国語、それ以外は英語）。1.2.0より前のセーブデータがある場合は韓国語のままです。言語は<strong>記録 → 設定 → 「<span lang="ko">언어</span> · Language」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 언어 · Language</span>）でいつでも切り替えられます。</p>
+        <p class="support-note">韓国語の原題は「<span lang="ko">하루의 계절</span>」です。中国本土とベトナムを除くすべての国と地域のApp Store・Google Playで販売しています。</p>
       </article>
 
       <article class="legal-card support-card">
         <p class="section-label">購入</p>
         <h2>最初の物語は無料</h2>
         <p>最初の物語はエンディングまで無料で遊べます。広告はありません。</p>
-        <p>最初のエンディングを見たあと、<strong>「<span lang="ko">새 꿈 묶음</span>」</strong>（新しい夢のセット、₩5,500・買い切り）を購入すると、2回目の物語から6つの隠れた夢を選べるようになります。</p>
-        <p><strong><span lang="ko">기록</span>（記録）→ <span lang="ko">설정</span>（設定）→ <span lang="ko">구매</span>（購入）</strong>では、最初のエンディングの前でも購入できます。その場合は、今の物語からすぐに隠れた夢が開きます。</p>
+        <p>最初のエンディングを見たあと、<strong>「新しい夢セット」</strong>（韓国語版：「<span lang="ko">새 꿈 묶음</span>」）を買い切りのアプリ内課金で購入すると、2回目の物語から6つの隠れた夢を選べるようになります。価格はストアでお住まいの国・地域の通貨で表示されます。</p>
+        <p><strong>記録 → 設定 → 購入</strong>（韓国語版：<span lang="ko">기록 → 설정 → 구매</span>）では、最初のエンディングの前でも購入できます。その場合は、今の物語からすぐに隠れた夢が開きます。</p>
       </article>
 
       <article class="legal-card support-card">
@@ -200,14 +214,14 @@ const jsonLd = {
         <h2>よくある質問</h2>
 
         <h3>進行状況はどこに保存されますか？</h3>
-        <p>進行中の物語、エンディングアルバム、設定はこの端末の中にだけ保存されます。当社のサーバーに保存したり、ほかの端末と同期したりはしないため、アプリを削除すると進行状況も消え、当社で元に戻すことはできません。購入した「<span lang="ko">새 꿈 묶음</span>」は、下の「購入の復元」で取り戻せます。</p>
+        <p>進行中の物語、エンディングアルバム、設定はこの端末の中にだけ保存されます。当社のサーバーに保存したり、ほかの端末と同期したりはしないため、アプリを削除すると進行状況も消え、当社で元に戻すことはできません。購入した「新しい夢セット」は、下の「購入を復元」で取り戻せます。</p>
 
         <h3>初めて起動したとき、絵をダウンロードするか聞かれます。</h3>
-        <p>ゲームの絵の多くは、追加リソースパックとして別にダウンロードします。初めて起動すると<strong>「<span lang="ko">더 고운 그림을 받을게요</span>」</strong>（もっときれいな絵を受け取ります）という案内に、ダウンロードするサイズと「Wi-Fi推奨」が表示されます。<strong>「<span lang="ko">받기</span>」</strong>（受け取る）を押すとダウンロードが始まり、その間も遊び続けられます。<strong>「<span lang="ko">나중에</span>」</strong>（あとで）を押すと今の絵のまま遊び続けられ、次にアプリを起動したときにもう一度聞かれます。</p>
+        <p>ゲームの絵の多くは、追加リソースパックとして別にダウンロードします。初めて起動すると<strong>「物語のイラストを追加でダウンロードしますか？」</strong>（韓国語版：「<span lang="ko">이야기 그림을 더 받을까요?</span>」）という案内に、ダウンロードするサイズと「Wi-Fi推奨」が表示されます。<strong>「ダウンロード」</strong>（韓国語版：「<span lang="ko">받기</span>」）を押すとダウンロードが始まり、その間も遊び続けられます。<strong>「あとで」</strong>（韓国語版：「<span lang="ko">나중에</span>」）を押すと今の絵のまま遊び続けられ、次にアプリを起動したときにもう一度聞かれます。</p>
         <p>ダウンロードしたパックは端末のキャッシュに保存されます。空き容量が足りずシステムがキャッシュを消去した場合は、次に起動したときにもう一度聞かれます。</p>
 
         <h3>購入を復元したいです。</h3>
-        <p><strong><span lang="ko">기록</span>（記録）→ <span lang="ko">설정</span>（設定）→ <span lang="ko">구매</span>（購入）</strong>で<strong>「<span lang="ko">구매 복원</span>」</strong>（購入の復元）を押してください。アプリを再インストールしたときや別の端末で「<span lang="ko">새 꿈 묶음</span>」を取り戻せます。購入時と同じストアのアカウントでサインインしている必要があり、ストアのアカウント確認画面が表示されることがあります。</p>
+        <p><strong>記録 → 設定 → 購入</strong>で<strong>「購入を復元」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 구매 → 구매 복원</span>）を押してください。アプリを再インストールしたときや別の端末で「新しい夢セット」を取り戻せます。購入時と同じストアのアカウントでサインインしている必要があり、ストアのアカウント確認画面が表示されることがあります。</p>
       </article>
 
       <article class="legal-card support-card contact-card">
