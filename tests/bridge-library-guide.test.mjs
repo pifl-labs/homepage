@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { onRequest } from '../functions/_middleware.ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const policy = read('src/components/pipi-bridge/PrivacyPolicy.astro');
@@ -381,6 +383,44 @@ test('built Bridge pages (en/ko/ja): one entry linking to the English guide and 
     const labels = links.map((m) => m[3].replace(/<[^>]+>/g, '').trim());
     if (ENGLISH_MARK[lang]) for (const label of labels) assert.ok(label.endsWith(ENGLISH_MARK[lang]), `${lang}: ${label}`);
     else assert.deepEqual(labels, ['Open the guide', 'Printable topic cards']);
+  }
+});
+
+test('built Korean Bridge entry offers the verified Korean classroom PDF before the English resources', () => {
+  const pdf = 'assets/printables/bridge-classroom-again-or-slower-ko-a4.pdf';
+  const ko = read('dist/ko/apps/pipi-bridge/index.html')
+    .match(/<section\b[^>]*id="bridge-library"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(ko, /다시 말씀해 주세요.+천천히 말씀해 주세요/);
+  assert.match(ko, /앱이나 가입 없이 카드 한 장으로/);
+  assert.match(ko, /태블릿 15분 진행안 \(영어\)/);
+  const anchors = [...ko.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)];
+  assert.deepEqual(anchors.map((m) => m[1]), [
+    `/${pdf}`, '/en/apps/pipi-bridge/library/', '/en/apps/pipi-bridge/library/cards/',
+  ]);
+  assert.match(anchors[0][0], /\bdownload\b[^>]*>\s*<span>한국어 역할 놀이 카드 <span class="app-bridge-resource-format">\(A4 PDF\)<\/span>/);
+  for (const lang of ['en', 'ja']) {
+    assert.ok(!read(`dist/${lang}/apps/pipi-bridge/index.html`).includes(pdf), lang);
+  }
+  const built = readFileSync(new URL(`../dist/${pdf}`, import.meta.url));
+  assert.equal(createHash('sha256').update(built).digest('hex'),
+    '1466c0c8919c1c7e99a78d8d8d12075328ccbca55973ad500a945ca2bb9b00c4');
+});
+
+test('the actual role-card URL reaches the asset unchanged for every language preference', async () => {
+  const ko = read('dist/ko/apps/pipi-bridge/index.html');
+  const panel = ko.match(/<section\b[^>]*id="bridge-library"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const link = panel.match(/<a\b[^>]*href="([^"]+)"[^>]*\bdownload\b/)[1];
+  for (const method of ['GET', 'HEAD']) {
+    for (const lang of ['ko', 'ja', 'en']) {
+      const asset = new Response(null, { status: 200, headers: { 'Content-Type': 'application/pdf' } });
+      const request = new Request(new URL(link, 'https://pifl-labs.com'), {
+        method, headers: { 'Accept-Language': lang, Cookie: 'pref-lang=' + lang },
+      });
+      const res = await onRequest({ request, next: async () => asset });
+      assert.equal(res.status, 200, method + ' ' + lang + ' ' + link + ': HTTP ' + res.status);
+      assert.equal(res, asset);
+      assert.equal(res.headers.get('Location'), null);
+    }
   }
 });
 
