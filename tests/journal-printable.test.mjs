@@ -51,8 +51,10 @@ test('the English listing offers all three files and a separate optional support
   assert.ok(page.includes('<JournalPaperWeek slot="before-showcase" />'));
   const component = readFileSync(new URL('../src/components/JournalPaperWeek.astro', import.meta.url), 'utf8');
   const links = [...component.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)];
-  assert.deepEqual(links.map(m => m[1]), [new URL(url).pathname, letterURL, noteURL]);
-  for (const [tag, path] of links) {
+  assert.deepEqual(links.map(m => new URL(m[1], url).pathname), [new URL(url).pathname, letterURL, noteURL]);
+  for (const [tag, href] of links) {
+    assert.ok(href.startsWith('/assets/printables/'));
+    const path = new URL(href, url).pathname;
     assert.ok(tag.includes('hreflang="en"'));
     if (path.endsWith('.pdf')) assert.ok(tag.includes('download="' + path.split('/').pop() + '"'));
     else assert.doesNotMatch(tag, /\bdownload\b/);
@@ -62,4 +64,31 @@ test('the English listing offers all three files and a separate optional support
     assert.ok(component.replace(/<\/?span>/g, '').includes(label), label);
   }
   assert.doesNotMatch(component, /<(?:form|input|textarea|script|iframe|button)\b|data-store-link|https?:\/\/|[?&]utm_/i);
+});
+
+const journalPaths = [new URL(url).pathname, letterURL, noteURL];
+function versionedPath(path) {
+  const body = readFileSync(new URL('../public' + path, import.meta.url));
+  return path + '?v=' + createHash('sha256').update(body).digest('hex').slice(0, 12);
+}
+
+test('every journal download points to the matching revision, not a cached earlier edition', () => {
+  const component = readFileSync(new URL('../src/components/JournalPaperWeek.astro', import.meta.url), 'utf8');
+  const paths = journalPaths.map(versionedPath);
+  assert.deepEqual([...component.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]), paths);
+  for (const path of paths.slice(0, 2)) {
+    assert.ok(txt.includes(new URL(path, url).href + '\n'), path);
+  }
+});
+
+test('only the three journal paths detach immutable asset caching before setting revalidation', () => {
+  const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const globalAsset = '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n';
+  assert.ok(headers.includes(globalAsset));
+  for (const path of journalPaths) {
+    const rule = path + '\n  ! Cache-Control\n  Cache-Control: public, max-age=0, must-revalidate\n';
+    assert.ok(headers.indexOf(rule) > headers.indexOf(globalAsset), path);
+    assert.equal(headers.split(path + '\n').length, 2);
+  }
+  assert.ok(!headers.includes('/assets/printables/*\n'));
 });
