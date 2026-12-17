@@ -99,9 +99,16 @@ test('Tide sea road share link reaches the Play listing and install referrer ins
   assert.ok(!result.href.includes('website_'));
 });
 
-test('Tide share labels keep the Apple owner gate: unverified Tide iOS ID untouched, verified IDs get ct', () => {
+test('Tide shares keep the KR path and owner gate: verified Tide gets ct, unverified IDs stay untouched', () => {
   const tideIos = 'https://apps.apple.com/kr/app/tide/id6820126418';
-  assert.equal(storeUrl(tideIos, TIDE_SHARE), tideIos);
+  const target = new URL(storeUrl(tideIos, TIDE_SHARE));
+  assert.equal(target.pathname, new URL(tideIos).pathname);
+  assert.equal(target.searchParams.get('ct'), 'sea_road');
+  assert.equal(target.searchParams.get('pt'), APPLE_PROVIDER_TOKEN);
+  assert.equal(target.searchParams.get('mt'), '8');
+  const unverified = 'https://apps.apple.com/kr/app/tide/id6820126419';
+  assert.equal(storeUrl(unverified, TIDE_SHARE), unverified);
+  assert.equal(storeUrl(tideIos, TIDE_SHARE, 'not-the-owner'), tideIos);
   assert.equal(new URL(storeUrl(APPLE, TIDE_SHARE)).searchParams.get('ct'), 'sea_road');
 });
 
