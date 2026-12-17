@@ -15,6 +15,17 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# 같은 주소에서 내용이 갱신되는 일기장 세 파일에만 재검증 적용.
+/assets/printables/one-line-journal-en.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/printables/one-line-journal-en-letter.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/printables/one-line-journal-en.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
 # 루트 CSS·JS — 파일명 고정(비해시) 자산이라 짧은 캐시 + 재검증.
 # (Firebase 시절 max-age=31536000 으로 캐시돼 컷오버 후 stale 서빙된 사고 재발 방지)
 /*.css
