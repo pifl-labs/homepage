@@ -39,7 +39,7 @@ const blocks = LANGS.map((lang) => ({
   tagline: app.content[lang].tagline.replace(/\n/g, ' '),
   lead: copy[lang].lead,
   more: copy[lang].more,
-  landing: `/${lang}/apps/dialogos/`,
+  landing: `/${lang}/apps/dialogos/?${utm}`,
 }));
 ---
 <!doctype html>

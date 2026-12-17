@@ -11,7 +11,7 @@
 - `AppCatalog`와 `AppLanding`의 실제 anchor에 빌드 시 웹사이트 기본 캠페인을 부여한다.
 - 브라우저는 **URL에 명시된** 세 라벨만 읽고, 같은 사이트의 홈·앱·언어 전환 링크에 전달한다.
 - Google Play: `utm_source`, `utm_medium`, `utm_campaign`을 최상위 query와 URL 인코딩된 `referrer`에 동일하게 넣는다. 원래 앱 ID·언어 등 스토어 옵션은 유지한다.
-- Apple: 실제 ASC 생성 링크의 공개 `pt=128720089`를 동일 소유 확인된8개 앱에만 적용한다. [소유 근거·허용 ID·운영 검증 한계](apple-campaign-provider-20261019.md). 다른/미확인 ID와 다른 provider 인자는 원 URL을 유지한다. 기존 TikTok 코드의 `olympus providerId`를 복사하지 않았고 `/go/tiktok`의 URL·캠페인명은 변경하지 않았다.
+- Apple: 실제 ASC 생성 링크의 공개 `pt=128720089`를 동일 소유를 확인한 11개 앱에만 적용한다. 추가한 물시계·Dialogos·한칸씩 스도쿠에는 아래 고정 출처만 허용한다. [소유 근거·허용 ID·운영 검증 한계](apple-campaign-provider-20261019.md). 다른/미확인 ID와 다른 provider 인자는 원 URL을 유지한다. 기존 TikTok 코드의 `olympus providerId`를 복사하지 않았고 `/go/tiktok`의 URL·캠페인명은 변경하지 않았다.
 - 새 쿠키·저장소·사용자 ID·클릭 수집·외부 요청·클릭 가로채기 없음. CSP 완화 없음. 기존 사이트의 테마/언어 설정 코드는 별개로 유지한다.
 - 법률·문의·외부 사이트·파일 링크로 UTM을 전파하지 않는다. 해당 경로로 이동하면 이 구현의 캠페인 전달은 종료된다.
 - JS가 꺼지거나 로딩 전 클릭하면 **웹사이트 기본 캠페인**으로 연결된다. 소셜 캠페인까지 보존한다고 주장하지 않는다.
@@ -45,7 +45,7 @@
 
 - 링크: `https://pifl-labs.com/{ko|en}/apps/pipi-tide/?utm_source=app&utm_medium=share&utm_campaign=sea_road`. ko·en 공유가 같은 campaign 이름이라 언어별로 나뉘지 않는다. `sea_road`는 아래 '캠페인 이름에 채널·앱·언어를 포함한다' 규칙의 예외다(바이너리 고정값). 다음 앱 공유 링크는 이 이름 짓기를 따르지 않는다.
 - 방문자가 같은 사이트의 다른 앱 페이지로 옮겨 가면 그 앱의 스토어 링크에도 `sea_road`가 붙는다(다른 캠페인과 같은 전달 규칙). 그래서 판정은 물시계 앱의 보고서에서만 본다.
-- Google Play 링크에는 세 라벨과 같은 값의 `referrer`가 붙는다. App Store 링크는 물시계 iOS ID(`6820126418`)가 [소유 확인 목록](apple-campaign-provider-20261019.md)에 없어 원 URL 그대로다. 그래서 iOS로 이어진 공유 설치는 이 링크로 따로 셀 수 없다.
+- Google Play 링크에는 세 라벨과 같은 값의 `referrer`가 붙는다. 기존에는 한국 App Store 링크에 캠페인이 없었다. 12/17 변경부터는 한국 스토어 주소를 유지하고, 물시계의 고정 공유 라벨에만 `ct=sea_road`를 붙인다. 기존 Android 비교 기간은 변경하지 않는다.
 - 효과 판정: 물시계(`com.pifl.pipi.tide`) Play Console 획득 보고서의 `utm_campaign=sea_road` 행, 사이트 배포일(2026-12-10 07:37 KST, #227)부터 56일 — 2027-02-04에 판정. 2026-07 이후 콘솔 리스팅 지표는 설치 버튼 클릭 중심이므로 완료 설치는 월별 CSV acquisitions로 따로 본다(아래 '스토어 지표의 의미').
 
 중복 query, 부분 지정, 공백·이메일·허용되지 않은 source/medium 등은 입력 전체를 무시하고 기존 기본 링크를 유지한다. 라벨에 개인정보를 넣지 않는다. 정규식은 개인정보 판별기가 아니다.
@@ -61,6 +61,20 @@ https://pifl-labs.com/ko/?utm_source=geeknews&utm_medium=referral&utm_campaign=g
 ```
 
 태그 없는 직접 방문은 `pifl-labs / website / website_ko`(또는 `website_ja`, `website_en`)로 묶인다. 원래 검색엔진이나 이전 방문 채널을 추정하지 않는다. 언어를 전환해도 처음 콘텐츠의 캠페인 이름을 유지한다.
+
+## 2026-12-17 추가한 iOS 링크의 범위
+
+세 앱 모두 홈페이지 기본값은 `website_ko`, `website_ja`, `website_en`이다. 추가로 다음 **기존 조합**만 쓴다. 그 외 유입 값은 이 세 앱의 Apple 링크에 쓰지 않는다. 기존 여덟 앱은 종전 규칙을 유지한다.
+
+| 대상 | 출처 / 매체 / 캠페인 |
+| --- | --- |
+| 물시계 | `app / share / sea_road` |
+| Dialogos | `geeknews / referral / gn_dialogos_ko_2611` 또는 `share_card / social / share_card` |
+| 한칸씩 스도쿠 | 기본값만 |
+
+Dialogos 공유 카드의 ‘앱 소개 보기’에서도 바로 스토어로 가는 경우와 같은 공용 표시를 쓴다. 카드의 세 값은 한·일·영 Dialogos 소개와 그 사이의 언어 변경, 두 공식 스토어 주소에서만 이어진다. 카드 내용·대화·개별 공유 번호는 붙이지 않는다. 자바스크립트가 꺼져 있으면 소개의 일반 홈페이지 링크를 유지한다. 공유 페이지의 원래 두 스토어 링크는 그대로다.
+
+[Apple 캠페인 안내](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links) · [Google 스토어 등록정보 분석](https://support.google.com/googleplay/android-developer/answer/9859173). 링크 전달을 다운로드나 구매로 계산하지 않는다. 보고 기준 미달·기간 내 표시되지 않는 행을 0으로 두지 않으며, 수정 이전 자료에 새 구분을 소급하지 않는다.
 
 ## 확인 가능한 것과 아직 모르는 것
 

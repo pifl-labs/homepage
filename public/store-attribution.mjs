@@ -9,6 +9,14 @@ const VERIFIED_APPLE_IDS = new Set([
   '6770268950', '6779071131', '6788949612', '6801205183',
 ]);
 
+// Additional same-owner IDs verified 2026-11-18. Limit these to the three
+// static site labels and the exact campaigns already used by each app.
+const TIDE_ID = '6820126418';
+const DIALOGOS_ID = '6780508628';
+const SUDOKU_ID = '6820125053';
+const FIXED_APPLE_IDS = new Set([TIDE_ID, DIALOGOS_ID, SUDOKU_ID]);
+const DIALOGOS_PATH = /^\/(ko|ja|en)\/apps\/dialogos\/$/;
+
 const SOURCES = new Set([
   'pifl-labs', 'pipi-worlds', 'instagram', 'youtube', 'threads', 'tiktok', 'naver', 'medium', 'brunch',
   // Launch-post channels (2026-10); medium per channel is documented in docs/campaign-attribution.md.
@@ -26,6 +34,26 @@ function validCampaign(value) {
   return typeof value === 'string' && value === value.trim() && CAMPAIGN.test(value);
 }
 
+function isDialogosShare(c) {
+  return c?.source === 'share_card' && c.medium === 'social' && c.campaign === 'share_card';
+}
+
+function allowedCampaign(c) {
+  return isDialogosShare(c) ||
+    (SOURCES.has(c?.source) && MEDIUMS.has(c.medium) && validCampaign(c.campaign));
+}
+
+function allowAppleCampaign(id, c) {
+  if (isDialogosShare(c)) return id === DIALOGOS_ID;
+  if (VERIFIED_APPLE_IDS.has(id)) return true;
+  if (!FIXED_APPLE_IDS.has(id)) return false;
+  if (c.source === 'pifl-labs' && c.medium === 'website') {
+    return ['website_ko', 'website_ja', 'website_en'].includes(c.campaign);
+  }
+  return (id === TIDE_ID && c.source === 'app' && c.medium === 'share' && c.campaign === 'sea_road') ||
+    (id === DIALOGOS_ID && c.source === 'geeknews' && c.medium === 'referral' && c.campaign === 'gn_dialogos_ko_2611');
+}
+
 /** @typedef {{source: string, medium: string, campaign: string}} Campaign */
 
 /** @returns {Campaign} */
@@ -41,8 +69,8 @@ export function readCampaign(search) {
   const source = params.get('utm_source');
   const campaign = params.get('utm_campaign');
   const medium = params.get('utm_medium') ?? 'referral';
-  if (!SOURCES.has(source) || !MEDIUMS.has(medium) || !validCampaign(campaign)) return null;
-  return { source, medium, campaign };
+  const candidate = { source, medium, campaign };
+  return allowedCampaign(candidate) ? candidate : null;
 }
 
 /**
@@ -55,14 +83,15 @@ export function storeUrl(href, campaign, appleProviderToken = APPLE_PROVIDER_TOK
   let url;
   try { url = new URL(href); } catch { return href; }
   if (url.protocol !== 'https:' || url.username || url.password || url.port) return href;
-  if (!SOURCES.has(campaign?.source) || !MEDIUMS.has(campaign?.medium) || !validCampaign(campaign?.campaign)) return href;
+  if (!allowedCampaign(campaign)) return href;
   if (url.hostname === 'apps.apple.com' && /\/id\d+$/.test(url.pathname)) {
     const id = /\/id(\d+)$/.exec(url.pathname)[1];
-    if (!VERIFIED_APPLE_IDS.has(id) || appleProviderToken !== APPLE_PROVIDER_TOKEN) return href;
+    if (!allowAppleCampaign(id, campaign) || appleProviderToken !== APPLE_PROVIDER_TOKEN) return href;
     url.searchParams.set('pt', appleProviderToken);
     url.searchParams.set('ct', campaign.campaign);
     url.searchParams.set('mt', '8');
   } else if (url.hostname === 'play.google.com' && url.pathname === '/store/apps/details' && url.searchParams.getAll('id').length === 1 && /^[a-zA-Z]\w*(?:\.\w+)+$/.test(url.searchParams.get('id'))) {
+    if (isDialogosShare(campaign) && url.searchParams.get('id') !== 'com.pifl.pipi.thus') return href;
     // Play Console listing reports read top-level UTM dimensions. Also pass
     // these labels in install referrer; never forward arbitrary query data.
     const referrer = new URLSearchParams();
@@ -88,6 +117,8 @@ export function campaignNavigation(href, currentHref, campaign) {
   let url, current;
   try { current = new URL(currentHref); url = new URL(href, current); } catch { return href; }
   if (url.origin !== current.origin || url.username || url.password) return href;
+  if (isDialogosShare(campaign) &&
+      (!DIALOGOS_PATH.test(current.pathname) || !DIALOGOS_PATH.test(url.pathname))) return href;
   if (!/^\/(ko|ja|en)\/(?:apps\/[a-z0-9-]+\/)?$/.test(url.pathname)) return href;
   // A deliberately different (even partial) destination campaign wins.
   if (KEYS.some((key) => url.searchParams.has(key))) return href;
@@ -97,12 +128,19 @@ export function campaignNavigation(href, currentHref, campaign) {
 
 /** Browser adapter exported for regression tests without a browser SDK. */
 export function decorateCampaignLinks(document, currentHref) {
-  const campaign = readCampaign(new URL(currentHref).search);
+  const current = new URL(currentHref);
+  const campaign = readCampaign(current.search);
   if (!campaign) return; // Static site campaign works even without JS.
+  if (isDialogosShare(campaign) && !DIALOGOS_PATH.test(current.pathname)) return;
   for (const anchor of document.querySelectorAll('a[data-store-link]')) {
-    anchor.setAttribute('href', storeUrl(anchor.getAttribute('data-store-link'), campaign));
+    const original = anchor.getAttribute('data-store-link');
+    const destination = storeUrl(original, campaign);
+    if (isDialogosShare(campaign) && destination === original) continue;
+    anchor.setAttribute('href', destination);
   }
   for (const anchor of document.querySelectorAll('a[href]')) {
+    // Leave footers and ordinary links intact, even if they point back to the app.
+    if (isDialogosShare(campaign) && !anchor.getAttribute('hreflang')) continue;
     const original = anchor.getAttribute('href');
     const decorated = campaignNavigation(original, currentHref, campaign);
     if (decorated !== original) anchor.setAttribute('href', decorated);
