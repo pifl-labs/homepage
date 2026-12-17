@@ -369,6 +369,30 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-tide-131-20261217.json') {
+   const proof=JSON.parse(read('public/archive-tide-131-20261217.json'));
+   assert.equal(e.app,'pipi-tide');
+   assert.equal(e.version,'1.3.1');
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,'KR');
+   const r=proof[e.platform].KR;
+   assert.equal(e.version,r.version);
+   assert.ok(r.releaseNotes);
+   assert.match(r.releaseNotes,/내 위치로/);
+   if(e.platform==='ios') {
+    assert.equal(e.source,'public-store');
+    assert.equal(e.url,r.storeUrl);
+    assert.equal(e.build,undefined);
+    assert.deepEqual(e.publication,{date:r.dateKST,basis:'ios-released-kst',timestamp:r.releaseTimestamp});
+   } else {
+    assert.equal(e.source,'play-console');
+    assert.equal(e.url,r.url);
+    assert.equal(e.build,r.build);
+    assert.equal(e.storeUpdated,r.listingUpdated);
+    assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   }
+   continue;
+  }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
   const evidence=history.records.find(r=>r.id===e.historyEvidenceId);assert.ok(evidence,e.id);
   for(const key of ['app','platform','version','observedAt']) assert.equal(e[key],evidence[key],e.id+'/'+key);

@@ -21,6 +21,7 @@ import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' w
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
 
 import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
+import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -530,7 +531,42 @@ const dec16Events = Object.entries(dec16.releases).map(([id,{app,platform,market
  };
 });
 
+// Same version, different widget fixes. Keep each note and release date on its own card.
+const tide131Events = (() => {
+ const {app,observedAt} = tide131;
+ const ios = tide131.ios.KR, android = tide131.android.KR;
+ const id = 'pipi-tide-ios-131-20261217';
+ const evidence = (id) => ({id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-131-20261217.json'});
+ return [
+  {
+   id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region:'KR',
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},
+   title:l('자정이 지나면 위젯에 오늘 물때가 보여요','日付に合わせて潮汐を更新','Today’s tides after midnight'),
+   summary:l(
+    '홈 화면 위젯에 전날 물때가 남던 문제를 고쳤어요. 멀리 이동한 뒤 ‘내 위치로’를 누르면 거리와 목록 순서가 갱신돼요. 연결이 잠시 끊겨도 물때 알림 설정은 유지돼요.',
+    'ホーム画面のウィジェットに前日の潮汐が残る不具合を修正しました。移動後に現在地を更新すると距離と表示順が変わり、一時的に通信が途切れても潮汐通知の設定が残ります。',
+    'The Home Screen widget no longer shows yesterday’s tides after midnight. Refresh your location after a trip to sort places by distance again. Brief outages no longer clear your alert settings.'
+   ),
+   contentEvidence:evidence(id),
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:'KR',storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},
+   title:l('관측소를 바꾸면 위젯의 물때도 바뀌어요','選んだ観測所の潮汐を表示','Your widget follows station changes'),
+   summary:l(
+    '홈 화면 위젯에 이전 관측소의 물때가 남던 문제를 고쳤어요. 멀리 이동한 뒤 ‘내 위치로’를 누르면 거리와 목록 순서가 갱신돼요. 연결이 잠시 끊겨도 물때 알림 설정은 유지돼요.',
+    'ホーム画面のウィジェットに前の観測所の潮汐が残る不具合を修正しました。移動後に現在地を更新すると距離と表示順が変わり、一時的に通信が途切れても潮汐通知の設定が残ります。',
+    'The home screen widget no longer keeps the previous station’s tides when you switch. Refresh your location after a trip to sort places by distance again. Brief outages no longer clear your alert settings.'
+   ),
+   contentEvidence:evidence(android.id),
+  },
+ ];
+})();
+
 export const publicArchiveEvents = [
+ ...tide131Events,
  ...dec16Events,
  haruAndroid10Event,
  legion105Event,

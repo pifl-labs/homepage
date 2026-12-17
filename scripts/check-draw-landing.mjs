@@ -104,6 +104,15 @@ for (const [lang, checks] of Object.entries(expected)) {
       // Legion (물레 군단 / Spinfantry): main game offline, opt-in leaderboards, no ads, and the optional one-time Full Version.
       assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:file.includes('/pipi-legion/')?/(정식판|Full Version)/:/Android 13/);
       for(const text of [checks.note[0],checks.note[3]])assert.ok(!ownNotes[0][1].includes(text),`${file}: Draw-specific conversion claim leaked`);
+    } else if(file.includes('/pipi-tide/')) {
+      const notes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
+      assert.equal(notes.length,1,`${file}: one tide forecast caveat`);
+      const expected={
+        ko:'예보로 계산한 시각은 참고용이에요. 현장 통제와 안내를 먼저 따르세요.',
+        ja:'予報に基づく時刻は目安です。現地の規制や案内を優先してください。',
+        en:'Times are estimates based on forecasts. Follow local closures and on-site instructions first.',
+      };
+      assert.equal(notes[0][1],expected[lang],`${file}: only the local tide forecast caveat`);
     } else if(file.includes('/pipi-spend/')) {
       const ownNote=other.match(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/s)?.[1];
       assert.ok(ownNote, `${file}: Spend must disclose its own cost`);
