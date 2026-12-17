@@ -1,4 +1,8 @@
 ---
 import AppLanding from '../../../../components/AppLanding.astro';
+import DrawFirstPage from '../../../../components/DrawFirstPage.astro';
+import { apps } from '../../../../data/apps';
 ---
-<AppLanding lang="en" slug="pipi-draw" />
+<AppLanding lang="en" slug="pipi-draw">
+  {apps['pipi-draw'].status === 'live' && <DrawFirstPage slot="before-showcase" lang="en" />}
+</AppLanding>
