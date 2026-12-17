@@ -1614,7 +1614,7 @@ const haru: AppMeta = {
   release: {
     // 2026-12-17 공개 확인: docs/release/haru-store-20261217.json
     ios: { version: '1.1.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
-    android: { version: '1.0.10', updated: '2026-12-16', checkedAt: '2026-12-17' },
+    android: { version: '1.1.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
     since: haru100Evidence.markets.KR.dateKST, checkedAt: haru100Evidence.checkedAt,
   },
   catalogPreview: false,
