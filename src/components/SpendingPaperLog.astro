@@ -5,13 +5,14 @@
   <div class="container">
     <div class="spend-paper">
       <p class="spend-paper-eyebrow">Free paper tool</p>
-      <h2 id="spend-paper-title">Start on paper, if you prefer</h2>
-      <p>Set your own dates and currency, then record up to 18 expenses on one A4 page. Use it without installing an app or creating an account.</p>
+      <h2 id="spend-paper-title">Start on paper</h2>
+      <p>Choose your dates and currency. Record up to 18 expenses on one page without installing an app or creating an account.</p>
       <div class="spend-paper-links">
         <a class="btn btn-primary" href="/assets/printables/payday-spending-log-en-a4.pdf" type="application/pdf" hreflang="en" download="payday-spending-log-en-a4.pdf">Open PDF (A4)</a>
+        <a class="btn btn-primary" href="/assets/printables/payday-spending-log-en-letter.pdf" type="application/pdf" hreflang="en" download="payday-spending-log-en-letter.pdf">Open PDF (US Letter)</a>
         <a class="btn btn-ghost" href="/assets/printables/payday-spending-log-en.txt" hreflang="en">Text version</a>
       </div>
-      <p class="spend-paper-note">English PDF, <span class="spend-paper-unit">1 page</span>, about <span class="spend-paper-unit">22 KB</span>. Keep filled pages private - no upload is provided. This standalone sheet is not an app screen or a new app feature.</p>
+      <p class="spend-paper-note">English PDFs. One page per file. Keep filled pages private; no upload is provided. This standalone sheet is not an app screen or a new app feature.</p>
     </div>
   </div>
 </section>
@@ -57,6 +58,7 @@
     text-align: center;
   }
   .spend-paper-note { font-size: .875rem; }
-  /* Short fixed units, confirmed to fit at 320px / 200% text. */
-  .spend-paper-unit { white-space: nowrap; }
+  @media (max-width: 540px) {
+    .spend-paper-links { flex-direction: column; align-items: stretch; }
+  }
 </style>
