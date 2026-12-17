@@ -2,6 +2,7 @@
 // 개별 출처 페이지 — 데이터(dialogos-sources.ts)에서 자동 생성.
 // breadcrumb + 권/편 앵커 섹션 + PD 외부링크 + FAQ + JSON-LD(Article/BreadcrumbList/FAQPage).
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { readingQuestion } from '../data/dialogos-reading-prompts';
 import type { SourceWork } from '../data/dialogos-sources';
 import type { Lang } from '../i18n/ui';
 
@@ -11,11 +12,15 @@ interface Props {
 }
 const { work, lang } = Astro.props;
 const c = work.content[lang];
+const question = readingQuestion(work.slug, lang);
 
 const labels = {
   ko: {
+    trail: '현재 위치', jump: '이 글에서 바로 가기', sources: '원문 링크', notes: '구절 풀이',
+    question: 'AI 철학자와 나눌 질문', app: '대화 앱 소개',
     home: '홈', lib: '출처 라이브러리', about: '작품 소개',
-    context: '역사적 배경', quotes: '핵심 명언', concepts: '핵심 개념',
+    context: '역사적 배경', quotes: '주요 구절의 의역',
+    quoteNote: '아래는 PiFl Labs의 의역입니다. 원문이나 번역본에서 그대로 옮긴 문장이 아닙니다.', concepts: '핵심 개념',
     apply: '오늘 어떻게 적용할까', related: '함께 보면 좋은 출처',
     method: 'Dialogos가 이 출처를 다루는 방식', pd: '퍼블릭 도메인 원문',
     faq: '자주 묻는 질문', backHub: '출처 라이브러리', toApp: 'Dialogos 앱 보기',
@@ -24,8 +29,11 @@ const labels = {
     ext: '위 링크는 외부 사이트로 연결되며, PiFl Labs는 그 내용을 관리하지 않습니다.',
   },
   ja: {
+    trail: 'パンくず', jump: 'ページ内リンク', sources: '原文リンク', notes: '意訳と解説',
+    question: 'AIの哲学者に聞くなら', app: 'アプリを見る',
     home: 'ホーム', lib: '出典ライブラリ', about: '作品について',
-    context: '歴史的背景', quotes: '主な名言', concepts: '重要な概念',
+    context: '歴史的背景', quotes: '主な箇所の意訳',
+    quoteNote: '以下は PiFl Labs による言い換えです。原文や翻訳書からの直接引用ではありません。', concepts: '重要な概念',
     apply: '今日どう活かすか', related: '関連する出典',
     method: 'Dialogos が出典を扱う方針', pd: 'パブリックドメインの原文',
     faq: 'よくある質問', backHub: '出典ライブラリ', toApp: 'Dialogos アプリを見る',
@@ -34,8 +42,11 @@ const labels = {
     ext: '上記リンクは外部サイトに接続します。PiFl Labs はその内容を管理していません。',
   },
   en: {
+    trail: 'Breadcrumbs', jump: 'On this page', sources: 'Source links', notes: 'Passage notes',
+    question: 'A question for an AI philosopher', app: 'View Dialogos',
     home: 'Home', lib: 'Source Library', about: 'About the work',
-    context: 'Historical background', quotes: 'Key quotations', concepts: 'Key concepts',
+    context: 'Historical background', quotes: 'Key passages in paraphrase',
+    quoteNote: 'PiFl Labs paraphrased the passages below. They are not direct quotations from the original text or a published translation.', concepts: 'Key concepts',
     apply: 'How to apply it today', related: 'Related sources',
     method: 'How Dialogos uses this source', pd: 'Public-domain text',
     faq: 'Frequently asked questions', backHub: 'Source Library', toApp: 'View the Dialogos app',
@@ -104,15 +115,6 @@ const jsonLd = [
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   },
-  // 핵심 명언이 있으면 schema.org/Quotation 으로 구조화 (AI 인용 친화)
-  ...((c.quotes ?? []).map((q) => ({
-    '@context': 'https://schema.org',
-    '@type': 'Quotation',
-    text: q.text,
-    spokenByCharacter: { '@type': 'Person', name: c.mentorName },
-    isPartOf: { '@type': 'Book', name: q.book ?? c.workName, author: { '@type': 'Person', name: c.mentorName } },
-    citation: `${q.book ?? c.workName} ${q.cite}`,
-  }))),
 ];
 ---
 <BaseLayout
@@ -125,23 +127,37 @@ const jsonLd = [
 >
   {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 
-  <section class="legal-hero">
+  <section class="legal-hero source-hero">
     <div class="container">
-      <nav class="src-crumb" aria-label="breadcrumb">
+      <nav class="src-crumb" aria-label={labels.trail}>
         <a href={appHref}>Dialogos</a><span aria-hidden="true">›</span>
         <a href={hubHref}>{labels.lib}</a><span aria-hidden="true">›</span>
         <span aria-current="page">{c.workName}</span>
       </nav>
-      <h1><i class={`fas ${work.icon}`}></i> <span class="text-gradient">{c.workName}</span></h1>
+      <h1><i class={`fas ${work.icon}`} aria-hidden="true"></i> {c.workName}</h1>
       <p class="legal-date">{c.mentorName}</p>
+      <nav class="src-jump" data-reading-links aria-label={labels.jump}>
+        <a href={`${Astro.url.pathname}#source-texts`}>{labels.sources}<span aria-hidden="true">↓</span></a>
+        {c.quotes && c.quotes.length > 0 && (
+          <a href={`${Astro.url.pathname}#passage-notes`}>{labels.notes}<span aria-hidden="true">↓</span></a>
+        )}
+      </nav>
     </div>
   </section>
 
-  <main class="legal-page">
+  <main class="legal-page source-page">
     <div class="container">
       <article class="legal-card">
         <h2>{labels.about}</h2>
         <p set:html={c.intro} />
+
+        {question && (
+          <aside class="src-question" data-reading-question aria-label={labels.question}>
+            <strong>{labels.question}</strong>
+            <p>{question}</p>
+            <a href={appHref} aria-label={lang === 'en' ? labels.app : `Dialogos ${labels.app}`}>{labels.app}<span aria-hidden="true">→</span></a>
+          </aside>
+        )}
 
         {c.context && (
           <>
@@ -159,11 +175,12 @@ const jsonLd = [
 
         {c.quotes && c.quotes.length > 0 && (
           <>
-            <h2>{labels.quotes}</h2>
+            <h2 id="passage-notes" tabindex="-1">{labels.quotes}</h2>
+            <p>{labels.quoteNote}</p>
             <ul class="src-quotes">
               {c.quotes.map((q) => (
                 <li class="src-quote">
-                  <blockquote set:html={q.text} />
+                  <p class="src-quote-text" set:html={q.text} />
                   <span class="src-quote-cite">{q.book ?? c.workName} · {q.cite}</span>
                   <p class="src-quote-gloss" set:html={q.gloss} />
                 </li>
@@ -212,7 +229,7 @@ const jsonLd = [
         <h2>{labels.method}</h2>
         <p set:html={c.provenance} />
 
-        <h2>{labels.pd}</h2>
+        <h2 id="source-texts" tabindex="-1">{labels.pd}</h2>
         <p set:html={c.pdIntro} />
         <ul class="src-pd">
           {c.pdLinks.map((l) => (
@@ -237,7 +254,7 @@ const jsonLd = [
             <ul class="src-related">
               {c.related.map((r) => (
                 <li>
-                  <a href={`${base}/apps/dialogos/sources/${r.slug}/`}>{r.label} <i class="fas fa-arrow-right"></i></a>
+                  <a href={`${base}/apps/dialogos/sources/${r.slug}/`}><span>{r.label}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </li>
               ))}
             </ul>
@@ -245,8 +262,8 @@ const jsonLd = [
         )}
 
         <nav class="src-nav">
-          <a class="src-nav-btn" href={hubHref}><i class="fas fa-arrow-left"></i> {labels.backHub}</a>
-          <a class="src-nav-btn src-nav-btn--cta" href={appHref}>{labels.toApp} <i class="fas fa-arrow-right"></i></a>
+          <a class="src-nav-btn" href={hubHref}><i class="fas fa-arrow-left" aria-hidden="true"></i> <span>{labels.backHub}</span></a>
+          <a class="src-nav-btn src-nav-btn--cta" href={appHref}><span>{labels.toApp}</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </nav>
       </article>
     </div>
@@ -254,13 +271,72 @@ const jsonLd = [
 </BaseLayout>
 
 <style>
+  /* Keep large text readable without stacking root-font-scaled horizontal padding. */
+  .source-hero .container,
+  .source-page .legal-card {
+    overflow-wrap: anywhere;
+  }
+  .src-quotes,
+  .src-concepts,
+  .src-editions,
+  .src-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .src-jump a,
+  .src-question a,
+  .src-related a,
+  .src-nav-btn {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .source-hero .container:lang(ko),
+  .source-page .legal-card:lang(ko) { word-break: keep-all; }
+  .source-hero { padding-block: clamp(1rem, 4vw, 2.5rem) 0; }
+  .source-hero .container { container-type: inline-size; }
+  .source-page { padding-top: var(--s-sm); }
+  .source-hero h1, .source-page h2, .source-page h3 { color: var(--text-primary); text-wrap: balance; }
+  .source-hero h1 i { color: var(--accent-highlight); }
+  .source-hero h1:lang(ja) { word-break: auto-phrase; line-break: strict; }
+  .source-page p { text-wrap: pretty; }
+  /* Leave room for the wrapped sticky language bar and the keyboard focus ring. */
+  .source-hero :is(a, h1), .source-page :is(a, h2, summary) {
+    scroll-margin-block: max(90px, 5rem);
+  }
+  .source-hero a:focus-visible, .source-page :focus-visible {
+    outline: 2px solid var(--text-primary); outline-offset: 3px;
+  }
+  .src-jump {
+    display: flex; gap: 0 min(1.5rem, 5vw); flex-wrap: wrap;
+    margin-top: var(--s-xs);
+  }
+  .src-jump a, .src-question a, .src-pd a {
+    display: inline-flex; align-items: center; gap: 0.3em; min-block-size: 44px;
+    color: var(--text-primary); font-weight: 600; font-size: 0.9rem;
+    text-decoration: underline; text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px; text-decoration-color: var(--text-secondary);
+  }
+  .src-jump a:hover, .src-question a:hover, .src-pd a:hover {
+    color: var(--accent-highlight); text-decoration-thickness: 2px;
+  }
+  .src-jump span, .src-question span { display: inline-block; text-decoration: none; }
+  .src-question {
+    margin-top: var(--s-sm); padding: 0.85rem min(1rem, 4vw) 0.3rem;
+    background: var(--accent-warm-soft); border-radius: var(--radius-sm);
+  }
+  .src-question strong { font-size: 0.82rem; color: var(--text-secondary); }
+  .src-question p {
+    margin: 0.3rem 0; font-size: 1.05rem; font-weight: 600;
+    line-height: 1.55; color: var(--text-primary); text-wrap: balance;
+  }
+  .src-question a:hover { color: var(--text-primary); }
+
   .src-crumb {
     display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;
     font-size: 0.8rem; color: var(--text-muted); margin-bottom: var(--s-sm);
   }
   .src-crumb a { color: var(--text-secondary); text-decoration: none; }
   .src-crumb a:hover { color: var(--text-primary); }
-  .src-crumb span { color: var(--text-dim); }
+  .src-crumb span { color: var(--text-secondary); }
 
   .src-section {
     margin: var(--s-sm) 0; padding-left: var(--s-sm);
@@ -268,14 +344,14 @@ const jsonLd = [
   }
   .src-section h3 { font-size: 1.02rem; color: var(--accent-highlight); margin-bottom: 0.3rem; }
 
-  /* 핵심 명언 (quotes) — Quotation 카드 */
+  /* 주요 구절의 의역 카드 */
   .src-quotes { list-style: none; padding: 0; margin: var(--s-xs) 0; display: grid; gap: var(--s-sm); }
   .src-quote {
     padding: var(--s-sm); border: 1px solid var(--border-default);
     border-left: 3px solid var(--accent-highlight); border-radius: var(--radius-sm);
     background: var(--bg-raised);
   }
-  .src-quote blockquote {
+  .src-quote .src-quote-text {
     margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--text-primary); font-style: italic;
   }
   .src-quote-cite {
@@ -312,32 +388,47 @@ const jsonLd = [
   /* 함께 보면 좋은 출처 (related) */
   .src-related { list-style: none; padding: 0; margin: var(--s-xs) 0; display: grid; gap: 0.4rem; }
   .src-related a {
-    display: inline-flex; align-items: center; gap: 0.4rem;
+    display: inline-flex; align-items: center; gap: 0.4rem; min-block-size: 44px;
     color: var(--text-secondary); text-decoration: none; font-size: 0.92rem;
   }
-  .src-related a:hover { color: var(--accent-cta); }
+  .src-related a:hover { color: var(--text-primary); text-decoration: underline; }
   .src-related i { font-size: 0.72rem; }
 
   .src-pd { margin: var(--s-xs) 0; }
-  .src-ext-note { font-size: 0.8rem; color: var(--text-muted); }
+  .src-ext-note { font-size: 0.8rem; color: var(--text-secondary); }
 
   .src-faq { margin-top: var(--s-xs); }
   .src-faq-item {
     border: 1px solid var(--border-default); border-radius: var(--radius-sm);
-    padding: 0.65rem var(--s-sm); margin-bottom: 0.5rem; background: var(--bg-raised);
+    padding-inline: var(--s-sm); margin-bottom: 0.5rem; background: var(--bg-raised);
   }
-  .src-faq-item summary { cursor: pointer; font-weight: 600; color: var(--text-primary); }
-  .src-faq-item p { margin-top: 0.5rem; color: var(--text-secondary); }
+  .src-faq-item summary { cursor: pointer; padding-block: 0.65rem; min-block-size: 44px; font-weight: 600; color: var(--text-primary); }
+  .src-faq-item p { padding-bottom: 0.65rem; color: var(--text-secondary); }
 
   .src-nav {
     display: flex; flex-wrap: wrap; gap: var(--s-sm); justify-content: space-between;
     margin-top: var(--s-md); padding-top: var(--s-md); border-top: 1px solid var(--border-default);
   }
   .src-nav-btn {
-    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.1rem;
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.1rem; min-block-size: 44px;
     border-radius: var(--radius-pill); border: 1px solid var(--border-strong);
     color: var(--text-primary); text-decoration: none; font-size: 0.9rem;
   }
-  .src-nav-btn:hover { border-color: var(--accent-cta); }
-  .src-nav-btn--cta { background: var(--gradient-cta); border: none; color: #fff; }
+  .src-nav-btn:hover { border-color: var(--text-primary); color: var(--text-primary); text-decoration: underline; }
+  .src-nav-btn--cta, .src-nav-btn--cta:hover { background: var(--text-primary); color: var(--bg-card); }
+  @container (max-width: 14em) {
+    .source-hero h1 i { display: none; }
+  }
+  @media (max-width: 640px) {
+    .source-hero h1 { font-size: 1.25rem; letter-spacing: -0.02em; }
+    .source-hero .container,
+    .source-page .container { padding-inline: min(var(--s-md), 4vw); }
+    .source-page .legal-card { padding-inline: min(var(--s-md), 5vw); }
+    .src-quote,
+    .src-concept,
+    .src-edition,
+    .src-faq-item { padding-inline: min(var(--s-sm), 4vw); }
+    .src-section { padding-inline-start: min(var(--s-sm), 4vw); }
+    .src-nav-btn { padding-inline: min(1.1rem, 5vw); }
+  }
 </style>
