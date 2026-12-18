@@ -10,7 +10,8 @@ interface Props { lang?: Lang; homeHref?: string }
 // - 진행·앨범·설정·구매 여부는 user://(haru_v4.save·haru_album.save·haru_settings.cfg·haru_purchase.cfg)에만 저장.
 //   앱이 네트워크를 쓰는 곳은 팩 받기(app/pack_fetch.gd)·플레이 기록(app/analytics_http.gd)·스토어 결제(iap_apple/google)뿐.
 // - 팩: https://packs.pifl-labs.com(Cloudflare R2), 받기 전에 묻는다(app/pack_prompt.gd), 캐시 폴더에 둔다(app/pack_loader.gd).
-// - 플레이 기록: app/analytics.gd(이벤트 8종 open·season·ending·run2·pack·pay_view·pay_done·pay_cancel, 큐 상한 200,
+// - 플레이 기록: app/analytics.gd·analytics_queue.gd NAMES(이벤트 9종 open·season·ending·run2·pack·intro·first_flow·pay_view·
+//   pay_cancel — pay_done 은 2026-12-06 부터 보내지 않음, open 은 Android 자동 시험 기기면 testlab, 큐 상한 200,
 //   보내는 때), tools/analytics/worker(src/index.js validate·schema.sql 열 = IP·User-Agent 열 없음, observability 꺼짐).
 //   IP 는 src/limits.js 가 Workers Rate Limiting 의 열쇠(IPv4 그대로·IPv6 /64, 60초 300이벤트)로만 쓴다.
 //   끄기: 기록 → 설정 → 개인정보 → '플레이 기록 보내기'(app/tab_settings.gd, 기본 켬, 끄면 큐 삭제·설치 번호는 기기에 남음).
@@ -24,7 +25,9 @@ interface Props { lang?: Lang; homeHref?: string }
 //   의 값: Records/記録 → Settings/設定 → Privacy/プライバシー → Send Play Data/プレイ記録の送信, Purchases/購入,
 //   Restore Purchases/購入を復元, Get Art/ダウンロード, Later/あとで, New Dreams Bundle/新しい夢セット)를 먼저 쓰고,
 //   한국어로 노는 사람을 위해 한국어판 글자를 괄호(Korean version: / 韓国語版：)에 lang="ko" 로 붙인다.
-//   처리하는 정보·보관·위탁·국외 이전·권리와 시행일은 1.2.0 에서 바뀌지 않았다(바뀐 것은 언어·이름·메뉴 글자뿐).
+//   처리하는 정보·보관·위탁·국외 이전·권리는 1.2.0 에서 바뀌지 않았다(바뀐 것은 언어·이름·메뉴 글자뿐).
+// - 2026-12-18 시행: 이벤트 목록을 앱 NAMES 와 맞춤(1.1.0 부터 보내던 intro·first_flow 추가, pay_done 삭제, 보내는 때 보충).
+//   처음 시행 2026-11-25 는 제15조에 남긴다.
 //   한국어 판(ko) 본문은 그대로다.
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 const localName = { ko: '', en: 'Haru Seasons', ja: 'ハルの季節' }[lang];
@@ -45,21 +48,21 @@ const chrome = {
     docDesc: '회원가입·광고·추적이 없는 육성 시뮬레이션 게임 하루의 계절의 개인정보처리방침입니다. 진행은 기기에만 저장하고, 설정에서 끌 수 있는 익명 플레이 기록만 회사 서버로 보냅니다.',
     back: '홈으로 돌아가기',
     titleTail: '개인정보처리방침',
-    date: '시행일: 2026년 11월 25일',
+    date: '시행일: 2026년 12월 18일',
   },
   en: {
     docTitle: 'Haru Seasons Privacy Policy - PiFl Labs',
     docDesc: 'Privacy policy for Haru Seasons, a life-sim game with no sign-up, ads or tracking. Progress stays on your device; only anonymous play records, which you can turn off, are sent to our server.',
     back: 'Back to Home',
     titleTail: 'Privacy Policy',
-    date: 'Effective Date: November 25, 2026',
+    date: 'Effective Date: December 18, 2026',
   },
   ja: {
     docTitle: 'ハルの季節 プライバシーポリシー - PiFl Labs',
     docDesc: '会員登録・広告・トラッキングのない育成シミュレーションゲーム「ハルの季節」のプライバシーポリシーです。進行状況は端末にだけ保存し、設定でオフにできる匿名のプレイ記録だけを当社サーバーに送ります。',
     back: 'ホームに戻る',
     titleTail: 'プライバシーポリシー',
-    date: '施行日: 2026年11月25日',
+    date: '施行日: 2026年12月18日',
   },
 }[lang];
 ---
@@ -137,18 +140,20 @@ const chrome = {
         </table>
         </ScrollableLegalTable>
 
-        <p>익명 플레이 기록으로 보내는 게임 이벤트는 다음 8가지뿐입니다.</p>
+        <p>익명 플레이 기록으로 보내는 게임 이벤트는 다음 9가지뿐입니다.</p>
         <ul>
-          <li><strong>실행</strong>(open): 앱을 켤 때</li>
+          <li><strong>실행</strong>(open): 앱을 켤 때 — Android 자동 시험 기기(Google Play의 출시 전 점검 기기)에서 켜졌을 때만 그 표시(testlab)</li>
           <li><strong>계절 진행</strong>(season): 한 계절이 끝날 때 — 끝난 계절과 그때 하루의 나이</li>
           <li><strong>엔딩</strong>(ending): 엔딩을 볼 때 — 엔딩 종류</li>
           <li><strong>새 이야기 시작</strong>(run2): 새 이야기를 시작할 때 — 이 기기에서 몇 번째 이야기인지</li>
           <li><strong>추가 그림 받기 결과</strong>(pack): 받기 · 나중에 · 실패(짧은 원인 코드) · 모두 받음</li>
+          <li><strong>첫 실행 영상</strong>(intro): 처음 켤 때 나오는 짧은 영상 — 시작 · 몇 번째 장면에서 건너뛰었는지 · 끝까지 봄</li>
+          <li><strong>첫 봄 단계</strong>(first_flow): 첫 이야기의 첫 봄에 집 화면 · 일정 짜기 · 계절 재생 · 이야기 화면에 처음 닿았을 때 — 단계 이름</li>
           <li><strong>결제 화면</strong>(pay_view): 구매 버튼이 보였을 때 — 상품 이름</li>
-          <li><strong>결제 완료</strong>(pay_done): 구매가 확인됐을 때 — 상품 이름</li>
           <li><strong>결제 미완료</strong>(pay_cancel): 결제가 취소·대기·오류로 끝나지 않았을 때 — 상품 이름과 그 까닭</li>
         </ul>
-        <p>플레이 기록은 앱을 켤 때, 계절이 끝날 때, 앱이 뒤로 갈 때 보냅니다. 보내지 못한 기록은 기기에 최대 200개까지 모아 두었다가 다음에 다시 보내며, 같은 기록을 다섯 번 거듭 보내지 못하면 보내지 않고 버립니다.</p>
+        <p>구매가 끝났는지는 보내지 않습니다(판매 수는 App Store·Google Play 판매 보고서로 봅니다).</p>
+        <p>플레이 기록은 앱을 켤 때, 계절이 끝날 때, 앱이 뒤로 가거나 닫힐 때 보내고, 추가 그림 받기 결과·첫 실행 영상·첫 봄 단계는 적은 직후에 보냅니다. 보내지 못한 기록은 기기에 최대 200개까지 모아 두었다가 다음에 다시 보내며, 같은 기록을 다섯 번 거듭 보내지 못하면 보내지 않고 버립니다.</p>
         <p><strong>IP 주소</strong>: 플레이 기록을 받는 회사 서버는 IP 주소와 User-Agent(앱·기기 정보 문자열)를 저장하지 않습니다. 다만 한 곳에서 기록을 지나치게 많이 보내는 것을 막기 위해, 기록을 받는 순간 보낸 쪽의 IP 주소(IPv6는 앞 64비트 단위)를 열쇠로 삼아 1분 동안 받은 이벤트 수를 Cloudflare의 요청 수 제한 기능으로 셉니다. 이 값은 회사의 데이터베이스나 로그에 기록하지 않습니다. 요청을 전달하는 Cloudflare는 통상의 접속 기록(IP 주소 등)을 처리할 수 있습니다.</p>
         <p><strong>끄는 방법</strong>: 앱의 <strong>기록 → 설정 → 개인정보</strong>에서 <strong>'플레이 기록 보내기'</strong>를 끄면, 기기에 모아 두고 아직 보내지 않은 기록을 지우고 그 뒤로는 기록을 모으거나 보내지 않습니다. 무작위 설치 번호는 기기에 남지만 보내지 않습니다.</p>
 
@@ -282,7 +287,7 @@ const chrome = {
         </ul>
 
         <h2>제15조 (개인정보 처리방침 변경)</h2>
-        <p>이 개인정보 처리방침은 2026년 11월 25일부터 적용됩니다. 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+        <p>이 개인정보 처리방침은 2026년 12월 18일부터 적용됩니다. 2026년 11월 25일 처음 시행한 방침에서, 익명 플레이 기록으로 보내는 이벤트 목록을 앱이 실제로 보내는 것과 맞게 고쳤습니다(첫 실행 영상·첫 봄 단계 추가, 보내지 않는 결제 완료 삭제, 보내는 때 보충). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
       </div>
       )}
 
@@ -342,18 +347,20 @@ const chrome = {
         </table>
         </ScrollableLegalTable>
 
-        <p>The anonymous play records contain only these 8 game events.</p>
+        <p>The anonymous play records contain only these 9 game events.</p>
         <ul>
-          <li><strong>Launch</strong> (open): when you open the App</li>
+          <li><strong>Launch</strong> (open): when you open the App — marked “testlab” only when it is opened on an Android automated test device (Google Play's pre-launch testing)</li>
           <li><strong>Season progress</strong> (season): when a season ends — which season ended and Haru's age at the time</li>
           <li><strong>Ending</strong> (ending): when you reach an ending — which ending</li>
           <li><strong>New story</strong> (run2): when you start a new story — which story number this is on the device</li>
-          <li><strong>Artwork download result</strong> (pack): Download · Later · failed (a short reason code) · all downloaded</li>
+          <li><strong>Artwork download result</strong> (pack): Get Art · Later · failed (a short reason code) · all downloaded</li>
+          <li><strong>First-launch video</strong> (intro): the short video shown the first time you open the App — started · which scene it was skipped at · watched to the end</li>
+          <li><strong>First-spring steps</strong> (first_flow): during the first spring of your first story, when you first reach the home screen · Schedule · season playback · the story screen — the step name</li>
           <li><strong>Purchase screen</strong> (pay_view): when a buy button is shown — the item name</li>
-          <li><strong>Purchase completed</strong> (pay_done): when a purchase is confirmed — the item name</li>
           <li><strong>Purchase not completed</strong> (pay_cancel): when a payment was cancelled, is pending or failed — the item name and the reason</li>
         </ul>
-        <p>Play records are sent when you open the App, when a season ends and when the App goes to the background. Records that could not be sent are kept on your device, up to 200, and sent again later; if the same records fail to send five times in a row, they are discarded without being sent.</p>
+        <p>Whether a purchase was completed is not sent (we see sales counts in the App Store and Google Play sales reports).</p>
+        <p>Play records are sent when you open the App, when a season ends and when the App goes to the background or is closed; artwork download results, first-launch video events and first-spring steps are sent right after they are recorded. Records that could not be sent are kept on your device, up to 200, and sent again later; if the same records fail to send five times in a row, they are discarded without being sent.</p>
         <p><strong>IP addresses</strong>: Our server that receives play records does not store IP addresses or User-Agent strings (text describing the app and device). To stop any single source from sending an excessive number of records, however, at the moment it receives records it uses the sender's IP address (for IPv6, the first 64 bits) as a key for Cloudflare's rate-limiting feature, which counts the events received in one minute. This value is not written to our database or logs. Cloudflare, which delivers the requests, may process standard connection logs (such as IP addresses).</p>
         <p><strong>How to turn it off</strong>: In the App, go to <strong>Records → Settings → Privacy</strong> and turn off <strong>Send Play Data</strong> (Korean version: <span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>). The App then deletes the records waiting on your device that have not been sent yet, and stops collecting and sending records. The random install number stays on your device but is not sent.</p>
 
@@ -487,7 +494,7 @@ const chrome = {
         </ul>
 
         <h2>15. Changes to this Policy</h2>
-        <p>This Privacy Policy is effective from November 25, 2026. Any changes will be announced on this page.</p>
+        <p>This Privacy Policy is effective from December 18, 2026. It corrects the policy first effective on November 25, 2026 so that the list of anonymous play-record events matches what the App actually sends (first-launch video and first-spring steps added; purchase completion, which is not sent, removed; sending times completed). Any changes will be announced on this page.</p>
       </div>
       )}
 
@@ -547,18 +554,20 @@ const chrome = {
         </table>
         </ScrollableLegalTable>
 
-        <p>匿名のプレイ記録として送るゲームイベントは、次の8種類だけです。</p>
+        <p>匿名のプレイ記録として送るゲームイベントは、次の9種類だけです。</p>
         <ul>
-          <li><strong>起動</strong>（open）: アプリを起動したとき</li>
+          <li><strong>起動</strong>（open）: アプリを起動したとき — Androidの自動テスト端末（Google Playの公開前テスト用端末）で起動したときだけ、その印（testlab）</li>
           <li><strong>季節の進行</strong>（season）: 季節が終わったとき — 終わった季節と、そのときのハルの年齢</li>
           <li><strong>エンディング</strong>（ending）: エンディングを迎えたとき — エンディングの種類</li>
           <li><strong>新しい物語の開始</strong>（run2）: 新しい物語を始めたとき — この端末で何回目の物語か</li>
-          <li><strong>追加の絵のダウンロード結果</strong>（pack）: 受け取る · あとで · 失敗（短い原因コード） · すべて受け取り済み</li>
+          <li><strong>追加の絵のダウンロード結果</strong>（pack）: ダウンロード · あとで · 失敗（短い原因コード） · すべて受け取り済み</li>
+          <li><strong>最初の動画</strong>（intro）: 初めて起動したときに流れる短い動画 — 再生開始 · 何番目の場面でスキップしたか · 最後まで見た</li>
+          <li><strong>最初の春の段階</strong>（first_flow）: 最初の物語の最初の春に、ホーム画面 · 予定を立てる · 季節の再生 · 物語の画面に初めて着いたとき — 段階の名前</li>
           <li><strong>購入画面</strong>（pay_view）: 購入ボタンが表示されたとき — 商品名</li>
-          <li><strong>購入完了</strong>（pay_done）: 購入が確認されたとき — 商品名</li>
           <li><strong>購入未完了</strong>（pay_cancel）: 決済がキャンセル・保留・エラーで完了しなかったとき — 商品名とその理由</li>
         </ul>
-        <p>プレイ記録は、アプリを起動したとき、季節が終わったとき、アプリがバックグラウンドに移ったときに送ります。送れなかった記録は端末に最大200件までためておいてあとで送り直し、同じ記録を5回続けて送れなかった場合は送らずに破棄します。</p>
+        <p>購入が完了したかどうかは送りません（販売数はApp Store・Google Playの販売レポートで確認します）。</p>
+        <p>プレイ記録は、アプリを起動したとき、季節が終わったとき、アプリがバックグラウンドに移ったときや閉じたときに送り、追加の絵のダウンロード結果・最初の動画・最初の春の段階は記録した直後に送ります。送れなかった記録は端末に最大200件までためておいてあとで送り直し、同じ記録を5回続けて送れなかった場合は送らずに破棄します。</p>
         <p><strong>IPアドレス</strong>: プレイ記録を受け取る当社サーバーは、IPアドレスとUser-Agent（アプリ・端末の情報を示す文字列）を保存しません。ただし、一か所から記録が過剰に送られるのを防ぐため、受け取る時点で送信元のIPアドレス（IPv6は先頭64ビット単位）をキーとして、1分間に受け取ったイベント数をCloudflareのレート制限機能で数えます。この値は当社のデータベースやログには記録しません。リクエストを中継するCloudflareは、通常の接続記録（IPアドレスなど）を取り扱うことがあります。</p>
         <p><strong>オフにする方法</strong>: アプリの<strong>記録 → 設定 → プライバシー</strong>で<strong>「プレイ記録の送信」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>）をオフにすると、端末にたまっていてまだ送っていない記録を削除し、それ以降は記録を集めることも送ることもしません。ランダムなインストール番号は端末に残りますが、送信はしません。</p>
 
@@ -692,7 +701,7 @@ const chrome = {
         </ul>
 
         <h2>第15条 (改定)</h2>
-        <p>本プライバシーポリシーは、2026年11月25日から施行します。変更がある場合は、本ページを通じてお知らせします。</p>
+        <p>本プライバシーポリシーは、2026年12月18日から施行します。2026年11月25日に施行した内容から、匿名のプレイ記録として送るイベントの一覧を、アプリが実際に送るものに合わせて改めました（最初の動画・最初の春の段階を追加、送っていない購入完了を削除、送信のタイミングを補足）。変更がある場合は、本ページを通じてお知らせします。</p>
       </div>
       )}
     </div>

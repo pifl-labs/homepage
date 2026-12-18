@@ -136,7 +136,9 @@ test('Haru pages use the 1.2.0 names and drop Korean-only, Korean-storefront, ol
 
 test('privacy pages carry the verified facts in every locale', { skip }, () => {
   const retention = { ko: '<strong>2년</strong>', en: '<strong>2 years</strong>', ja: '<strong>2年</strong>' };
-  const effective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
+  // 시행일 2026-12-18: 이벤트 목록을 앱과 맞춘 날(처음 시행 2026-11-25 도 제15조에 남긴다).
+  const effective = { ko: '2026년 12월 18일', en: 'December 18, 2026', ja: '2026年12月18日' };
+  const firstEffective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
   // 끄는 곳·복원 버튼은 그 언어판 화면 글자로 먼저 적는다(한국어판 글자는 아래 공통 검사가 본다).
   const localLabels = { ko: [], en: ['Records → Settings → Privacy', 'Send Play Data', 'Restore Purchases'], ja: ['記録 → 設定 → プライバシー', 'プレイ記録の送信', '購入を復元'] };
   for (const locale of LOCALES) {
@@ -145,9 +147,12 @@ test('privacy pages carry the verified facts in every locale', { skip }, () => {
     assert.ok(html.includes(effective[locale]), `${locale}: effective date`);
     assert.ok(body.includes(retention[locale]), `${locale}: 2-year retention`);
     assert.ok(body.includes('https://packs.pifl-labs.com'), `${locale}: pack host`);
-    for (const event of ['open', 'season', 'ending', 'run2', 'pack', 'pay_view', 'pay_done', 'pay_cancel']) {
+    assert.ok(body.includes(firstEffective[locale]), `${locale}: first effective date kept`);
+    // 앱이 보내는 이벤트 = haru season/scripts/app/analytics_queue.gd NAMES(9종). pay_done 은 2026-12-06 부터 보내지 않는다.
+    for (const event of ['open', 'season', 'ending', 'run2', 'pack', 'intro', 'first_flow', 'pay_view', 'pay_cancel']) {
       assert.ok(body.includes(`(${event})`) || body.includes(`（${event}）`), `${locale}: event ${event}`);
     }
+    assert.ok(!body.includes('(pay_done)') && !body.includes('（pay_done）'), `${locale}: no event the app does not send`);
     for (const label of ['플레이 기록 보내기', '구매 복원', ...localLabels[locale]]) assert.ok(body.includes(label), `${locale}: ${label}`);
     assert.ok(body.includes('Cloudflare, Inc.'), `${locale}: Cloudflare processor`);
     assert.ok(/Google LLC[ （(]+Google Workspace/.test(body), `${locale}: Google Workspace processor`);
