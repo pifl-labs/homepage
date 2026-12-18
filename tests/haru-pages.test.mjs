@@ -92,29 +92,68 @@ test('intro shows real game media and keeps support one tap away', { skip }, () 
   }
 });
 
-// 앱 화면 문구는 한국어 그대로(앱이 한국어 전용) — 세 언어 모두 사용자가 앱에서 찾을 글자를 보여 준다.
+// 1.2.0 부터 게임 화면이 한국어·영어·일본어로 나온다. 각 판은 그 언어판 화면 글자(haru season/assets/l10n/{en,ja}.json 의 값)를
+// 먼저 쓰고, en·ja 판은 한국어로 노는 사람을 위해 한국어판 글자를 괄호에 함께 적는다.
+// 팩 안내는 haru main 의 pack_prompt.gd(제목 '이야기 그림을 더 받을까요?', 나중에 → 다음 이야기 그림은 기본 배경·아홉 살부터 장신구 안 보임)
+// 와 pack_when.gd(첫 판은 첫 여름 집에서 묻는다)를 따른다.
+const KO_LABELS = ['새 꿈 묶음', '구매 복원', '받기', '나중에', '이야기 그림을 더 받을까요?'];
+const SUPPORT_LABELS = {
+  ko: ['₩5,500', '기록 → 설정 → \'언어 · Language\'', '중국 본토와 베트남', '아홉 살부터는 장신구', '첫 여름', ...KO_LABELS],
+  en: ['New Dreams Bundle', 'Restore Purchases', 'Download more story art?', 'Get Art', 'Later', 'Records → Settings → Purchases', '언어', '· Language', 'mainland China and Vietnam', 'from age nine', 'first summer', ...KO_LABELS],
+  ja: ['新しい夢セット', '購入を復元', '物語のイラストを追加でダウンロードしますか？', 'ダウンロード', 'あとで', '記録 → 設定 → 購入', '언어', '· Language', '中国本土とベトナム', '9歳からはアクセサリー', '最初の夏', ...KO_LABELS],
+};
 test('support pages state the sales model and the exact in-app labels', { skip }, () => {
   for (const prefix of [...LOCALES, '']) {
     const html = main(read(prefix, 'support'));
-    for (const text of ['₩5,500', '새 꿈 묶음', '구매 복원', '더 고운 그림을 받을게요', '받기', '나중에']) {
+    for (const text of SUPPORT_LABELS[prefix || 'en']) {
       assert.ok(html.includes(text), `${prefix || 'root'} support: ${text}`);
     }
   }
 });
 
+// 1.2.0 이름: 하루 페이지는 언어마다 1.2.0 스토어 이름을 쓰고, en·ja 판은 한국어 원제를 lang="ko" 로 함께 적는다.
+// 홈 카드·푸터 이름은 apps.ts(관측한 스토어 이름만, public-release-sync 시험)라 1.2.0 스토어 확인 기록 뒤에 바뀐다 — 여기서는 보지 않는다.
+// 한국어 전용·한국 App Store·예전 팩 안내 제목은 어느 판에서도 말하지 않는다(판매국은 중국 본토·베트남을 뺀 전부).
+// 원화 값은 한국어 판에만 둔다(다른 나라는 스토어가 그 나라 통화로 보여 준다).
+const NAMES = { ko: ['하루의 계절', '하루의 계절: 육성 시뮬레이션'], en: ['Haru Seasons', 'Haru Seasons: Cozy Life Sim'], ja: ['ハルの季節', 'ハルの季節：ほのぼの育成ゲーム'] };
+const STALE = ['Korean only', 'Korean-language', 'Korean App Store', '韓国語のみ', '育成シミュレーション（韓国語版）', '韓国のApp Store', '韓国語の育成', '한국어로만', '한국 App Store', 'App Store(한국)', '더 고운 그림을 받을게요'];
+const staleFor = locale => locale === 'ko' ? STALE : [...STALE, '₩5,500'];
+test('Haru pages use the 1.2.0 names and drop Korean-only, Korean-storefront, old-prompt and won-price claims', { skip }, () => {
+  for (const prefix of [...LOCALES, '']) {
+    const locale = prefix || 'en';
+    const [shortName, storeName] = NAMES[locale];
+    for (const page of Object.keys(PAGES)) {
+      const html = read(prefix, page);
+      for (const claim of staleFor(locale)) assert.ok(!html.includes(claim), `${prefix || 'root'} ${page}: ${claim}`);
+      assert.ok(html.match(/<title>([^<]+)<\/title>/)[1].startsWith(shortName), `${prefix || 'root'} ${page}: title`);
+      if (locale !== 'ko') assert.ok(main(html).includes('<span lang="ko">하루의 계절</span>'), `${prefix || 'root'} ${page}: Korean original title`);
+    }
+    const app = [...read(prefix, 'support').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1])).find(d => d['@type'] === 'SoftwareApplication');
+    assert.equal(app.name, storeName);
+    assert.deepEqual(app.inLanguage, ['ko', 'en', 'ja']);
+  }
+});
+
 test('privacy pages carry the verified facts in every locale', { skip }, () => {
   const retention = { ko: '<strong>2년</strong>', en: '<strong>2 years</strong>', ja: '<strong>2年</strong>' };
-  const effective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
+  // 시행일 2026-12-18: 이벤트 목록을 앱과 맞춘 날(처음 시행 2026-11-25 도 제15조에 남긴다).
+  const effective = { ko: '2026년 12월 18일', en: 'December 18, 2026', ja: '2026年12月18日' };
+  const firstEffective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
+  // 끄는 곳·복원 버튼은 그 언어판 화면 글자로 먼저 적는다(한국어판 글자는 아래 공통 검사가 본다).
+  const localLabels = { ko: [], en: ['Records → Settings → Privacy', 'Send Play Data', 'Restore Purchases'], ja: ['記録 → 設定 → プライバシー', 'プレイ記録の送信', '購入を復元'] };
   for (const locale of LOCALES) {
     const html = read(locale, 'privacy');
     const body = main(html);
     assert.ok(html.includes(effective[locale]), `${locale}: effective date`);
     assert.ok(body.includes(retention[locale]), `${locale}: 2-year retention`);
     assert.ok(body.includes('https://packs.pifl-labs.com'), `${locale}: pack host`);
-    for (const event of ['open', 'season', 'ending', 'run2', 'pack', 'pay_view', 'pay_done', 'pay_cancel']) {
+    assert.ok(body.includes(firstEffective[locale]), `${locale}: first effective date kept`);
+    // 앱이 보내는 이벤트 = haru season/scripts/app/analytics_queue.gd NAMES(9종). pay_done 은 2026-12-06 부터 보내지 않는다.
+    for (const event of ['open', 'season', 'ending', 'run2', 'pack', 'intro', 'first_flow', 'pay_view', 'pay_cancel']) {
       assert.ok(body.includes(`(${event})`) || body.includes(`（${event}）`), `${locale}: event ${event}`);
     }
-    for (const label of ['플레이 기록 보내기', '구매 복원']) assert.ok(body.includes(label), `${locale}: ${label}`);
+    assert.ok(!body.includes('(pay_done)') && !body.includes('（pay_done）'), `${locale}: no event the app does not send`);
+    for (const label of ['플레이 기록 보내기', '구매 복원', ...localLabels[locale]]) assert.ok(body.includes(label), `${locale}: ${label}`);
     assert.ok(body.includes('Cloudflare, Inc.'), `${locale}: Cloudflare processor`);
     assert.ok(/Google LLC[ （(]+Google Workspace/.test(body), `${locale}: Google Workspace processor`);
     assert.ok(body.includes('IPv6'), `${locale}: IP handling for rate limits`);
@@ -139,6 +178,7 @@ test('homepages expose the Haru support route and the exact market; archive keep
     const card = [...home.matchAll(/<article class="fleet-card"[^>]*>[\s\S]*?<\/article>/g)].map(match=>match[0]).find(html=>html.includes(`href="/${locale}/apps/haru/"`));
     assert.ok(card, `${locale} Haru card`);
     assert.ok(card.includes(`href="/${locale}/apps/haru/"`));
+    for (const claim of staleFor(locale)) assert.ok(!card.includes(claim), `${locale} card: ${claim}`);
     assert.ok(card.includes(`data-store-link="${exactStore}"`));
     assert.ok(card.includes(`data-store-link="${playStore}"`));
     assert.doesNotMatch(card, /app-card-preview/);
