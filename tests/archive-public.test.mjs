@@ -35,6 +35,7 @@ test('historical Play publishes keep actual date, build and change separately',(
   ['android','1.0.0',undefined,'2026-10-28'],
   ['android','1.1.0','18','2026-10-30'],
   ['android','1.1.0','22','2026-10-31'],
+  ['android','1.1.1',undefined,'2026-12-19'],
  ]);
  assert.match(k[1].summary.ko,/12개 언어.*토정/);
  assert.match(k[2].summary.ko,/Google Play.*위젯/);
@@ -369,6 +370,20 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-store-check-20261219.json') {
+   const proof=JSON.parse(read('public/archive-store-check-20261219.json'));
+   const r=proof.releases[e.id], kr=r.markets.KR;
+   assert.equal(e.source,'public-store');
+   assert.equal(e.build,undefined);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.version,r.version);
+   assert.equal(e.url,kr.url);
+   for(const m of Object.values(r.markets)) assert.equal(m.version,e.version);
+   assert.deepEqual(e.publication,e.platform==='ios'
+    ? {date:kr.dateKST,basis:'ios-released-kst',timestamp:kr.releaseTimestamp}
+    : {date:kr.listingUpdated,basis:'play-updated',region:'KR'});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-tide-131-20261217.json') {
    const proof=JSON.parse(read('public/archive-tide-131-20261217.json'));
    assert.equal(e.app,'pipi-tide');
@@ -481,8 +496,21 @@ test('December 16 storefront updates pair only matching notes and preserve regio
  assert.deepEqual(byCard('haru-shared-1.0.8'),[['ios','2026-12-16','ios-released-kst'],['android','2026-12-15','play-updated']]);
  assert.deepEqual(byCard('haru-ios-106-20261216'),[['ios','2026-12-14','ios-released-kst']]);
  assert.deepEqual(byCard('pipi-sky-android-111-20261216'),[['android','2026-12-14','play-updated']]);
- assert.equal(versions('pipi-sky','ios','1.1.1').length,0);
+ assert.equal(versions('pipi-sky','ios','1.1.1')[0].publication.date,'2026-12-16');
  assert.equal(versions('haru','ios','1.0.8')[0].region,'KR');
  assert.equal(versions('haru','android','1.0.8')[0].region,'KR · JP · US');
  assert.equal(versions('pipi-sky','ios','1.1.0')[0].region,'KR · JP · US');
+});
+
+test('December 19 evidence keeps iOS release dates distinct from Play listing dates',()=>{
+ const proof=JSON.parse(read('public/archive-store-check-20261219.json'));
+ for(const id of Object.keys(proof.releases)) assert.equal(all.filter(e=>e.id===id).length,1,id);
+ for(const [app,v,d] of [['haru','1.2.1','2026-12-18'],['pipi-draw','1.3.1','2026-12-18'],['pipi-word-voyage','1.5.0','2026-12-16']]) {
+  const card=archiveReleaseCards.find(c=>c.id===app+'-shared-'+v);
+  assert.deepEqual(card.releases.map(e=>[e.platform,e.publication.date]),[['ios','2026-12-19'],['android',d]]);
+  assert.ok(card.releases.every(e=>e.region==='KR · JP · US'));
+ }
+ assert.equal(versions('pipi-sky','ios','1.1.3')[0].publication.date,'2026-12-18');
+ assert.equal(versions('kkachi','android','1.1.1')[0].publication.date,'2026-12-19');
+ assert.equal(versions('pipi-legion','android','1.0.17')[0].publication.date,'2026-12-19');
 });
