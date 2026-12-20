@@ -370,8 +370,8 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(e.contentEvidence?.url==='/archive-store-check-20261219.json') {
-   const proof=JSON.parse(read('public/archive-store-check-20261219.json'));
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json'].includes(e.contentEvidence?.url)) {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
    assert.equal(e.build,undefined);
@@ -513,4 +513,37 @@ test('December 19 evidence keeps iOS release dates distinct from Play listing da
  assert.equal(versions('pipi-sky','ios','1.1.3')[0].publication.date,'2026-12-18');
  assert.equal(versions('kkachi','android','1.1.1')[0].publication.date,'2026-12-19');
  assert.equal(versions('pipi-legion','android','1.0.17')[0].publication.date,'2026-12-19');
+});
+
+test('December 20 releases keep verified regional and platform evidence',()=>{
+ const proof=JSON.parse(read('public/archive-store-check-20261220.json'));
+ const expected=[
+  ['haru','ios','1.2.2','2026-12-20','2026-12-19T20:10:32Z'],
+  ['haru','android','1.2.5','2026-12-20'],
+  ['pipi-word-voyage','ios','1.5.1','2026-12-20','2026-12-20T02:18:42Z'],
+  ['pipi-word-voyage','android','1.5.1','2026-12-20'],
+  ['pipi-sky','android','1.1.5','2026-12-19'],
+  ['pipi-legion','android','1.0.20','2026-12-19'],
+ ];
+ assert.equal(Object.keys(proof.releases).length,expected.length);
+ for(const [app,platform,version,date,timestamp] of expected){
+  const records=versions(app,platform,version);
+  assert.equal(records.length,1);
+  const [record]=records;
+  assert.equal(record.kind,'released');
+  assert.equal(record.region,'KR · JP · US');
+  assert.equal(record.observedAt,'2026-12-20');
+  assert.equal(record.publication.date,date);
+  assert.equal(record.contentEvidence.url,'/archive-store-check-20261220.json');
+  assert.deepEqual(Object.keys(proof.releases[record.id].markets),['KR','JP','US']);
+  assert.equal(record.build,undefined);
+  assert.deepEqual(record.publication,timestamp ? {date,basis:'ios-released-kst',timestamp} : {date,basis:'play-updated',region:'KR'});
+  for(const lang of ['ko','ja','en']){
+   assert.ok(record.title[lang]?.trim(),record.id);
+   assert.ok(record.summary[lang]?.trim(),record.id);
+  }
+ }
+ const paired=archiveReleaseCards.find(c=>c.id==='pipi-word-voyage-shared-1.5.1');
+ assert.deepEqual(paired.releases.map(r=>r.platform),['ios','android']);
+ assert.equal(versions('haru','ios','1.2.4').length,0);
 });

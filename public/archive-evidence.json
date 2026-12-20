@@ -1,7 +1,141 @@
 {
-  "checkedAt": "2026-12-19",
+  "checkedAt": "2026-12-20",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "haru-android-125-20261220",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.2.5",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "date": "2026-12-20",
+      "observedAt": "2026-12-20",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-20",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-20",
+      "title": {
+        "ko": "계절 대사 137줄과 축제 결과 안내",
+        "ja": "季節のセリフ137行とお祭り結果の案内",
+        "en": "137 new lines and clearer festival results"
+      },
+      "summary": {
+        "ko": "9세 이후 계절 장면과 쉬거나 놀거나 지친 날의 대사를 늘렸어요. 축제에서 점수 차와 작년보다 자란 점을 알려 주고, 일정이 차면 계절 보내기를 안내해요.",
+        "ja": "9歳以降の季節の場面や、休む日・遊ぶ日・疲れた日のセリフを増やしました。お祭りでは点差と去年からの成長を伝え、予定が埋まると季節の開始を案内します。",
+        "en": "Haru has more to say from age nine and on rest, play, and tired days. Festival results show the score gap and growth since last year, and a full schedule points you to Start."
+      },
+      "contentEvidence": {
+        "id": "haru-android-125-20261220",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-20",
+        "url": "/archive-store-check-20261220.json"
+      }
+    },
+    {
+      "id": "haru-ios-122-20261220",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.2.2",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+      "date": "2026-12-20",
+      "observedAt": "2026-12-20",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-20",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-19T20:10:32Z"
+      },
+      "title": {
+        "ko": "하루의 소원 영어 문장 개선",
+        "ja": "ハルのおねがいの英文を改善",
+        "en": "More natural wishes in English"
+      },
+      "summary": {
+        "ko": "하루의 소원에 나오는 영어 표현을 더 자연스럽게 다듬었어요.",
+        "ja": "ハルのおねがいに出てくる英文を、より自然な表現に整えました。",
+        "en": "Haru’s wishes read more naturally in English."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-122-20261220",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-20",
+        "url": "/archive-store-check-20261220.json"
+      }
+    },
+    {
+      "id": "pipi-word-voyage-android-151-20261220",
+      "app": "pipi-word-voyage",
+      "platform": "android",
+      "version": "1.5.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&gl=KR&hl=ko",
+      "date": "2026-12-20",
+      "observedAt": "2026-12-20",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-20",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-20",
+      "title": {
+        "ko": "결과 화면을 간결하게, 자정 도전장 오류 수정",
+        "ja": "結果をすっきり表示し、深夜の挑戦状を修正",
+        "en": "Compact results and midnight challenge fixes"
+      },
+      "summary": {
+        "ko": "작은 화면이나 큰 글씨에서는 이번 판 기록을 한 줄로 접고, 누르면 펼쳐져요. 지도를 불러오지 못하면 바로 재시도할 수 있고, 자정 무렵 도전장이 다른 날 퍼즐을 열던 오류를 고쳤어요.",
+        "ja": "小さい画面や大きい文字では記録が1行にまとまり、タップで展開できます。マップの読み込みをすぐ再試行でき、深夜に挑戦状から別の日の問題が開く不具合も直しました。",
+        "en": "Results fold into one line on small screens or with large text. Tap to expand, retry a failed map load, and open the correct challenge puzzle around midnight."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-android-151-20261220",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-20",
+        "url": "/archive-store-check-20261220.json"
+      }
+    },
+    {
+      "id": "pipi-word-voyage-ios-151-20261220",
+      "app": "pipi-word-voyage",
+      "platform": "ios",
+      "version": "1.5.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "date": "2026-12-20",
+      "observedAt": "2026-12-20",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-20",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-20T02:18:42Z"
+      },
+      "title": {
+        "ko": "결과 화면을 간결하게, 자정 도전장 오류 수정",
+        "ja": "結果をすっきり表示し、深夜の挑戦状を修正",
+        "en": "Compact results and midnight challenge fixes"
+      },
+      "summary": {
+        "ko": "작은 화면이나 큰 글씨에서는 이번 판 기록을 한 줄로 접고, 누르면 펼쳐져요. 지도를 불러오지 못하면 바로 재시도할 수 있고, 자정 무렵 도전장이 다른 날 퍼즐을 열던 오류를 고쳤어요.",
+        "ja": "小さい画面や大きい文字では記録が1行にまとまり、タップで展開できます。マップの読み込みをすぐ再試行でき、深夜に挑戦状から別の日の問題が開く不具合も直しました。",
+        "en": "Results fold into one line on small screens or with large text. Tap to expand, retry a failed map load, and open the correct challenge puzzle around midnight."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-ios-151-20261220",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-20",
+        "url": "/archive-store-check-20261220.json"
+      }
+    },
     {
       "id": "haru-ios-121-20261219",
       "app": "haru",
@@ -134,6 +268,74 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-19",
         "url": "/archive-store-check-20261219.json"
+      }
+    },
+    {
+      "id": "pipi-legion-android-1020-20261220",
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.0.20",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "date": "2026-12-19",
+      "observedAt": "2026-12-20",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-19",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-19",
+      "title": {
+        "ko": "할멈이 새 병종을 추천해요",
+        "ja": "ばあちゃんが新しい兵種をおすすめ",
+        "en": "Granny recommends new recruits"
+      },
+      "summary": {
+        "ko": "추천 카드를 고르면 새 병종이 군단에 합류해 판마다 다른 조합을 만들 수 있어요. 장터에선 보물을 가장 먼저 보여 줘요.",
+        "ja": "おすすめのカードを選ぶと新しい兵種が加わり、回ごとに違う軍団で戦えます。市場では宝物が最初に並びます。",
+        "en": "Pick Granny’s recommended card to recruit a new soldier type and vary your army between runs. Treasures appear first in the market."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-1020-20261220",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-20",
+        "url": "/archive-store-check-20261220.json"
+      }
+    },
+    {
+      "id": "pipi-sky-android-115-20261220",
+      "app": "pipi-sky",
+      "platform": "android",
+      "version": "1.1.5",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+      "date": "2026-12-19",
+      "observedAt": "2026-12-20",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-19",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-19",
+      "title": {
+        "ko": "별똥별이 밤하늘을 더 자연스럽게 스쳐요",
+        "ja": "夜空をよぎる流れ星がより自然に",
+        "en": "More natural meteors in the night sky"
+      },
+      "summary": {
+        "ko": "유성이 작은 빛점과 가늘게 사라지는 꼬리를 남기며 1초도 안 돼 스쳐 가요.",
+        "ja": "小さな光が、細く消えていく尾を引きながら1秒足らずで流れます。",
+        "en": "A small point of light with a thin, fading tail streaks by in less than a second."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-android-115-20261220",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-20",
+        "url": "/archive-store-check-20261220.json"
       }
     },
     {
