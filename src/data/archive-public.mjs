@@ -24,6 +24,7 @@ import dec16 from '../../public/archive-store-check-20261216.json' with {type:'j
 import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
 
 import dec19 from '../../public/archive-store-check-20261219.json' with {type:'json'};
+import dec20 from '../../public/archive-store-check-20261220.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -637,7 +638,46 @@ const dec19Events = Object.entries(dec19.releases).map(([id,{app,platform,versio
  };
 });
 
+const dec20Copy = {
+ 'haru-ios-122-20261220': {
+  title:l('하루의 소원 영어 문장 개선','ハルのおねがいの英文を改善','More natural wishes in English'),
+  summary:l('하루의 소원에 나오는 영어 표현을 더 자연스럽게 다듬었어요.','ハルのおねがいに出てくる英文を、より自然な表現に整えました。','Haru’s wishes read more naturally in English.'),
+ },
+ 'haru-android-125-20261220': {
+  title:l('계절 대사 137줄과 축제 결과 안내','季節のセリフ137行とお祭り結果の案内','137 new lines and clearer festival results'),
+  summary:l('9세 이후 계절 장면과 쉬거나 놀거나 지친 날의 대사를 늘렸어요. 축제에서 점수 차와 작년보다 자란 점을 알려 주고, 일정이 차면 계절 보내기를 안내해요.','9歳以降の季節の場面や、休む日・遊ぶ日・疲れた日のセリフを増やしました。お祭りでは点差と去年からの成長を伝え、予定が埋まると季節の開始を案内します。','Haru has more to say from age nine and on rest, play, and tired days. Festival results show the score gap and growth since last year, and a full schedule points you to Start.'),
+ },
+ 'pipi-word-voyage-ios-151-20261220': {
+  title:l('결과 화면을 간결하게, 자정 도전장 오류 수정','結果をすっきり表示し、深夜の挑戦状を修正','Compact results and midnight challenge fixes'),
+  summary:l('작은 화면이나 큰 글씨에서는 이번 판 기록을 한 줄로 접고, 누르면 펼쳐져요. 지도를 불러오지 못하면 바로 재시도할 수 있고, 자정 무렵 도전장이 다른 날 퍼즐을 열던 오류를 고쳤어요.','小さい画面や大きい文字では記録が1行にまとまり、タップで展開できます。マップの読み込みをすぐ再試行でき、深夜に挑戦状から別の日の問題が開く不具合も直しました。','Results fold into one line on small screens or with large text. Tap to expand, retry a failed map load, and open the correct challenge puzzle around midnight.'),
+ },
+ 'pipi-sky-android-115-20261220': {
+  title:l('별똥별이 밤하늘을 더 자연스럽게 스쳐요','夜空をよぎる流れ星がより自然に','More natural meteors in the night sky'),
+  summary:l('유성이 작은 빛점과 가늘게 사라지는 꼬리를 남기며 1초도 안 돼 스쳐 가요.','小さな光が、細く消えていく尾を引きながら1秒足らずで流れます。','A small point of light with a thin, fading tail streaks by in less than a second.'),
+ },
+ 'pipi-legion-android-1020-20261220': {
+  title:l('할멈이 새 병종을 추천해요','ばあちゃんが新しい兵種をおすすめ','Granny recommends new recruits'),
+  summary:l('추천 카드를 고르면 새 병종이 군단에 합류해 판마다 다른 조합을 만들 수 있어요. 장터에선 보물을 가장 먼저 보여 줘요.','おすすめのカードを選ぶと新しい兵種が加わり、回ごとに違う軍団で戦えます。市場では宝物が最初に並びます。','Pick Granny’s recommended card to recruit a new soldier type and vary your army between runs. Treasures appear first in the market.'),
+ },
+};
+const dec20MatchingAndroid = {
+ 'pipi-word-voyage-android-151-20261220':'pipi-word-voyage-ios-151-20261220',
+};
+const dec20Events = Object.entries(dec20.releases).map(([id,{app,platform,version,markets}])=>{
+ const ios=platform==='ios', kr=markets.KR;
+ const date=ios ? kr.dateKST : kr.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:kr.url,date,observedAt:dec20.observedAt,region:archivedMarkets(markets),
+  publication:ios ? {date,basis:'ios-released-kst',timestamp:kr.releaseTimestamp} : {date,basis:'play-updated',region:'KR'},
+  ...(!ios && {storeUpdated:date}),
+  ...dec20Copy[dec20MatchingAndroid[id] ?? id],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:dec20.observedAt,url:'/archive-store-check-20261220.json'},
+ };
+});
+
 export const publicArchiveEvents = [
+ ...dec20Events,
  ...dec19Events,
  ...tide131Events,
  ...dec16Events,
