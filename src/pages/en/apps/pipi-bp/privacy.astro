@@ -26,6 +26,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
             <div class="legal-card">
                 <p>PiFl Labs Co., Ltd. ("Company", "we", "us") is committed to protecting your personal data. This Privacy Policy explains how information is handled when you use the mobile application <strong>BP Diary &amp; Blood Pressure Log</strong> ("App"). For matters not covered here, our <a href="/en/privacy">general Privacy Policy</a> applies.</p>
                 <p><strong>In short</strong>: your blood pressure readings are stored on your device and are never sent to our servers. The App has no sign-up, no ads and no tracking. The only information we receive is usage statistics through Firebase Analytics (Google), sent only if you turn them on (they are off by default) and never including blood pressure or pulse values, categories, notes or names, and the emails you send us. Information required by Washington's My Health My Data Act and similar U.S. state laws is in our separate <a href="/en/apps/pipi-bp/consumer-health-data/">Consumer Health Data Privacy Policy</a>.</p>
+                <p><strong>"Health app"</strong> in this Policy means Apple Health on iPhone and iPad, and Health Connect on Android (app version 1.1.2 or later).</p>
                 <p>The App does not measure blood pressure. It uses no sensors or camera; you type in the numbers from your own blood pressure monitor.</p>
 
                 <h2>1. Purpose of Processing</h2>
@@ -33,7 +34,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                     <li><strong>Recording and viewing readings (on your device)</strong>: storing the blood pressure and pulse readings you enter and showing them as lists, trends, averages and reference categories.</li>
                     <li><strong>Family readings (on your device)</strong>: keeping readings separately for each family profile you add.</li>
                     <li><strong>Reminders and widget (on your device)</strong>: reminding you at the times you choose and showing your latest "Me" reading in the home-screen widget.</li>
-                    <li><strong>Health app connection (optional)</strong>: if you turn it on, saving your "Me" readings to Apple Health and showing blood pressure and heart rate that other apps saved there.</li>
+                    <li><strong>Health app connection (optional)</strong>: if you turn it on, saving your "Me" readings to the Health app (Apple Health or Health Connect) and showing blood pressure and heart rate that other apps saved there.</li>
                     <li><strong>Report export (Pro)</strong>: creating PDF and CSV files on your device and sharing them where you choose.</li>
                     <li><strong>Pro one-time purchase</strong>: unlocking Pro features through Apple App Store or Google Play payment.</li>
                     <li><strong>Usage statistics (optional, off by default)</strong>: if you turn them on, understanding how the App is used through Firebase Analytics (Google), to find problems and improve the App.</li>
@@ -68,7 +69,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                             <td>Stored on your device</td>
                         </tr>
                         <tr>
-                            <td>Values read from Apple Health (optional)</td>
+                            <td>Values read from the Health app — Apple Health or Health Connect (optional)</td>
                             <td>Blood pressure and heart rate that other apps saved to the Health app, their times, and the name of the app that saved them</td>
                             <td>Read only if you turn on the Health app connection. Not stored in the App's database; kept only in memory and in a cache folder excluded from device backups (Section 7)</td>
                         </tr>
@@ -95,7 +96,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                 <h2>3. Retention Period</h2>
                 <ul>
                     <li><strong>Readings, profiles, settings and widget content on your device</strong>: until you delete them in the App or uninstall the App. We keep no copy. For copies in device backups, see Section 8.</li>
-                    <li><strong>Cache of values read from Apple Health</strong>: until you turn off the Health app connection, use "Delete all data", or uninstall the App. The operating system may remove it earlier if storage runs low.</li>
+                    <li><strong>Cache of values read from the Health app (Apple Health or Health Connect)</strong>: until you turn off the Health app connection, use "Delete all data", or uninstall the App. The operating system may remove it earlier if storage runs low.</li>
                     <li><strong>Exported PDF and CSV files</strong>: the App creates the file in your device's temporary folder and hands it to the share sheet. The operating system clears the temporary folder; files you send are yours to manage.</li>
                     <li><strong>Usage statistics</strong>: deleted after the period set in Google Analytics data retention (up to 14 months). Aggregated reports that do not identify anyone may remain.</li>
                     <li><strong>Email inquiries</strong>: <strong>3 years</strong> after the inquiry is resolved</li>
@@ -104,7 +105,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                 <h2>4. Disclosure to Third Parties</h2>
                 <p>We do not disclose or sell personal data to third parties. The following happen only when you choose or turn them on, and we do not receive or pass on the information:</p>
                 <ul>
-                    <li>With the Health app connection on, your "Me" readings are saved to Apple Health on your device (Section 7). Information in the Health app is governed by Apple's policies and your Health settings.</li>
+                    <li>With the Health app connection on, your "Me" readings are saved to the Health app on your device — Apple Health or Health Connect (Section 7). Information in the Health app is governed by Apple's or Google's policies and your Health or Health Connect settings.</li>
                     <li>When you export a report, the file goes to the app or person you pick in the share sheet.</li>
                     <li>If your device backup is on, App data is included in your own iCloud or Google account backup (Section 8).</li>
                 </ul>
@@ -134,10 +135,10 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                 <p>The App shows no ads and contains no advertising SDK. It is set up not to collect advertising identifiers (IDFA, AAID), and it does not combine your information with information from other companies' apps or websites to track you, so it does not ask for App Tracking Transparency permission. Your readings and Health app information are never used for advertising or marketing.</p>
 
                 <h2>7. Health App Connection (Apple Health and Health Connect)</h2>
-                <p>The connection is optional and works only after you turn on "Connect with the Health app" in Settings › Health app. It is available on iPhone and iPad with the Apple Health app, and on Android (version 1.1.2 or later) with Health Connect. In this section, "Health app" means Apple Health on iPhone and iPad and Health Connect on Android.</p>
+                <p>The connection is optional and works only after you turn on "Connect with the Health app" in Settings › Health app. It is available on iPhone and iPad with the Apple Health app, and on Android (app version 1.1.2 or later) with Health Connect.</p>
                 <ul>
                     <li><strong>Saving to Health</strong>: when you turn it on, the App saves blood pressure and pulse (if entered) from the "Me" profile to the Health app, including your existing "Me" readings at that moment. While the connection is on, editing or deleting a "Me" reading in the App also edits or deletes the value this App saved to Health. Family members' readings are never sent to the Health app.</li>
-                    <li><strong>Reading from Health</strong>: the App reads blood pressure from the past year that other apps (such as your monitor's app) saved to the Health app, and the heart rate the same app saved around that time, and shows them with your "Me" readings in lists, trends and reports you create. These values are not stored in the App's database; to show them quickly when you reopen the App, they are kept only in a cache folder excluded from device backups. You cannot edit or delete these readings in the App; manage them in the Health app.</li>
+                    <li><strong>Reading from Health</strong>: the App reads blood pressure from the past year that other apps (such as your monitor's app) saved to the Health app, and the heart rate the same app saved around that time, and shows them with your "Me" readings in lists, trends and reports you create. These values are not stored in the App's database; to show them quickly when you reopen the App, they are kept only in a cache folder excluded from device backups. You cannot edit or delete these readings in the App; manage them in the Health app. On Android, Health Connect provides data from up to 30 days before you first allow access, and newer data after that.</li>
                     <li><strong>EEA, UK and Switzerland</strong>: if your device's region is set to one of these, the App does not ask for read access and does not read from the Health app. Saving to Health works the same.</li>
                     <li>Values read from the Health app are never used for advertising or marketing and are never sent to our servers or to Google.</li>
                     <li><strong>Health Connect (Android)</strong>: the App's use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.</li>
@@ -245,7 +246,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                 <p>If you are located in the EEA, you have additional rights under the General Data Protection Regulation, including the right to access, rectify, erase, restrict processing, data portability, and object to processing. Contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
 
                 <h2>20. Changes to this Policy</h2>
-                <p>This Privacy Policy is effective as of October 27, 2026. Any changes will be announced on this page.</p>
+                <p>This Privacy Policy is effective as of October 27, 2026. Any changes will be announced on this page. Change history: December 21, 2026 — added the Android Health Connect connection (Sections 7, 8 and 10).</p>
             </div>
         </div>
     </main>
