@@ -453,6 +453,28 @@ test('built cards list: one tile per topic, keeping the old #topic anchors, and 
   assert.ok(plain(cards).length * 4 < plain(cardsPrint).length, `${plain(cards).length} vs ${plain(cardsPrint).length}`);
 });
 
+// The app's Library & classroom screen calls the areas by these names since 1.2.0 (areaName_*,
+// library_overview_strings.dart, d495661); the 1.1.x names stay on the child's learning map only.
+const AREA_NAMES = { korean: 'Korean words & Hangul', math: 'Math', school: 'School phrases', explore: 'Feelings, health & nature' };
+const esc = (s) => s.replace(/&/g, '&amp;');
+
+test('built cards: areas carry the app 1.2.2 Library & classroom names on the list, the print-all page and all 60 topic pages', () => {
+  for (const [page, html] of [['list', cards], ['print', cardsPrint]]) {
+    for (const w of AREA_ORDER) {
+      const count = topics.filter((t) => t.world === w).length;
+      assert.ok(html.includes(`<a href="#world-${w}">${esc(AREA_NAMES[w])} (${count})</a>`), `${page} ${w} link`);
+      assert.match(html, new RegExp(`<h2 id="world-${w}-title"[^>]*>${esc(AREA_NAMES[w])}</h2>`), `${page} ${w} heading`);
+    }
+  }
+  for (const t of ordered) {
+    const area = topics.filter((x) => x.world === t.world);
+    assert.ok(topicHtml(t).includes(`Korean Bridge · ${esc(AREA_NAMES[t.world])} · Topic ${area.indexOf(t) + 1} of ${area.length}</p>`), t.id);
+  }
+  for (const html of [guide, cards, cardsPrint, ...ordered.map(topicHtml)]) {
+    assert.doesNotMatch(html, /Math Playground|School-life Island|Feelings (?:&amp;|&|&#38;) Nature/);
+  }
+});
+
 test('built print-all cards: noindex, self-canonical and left out of the sitemap', () => {
   const url = `${CARDS_URL}print/`;
   assert.ok(cardsPrint.includes('<meta name="robots" content="noindex,follow">'));

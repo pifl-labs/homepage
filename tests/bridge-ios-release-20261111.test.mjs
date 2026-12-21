@@ -38,11 +38,11 @@ test('every other app source block stays byte-identical to current main',()=>{
     assert.equal(sha(block),name==='wordVoyage'?laterVoyageAndroid.expectedBlockSHA256:hash,name);
   }
 });
-for(const lang of ['ko','ja','en'])test(`${lang}: live stores share version 1.2.2; submitted 1.0.2 screenshots remain historical`,()=>{
+for(const lang of ['ko','ja','en'])test(`${lang}: live stores share version 1.2.2 and the listing screens are the 1.2.2 set`,()=>{
   const html=read(`../dist/${lang}/apps/pipi-bridge/index.html`);
   assert.match(html,/v1\.2\.2/);
   assert.doesNotMatch(html,/Android v1\.0\.2/);
-  assert.match(html,/datetime="2026-12-02"/);assert.ok(html.includes('iOS 1.0.2 (23)'));
+  assert.match(html,/datetime="2026-12-02"/);assert.ok(html.includes('iOS 1.2.2 (31)'));assert.ok(!html.includes('iOS 1.0.2 (23)'));
   const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   const app=schemas.find(s=>s['@type']==='SoftwareApplication');assert.ok(app);assert.equal(app.softwareVersion,'1.2.2');
   const home=read(`../dist/${lang}/index.html`);

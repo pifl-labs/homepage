@@ -31,12 +31,13 @@ export const GUIDE_PATH = '/en/apps/pipi-bridge/library/';
 export const CARDS_PATH = '/en/apps/pipi-bridge/library/cards/';
 export const PRINT_PATH = `${CARDS_PATH}print/`;
 
-// 앱 화면의 영역 이름 그대로(1.1.x 공개본). 앱이 영역 이름을 바꾸면 여기만 고친다.
+// 앱 1.2.2 Library & classroom 화면의 영역 이름 그대로(areaName_*, lib/features/library/library_overview_strings.dart,
+// d495661). 아이 화면의 배움 지도(worldMath 등)는 다른 이름을 쓴다. 앱이 영역 이름을 바꾸면 여기만 고친다.
 export const WORLDS = [
-  { key: 'korean', name: 'Korean Bridge' },
-  { key: 'math', name: 'Math Playground' },
-  { key: 'school', name: 'School-life Island' },
-  { key: 'explore', name: 'Feelings & Nature' },
+  { key: 'korean', name: 'Korean words & Hangul' },
+  { key: 'math', name: 'Math' },
+  { key: 'school', name: 'School phrases' },
+  { key: 'explore', name: 'Feelings, health & nature' },
 ] as const;
 
 export const QUICK_ID = 'school_greetings_help';
