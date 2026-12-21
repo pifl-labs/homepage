@@ -1,5 +1,5 @@
 ---
-import { submissionMedia, submissionCopy } from "../data/app-submission-media";
+import { submissionMedia, submissionCopy, shotSrc, mediaDetail } from "../data/app-submission-media";
 import { appIconSrc } from "../data/app-icons.mjs";
 import { focusWebTrialFor } from '../data/focus-web-trial.mjs';
 import { wordsWebTrialFor } from '../data/words-web-trial.mjs';
@@ -27,7 +27,7 @@ const voyageWebTrial = voyageWebTrialFor({ slug: app.slug, status: app.status, l
 const ddayDateHelp = ddayDateHelpFor({ slug: app.slug, status: app.status, lang });
 const submitted = submissionMedia(slug);
 const mediaCopy = submissionCopy[lang];
-const shots = submitted ? submitted.shots.map(s => ({ src: s.src, label: s.label[lang], desc: "" })) : c.shots.map(s => ({ ...s, src: `/assets/apps/${slug}/${lang}/${s.file}.webp` }));
+const shots = submitted ? submitted.shots.map(s => ({ src: shotSrc(s, lang), label: s.label[lang], desc: "" })) : c.shots.map(s => ({ ...s, src: `/assets/apps/${slug}/${lang}/${s.file}.webp` }));
 const name = appName(app, lang);
 const sl = storeLabels[lang];
 const base = localeBase(lang);
@@ -37,7 +37,7 @@ const path = `/apps/${app.slug}/`;
 const shotBase = `/assets/apps/${app.slug}/${lang}`;
 const iconSrc = appIconSrc(app.slug);
 // OG 이미지 — 스크린샷이 없는 '출시 예정' 앱은 기본 카드(BaseLayout DEFAULT_OG)로 넘긴다.
-const heroSrc = submitted ? submitted.shots[submitted.previewIndex].src : app.heroShot ? `${shotBase}/${app.heroShot}.webp` : null;
+const heroSrc = submitted ? shotSrc(submitted.shots[submitted.previewIndex], lang) : app.heroShot ? `${shotBase}/${app.heroShot}.webp` : null;
 
 // SEO
 const title = `${name} — ${c.tagline.replace(/\n/g, ' ')} | PiFl Labs`;
@@ -239,7 +239,7 @@ const jsonLd = {
         {submitted && <div class="app-media-note">
           <p><strong>{mediaCopy.label} · iOS {submitted.version}</strong></p>
           {submitted.pending && <p>{mediaCopy.warning}</p>}
-          <p>{mediaCopy.detail}</p>
+          <p>{mediaDetail(submitted, lang)}</p>
           {slug === "pipi-draw" && <p>{({ ko: `예시 도안입니다. 등록정보에는 이전 화면이 남아 있어 ${submitted.version.split(" ")[0]}의 모든 화면 변경을 보여주지는 않습니다.`, ja: `サンプル図案です。登録情報に以前の画面が残っており、${submitted.version.split(" ")[0]}のすべての画面変更を示すものではありません。`, en: `Sample page shown. The listing still contains earlier screens and does not show every interface change in ${submitted.version.split(" ")[0]}.` })[lang]}</p>}
           {slug === "dialogos" && submitted.version === "1.1.4 (24)" && <p>{({ ko: '등록정보에는 1.1.1 화면이 그대로 있어 1.1.4에서 바뀐 입력창(▶ 계속 듣기)은 보이지 않습니다.', ja: '登録情報には1.1.1の画面が残っており、1.1.4で変わった入力欄（▶ 続きを聞く）は表示されていません。', en: 'The listing still shows the 1.1.1 screens, so the 1.1.4 message box (▶ Keep listening) is not shown.' })[lang]}</p>}
         </div>}

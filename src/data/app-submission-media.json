@@ -190,25 +190,41 @@
     "previewIndex": 0
   },
   "pipi-bridge": {
-    "version": "1.0.2 (23)",
+    "version": "1.2.2 (31)",
     "pending": false,
     "source": "https://appstoreconnect.apple.com/apps/6801205183/distribution/ios/version/deliverable",
-    "observedAt": "2026-11-02",
-    "language": "en",
+    "observedAt": "2026-12-21",
+    "language": "ko, ja, en",
     "buildVisualVerified": false,
     "shots": [
       {
-        "src": "/assets/apps/pipi-bridge/submission/20261023-1.webp",
-        "source": "https://is1-ssl.mzstatic.com/image/thumb/B27aFTbD5qyLKa88l9LVcw/331x720bb.png",
+        "src": {
+          "ko": "/assets/apps/pipi-bridge/submission/20261122-ko-1.webp",
+          "ja": "/assets/apps/pipi-bridge/submission/20261122-ja-1.webp",
+          "en": "/assets/apps/pipi-bridge/submission/20261122-en-1.webp"
+        },
+        "source": {
+          "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_01_onboarding.png",
+          "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_01_onboarding.png",
+          "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_01_onboarding.png"
+        },
         "label": {
-          "ko": "보호자 안내 언어",
-          "ja": "保護者向けの表示言語",
-          "en": "Language for grown-ups"
+          "ko": "보호자·선생님 도움말 언어",
+          "ja": "保護者・先生向け案内の言語",
+          "en": "Language for parents & teachers"
         }
       },
       {
-        "src": "/assets/apps/pipi-bridge/submission/20261023-2.webp",
-        "source": "https://is1-ssl.mzstatic.com/image/thumb/Hdt_RypXkFsWEZrGQOZi4A/331x720bb.png",
+        "src": {
+          "ko": "/assets/apps/pipi-bridge/submission/20261122-ko-2.webp",
+          "ja": "/assets/apps/pipi-bridge/submission/20261122-ja-2.webp",
+          "en": "/assets/apps/pipi-bridge/submission/20261122-en-2.webp"
+        },
+        "source": {
+          "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_02_home.png",
+          "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_02_home.png",
+          "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_02_home.png"
+        },
         "label": {
           "ko": "오늘의 배움",
           "ja": "今日の学び",
@@ -216,12 +232,37 @@
         }
       },
       {
-        "src": "/assets/apps/pipi-bridge/submission/20261023-3.webp",
-        "source": "https://is1-ssl.mzstatic.com/image/thumb/imwNQkUc9a5oiTr8MxZTew/331x720bb.png",
+        "src": {
+          "ko": "/assets/apps/pipi-bridge/submission/20261122-ko-3.webp",
+          "ja": "/assets/apps/pipi-bridge/submission/20261122-ja-3.webp",
+          "en": "/assets/apps/pipi-bridge/submission/20261122-en-3.webp"
+        },
+        "source": {
+          "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_03_learn.png",
+          "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_03_learn.png",
+          "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_03_learn.png"
+        },
         "label": {
-          "ko": "학습 지도",
+          "ko": "배움 지도",
           "ja": "学習マップ",
           "en": "Learning map"
+        }
+      },
+      {
+        "src": {
+          "ko": "/assets/apps/pipi-bridge/submission/20261122-ko-4.webp",
+          "ja": "/assets/apps/pipi-bridge/submission/20261122-ja-4.webp",
+          "en": "/assets/apps/pipi-bridge/submission/20261122-en-4.webp"
+        },
+        "source": {
+          "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_06_library.png",
+          "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_06_library.png",
+          "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_06_library.png"
+        },
+        "label": {
+          "ko": "도서관·교실 활동",
+          "ja": "図書館・教室の活動",
+          "en": "Library & classroom"
         }
       }
     ],
