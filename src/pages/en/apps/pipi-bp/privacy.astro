@@ -16,6 +16,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
             <a href="/en/" class="legal-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
             <h1><i class="fas fa-shield-alt"></i> <span class="text-gradient">BP Diary &amp; Blood Pressure Log Privacy Policy</span></h1>
             <p class="legal-date">Effective Date: October 27, 2026</p>
+            <p class="legal-date">Last updated: December 21, 2026</p>
         </div>
     </section>
 
@@ -132,20 +133,21 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                 <h2>6. Advertising and Tracking</h2>
                 <p>The App shows no ads and contains no advertising SDK. It is set up not to collect advertising identifiers (IDFA, AAID), and it does not combine your information with information from other companies' apps or websites to track you, so it does not ask for App Tracking Transparency permission. Your readings and Health app information are never used for advertising or marketing.</p>
 
-                <h2>7. Apple Health Connection</h2>
-                <p>The connection is optional and works only after you turn on "Connect with the Health app" in Settings › Health app. It is available on iPhone and iPad with the Apple Health app; the Android version does not currently connect to Health Connect.</p>
+                <h2>7. Health App Connection (Apple Health and Health Connect)</h2>
+                <p>The connection is optional and works only after you turn on "Connect with the Health app" in Settings › Health app. It is available on iPhone and iPad with the Apple Health app, and on Android (version 1.1.2 or later) with Health Connect. In this section, "Health app" means Apple Health on iPhone and iPad and Health Connect on Android.</p>
                 <ul>
                     <li><strong>Saving to Health</strong>: when you turn it on, the App saves blood pressure and pulse (if entered) from the "Me" profile to the Health app, including your existing "Me" readings at that moment. While the connection is on, editing or deleting a "Me" reading in the App also edits or deletes the value this App saved to Health. Family members' readings are never sent to the Health app.</li>
                     <li><strong>Reading from Health</strong>: the App reads blood pressure from the past year that other apps (such as your monitor's app) saved to the Health app, and the heart rate the same app saved around that time, and shows them with your "Me" readings in lists, trends and reports you create. These values are not stored in the App's database; to show them quickly when you reopen the App, they are kept only in a cache folder excluded from device backups. You cannot edit or delete these readings in the App; manage them in the Health app.</li>
                     <li><strong>EEA, UK and Switzerland</strong>: if your device's region is set to one of these, the App does not ask for read access and does not read from the Health app. Saving to Health works the same.</li>
                     <li>Values read from the Health app are never used for advertising or marketing and are never sent to our servers or to Google.</li>
-                    <li>Turning off the connection or using "Delete all data" does not remove values already saved in the Health app; you can delete them there. You can change the App's access to health data at any time in your device's Settings › Privacy &amp; Security › Health.</li>
+                    <li><strong>Health Connect (Android)</strong>: the App's use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.</li>
+                    <li>Turning off the connection or using "Delete all data" does not remove values already saved in the Health app; you can delete them there. You can change the App's access to health data at any time in your device's Settings › Privacy &amp; Security › Health (iPhone and iPad) or in Health Connect's app permissions (Android).</li>
                 </ul>
 
                 <h2>8. Device Backups</h2>
                 <ul>
                     <li><strong>iPhone and iPad</strong>: if you use iCloud Backup, the App's database (readings, profiles, settings) and widget content are included in that backup, so you can restore them on a new device. The cache of values read from the Health app is excluded from backups.</li>
-                    <li><strong>Android</strong>: the App allows Android auto backup, so if your device's Google backup is on, App data (readings, profiles, settings) is included in your Google account backup and may be restored when you move to a new device.</li>
+                    <li><strong>Android</strong>: the App allows Android auto backup, so if your device's Google backup is on, App data (readings, profiles, settings) is included in your Google account backup and may be restored when you move to a new device. The cache of values read from Health Connect is excluded from backups.</li>
                     <li>Backups are stored in your own Apple or Google account, and we cannot access them. You can turn backups off or delete them in your device settings.</li>
                 </ul>
 
@@ -160,6 +162,7 @@ import ScrollableLegalTable from '../../../../components/ScrollableLegalTable.as
                 <ul>
                     <li><strong>Notifications (optional)</strong>: requested when you turn on reminders during setup or in Settings.</li>
                     <li><strong>Health (optional, iPhone and iPad)</strong>: read and write access for blood pressure and heart rate, requested only when you turn on the Health app connection (Section 7).</li>
+                    <li><strong>Health Connect (optional, Android)</strong>: read and write access for blood pressure and heart rate, requested only when you turn on the Health app connection (Section 7).</li>
                     <li><strong>Internet (Android)</strong>: used for usage statistics (if you turn them on), store payments and PDF font downloads. Readings are never sent.</li>
                     <li><strong>Boot completed (Android)</strong>: used to reschedule reminders after the device restarts or the App updates.</li>
                     <li>The App does not use camera, sensor, location, contacts, microphone or photo permissions.</li>
