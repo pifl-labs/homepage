@@ -1,0 +1,123 @@
+{
+  "observedAt": "2026-12-02",
+  "records": [
+    {
+      "id": "dialogos-ios-1.1.2-dec02",
+      "app": "dialogos",
+      "platform": "ios",
+      "version": "1.1.2",
+      "region": "KR",
+      "storeUrl": "https://apps.apple.com/kr/app/id6780508628",
+      "date": "2026-11-23",
+      "dateBasis": "ios-released-kst",
+      "timestamp": "2026-11-22T18:21:00Z",
+      "notesSha256": "d4c5e780d3fad80721becdfee0120ec78fdf4cf1eb2516aa56571cc1fb15b2bb"
+    },
+    {
+      "id": "dialogos-ios-1.1.1-dec02",
+      "app": "dialogos",
+      "platform": "ios",
+      "version": "1.1.1",
+      "region": "KR",
+      "storeUrl": "https://apps.apple.com/kr/app/id6780508628",
+      "date": "2026-11-20",
+      "dateBasis": "ios-released-kst",
+      "timestamp": "2026-11-19T21:29:05Z",
+      "notesSha256": "251b7c7e3200d3293768dbf592727351f527e1b59d5fe727f0127e0a7b664909"
+    },
+    {
+      "id": "pipi-bridge-ios-1.2.2-dec02",
+      "app": "pipi-bridge",
+      "platform": "ios",
+      "version": "1.2.2",
+      "region": "KR",
+      "storeUrl": "https://apps.apple.com/kr/app/id6801205183",
+      "date": "2026-11-23",
+      "dateBasis": "ios-released-kst",
+      "timestamp": "2026-11-23T05:48:28Z",
+      "notesSha256": "b70f063f8c6171ce010eaaf91bd92170a89d6e66be2656f4e5a5ad2f9ba7f89f"
+    },
+    {
+      "id": "pipi-bridge-ios-1.2.0-dec02",
+      "app": "pipi-bridge",
+      "platform": "ios",
+      "version": "1.2.0",
+      "region": "KR",
+      "storeUrl": "https://apps.apple.com/kr/app/id6801205183",
+      "date": "2026-11-20",
+      "dateBasis": "ios-released-kst",
+      "timestamp": "2026-11-19T17:13:20Z",
+      "notesSha256": "352c68b5fac965bc09c74e912a92de7ca5a07747804ab0b9a84b8ad733cbb3de"
+    },
+    {
+      "id": "pipi-bridge-android-1.2.1-dec02",
+      "app": "pipi-bridge",
+      "platform": "android",
+      "version": "1.2.1",
+      "region": "KR",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR",
+      "date": "2026-11-26",
+      "dateBasis": "play-console-published",
+      "build": "30",
+      "listingUpdated": "2026-11-22",
+      "providerStatus": "published",
+      "notesSha256": "a27a4435dd92709dd38ee4f120e65cacb312e81c0e2f7440c1425e875dcb59bd"
+    },
+    {
+      "id": "pipi-bp-android-1.1.0-dec02",
+      "app": "pipi-bp",
+      "platform": "android",
+      "version": "1.1.0",
+      "region": "KR",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&hl=ko&gl=KR",
+      "date": "2026-11-24",
+      "dateBasis": "play-console-published",
+      "build": "4",
+      "listingUpdated": "2026-11-23",
+      "providerStatus": "published",
+      "notesSha256": "df86f889617e22bd45921d1df76fa1d0ca642c179c6c5a2bef65111cec4b4aee"
+    },
+    {
+      "id": "pipi-hello-android-1.1.1-dec02",
+      "app": "pipi-hello",
+      "platform": "android",
+      "version": "1.1.1",
+      "region": "KR",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&hl=ko&gl=KR",
+      "date": "2026-11-19",
+      "dateBasis": "play-console-published",
+      "build": "35",
+      "listingUpdated": "2026-11-16",
+      "providerStatus": "published",
+      "notesSha256": "acea375fafb71fb91a790a5fa4d0333aef0f352d9ae494756faa8f46d1649feb"
+    },
+    {
+      "id": "dialogos-android-1.1.1-dec02",
+      "app": "dialogos",
+      "platform": "android",
+      "version": "1.1.1",
+      "region": "KR",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+      "date": "2026-11-19",
+      "dateBasis": "play-console-published",
+      "build": "21",
+      "listingUpdated": null,
+      "providerStatus": "published",
+      "notesSha256": "fb9da36c661b2761785cbede0d7d6b9f6c2f6dd4ffea16841be3735bb7db4f03"
+    },
+    {
+      "id": "dialogos-android-1.1.2-dec02",
+      "app": "dialogos",
+      "platform": "android",
+      "version": "1.1.2",
+      "region": "KR",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+      "date": "2026-11-22",
+      "dateBasis": "play-console-published",
+      "build": "22",
+      "listingUpdated": "2026-11-22",
+      "providerStatus": "published",
+      "notesSha256": "96795e623b72e9a5ea6633934dc1ccee874232bc2e0c0562b18fa7d931c77c39"
+    }
+  ]
+}

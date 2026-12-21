@@ -16,6 +16,8 @@ interface Props {
   keywords?: string;
   alternates: Alternate[];
   ogImage?: string;
+  /** 자료 전용 1200×630 표지. 앱의 세로 스크린샷은 기존 ogImage 사용. */
+  wideCard?: { url: string; alt: string };
   extraCss?: string[];
   /** 색인 제외 페이지용 — 예: 'noindex,follow'. astro.config 사이트맵 필터와 짝으로 관리한다. */
   robots?: string;
@@ -26,12 +28,15 @@ interface Props {
 const {
   lang, title, description, canonical, alternates,
   keywords = 'PiFl Labs, Flutter, App Development, Cross-platform, iOS, Android, Software Development',
+  wideCard,
   ogImage = DEFAULT_OG,
   extraCss = [],
   robots,
   langHrefs,
 } = Astro.props;
 
+const imageUrl = wideCard?.url ?? ogImage;
+const isWideImage = wideCard != null || ogImage === DEFAULT_OG;
 const ogLocale = lang === 'ko' ? 'ko_KR' : lang === 'ja' ? 'ja_JP' : 'en_US';
 // Company-public roster and curated website appList are deliberately separate.
 const orgDescription = lang === 'ko'
@@ -64,20 +69,22 @@ const preloadFont = lang === 'ja' ? '/fonts/PretendardJPVariable.woff2' : '/font
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} />
-{ogImage === DEFAULT_OG && (
+<meta property="og:image" content={imageUrl} />
+{isWideImage && (
   <>
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    {wideCard && <meta property="og:image:alt" content={wideCard.alt} />}
   </>
 )}
 <meta property="og:site_name" content="PiFl Labs" />
 <meta property="og:locale" content={ogLocale} />
 
-<meta name="twitter:card" content={ogImage === DEFAULT_OG ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:card" content={isWideImage ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image" content={imageUrl} />
+{wideCard && <meta name="twitter:image:alt" content={wideCard.alt} />}
 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -124,6 +131,6 @@ const preloadFont = lang === 'ja' ? '/fonts/PretendardJPVariable.woff2' : '/font
 <slot />
 <Footer lang={lang} />
 <script is:inline src="/script.js?v=f021e6652d8e"></script>
-<script is:inline type="module" src="/store-links.js"></script>
+<script is:inline type="module" src="/store-links.js?v=5e9b9e604426"></script>
 </body>
 </html>

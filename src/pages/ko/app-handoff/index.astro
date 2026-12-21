@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const canonical = 'https://pifl-labs.com/ko/app-handoff/';
+const trial = '/assets/printables/app-handoff-trial-ko-ff56db9826.xlsx';
+const sample = '/assets/printables/app-handoff-sample-ko.pdf';
+const phoneNotes = '/assets/printables/app-handoff-notes-ko.txt';
+const request = `[수정 요청]
+시험 기기:
+빌드 번호:
+시작 상태:
+누른 순서:
+실제 결과:
+기대 결과:
+수정 후 재검할 빌드 번호와 날짜를 알려 주세요.`;
+const checks = [
+  ['필수 칸을 비워 보세요.', '빠진 칸을 알려 주나요? 다른 칸에 넣은 내용은 그대로 남아야 합니다.'],
+  ['저장을 두 번 눌러 보세요.', '시험용 예약을 하나 만들고 저장을 빠르게 두 번 누르세요. 목록에 한 건만 생겼는지 세어 보세요.'],
+  ['앱을 닫았다가 다시 여세요.', '방금 저장한 항목이 다시 보이나요? 마지막으로 바꾼 값까지 비교하세요.'],
+  ['글자를 크게 설정하세요.', '주요 버튼과 비용 조건을 끝까지 읽을 수 있나요? 키보드가 열린 상태에서도 확인해 보세요.'],
+  ['납품 버전을 맞춰 보세요.', '개발사가 보낸 목록과 앱의 빌드 번호를 비교하세요. 빌드 번호는 같은 버전의 설치 파일을 구분하는 번호입니다.'],
+];
+---
+<BaseLayout
+  lang="ko"
+  title="앱 외주 검수표 무료 양식과 수정 요청 예시 | 피플랩스"
+  wideCard={{
+    url: 'https://pifl-labs.com/assets/share/app-handoff-ko-9e438d3d55.png',
+    alt: '체크리스트와 연필 사이에 적힌 앱 외주 검수표. 인수 전 확인할 다섯 가지를 담은 피플랩스 무료 양식.',
+  }}
+  description="앱을 납품받을 때 확인할 다섯 가지와 개발사에 보낼 수정 요청 예시 세 가지입니다. 무료 검수표를 엑셀 견본, 인쇄용 PDF, 메모장용 TXT로 받으세요."
+  keywords="앱 외주 검수표, 앱 개발 체크리스트, 앱 인수인계, 수정 요청서, 피플랩스"
+  canonical={canonical}
+  alternates={[{ hreflang: 'ko', href: canonical }]}
+  langHrefs={{ ko: '/ko/app-handoff/', en: '/en/', ja: '/ja/' }}
+>
+  <main id="main" class="handoff">
+    <article>
+      <header class="intro">
+        <div>
+          <p class="eyebrow">발주자를 위한 실무 자료</p>
+          <h1>앱 외주 검수표</h1>
+          <p class="lead">시험용 앱에서 예약 저장을 두&nbsp;번 눌러 보세요. 목록에 한&nbsp;건이 남나요, 두&nbsp;건이 남나요?</p>
+          <p>엑셀 견본에 검수 결과와 근거를 적어 보세요. 수정과 재검이 몇 건씩 남았는지 보여 줍니다.</p>
+          <div class="downloads">
+            <a class="download" href={trial} download>엑셀 견본 받기</a>
+            <a class="download notes" href={sample} download>인쇄용 PDF 받기</a>
+            <a class="download notes" href={phoneNotes} download>메모장용 TXT 받기</a>
+          </div>
+          <p class="format">세 양식 모두 무료입니다. 가입 없이 받으세요.</p>
+        </div>
+        <img src="/assets/printables/app-handoff-sample-ko.png" width="680" height="962"
+          alt="인쇄용 PDF 미리보기. 항목마다 결과를 쓰고 아래에 재현 순서와 다음 확인일을 적습니다." />
+      </header>
+
+      <div class="reading">
+        <section>
+          <h2>납품받은 앱에서 확인할 다섯 가지</h2>
+          <p>실제 고객이나 주문에 영향이 없는 시험 환경에서 진행하세요. 먼저 기기와 빌드 번호를 적고, 합의한 기능에 맞춰 아래 기준을 조정하세요.</p>
+          <ol>
+            {checks.map(([step, detail]) => <li><strong>{step}</strong><p>{detail}</p></li>)}
+          </ol>
+          <p>결과는 <strong>통과, 수정, 재검, 제외</strong> 중에서 고르세요. 약속한 범위 밖이라면 제외한 이유를 적고, 아직 확인하지 못했다면 빈칸으로 남겨 두세요.</p>
+          <p>엑셀에서 수정을 선택하고 근거를 비워 두면 <strong>입력&nbsp;보완</strong>으로 집계됩니다. 같은 시간에 예약이 두 줄로 보였다고 적으면 <strong>수정&nbsp;요청</strong>으로 바뀝니다.</p>
+        </section>
+
+        <section>
+          <h2>개발사에 수정 요청을 보낼 때</h2>
+          <p>“예약이 이상해요” 대신 시작 상태와 누른 순서, 실제 결과를 적어 보세요. 다음은 가상의 예약 앱을 검수한 예시입니다.</p>
+          <blockquote>
+            시험폰 A에 빌드 105를 설치했습니다. 예약이 없는 상태에서 같은 시간대의 저장 버튼을 두 번 누르니 목록에 예약이 두 건 보였습니다. 한 건만 남도록 수정한 뒤, 다시 확인할 빌드 번호와 날짜를 알려 주세요.
+          </blockquote>
+          <p>목록에 두 줄이 보였다고 실제 결제도 두 번 됐다고 단정할 수는 없습니다. 관찰한 사실만 전달하고, 자료를 첨부한다면 이름과 연락처를 먼저 가리세요.</p>
+          <div class="examples">
+            <details>
+              <summary>필수 칸을 비우면 다른 값도 사라질 때</summary>
+              <blockquote>시험폰&nbsp;A의 빌드&nbsp;105에서 예약 인원에 3을 넣고 날짜를 비운 채 저장했습니다. 날짜를 입력하라는 안내와 함께 인원수가 사라졌습니다. 날짜만 골라도 기존 인원으로 저장할 수 있도록 고쳐 주세요.</blockquote>
+            </details>
+            <details>
+              <summary>글자를 키웠을 때 가려지는 저장 버튼</summary>
+              <blockquote>시험폰&nbsp;A의 빌드&nbsp;105에서 글자 크기를 최대로 키우고 메모 칸을 눌렀습니다. 화면을 끝까지 내려도 저장 버튼이 키보드에 가려 보이지 않습니다. 글자 크기를 줄이지 않고도 저장할 수 있게 해 주세요.</blockquote>
+            </details>
+            <details>
+              <summary>복사해서 쓰는 수정 요청 양식</summary>
+              <p>아래 문장을 복사해 메모장에서 채우세요. 실제 고객 정보는 적지 마세요.</p>
+              <p class="request-lines">{request}</p>
+            </details>
+          </div>
+          <p>수정본을 받으면 같은 기기에서 같은 순서로 시험하세요. 한 건만 보이면 앱을 다시 열어 여전히 한 건인지 확인하고 새 빌드 번호와 결과를 함께 남기세요.</p>
+        </section>
+
+        <aside aria-labelledby="more">
+          <h2 id="more">직접 앱을 만드는 분이라면</h2>
+          <p>두 전자책은 피플랩스가 크몽에서 판매하는 <strong>유료 자료</strong>입니다. 검수표는 구매 없이 쓸 수 있습니다. 아래 링크로 바로 구매하면 피플랩스의 판매 수수료가 줄어듭니다.</p>
+          <div class="book">
+            <h3>오류를 직접 재현하고 싶을 때</h3>
+            <p>Mac과 Xcode를 써 본 개발자용입니다. 학습 앱에서 오류를 재현하고 수정 전후의 기록을 비교합니다. PDF&nbsp;24쪽과 실습 파일이 들어 있습니다.</p>
+            <div><a href="/ko/ios-test-example/">무료 실습 · 예약 중복 저장 테스트 예제</a></div>
+            <a href="https://kmong.com/self-marketing/839466/RuGZYSbYTr" rel="sponsored">크몽에서 iOS 앱 테스트 실습 보기</a>
+          </div>
+          <div class="book">
+            <h3>검수한 화면으로 앱을 소개할 때</h3>
+            <p>가상 앱의 소개 이미지 여섯&nbsp;장을 보며 첫&nbsp;장에 넣을 문구와 화면을 고릅니다. PDF&nbsp;41쪽과 편집용 SVG, 빈&nbsp;양식과 작성 예시가 들어 있습니다.</p>
+            <div><a href="/ko/app-screenshot-copy/">무료 실습 · 스크린샷 첫 문장 고르기</a></div>
+            <a href="https://kmong.com/self-marketing/851136/QjlBUAvKSQ" rel="sponsored">크몽에서 앱 소개 이미지 워크북 보기</a>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .handoff {
+    position: relative;
+    margin-inline: auto;
+    max-width: 68rem;
+    padding: clamp(2rem, 5vw, 4rem) max(16px, var(--page-gutter)) 5rem;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.75;
+    text-wrap: pretty;
+    color: var(--text-secondary);
+  }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem 6%;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .intro > div { flex: 1 1 21rem; min-width: 0; container-type: inline-size; }
+  .intro img {
+    display: block;
+    width: clamp(224px, 29%, 380px);
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+  }
+  .eyebrow { color: var(--accent-highlight); font-weight: 700; }
+  h1, h2, h3, strong { color: var(--text-primary); }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.35; letter-spacing: -.025em; }
+  h1 { font-family: var(--font-display); font-size: clamp(1.85rem, 5vw, 3.6rem); margin: .35rem 0 1rem; }
+  .lead { text-wrap: balance; max-width: 29em; margin-bottom: .8rem; font-size: 1.2rem; color: var(--text-primary); }
+  .handoff a { scroll-margin-top: 8rem; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .23em; font-weight: 700; }
+  .handoff a:focus-visible, summary:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
+  .downloads { display: grid; gap: .75rem; margin-block: 1.5rem .65rem; }
+  @container (min-width: 32rem) {
+    .downloads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .download {
+    padding: .75rem .4rem;
+    border: 2px solid var(--text-primary);
+    border-radius: var(--radius-sm);
+    background: var(--text-primary);
+    color: var(--bg-base);
+    text-decoration: none;
+    line-height: 1.5;
+    text-align: center;
+    justify-content: center;
+    text-wrap: balance;
+  }
+  .notes { color: var(--text-primary); background: transparent; }
+  .download:hover { text-decoration: underline; }
+  .download:active { transform: translateY(1px); }
+  .format { font-size: .92rem; text-wrap: balance; }
+  .reading { max-width: 43rem; margin-inline: auto; font-size: 1.0625rem; }
+  .reading section, aside { margin-top: 2.7rem; }
+  h2 { margin-bottom: .9rem; font-size: 1.65rem; }
+  ol { margin: 1.5rem 0; padding-left: 1.6em; }
+  li { padding-left: .4em; }
+  li::marker { color: var(--accent-highlight); font-weight: 750; }
+  li + li { margin-top: 1rem; }
+  blockquote {
+    padding: 1.1em 1.25em;
+    margin: 1.25rem 0;
+    color: var(--text-primary);
+    background: var(--bg-raised);
+    border-left: 3px solid var(--accent-highlight);
+  }
+  .examples { margin-block: 1.4rem; border-top: 1px solid var(--border-strong); }
+  details { border-bottom: 1px solid var(--border-strong); }
+  summary {
+    min-height: 44px;
+    padding-block: .75rem;
+    scroll-margin-top: 8rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  summary::marker { color: var(--accent-highlight); }
+  summary:hover, details[open] summary { text-decoration: underline; text-underline-offset: .25em; }
+  details[open] summary { margin-bottom: .8rem; }
+  details blockquote { margin-top: 0; }
+  .request-lines {
+    color: var(--text-primary);
+    background: var(--bg-raised);
+    white-space: pre-line;
+    padding: 1em;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.25rem;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .reading p + p { margin-top: 1em; }
+  aside { padding-top: 2.2rem; border-top: 1px solid var(--border-strong); }
+  aside strong { white-space: nowrap; }
+  .book { margin-top: 1.6rem; }
+  .book h3 { font-size: 1.16rem; margin-bottom: .35rem; }
+  .book a { color: var(--neon-cyan); margin-top: .2em; text-decoration: underline; text-wrap: balance; }
+  .book a:hover { color: var(--text-primary); }
+  @media (max-width: 760px) {
+    .intro { padding-bottom: 2rem; }
+    .intro > div { flex-basis: 100%; }
+  }
+  @media (max-width: 480px) {
+    .reading { font-size: 1rem; }
+    h2 { font-size: 1.45rem; }
+    .lead { font-size: 1.08rem; }
+    blockquote, .request-lines { padding: .9em .6em; }
+    ol { padding-left: 1.25em; }
+    li { padding-left: .12em; }
+  }
+</style>

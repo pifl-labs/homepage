@@ -28,12 +28,21 @@ for (const locale of ['ko', 'ja', 'en']) {
   });
 
   test(`${locale}: Android-only apps do not omit Play or invent iOS`, () => {
-    for (const slug of ['kkachi', 'pipi-spend', 'pipi-bp', 'pipi-sky', 'pipi-dream']) {
+    for (const slug of ['kkachi', 'pipi-spend', 'pipi-bp', 'pipi-dream']) {
       const app = appList.find((app) => app.slug === slug);
       const data = schema(readFileSync(new URL(`../dist/${locale}/apps/${slug}/index.html`, import.meta.url), 'utf8'));
       assert.deepEqual(data.installUrl, [app.stores.android]);
       assert.equal(data.operatingSystem, 'Android');
     }
+  });
+
+  // 2026-12-07: Skylayer iOS 1.0.0 is public (Apple Lookup KR/JP/US); its page lists both stores.
+  test(`${locale}: Skylayer lists the App Store and Google Play after its iOS release`, () => {
+    const app = appList.find((app) => app.slug === 'pipi-sky');
+    const data = schema(readFileSync(new URL(`../dist/${locale}/apps/pipi-sky/index.html`, import.meta.url), 'utf8'));
+    assert.equal(app.stores.ios, 'https://apps.apple.com/app/id6797726159');
+    assert.deepEqual(data.installUrl, [app.stores.ios, app.stores.android]);
+    assert.equal(data.operatingSystem, 'iOS, Android');
   });
 
   test(`${locale}: unreleased pages cannot advertise any store installation or download`, () => {

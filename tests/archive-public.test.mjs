@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {liveApps} from '../src/data/apps.ts';
+import {liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
+import supplemental from '../public/archive-additional-releases-20261202.json' with {type:'json'};
+import marketUpdates from '../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 import {archiveReleaseCards} from '../src/data/archive-release-cards.mjs';
 import {previousPublicArchiveEvents, publicArchiveApps, publicArchiveEvents, publicArchiveEvidence, releaseDate} from '../src/data/archive-public.mjs';
 import storeReceipt from '../docs/release/homepage-store-recheck-20261118.json' with {type:'json'};
@@ -9,6 +11,7 @@ import latest from '../docs/release/homepage-current-store-20261119.json' with {
 import history from '../public/archive-history-sources-20261119.json' with {type:'json'};
 
 const read = path => readFileSync(path,'utf8');
+const current=JSON.parse(read('public/archive-store-check-20261209.json'));
 const vague = /미확인|미정|파악.{0,12}(안|않|못)|확인 중|未確認|未定|不明|unverified|undetermined|unknown|\bTBD\b/i;
 const all = archiveReleaseCards.flatMap(card=>card.releases);
 const versions=(app, platform, version)=>all.filter(r=>r.app===app&&r.platform===platform&&r.version===version);
@@ -32,6 +35,7 @@ test('historical Play publishes keep actual date, build and change separately',(
   ['android','1.0.0',undefined,'2026-10-28'],
   ['android','1.1.0','18','2026-10-30'],
   ['android','1.1.0','22','2026-10-31'],
+  ['android','1.1.1',undefined,'2026-12-19'],
  ]);
  assert.match(k[1].summary.ko,/12개 언어.*토정/);
  assert.match(k[2].summary.ko,/Google Play.*위젯/);
@@ -42,8 +46,9 @@ test('historical Play publishes keep actual date, build and change separately',(
   assert.equal(r.storeUpdated,storeUpdated);
   assert.equal(r.publication.basis,'play-console-published');
  }
- for(const [app,ver] of [['pipi-bridge','1.2.0'],['pipi-bridge','1.1.3'],['pipi-hello','1.1.1'],['pipi-hello','1.0.8']]) assert.equal(versions(app,'android',ver).length,0);
+ for(const [app,ver] of [['pipi-bridge','1.2.0'],['pipi-bridge','1.1.3'],['pipi-hello','1.0.8']]) assert.equal(versions(app,'android',ver).length,0);
  assert.equal(versions('pipi-sky','android','1.0.0').length,4);
+ assert.equal(versions('pipi-sky','ios','1.0.0').length,1);
  assert.equal(versions('pipi-sudoku','android','1.0.2').length,1);
  assert.deepEqual(versions('pipi-sudoku','android','1.0.2')[0].alternateBuilds.map(x=>x.build),['13','14']);
 });
@@ -66,6 +71,343 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.ok(e.title[l] && e.summary[l]);
    assert.doesNotMatch(e.title[l]+e.summary[l],vague);
   }
+  if(e.id==='pipi-draw-ios-126-20261126') {
+   const proof=JSON.parse(read('public/archive-draw-ios-126-20261126.json'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.equal(e.contentEvidence.url,'/archive-draw-ios-126-20261126.json');
+   assert.equal(e.platform,'ios');
+   assert.equal(e.publication.date,'2026-11-26');
+   assert.equal(versions('pipi-draw','android','1.2.6').length,0);
+   const draw=liveApps.find(a=>a.slug==='pipi-draw');
+   assert.equal(draw.release.ios.version,'1.3.0');
+   assert.equal(draw.release.android.version,'1.3.0');
+   for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    assert.equal(e.summary[lang],proof.markets[country].releaseNotes);
+    assert.equal(proof.markets[country].version,e.version);
+    assert.equal(proof.markets[country].releaseTimestamp,e.timestamp);
+    assert.equal(proof.markets[country].appId,6779071131);
+   }
+   continue;
+  }
+  if(e.id==='pipi-draw-android-128-20261201') {
+   const proof=JSON.parse(read('public/archive-draw-android-128-20261201.json'));
+   assert.deepEqual(e.summary,proof.releaseNotes);
+   assert.equal(e.contentEvidence.url,'/archive-draw-android-128-20261201.json');
+   assert.equal(e.build,'63');
+   assert.equal(e.publication.basis,'play-console-published');
+   assert.equal(e.publication.date,'2026-12-01');
+   assert.equal(versions('pipi-draw','android','1.2.8').length,1);
+   assert.equal(versions('pipi-draw','ios','1.2.8').length,1);
+   assert.equal(versions('pipi-draw','ios','1.2.6').length,1);
+   assert.equal(versions('pipi-draw','android','1.2.5').length,1);
+   // 1.3.0 (Dec 11) replaced 1.2.8 as the current Android release; this record keeps its own date.
+   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.version,'1.3.0');
+   continue;
+  }
+  if(e.id==='pipi-draw-android-130-20261211') {
+   const proof=JSON.parse(read('public/archive-draw-android-130-20261211.json'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.equal(e.contentEvidence.url,'/archive-draw-android-130-20261211.json');
+   assert.equal(e.build,'65');
+   assert.equal(e.publication.basis,'play-console-published');
+   assert.equal(e.publication.date,'2026-12-11');
+   assert.equal(new URL(e.url).searchParams.get('id'),'com.pifl.pipi.draw');
+   for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    const m=proof.publicListing.markets[country];
+    assert.equal(m.version,e.version);
+    assert.equal(new URL(m.url).searchParams.get('id'),'com.pifl.pipi.draw');
+    assert.equal(m.releaseNotesLanguage,lang);
+   }
+   // The card summarizes the exact Play notes kept in the evidence file.
+   for(const [lang,terms] of Object.entries({ko:['네 칸 만화','6가지','8가지','AI 변환 1회','그림 카드'],ja:['4コマまんが','6種','8つ','AI変換を1回','絵のカード'],en:['four-panel comic','6 comic styles','8 stories','1 AI conversion','picture cards']})) {
+    for(const t of terms) assert.ok(e.summary[lang].includes(t),lang+' summary '+t);
+    // Cost per comic and the picture cards are quoted from the store notes themselves.
+    for(const t of terms.slice(-2)) assert.ok(proof.releaseNotes[lang].includes(t),lang+' notes '+t);
+   }
+   // Both stores document that the 1.3.0 comic update is public.
+   assert.equal(versions('pipi-draw','ios','1.3.0').length,1);
+   assert.equal(versions('pipi-draw','android','1.3.0').length,1);
+   const draw=liveApps.find(a=>a.slug==='pipi-draw');
+   assert.equal(draw.release.android.version,e.version);
+   assert.equal(draw.release.android.updated,e.publication.date);
+   assert.equal(draw.release.ios.version,'1.3.0');
+   assert.deepEqual(archiveReleaseCards.find(c=>c.releases.some(r=>r.id===e.id)).releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-12'],['android','2026-12-11']]);
+   continue;
+  }
+  if(e.id==='pipi-words-android-113-20261201') {
+   const p=JSON.parse(read('public/archive-words-android-113-20261201.json'));
+   assert.equal(e.contentEvidence.url,'/archive-words-android-113-20261201.json');
+   assert.equal(e.publication.basis,'play-console-published');
+   assert.equal(e.publication.date,p.date);
+   assert.equal(e.build,'40');
+   assert.match(p.releaseNotes.en,/7-day review forecast/);
+   assert.equal(new URL(e.url).searchParams.get('id'),'com.pifl.pipi.words');
+   assert.equal(versions('pipi-words','android','1.1.3').length,1);
+   assert.equal(versions('pipi-words','ios','1.1.3').length,1);
+   assert.equal(versions('pipi-words','ios','1.1.2').length,1);
+   const a=liveApps.find(a=>a.slug==='pipi-words');
+   assert.equal(releaseVersionLabel(a),'iOS KR/US v1.1.3 · iOS JP v1.1.2 · Android v1.1.3');
+   assert.equal(displayVersion(a),'');
+   assert.equal(a.release.android.updated,e.publication.date);
+   continue;
+  }
+  if(e.id==='pipi-sky-ios-100-20261207') {
+   // First public iOS version: the lookup has no release notes, so the summary follows the store description.
+   const proof=JSON.parse(read('public/archive-sky-ios-100-20261207.json'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.equal(e.contentEvidence.kind,'store-check');
+   assert.equal(e.contentEvidence.url,'/archive-sky-ios-100-20261207.json');
+   assert.equal(e.observedAt,proof.checkedAt);
+   assert.equal(e.publication.basis,'ios-released-kst');
+   assert.equal(e.publication.date,'2026-12-07');
+   assert.equal(e.region,'KR · JP · US');
+   assert.equal(e.build,undefined,'consumer listing does not expose build');
+   const names={KR:'하늘멍 - 구름층에서 우주까지',JP:'Skylayer - 雲の層から宇宙へ',US:'Skylayer: Clouds to Space'};
+   for(const [country,m] of Object.entries(proof.markets)) {
+    assert.equal(m.appId,6797726159);
+    assert.equal(m.bundleId,'com.pifl.pipi.sky');
+    assert.equal(m.sellerName,'PiFl Labs Co., Ltd.');
+    assert.equal(m.trackName,names[country]);
+    assert.equal(m.version,e.version);
+    assert.equal(m.releaseTimestamp,e.publication.timestamp);
+    assert.equal(m.releaseTimestamp,m.currentVersionReleaseDate);
+    assert.equal(m.releaseDate,'2026-12-06T08:00:00Z','Apple releaseDate kept as returned');
+    assert.match(m.descriptionSha256,/^[a-f0-9]{64}$/);
+    // "iPhone and iPad" title: universal app with iPad devices and iPad screenshots in the same response.
+    assert.ok(m.features.includes('iosUniversal'));
+    assert.ok(m.iPadSupportedDeviceCount>0 && m.iPadScreenshotCount>0);
+    // The summary paraphrases these saved description paragraphs (no release notes for a first version).
+    const excerpt=m.descriptionExcerpt.join('\n');
+    for(const claim of ['NOAA GFS','METAR','ISS'])assert.ok(excerpt.includes(claim),country+' '+claim);
+   }
+   assert.equal(proof.releaseNotes,null);
+   assert.match(proof.summaryBasis,/descriptionExcerpt/);
+   assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
+   const sky=liveApps.find(a=>a.slug==='pipi-sky');
+   assert.equal(sky.release.ios.version,current.ios['pipi-sky'].markets.KR.version);
+   assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
+   assert.equal(displayVersion(sky),'1.0.1');
+   continue;
+  }
+  if(e.id==='haru-ios-10-20261208') {
+   const proof=JSON.parse(read('public/archive-haru-ios-10-20261208.json'));
+   assert.deepEqual(Object.keys(proof.markets),['KR']);
+   const {KR}=proof.markets;
+   assert.equal(KR.bundleId,'com.pifl.pipi.haru');
+   assert.equal(KR.appId,6832961707);
+   assert.equal(KR.artistId,1893574694);
+   assert.equal(KR.HTTP,200);
+   assert.match(KR.sourceBodySHA256,/^[a-f0-9]{64}$/);
+   assert.equal(proof.releaseNotes,null);
+   assert.equal(e.build,undefined);
+   assert.equal(e.region,'KR');
+   assert.equal(e.publication.timestamp,KR.releaseTimestamp);
+   assert.equal(e.publication.date,'2026-12-08');
+   assert.equal(e.url,KR.storeUrl);
+   assert.equal(e.version,'1.0');
+   assert.equal(versions('haru','ios','1.0').length,1);
+   assert.equal(versions('haru','android','1.0.5').length,0);
+   assert.equal(e.contentEvidence.url,'/archive-haru-ios-10-20261208.json');
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-ios-market-updates-20261202.json') {
+   const app=marketUpdates.apps[e.app];
+   assert.equal(e.id,app.id);
+   assert.equal(e.publication.timestamp,app.markets.KR.releasedAt);
+   assert.equal(e.publication.date,app.markets.KR.dateKST);
+   assert.equal(e.version,app.markets.US.version);
+   assert.notEqual(e.version,app.markets.JP.version);
+   assert.equal(e.region,'KR · US');
+   assert.deepEqual(e.summary,app.summary);
+   assert.equal(e.build,undefined,'consumer listing does not expose build');
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-additional-releases-20261202.json') {
+   const record=supplemental.records.find(r=>r.id===e.id);
+   assert.ok(record,e.id);
+   assert.equal(record.version,e.version);
+   assert.equal(record.platform,e.platform);
+   assert.equal(record.storeUrl,e.url);
+   assert.equal(record.date,e.publication.date);
+   assert.equal(record.dateBasis,e.publication.basis);
+   assert.match(record.notesSha256,/^[a-f0-9]{64}$/);
+   if(e.platform==='ios') assert.equal(e.publication.timestamp,record.timestamp);
+   else {
+    assert.equal(e.build,record.build);
+    assert.equal(e.storeUpdated??null,record.listingUpdated);
+    assert.equal(record.providerStatus,'published');
+   }
+   continue;
+  }
+  if(e.id==='haru-android-10-20261213') {
+   const {markets,checkedAt}=JSON.parse(read('public/archive-haru-android-10-20261213.json'));
+   assert.equal(e.version,'1.0');
+   assert.equal(e.build,undefined);
+   assert.equal(e.contentEvidence.kind,'store-check');
+   assert.equal(e.url,markets.KR.storeUrl);
+   assert.equal(e.observedAt,checkedAt);
+   assert.equal(e.storeUpdated,'2026-12-07');
+   assert.deepEqual(e.publication,{date:'2026-12-13',basis:'play-first-observed',region:'KR'});
+   for(const m of Object.values(markets)) {
+    assert.equal(m.httpStatus,200);
+    assert.equal(m.version,e.version);
+    assert.match(m.sourceBodySHA256,/^[a-f0-9]{64}$/);
+   }
+   assert.equal(versions('haru','android','1.0.5').length,0);
+   assert.equal(versions('haru','ios','1.0.5').length,1);
+   continue;
+  }
+  if(e.id==='pipi-legion-android-105-20261213') {
+   const {markets,observedAt}=JSON.parse(read('public/archive-spinfantry-android-105-20261213.json'));
+   assert.equal(e.observedAt,observedAt);
+   assert.equal(e.region,'KR · JP · US');
+   assert.equal(e.platform,'android');
+   assert.equal(e.version,'1.0.5');
+   assert.equal(e.build,undefined,'public listing does not expose a build code');
+   assert.deepEqual(e.publication,{date:'2026-12-13',basis:'play-updated',region:'KR'});
+   assert.equal(markets.KR.listingUpdated,e.publication.date);
+   for(const m of Object.values(markets)) assert.equal(m.version,e.version);
+   assert.equal(e.url,markets.KR.storeUrl);
+   assert.equal(versions('pipi-legion','android','1.0.4').length,1);
+   assert.equal(versions('pipi-legion','ios','1.0.5').length,0);
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-store-check-20261213.json') {
+   const proof=JSON.parse(read('public/archive-store-check-20261213.json'));
+   const {markets}=proof[e.platform][e.app];
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,Object.keys(markets).join(' · '));
+   assert.equal(e.url,markets.KR.storeUrl);
+   for(const m of Object.values(markets)) {
+    assert.equal(m.version,e.version);
+    assert.ok(m.releaseNotes);
+   }
+   assert.equal(e.build,undefined,'public listings do not prove build codes');
+   if (e.platform==='ios') {
+    assert.deepEqual(e.publication,{date:markets.KR.dateKST,basis:'ios-released-kst',timestamp:markets.KR.releaseTimestamp});
+    for(const m of Object.values(markets)) assert.equal(m.releaseTimestamp,e.publication.timestamp);
+   } else {
+    assert.equal(e.publication.basis,'play-updated');
+    assert.equal(e.publication.date,markets.KR.listingUpdated);
+    assert.equal(new URL(e.url).searchParams.get('id'),markets.KR.packageId);
+   }
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-dialogos-android-114-20261215.json') {
+   // Play Console production receipt (published 2026-12-11 08:01 KST); the Dec 13 listing date stays as storeUpdated.
+   const proof=JSON.parse(read('public/archive-dialogos-android-114-20261215.json'));
+   const listing=JSON.parse(read('public/archive-store-check-20261213.json')).android.dialogos.markets;
+   assert.equal(e.id,'dialogos-android-114-20261213');
+   assert.deepEqual([e.app,e.platform,e.source,e.version,e.build],['dialogos','android','play-console',proof.version,proof.build]);
+   assert.deepEqual(e.publication,{date:proof.date,basis:'play-console-published'});
+   assert.equal(proof.playConsole.publishedKST.slice(0,10),proof.date);
+   assert.equal(e.observedAt,proof.checkedAt);
+   assert.equal(e.storeUpdated,listing.KR.listingUpdated);
+   for(const m of Object.values(proof.publicListing.markets)) assert.equal(m.version,proof.version);
+   assert.equal(new URL(e.url).searchParams.get('id'),new URL(proof.url).searchParams.get('id'));
+   assert.equal(e.contentEvidence.id,proof.id);
+   assert.deepEqual(e.region.split(' · '),Object.keys(proof.publicListing.markets));
+   assert.equal(e.url,listing.KR.storeUrl);
+   for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang],lang);
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-store-check-20261216.json') {
+   const proof=JSON.parse(read('public/archive-store-check-20261216.json'));
+   const {app,platform,markets}=proof.releases[e.id];
+   assert.equal(e.app,app);
+   assert.equal(e.platform,platform);
+   assert.equal(e.version,markets.KR.version);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,Object.keys(markets).join(' · '));
+   for(const m of Object.values(markets)) {
+    assert.equal(m.version,e.version);
+    assert.ok(m.releaseNotes);
+   }
+   assert.deepEqual(e.publication,platform==='ios'
+     ? {date:markets.KR.dateKST,basis:'ios-released-kst',timestamp:markets.KR.releaseTimestamp}
+     : {date:markets.KR.listingUpdated,basis:'play-updated',region:'KR'});
+   assert.equal(e.build,undefined);
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-ios-store-check-20261212.json') {
+   const proof=JSON.parse(read('public/archive-ios-store-check-20261212.json'));
+   const expected={
+    'pipi-draw':[6779071131,'1.3.0','2026-12-12',['KR','JP','US']],
+    dialogos:[6780508628,'1.1.4','2026-12-11',['KR','JP','US']],
+    haru:[6832961707,'1.0.4','2026-12-12',['KR']],
+   }[e.app];
+   const [id,version,date,regions]=expected;
+   const {markets}=proof.ios[e.app];
+   assert.deepEqual(Object.keys(markets),regions);
+   assert.equal(e.region,regions.join(' · '));
+   assert.deepEqual(e.publication,{date,basis:'ios-released-kst',timestamp:markets.KR.releaseTimestamp});
+   assert.equal(e.version,version);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.build,undefined);
+   for(const [region,m] of Object.entries(markets)) {
+    assert.equal(m.appId,id);
+    assert.equal(m.version,version);
+    assert.equal(new URL(m.lookupUrl).searchParams.get('country'),region.toLowerCase());
+    assert.match(m.storeUrl,new RegExp('/id'+id+'$'));
+    assert.ok(m.releaseNotes);
+   }
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-store-check-20261209.json') {
+   const proof=current[e.platform][e.app];
+   assert.equal(e.observedAt,current.observedAt);
+   assert.equal(e.version,proof.markets.KR.version);
+   assert.deepEqual(e.region.split(' · '),Object.keys(proof.markets));
+   for(const m of Object.values(proof.markets)) assert.equal(m.version,e.version);
+   if(e.platform==='ios') {
+    assert.equal(e.publication.timestamp,proof.markets.KR.releaseTimestamp);
+    assert.equal(e.publication.date,proof.markets.KR.dateKST);
+    assert.equal(e.build,undefined);
+   } else {
+    assert.equal(e.publication.date,proof.production.date);
+    assert.equal(e.build,proof.production.build);
+    assert.equal(e.storeUpdated,proof.markets.KR.listingUpdated);
+   }
+   continue;
+  }
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json'].includes(e.contentEvidence?.url)) {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url));
+   const r=proof.releases[e.id], kr=r.markets.KR;
+   assert.equal(e.source,'public-store');
+   assert.equal(e.build,undefined);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.version,r.version);
+   assert.equal(e.url,kr.url);
+   for(const m of Object.values(r.markets)) assert.equal(m.version,e.version);
+   assert.deepEqual(e.publication,e.platform==='ios'
+    ? {date:kr.dateKST,basis:'ios-released-kst',timestamp:kr.releaseTimestamp}
+    : {date:kr.listingUpdated,basis:'play-updated',region:'KR'});
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-tide-131-20261217.json') {
+   const proof=JSON.parse(read('public/archive-tide-131-20261217.json'));
+   assert.equal(e.app,'pipi-tide');
+   assert.equal(e.version,'1.3.1');
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,'KR');
+   const r=proof[e.platform].KR;
+   assert.equal(e.version,r.version);
+   assert.ok(r.releaseNotes);
+   assert.match(r.releaseNotes,/내 위치로/);
+   if(e.platform==='ios') {
+    assert.equal(e.source,'public-store');
+    assert.equal(e.url,r.storeUrl);
+    assert.equal(e.build,undefined);
+    assert.deepEqual(e.publication,{date:r.dateKST,basis:'ios-released-kst',timestamp:r.releaseTimestamp});
+   } else {
+    assert.equal(e.source,'play-console');
+    assert.equal(e.url,r.url);
+    assert.equal(e.build,r.build);
+    assert.equal(e.storeUpdated,r.listingUpdated);
+    assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   }
+   continue;
+  }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
   const evidence=history.records.find(r=>r.id===e.historyEvidenceId);assert.ok(evidence,e.id);
   for(const key of ['app','platform','version','observedAt']) assert.equal(e[key],evidence[key],e.id+'/'+key);
@@ -85,14 +427,123 @@ test('audit evidence preserves exact dates and version-specific changes without 
  for(const prior of previousPublicArchiveEvents)assert.ok(all.some(e=>e.id===prior.id),prior.id);
  assert.ok(publicArchiveEvents.map(releaseDate).every((v,i,a)=>!i||v<=a[i-1]));
  assert.deepEqual(JSON.parse(read('public/archive-evidence.json')),publicArchiveEvidence);
- assert.doesNotMatch(read('public/archive-evidence.json')+read('public/archive-history-sources-20261119.json'),/pipi-legion|approvalNotifiedAt|submittedAt|\/console\/|\/Users\/|Message-ID:/);
+ assert.doesNotMatch(read('public/archive-evidence.json')+read('public/archive-history-sources-20261119.json'),/approvalNotifiedAt|submittedAt|\/console\/|\/Users\/|Message-ID:/);
 });
 
 for(const lang of ['ko','ja','en']) test(`${lang}: public HTML shows checked cards and groups, not placeholder or approval rows`,()=>{
  const html=read(`dist/${lang}/archive/index.html`).match(/<main id="main"[\s\S]*?<\/main>/)[0];
  assert.doesNotMatch(html,vague);
- assert.doesNotMatch(html,/pipi-legion|value="(approved|submitted|asset)"|data-journey-app|data-media-app|\/submission\//);
+ assert.doesNotMatch(html,/value="(approved|submitted|asset)"|data-journey-app|data-media-app|\/submission\//);
  assert.equal((html.match(/data-event-id=/g)||[]).length,archiveReleaseCards.length);
- assert.equal((html.match(/data-app-toggle=/g)||[]).length,16);
+ assert.equal((html.match(/data-app-toggle=/g)||[]).length,publicArchiveApps.length);
  assert.match(html,/data-event-id="pipi-draw-shared-1\.2\.2"/);
+ if(lang==='ja') {
+  assert.match(html,/class="archive-words-period"[^>]*>7日間</);
+  assert.match(html,/class="archive-words-name-part"[^>]*>TOPIK韓国語単語帳</);
+ } else {
+  assert.doesNotMatch(html,/class="archive-words-period"/);
+ }
+});
+
+test('regional landing, fleet and archive use the exact markets without a global version',()=>{
+ for(const [slug,proof] of Object.entries(marketUpdates.apps).filter(([slug])=>slug!=='pipi-draw')) {
+  const app=liveApps.find(x=>x.slug===slug);
+  assert.deepEqual(releaseRows(app,'ios').map(row=>[row.market,row.version,row.updated]),[
+   ['KR/US',proof.markets.KR.version,proof.markets.KR.dateKST],
+   ['JP',proof.markets.JP.version,proof.markets.JP.dateKST],
+  ]);
+  assert.equal(displayVersion(app),'');
+  assert.equal(latestUpdate(app),'2026-12-02');
+  for(const lang of ['ko','ja','en']) {
+   const home=read(`dist/${lang}/index.html`);
+   const item=[...home.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(?:(?!<\/article>).)*<\/article>/gs)].find(m=>m[0].includes(`href="/${lang}/apps/${slug}/"`));
+   assert.ok(item,slug+' fleet '+lang);
+   const landing=read(`dist/${lang}/apps/${slug}/index.html`);
+   for(const html of [item[0],landing]) {
+    assert.match(html,/data-release-market="KR\/US"/);
+    assert.match(html,/data-release-market="JP"/);
+    assert.ok(html.includes(`iOS KR/US v${proof.markets.KR.version}`));
+    assert.ok(html.includes(`iOS JP v${proof.markets.JP.version}`));
+   }
+  }
+ }
+ assert.deepEqual(archiveReleaseCards.find(x=>x.id==='pipi-draw-shared-1.2.8').releases.map(x=>[x.platform,x.publication.date]),[['ios','2026-12-02'],['android','2026-12-01']]);
+ assert.equal(archiveReleaseCards.filter(x=>x.app==='pipi-words'&&x.version==='1.1.3').length,2);
+});
+
+test('December 13 audit keeps Play listing dates and iOS releases distinct',()=>{
+ const byCard=id=>archiveReleaseCards.find(c=>c.id===id).releases.map(r=>[r.platform,r.publication.date,r.publication.basis]);
+ assert.deepEqual(byCard('pipi-sudoku-shared-1.0.3'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-11','play-updated']]);
+ assert.deepEqual(byCard('pipi-words-shared-1.1.4'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-13','play-updated']]);
+ // Dialogos Android 1.1.4 moved to its Play Console receipt on 2026-12-15 (same day as the listing).
+ assert.deepEqual(byCard('dialogos-shared-1.1.4'),[['ios','2026-12-11','ios-released-kst'],['android','2026-12-11','play-console-published']]);
+ assert.deepEqual(byCard('pipi-sky-shared-1.1.0'),[['ios','2026-12-13','ios-released-kst'],['android','2026-12-11','play-updated']]);
+ assert.deepEqual(byCard('pipi-legion-android-104-20261213'),[['android','2026-12-12','play-updated']]);
+ assert.match(versions('pipi-tide','ios','1.3.0')[0].summary.en,/VoiceOver/);
+ assert.doesNotMatch(versions('pipi-tide','android','1.3.0')[0].summary.en,/VoiceOver/);
+
+ assert.deepEqual(byCard('haru-ios-105-20261213'),[['ios','2026-12-13','ios-released-kst']]);
+ assert.equal(versions('haru','ios','1.0.5')[0].region,'KR');
+ assert.equal(versions('haru','ios','1.0.5')[0].publication.timestamp,'2026-12-12T23:13:24Z');
+});
+
+test('the supplemental audit has a rendered record for every verified release',()=>{
+ for(const r of supplemental.records) assert.equal(all.filter(e=>e.id===r.id).length,1,r.id);
+});
+
+test('December 16 storefront updates pair only matching notes and preserve regional and platform evidence',()=>{
+ const byCard=id=>archiveReleaseCards.find(c=>c.id===id).releases.map(r=>[r.platform,r.publication.date,r.publication.basis]);
+ assert.deepEqual(byCard('haru-shared-1.0.8'),[['ios','2026-12-16','ios-released-kst'],['android','2026-12-15','play-updated']]);
+ assert.deepEqual(byCard('haru-ios-106-20261216'),[['ios','2026-12-14','ios-released-kst']]);
+ assert.deepEqual(byCard('pipi-sky-android-111-20261216'),[['android','2026-12-14','play-updated']]);
+ assert.equal(versions('pipi-sky','ios','1.1.1')[0].publication.date,'2026-12-16');
+ assert.equal(versions('haru','ios','1.0.8')[0].region,'KR');
+ assert.equal(versions('haru','android','1.0.8')[0].region,'KR · JP · US');
+ assert.equal(versions('pipi-sky','ios','1.1.0')[0].region,'KR · JP · US');
+});
+
+test('December 19 evidence keeps iOS release dates distinct from Play listing dates',()=>{
+ const proof=JSON.parse(read('public/archive-store-check-20261219.json'));
+ for(const id of Object.keys(proof.releases)) assert.equal(all.filter(e=>e.id===id).length,1,id);
+ for(const [app,v,d] of [['haru','1.2.1','2026-12-18'],['pipi-draw','1.3.1','2026-12-18'],['pipi-word-voyage','1.5.0','2026-12-16']]) {
+  const card=archiveReleaseCards.find(c=>c.id===app+'-shared-'+v);
+  assert.deepEqual(card.releases.map(e=>[e.platform,e.publication.date]),[['ios','2026-12-19'],['android',d]]);
+  assert.ok(card.releases.every(e=>e.region==='KR · JP · US'));
+ }
+ assert.equal(versions('pipi-sky','ios','1.1.3')[0].publication.date,'2026-12-18');
+ assert.equal(versions('kkachi','android','1.1.1')[0].publication.date,'2026-12-19');
+ assert.equal(versions('pipi-legion','android','1.0.17')[0].publication.date,'2026-12-19');
+});
+
+test('December 20 releases keep verified regional and platform evidence',()=>{
+ const proof=JSON.parse(read('public/archive-store-check-20261220.json'));
+ const expected=[
+  ['haru','ios','1.2.2','2026-12-20','2026-12-19T20:10:32Z'],
+  ['haru','android','1.2.5','2026-12-20'],
+  ['pipi-word-voyage','ios','1.5.1','2026-12-20','2026-12-20T02:18:42Z'],
+  ['pipi-word-voyage','android','1.5.1','2026-12-20'],
+  ['pipi-sky','android','1.1.5','2026-12-19'],
+  ['pipi-legion','android','1.0.20','2026-12-19'],
+ ];
+ assert.equal(Object.keys(proof.releases).length,expected.length);
+ for(const [app,platform,version,date,timestamp] of expected){
+  const records=versions(app,platform,version);
+  assert.equal(records.length,1);
+  const [record]=records;
+  assert.equal(record.kind,'released');
+  assert.equal(record.region,'KR · JP · US');
+  assert.equal(record.observedAt,'2026-12-20');
+  assert.equal(record.publication.date,date);
+  assert.equal(record.contentEvidence.url,'/archive-store-check-20261220.json');
+  assert.deepEqual(Object.keys(proof.releases[record.id].markets),['KR','JP','US']);
+  assert.equal(record.build,undefined);
+  assert.deepEqual(record.publication,timestamp ? {date,basis:'ios-released-kst',timestamp} : {date,basis:'play-updated',region:'KR'});
+  for(const lang of ['ko','ja','en']){
+   assert.ok(record.title[lang]?.trim(),record.id);
+   assert.ok(record.summary[lang]?.trim(),record.id);
+  }
+ }
+ const paired=archiveReleaseCards.find(c=>c.id==='pipi-word-voyage-shared-1.5.1');
+ assert.deepEqual(paired.releases.map(r=>r.platform),['ios','android']);
+ assert.equal(versions('haru','ios','1.2.4').length,0);
 });

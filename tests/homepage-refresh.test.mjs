@@ -1,3 +1,9 @@
+import dec20Store from '../public/archive-store-check-20261220.json' with {type:'json'};
+import dec19Store from '../public/archive-store-check-20261219.json' with {type:'json'};
+import tideStore from '../public/archive-tide-131-20261217.json' with {type:'json'};
+import dec16Store from '../public/archive-store-check-20261216.json' with {type:'json'};
+import dec13Store from '../public/archive-store-check-20261213.json' with {type:'json'};
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,7 +11,7 @@ import {apps,liveApps,displayVersion} from '../src/data/apps.ts';
 import {archiveEvents,archiveApps,archiveCheckedAt} from '../src/data/archive.mjs';
 import {publicArchiveEvidence} from '../src/data/archive-public.mjs';
 import {refreshedEvents} from '../src/data/archive-refresh-20261117.mjs';
-import {refreshReceipt,packageFor,expectedRelease,androidDay} from './helpers/release-sync-20261116.mjs';
+import {refreshReceipt,packageFor,expectedRelease,androidDay,draw126,playReceipts,marketUpdates,sky100,haru100,laterStore,newestIOS,dialogos114Android} from './helpers/release-sync-20261116.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('every live platform matches its independently rechecked public metadata',()=>{
  assert.equal(refreshReceipt.android.length,16);
@@ -25,14 +31,14 @@ test('27 observation records retain independent public URLs, versions and date s
   const actual=archiveEvents.find(a=>a.id===e.id);assert.equal(actual.timeBasis,'observation-date');
   for(const lang of ['ko','ja','en'])assert.ok(e.summary[lang]&&e.title[lang]);
  }
- assert.deepEqual([...archiveApps].sort(),Object.keys(apps).sort());
+ assert.deepEqual([...archiveApps].sort(),Object.keys(apps).filter(slug=>slug!=='haru').sort());
  for(const slug of ['pipi-spend','pipi-bp','pipi-dream'])assert.ok(archiveEvents.some(e=>e.app===slug&&e.platform==='android'));
 });
 test('archive adds to the prior 41 records without manufacturing releases for the upcoming app',()=>{
  const old=archiveEvents.filter(e=>!e.id.endsWith('-observed-20261117'));
  assert.equal(old.length,41);assert.equal(archiveEvents.length,68);
  assert.ok(archiveEvents.filter(e=>e.app==='pipi-legion').every(e=>e.kind==='asset'&&e.version===null));
- const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,'2026-11-19');assert.deepEqual(published,publicArchiveEvidence);
+ const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,[dec20Store.observedAt,dec19Store.observedAt,tideStore.observedAt,dec16Store.observedAt,dialogos114Android.checkedAt,dec13Store.observedAt,newestIOS.observedAt,laterStore.observedAt,marketUpdates.observedAt,draw126.checkedAt,sky100.checkedAt,haru100.checkedAt,...Object.values(playReceipts).map(r=>r.checkedAt)].sort().at(-1));assert.deepEqual(published,publicArchiveEvidence);
 });
 for(const lang of ['ko','ja','en'])test(`${lang}: crew stays complete and public archive starts with actual release records`,()=>{
  const home=read(`dist/${lang}/index.html`),archive=read(`dist/${lang}/archive/index.html`);

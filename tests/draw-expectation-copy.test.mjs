@@ -1,12 +1,11 @@
-import {currentIOS,currentAndroid,androidDay,syncReceipt,beforeReleaseSync} from './helpers/release-sync-20261116.mjs';
+import {currentIOS,currentAndroid,androidDay,syncReceipt,beforeReleaseSync,expectedRelease} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { apps } from '../src/data/apps.ts';
 
 const source = readFileSync(new URL('../src/data/apps.ts', import.meta.url), 'utf8');
-const drawText = source.slice(source.indexOf('const draw: AppMeta = '), source.indexOf('\n// 낱말항해'));
-const draw = runInNewContext(drawText.replace('const draw: AppMeta = ', 'const draw = ') + '\ndraw');
+const draw = apps['pipi-draw'];
 
 test('English Draw lead explains the actual task and qualifies AI results', () => {
   assert.equal(draw.content.en.lede, 'Use AI to turn a photo into a coloring outline, then color it by hand. Results vary with the photo; start with one clear subject and a simple background.');
@@ -16,7 +15,7 @@ test('English Draw lead explains the actual task and qualifies AI results', () =
 test('Draw follows the current KR/JP/US public release, with Android from its own listing, without changing limits', () => {
   const a = JSON.parse(readFileSync(new URL('../docs/release/homepage-app-audit-20261102.json', import.meta.url), 'utf8')).apps.find(x => x.slug === 'pipi-draw');
   assert.equal(draw.release.ios.version, currentIOS('pipi-draw').version);
-  assert.equal(draw.release.ios.updated, currentIOS('pipi-draw').currentVersionReleaseDate.slice(0, 10));
+  assert.equal(draw.release.ios.updated, expectedRelease('pipi-draw','ios').updated);
   assert.equal(draw.release.since, undefined, 'review/submission date must not masquerade as first release');
   assert.equal(draw.release.checkedAt, '2026-11-02');
   assert.deepEqual(a.playProduction.map(r => r.name), [a.android.en.version]);

@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-12-13",
+  "source": "Google Play public store listing",
+  "markets": {
+    "KR": {
+      "packageId": "com.pifl.pipi.legion",
+      "version": "1.0.5",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "releaseNotes": "공개 순위를 켜 둔 뒤 앱을 다시 열고 바로 시작하면 점수가 순위에 오르지 않던 문제를 고쳤어요. 오늘의 판과 도전 시작 화면에서 이번 판이 공개 순위에 오르는지, 내 기록만 남는지 보여 줘요. 빛나는 기둥을 고민하는 동안 시간이 대신 결정하지 않아요. 쉬운 손을 켜면 대신 누르기 전에 남은 초를 보여 줘요. 처음 몇 판의 장터 맨 위에서 할멈이 지금 살 만한 것 하나를 짚어 줘요. 판 기록을 저장하지 못하면 보상을 받은 것처럼 보이지 않고 다시 시도할 수 있어요.",
+      "listingUpdated": "2026-12-13"
+    },
+    "JP": {
+      "packageId": "com.pifl.pipi.legion",
+      "version": "1.0.5",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+      "releaseNotes": "Fixed scores not reaching the public standings when an opted-in player reopened the app and started right away. Daily and Challenge start screens now say whether this run can rank or stays a personal record. A timer never decides a glowing pillar for you; with Easy Hand on, the button counts down before it acts. In your first runs, Granny points out one useful pick at the top of the market. If a run's record can't be saved, rewards aren't shown as earned and you can try again."
+    },
+    "US": {
+      "packageId": "com.pifl.pipi.legion",
+      "version": "1.0.5",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+      "releaseNotes": "Fixed scores not reaching the public standings when an opted-in player reopened the app and started right away. Daily and Challenge start screens now say whether this run can rank or stays a personal record. A timer never decides a glowing pillar for you; with Easy Hand on, the button counts down before it acts. In your first runs, Granny points out one useful pick at the top of the market. If a run's record can't be saved, rewards aren't shown as earned and you can try again."
+    }
+  }
+}

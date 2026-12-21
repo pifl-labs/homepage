@@ -12,7 +12,15 @@ import { ddayDateHelpFor } from '../src/data/dday-date-help.mjs';
 import { createHash } from 'node:crypto';
 
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json', import.meta.url), 'utf8'));
-const currentDraw = currentPublic.ios.KR.apps.find(a=>a.bundleId==='com.pifl.pipi.draw');
+const drawIOS = JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json', import.meta.url), 'utf8')).ios['pipi-draw'].markets;
+// The Play receipt and App Store receipt preserve separate publication dates.
+const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-130-20261211.json',import.meta.url),'utf8'));
+assert.equal(new URL(drawAndroid.url).searchParams.get('id'),'com.pifl.pipi.draw');
+const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(drawIOS.KR.releaseTimestamp));
+const puzzle = {ko:'iOS에서는 내가 그린 그림을 조각 퍼즐로',ja:'iOSでは、描いた絵をジグソーパズルに',en:'On iOS, turn your artwork into a jigsaw puzzle'};
+// The comic card names the platform where 1.3.0 is public; controls removed in 1.2.2 are not advertised.
+const comic = {ko:['AI 네컷 만화','iOS와 Android에서 이용할 수 있어요'],ja:['AI 4コマまんが','iOSとAndroidで利用できます'],en:['AI 4-Panel Comics','Available on iOS and Android']};
+const removedControls = /디테일·대비|細かさ・コントラスト|detail, contrast/;
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const focusCss = readFileSync(new URL('../public/styles-focus-web-trial.css', import.meta.url));
 const focusCssUrl = `/styles-focus-web-trial.css?v=${createHash('sha256').update(focusCss).digest('hex').slice(0, 12)}`;
@@ -67,11 +75,20 @@ for (const [lang, checks] of Object.entries(expected)) {
   assert.ok(html.includes('app-media-note'));
   const jsonLd = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
     .map((match) => JSON.parse(match[1])).find((value) => value['@type'] === 'SoftwareApplication');
-  // 2026-11-02: both stores publish 1.2.3, so one shared version is shown.
-  assert.equal(jsonLd.softwareVersion, currentDraw.version);
-  assert.ok(html.includes(`v${currentDraw.version}`));
-  assert.ok(!html.includes('iOS v') && !html.includes('Android v'));
-  assert.equal(jsonLd.dateModified, currentDraw.currentVersionReleaseDate.slice(0,10));
+  // One shared version only when both stores publish it; otherwise each platform keeps its own.
+  const versionLine = html.match(/class="app-rel-line"[^>]*>(.*?)<\/p>/s)?.[1];
+  if (drawIOS.KR.version === drawAndroid.version) {
+    assert.equal(jsonLd.softwareVersion, drawIOS.KR.version, 'all checked markets and both platforms share this version');
+    assert.ok(versionLine?.includes(`>v${drawIOS.KR.version}</span>`), `${lang}: shared public version`);
+  } else {
+    assert.equal(jsonLd.softwareVersion, undefined, `${lang}: differing public versions are not collapsed`);
+    assert.ok(versionLine?.includes(`iOS v${drawIOS.KR.version}`) && versionLine.includes(`Android v${drawAndroid.version}`), `${lang}: independent public versions`);
+  }
+  assert.equal((versionLine?.match(/class="app-rel-ver"/g)??[]).length,1);
+  for (const text of comic[lang]) assert.ok(html.includes(text), `${lang}: comic card ${text}`);
+  assert.doesNotMatch(html, removedControls, `${lang}: no pre-1.2.2 detail/contrast controls`);
+  assert.ok(html.includes(puzzle[lang]), `${lang}: puzzle description is iOS-specific`);
+  assert.equal(jsonLd.dateModified, [kstDate,drawAndroid.date].sort().at(-1));
   assert.equal(jsonLd.datePublished, undefined);
   for (const file of builtAppLandingFiles(dist, lang, appSlugs)) {
     if (file === join(dist, lang, 'apps', 'pipi-draw', 'index.html')) continue;
@@ -81,11 +98,21 @@ for (const [lang, checks] of Object.entries(expected)) {
     if (!file.includes('/pipi-words/')) assert.ok(!other.includes('styles-words-web-trial.css'), `${file}: Words-only CSS does not leak`);
     if (!file.includes('/pipi-word-voyage/') || lang === 'ja') assert.ok(!other.includes('styles-voyage-web-trial.css'), `${file}: Voyage-only CSS does not leak`);
     if (!file.includes('/pipi-dday/') || lang !== 'ko') assert.ok(!other.includes('styles-dday-date-help.css') && !other.includes('data-date-help="dday"'), `${file}: Korean D-Day-only help does not leak`);
-    if(file.includes('/pipi-bp/') || file.includes('/pipi-dream/')) {
+    if(file.includes('/pipi-bp/') || file.includes('/pipi-dream/') || file.includes('/pipi-legion/')) {
       const ownNotes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
       assert.equal(ownNotes.length,1,`${file}: one own factual boundary note`);
-      assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:/Android 13/);
+      // Legion (물레 군단 / Spinfantry): main game offline, opt-in leaderboards, no ads, and the optional one-time Full Version.
+      assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:file.includes('/pipi-legion/')?/(정식판|Full Version)/:/Android 13/);
       for(const text of [checks.note[0],checks.note[3]])assert.ok(!ownNotes[0][1].includes(text),`${file}: Draw-specific conversion claim leaked`);
+    } else if(file.includes('/pipi-tide/')) {
+      const notes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
+      assert.equal(notes.length,1,`${file}: one tide forecast caveat`);
+      const expected={
+        ko:'예보로 계산한 시각은 참고용이에요. 현장 통제와 안내를 먼저 따르세요.',
+        ja:'予報に基づく時刻は目安です。現地の規制や案内を優先してください。',
+        en:'Times are estimates based on forecasts. Follow local closures and on-site instructions first.',
+      };
+      assert.equal(notes[0][1],expected[lang],`${file}: only the local tide forecast caveat`);
     } else if(file.includes('/pipi-spend/')) {
       const ownNote=other.match(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/s)?.[1];
       assert.ok(ownNote, `${file}: Spend must disclose its own cost`);

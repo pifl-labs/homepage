@@ -1,6 +1,30 @@
+import supplemental from './archive-additional-releases-20261202.json' with {type:'json'};
 import {archiveEvents} from './archive.mjs';
 import storeReceipt from '../../docs/release/homepage-store-recheck-20261118.json' with {type:'json'};
 import auditedHistory from './archive-history-20261119.json' with {type:'json'};
+import words113Evidence from '../../public/archive-words-android-113-20261201.json' with {type:'json'};
+import draw128Evidence from '../../public/archive-draw-android-128-20261201.json' with {type:'json'};
+import draw130Evidence from '../../public/archive-draw-android-130-20261211.json' with {type:'json'};
+import draw126Evidence from '../../public/archive-draw-ios-126-20261126.json' with {type:'json'};
+import marketUpdates from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
+import sky100Evidence from '../../public/archive-sky-ios-100-20261207.json' with {type:'json'};
+
+import haru100Evidence from '../../public/archive-haru-ios-10-20261208.json' with {type:'json'};
+
+import current from '../../public/archive-store-check-20261209.json' with {type:'json'};
+
+import newestIOS from '../../public/archive-ios-store-check-20261212.json' with {type:'json'};
+import dec13 from '../../public/archive-store-check-20261213.json' with {type:'json'};
+import legion105 from '../../public/archive-spinfantry-android-105-20261213.json' with {type:'json'};
+
+import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' with {type:'json'};
+import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
+
+import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
+import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
+
+import dec19 from '../../public/archive-store-check-20261219.json' with {type:'json'};
+import dec20 from '../../public/archive-store-check-20261220.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -104,7 +128,21 @@ const dday203 = {
  contentEvidence:{id:'pipi-dday-android-203',kind:'store-release-notes',checkedAt:storeReceipt.observedAt,url:'/archive-release-notes-20261118.json'},
 };
 
-export const previousPublicArchiveEvents = [...archiveEvents,dday203]
+const draw126 = {
+ id:draw126Evidence.id,app:'pipi-draw',platform:'ios',kind:'released',source:'public-store',
+ version:draw126Evidence.markets.KR.version,region:'KR · JP · US',url:draw126Evidence.markets.KR.storeUrl,
+ date:draw126Evidence.checkedAt,observedAt:draw126Evidence.checkedAt,timeBasis:'public-store-update',
+ timestamp:draw126Evidence.markets.KR.releaseTimestamp,
+ title:l('내 그림이 조각 퍼즐로','自分の絵がジグソーパズルに','Turn your artwork into a jigsaw puzzle'),
+ summary:l(
+  draw126Evidence.markets.KR.releaseNotes,
+  draw126Evidence.markets.JP.releaseNotes,
+  draw126Evidence.markets.US.releaseNotes,
+ ),
+ contentEvidence:{id:draw126Evidence.id,kind:draw126Evidence.kind,checkedAt:draw126Evidence.checkedAt,url:'/'+"archive-draw-ios-126-20261126.json"},
+};
+
+export const previousPublicArchiveEvents = [...archiveEvents,dday203,draw126]
  .filter(e => ['released', 'observed'].includes(e.kind)
    && ['ios', 'android'].includes(e.platform) && e.version
    && ['public-store', 'store-check'].includes(e.source)
@@ -134,8 +172,529 @@ const historicalKey = e => {
  return [e.app,e.platform,[...parts,...Array(Math.max(0,3-parts.length)).fill('0')].join('.')].join(':');
 };
 const auditedKeys = new Set(auditedHistory.events.map(historicalKey));
+const draw128 = {
+ id:draw128Evidence.id,app:'pipi-draw',platform:'android',kind:'released',source:'play-console',
+ version:draw128Evidence.version,build:draw128Evidence.build,url:draw128Evidence.url,
+ date:draw128Evidence.date,observedAt:draw128Evidence.checkedAt,
+ publication:{date:draw128Evidence.date,basis:draw128Evidence.dateBasis},
+ title:l('보안과 앱 기반 업데이트','セキュリティとアプリ基盤の更新','Security and app foundation update'),
+ summary:draw128Evidence.releaseNotes,
+ contentEvidence:{id:draw128Evidence.id,kind:draw128Evidence.kind,checkedAt:draw128Evidence.checkedAt,url:'/archive-draw-android-128-20261201.json'},
+};
+
+// Android only: iOS 1.3.0 was still in review when Play production published 1.3.0 (65).
+// The evidence file keeps the full Play notes; the card summarizes them.
+const draw130 = {
+ id:draw130Evidence.id,app:'pipi-draw',platform:'android',kind:'released',source:'play-console',
+ version:draw130Evidence.version,build:draw130Evidence.build,url:draw130Evidence.url,
+ date:draw130Evidence.date,observedAt:draw130Evidence.checkedAt,
+ publication:{date:draw130Evidence.date,basis:draw130Evidence.dateBasis},
+ title:l('AI 네컷 만화와 그림 카드','AI 4コマまんがと絵のカード','AI 4-Panel Comics and picture cards'),
+ summary:l(
+  '사진 속 주인공이나 이야기 속 아이가 나오는 네 칸 만화를 만들어요. 만화체 6가지와 이야기 8가지(또는 직접 쓰기)를 고르고, 대사는 AI·직접·없이 중에서 골라요. 만화 한 편에 AI 변환 1회를 쓰며, AI 스케치 화면의 선택지는 그림 카드로 바뀌었어요.',
+  '写真の主人公や、おはなしの中の子が登場する4コマまんがを作れます。絵柄6種とおはなし8つ（自分で書くことも）を選び、セリフはAI・自分で書く・なしから選べます。1作でAI変換を1回使い、AIスケッチ画面の選択肢は絵のカードになりました。',
+  'Make a four-panel comic starring the person in your photo or a child from the story. Pick one of 6 comic styles and 8 stories (or write your own), with AI lines, your own lines or no text. Each comic uses 1 AI conversion, and AI Sketch choices are now picture cards.',
+ ),
+ contentEvidence:{id:draw130Evidence.id,kind:draw130Evidence.kind,checkedAt:draw130Evidence.checkedAt,url:'/archive-draw-android-130-20261211.json'},
+};
+
+const words113 = {
+ id:words113Evidence.id,app:'pipi-words',platform:'android',kind:'released',source:'play-console',
+ version:words113Evidence.version,build:words113Evidence.build,url:words113Evidence.url,
+ date:words113Evidence.date,observedAt:words113Evidence.checkedAt,
+ publication:{date:words113Evidence.date,basis:words113Evidence.dateBasis},
+ title:l('가로 학습과 7일 복습 예보','横向きの学習と7日間の復習予定','Landscape study and a seven-day review forecast'),
+ summary:l(
+  '높이가 낮은 가로 화면에서는 퀴즈 문제와 보기가 나란히 보여요. 학습 통계에서 앞으로 7일간의 복습량을 확인할 수 있어요.',
+  '高さの低い横画面ではクイズの問題と選択肢を横に並べます。学習統計で、今後7日間の復習予定を確認できます。',
+  'Quiz prompts and answer choices sit side by side on short landscape screens. Study Stats shows the next seven days of reviews.',
+ ),
+ contentEvidence:{id:words113Evidence.id,kind:words113Evidence.kind,checkedAt:words113Evidence.checkedAt,url:'/archive-words-android-113-20261201.json'},
+};
+
+const marketIOSReleases = Object.entries(marketUpdates.apps).map(([app, record]) => {
+ const {KR, US} = record.markets;
+ if (KR.version !== US.version || KR.releasedAt !== US.releasedAt)
+  throw new Error(`Review different iOS releases before grouping ${app}`);
+ return {
+  id:record.id,app,platform:'ios',kind:'released',source:'public-store',
+  version:KR.version, region:'KR · US', url:KR.storeUrl,
+  date:KR.dateKST, observedAt:marketUpdates.observedAt,
+  publication:{date:KR.dateKST,basis:'ios-released-kst',timestamp:KR.releasedAt},
+  title:record.title,summary:record.summary,
+  contentEvidence:{id:record.id,kind:marketUpdates.kind,checkedAt:marketUpdates.observedAt,url:'/archive-ios-market-updates-20261202.json'},
+ };
+});
+
+// First public iOS version. The lookup has no release notes for it, so the summary
+// follows the public store description (hashed per market in the evidence file).
+const sky100 = (() => {
+ const {KR} = sky100Evidence.markets;
+ for (const m of Object.values(sky100Evidence.markets))
+  if (m.version !== KR.version || m.releaseTimestamp !== KR.releaseTimestamp)
+   throw new Error('Review different Skylayer iOS releases before grouping markets');
+ const date = koreaDay.format(new Date(KR.releaseTimestamp));
+ return {
+  id:sky100Evidence.id,app:'pipi-sky',platform:'ios',kind:'released',source:'public-store',
+  version:KR.version,region:'KR · JP · US',url:KR.storeUrl,
+  date,observedAt:sky100Evidence.checkedAt,
+  publication:{date,basis:'ios-released-kst',timestamp:KR.releaseTimestamp},
+  title:l('iPhone과 iPad 첫 공개','iPhone・iPad向け初公開','First release for iPhone and iPad'),
+  summary:l(
+   '오늘의 실제 대기를 지나 구름 위와 우주까지 올라가요. 지나는 층의 값은 NOAA GFS 모델과 가까운 공항의 METAR 구름 관측에서 오고, 모든 하늘 화면에 출처와 발표 시각을 보여 줘요.',
+   '今日の本物の大気を通り抜けて、雲の上から宇宙まで登れます。通り抜ける層の値はNOAA GFSのモデル値と近くの空港のMETAR雲観測にもとづき、すべての空の画面に出典と発表時刻を表示します。',
+   'Climb through today’s real atmosphere to the sky above the clouds and on to space. Layer values come from NOAA GFS model data with nearby airport METAR cloud observations, and every sky screen shows its source and issue time.',
+  ),
+  contentEvidence:{id:sky100Evidence.id,kind:sky100Evidence.kind,checkedAt:sky100Evidence.checkedAt,url:'/archive-sky-ios-100-20261207.json'},
+ };
+})();
+
+// One country and one platform, from the exact first public product readback.
+const haru100 = (() => {
+ const {KR} = haru100Evidence.markets;
+ const date = koreaDay.format(new Date(KR.releaseTimestamp));
+ return {
+  id:haru100Evidence.id,app:'haru',platform:'ios',kind:'released',source:'public-store',
+  version:KR.version,region:'KR',url:KR.storeUrl,date,observedAt:haru100Evidence.checkedAt,
+  publication:{date,basis:'ios-released-kst',timestamp:KR.releaseTimestamp},
+  title:l('하루의 계절, 한국 App Store 첫 공개','韓国のApp Storeで初公開','First release on the Korean App Store'),
+  summary:l(
+   '바닷가 마을에서 계절마다 세 가지 활동을 고르고 여섯 살 하루를 키워요. 열여덟 살의 여러 엔딩을 모을 수 있고 첫 이야기는 끝까지 무료예요.',
+   '海辺の町で毎季節3つの予定を選び、6歳のハルを育てます。18歳のさまざまなエンディングを集められ、最初の物語は最後まで無料です。',
+   'Choose three activities each season and guide six-year-old Haru growing up in a seaside town. Collect different endings at age 18; the first story is free through its ending.',
+  ),
+  contentEvidence:{id:haru100Evidence.id,kind:haru100Evidence.kind,checkedAt:haru100Evidence.checkedAt,url:'/archive-haru-ios-10-20261208.json'},
+ };
+})();
+
+// Storefront versions and release notes are checked independently of store review.
+const checkedUrl = '/archive-store-check-20261209.json';
+const releaseCopy = {
+ 'pipi-sky': {
+  title:l('높이 슬라이더와 비행 버튼 정리','高度スライダーと飛行ボタンを改善','Clearer altitude and flight controls'),
+  common:l('높이 슬라이더가 버튼에 가리지 않아요. 화면이 좁으면 비행 버튼을 위쪽 비행기 아이콘으로 표시하고, 음악 목록 저장에 실패하면 기존 목록을 유지해요.','ボタンが高度スライダーを隠さなくなりました。画面が狭いときは上部に飛行機アイコンを表示し、曲の変更を保存できないときは元の再生リストを残します。','Buttons no longer cover the altitude slider. On small screens, flight moves to a plane icon at the top; failed music changes leave the previous playlist intact.'),
+  ios:l('첫 위치 권한 요청에서는 대략적인 위치가 기본이에요.','初回の位置情報の許可は、おおよその位置が初期設定です。','Approximate location is the default on the first location prompt.'),
+ },
+ 'dialogos': {
+  title:l('첫 실행 언어와 작은 화면 개선','初回の言語設定と小さな画面を改善','Device language and small-screen input'),
+  common:l('새로 설치하면 기기 언어로 시작해요. 짧거나 접히는 화면에서 입력창과 보내기 버튼이 잘리지 않고, 중복 전송과 무료 횟수 갱신 뒤 전송이 막히던 문제도 고쳤어요.','新しくインストールすると端末の言語で始まります。縦が短い画面や折りたたみ端末で入力欄と送信ボタンが隠れず、二重送信や無料回数の更新後に送信できない問題も修正しました。','Fresh installs open in the device language. Short and folding screens keep the message box and send button visible, and fixes address duplicate sends and blocked messages after the free allowance renews.'),
+ },
+ 'pipi-focus': {
+  title:l('첫 항해와 난파 뒤 다시 출항','初めての航海と難破後の再出航','First voyages and restarting after a shipwreck'),
+  common:l('첫 항해 전 지도에서 시작 버튼을 볼 수 있고, 난파 뒤에는 세션 진척을 유지한 채 바로 출항할 수 있어요. 첫 12번의 항해를 마치기 전까지 전면 광고가 덜 나와요.','最初の航海の前に地図で開始ボタンが表示され、難破後もセッションの進行を保ってすぐ出航できます。最初の12回の航海を終えるまでは全画面広告が少なくなります。','The map shows a start button before your first voyage. After a shipwreck, set sail again without losing session progress. Full-screen ads appear less often before you complete your first 12 voyages.'),
+ },
+ 'haru': {
+  title:l('인물과 소품 그림 용량 줄이기','人物や小物の画像を軽量化','Smaller character and prop artwork'),
+  common:l('인물과 소품 그림을 가볍게 담아 앱 용량을 줄였어요.','人物や小物の画像を軽くし、アプリのサイズを縮小しました。','Character and prop artwork was made lighter to reduce the app size.'),
+ },
+};
+const archivedMarkets = (markets) => Object.keys(markets).join(' · ');
+function checkMarkets(markets) {
+ const {KR} = markets;
+ if (!KR || Object.values(markets).some(m=>m.version!==KR.version || m.releaseTimestamp!==KR.releaseTimestamp))
+  throw new Error('Review store regions independently before grouping a release');
+ return KR;
+}
+const iosDecember = Object.entries(releaseCopy).map(([app, copy])=>{
+ const {markets} = current.ios[app];
+ const kr = checkMarkets(markets);
+ const id = `${app}-ios-${kr.version}-dec09`;
+ return {
+  id,app,platform:'ios',kind:'released',source:'public-store',
+  version:kr.version,url:kr.storeUrl,date:kr.dateKST,observedAt:current.observedAt,region:archivedMarkets(markets),
+  publication:{date:kr.dateKST,basis:'ios-released-kst',timestamp:kr.releaseTimestamp},
+  title:copy.title,summary:copy.ios ? Object.fromEntries(Object.entries(copy.common).map(([lang,s])=>[lang,s+' '+copy.ios[lang]])) : copy.common,
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:current.observedAt,url:checkedUrl},
+ };
+});
+const androidCopy = {
+ 'pipi-bridge': {
+  title:l('보호자·선생님 안내 정리','保護者・先生向けの案内を整理','Clearer guidance for parents and teachers'),
+  common:l('진도를 초기화할 때 어떤 기록이 지워지고 어떤 설정이 남는지 다섯 언어로 설명해요. 도서관·교실 활동과 진행자 요약의 용어도 맞췄어요.','学習進度のリセットで消える記録と残る設定を5言語で説明します。図書館・教室活動や進行役向けのまとめの用語もそろえました。','Reset instructions in five languages explain which records are deleted and which settings stay. Terms are consistent across library and classroom activities and the facilitator summary.'),
+ },
+ 'pipi-legion': {
+  title:l('Google Play 첫 공개','Google Playで初公開','First release on Google Play'),
+  common:l('룬 물레를 돌려 병사를 부르고 12웨이브를 막는 픽셀 디펜스 게임이에요. 이야기의 엔딩까지 무료로 즐길 수 있고, 오늘의 판과 주간 도전도 있어요.','ルーンの輪を回して兵士を集め、全12ウェーブを守るピクセル防衛ゲームです。物語はエンディングまで無料で、日替わりと週間のチャレンジもあります。','Spin the rune wheel to summon soldiers and defend the gate through 12 waves. Play the story free through its ending, or try daily and weekly challenges.'),
+ },
+};
+const androidDecember = Object.entries(current.android).filter(([, row])=>row.production).map(([app,row])=>{
+ const kr=checkMarkets(row.markets);
+ const {date,build}=row.production;
+ const copy=androidCopy[app] ?? releaseCopy[app];
+ const id=`${app}-android-${kr.version}-dec09`;
+ return {
+  id,app,platform:'android',kind:'released',source:'play-console',
+  version:kr.version,url:kr.storeUrl,date,build,observedAt:current.observedAt,region:archivedMarkets(row.markets),
+  storeUpdated:kr.listingUpdated,publication:{date,basis:'play-console-published'},
+  title:copy.title,summary:copy.common,
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:current.observedAt,url:checkedUrl},
+ };
+});
+const refreshRegions = (e, slug) => {
+ const {markets} = current.ios[slug];
+ const kr=checkMarkets(markets);
+ if(e.version!==kr.version || e.publication.timestamp!==kr.releaseTimestamp) throw new Error('This update needs a new release card');
+ return {...e,region:archivedMarkets(markets),observedAt:current.observedAt,
+  contentEvidence:{...e.contentEvidence,url:checkedUrl,checkedAt:current.observedAt}};
+};
+
+const iosDec12Copy = {
+ 'pipi-draw': {title:draw130.title,summary:draw130.summary},
+ dialogos: {
+  title:l('철학자의 이야기 계속 듣기','哲学者の話の続きを聞く','Keep listening to a philosopher'),
+  summary:l(
+   '입력창이 비었을 때 ▶를 누르면 메시지를 쓰지 않고 이야기를 계속 들을 수 있어요. 일대일 대화에서는 인용한 원전 구절을 되짚고, 향연에서는 다른 철학자가 생각을 덧붙여요. 한 번 누르면 대화 1회로 세어요.',
+   '入力欄が空のときに▶を押すと、文字を入力せず話の続きを聞けます。1対1では引用した原典を振り返り、饗宴では別の哲学者が考えを加えます。1回押すと会話1回として数えます。',
+   'Tap ▶ in an empty message box to keep listening. One-to-one chats revisit a quoted passage, while the Symposium lets the other philosopher add a thought. A tap counts as one message.',
+  ),
+ },
+ haru: {
+  title:l('선물·일정·옷장·기록 화면 정리','贈り物・予定・服・記録の画面を改善','Clearer gifts, schedule, wardrobe and records'),
+  summary:l(
+   '목록 카드와 버튼을 보기 쉽게 정리했어요. 지출 전에는 남는 용돈과 다음 수업비를 확인할 수 있어요. 부엌 일과 봉투 장면에서 하루가 소품을 직접 들어요.',
+   'カードの大きさをそろえ、押せるボタンを見分けやすくしました。支払う前に残りのおこづかいと次の授業料を確認できます。台所と封筒の場面ではハルが小物を手に持ちます。',
+   'Cards and buttons are easier to scan. Check the remaining allowance and next lesson fee before spending. Haru now holds the props in the kitchen and envelope scenes.',
+  ),
+ },
+};
+const newestIOSEvents = Object.entries(newestIOS.ios).map(([app,{markets}]) => {
+ const kr = checkMarkets(markets);
+ const id = `${app}-ios-${kr.version.replaceAll('.','')}-20261212`;
+ return {
+  id,app,platform:'ios',kind:'released',source:'public-store',
+  version:kr.version,url:kr.storeUrl,date:kr.dateKST,observedAt:newestIOS.observedAt,region:archivedMarkets(markets),
+  publication:{date:kr.dateKST,basis:'ios-released-kst',timestamp:kr.releaseTimestamp},
+  ...iosDec12Copy[app],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:newestIOS.observedAt,url:'/archive-ios-store-check-20261212.json'},
+ };
+});
+
+const dec13Copy = {
+ 'pipi-sudoku': {
+  title:l('숫자 먼저 입력과 처음부터 다시 풀기','数字を先に選ぶ入力と解き直し','Number-first input and a fresh start'),
+  summary:l(
+   '숫자를 먼저 고른 뒤 빈칸을 연달아 채울 수 있어요. 다시 시작, 되돌린 수 다시 실행, 힌트 범위 선택, 키보드 입력을 지원해요.',
+   '数字を先に選び、空きマスを続けて埋められます。解き直し、取り消した操作のやり直し、ヒント範囲の選択やキーボード入力にも対応しました。',
+   'Pick a digit first, then fill empty cells in succession. Start over, redo a move, choose a hint area, or solve with a keyboard.',
+  ),
+ },
+ 'pipi-words': {
+  title:l('퀴즈 이어 풀기와 학습 다시 시작','クイズの再開と学習の再スタート','Resume a quiz and restart a study streak'),
+  summary:l(
+   '풀다 나간 퀴즈는 다음에 이어서 풀 수 있어요. 첫 알림 요청을 거절해도 앱에 머물고, 연속 학습이 끊기면 홈에서 다시 시작하도록 안내해요.',
+   '途中で離れたクイズを続きから解けます。最初の通知を許可しなくてもアプリ内にとどまり、連続学習が途切れたらホームで再開を案内します。',
+   'Pick up an unfinished quiz where you left off. Declining the first notification prompt keeps you in the app, and Home helps you restart after a broken streak.',
+  ),
+ },
+ 'pipi-tide': {
+  title:l('장소와 날짜가 담긴 바닷길 공유','場所と日付つきで海の道を共有','Share a sea crossing with its date'),
+  summary:l(
+   '바닷길 상세에서 장소와 날짜를 함께 보낼 수 있어요. 홈에서 누른 바닷길이 목록 맨 위로 오고, 갯벌 체험이 불가능한 날은 시간 대신 날씨만 보여요.',
+   '海の道の詳細から、場所と日付を一緒に送れます。ホームで選んだ海の道が一覧の先頭に並び、干潟体験ができない日は時間の代わりに天気を表示します。',
+   'Share a crossing’s place and date from its details. A crossing picked on Home moves to the top of the list. When a mudflat visit isn’t available, the app shows weather instead of a time range.',
+  ),
+ },
+ haru: {
+  title:l('선물한 옷 그대로, 더 정확한 일정 미리보기','贈った服のまま、予定の見通しも正確に','Gifted outfits stay on, with clearer schedule previews'),
+  summary:l(
+   '선물한 옷을 장면이 바뀌어도 그대로 입어요. 일정은 앞 활동을 마친 뒤의 성공률과 수업비를 보여 주고, 꿈 목록의 ‘지금이라면’에는 실제로 만날 엔딩이 표시돼요.',
+   '場面が変わっても贈った服をそのまま着ます。予定には前の活動を終えた後の成功率と授業料が表示され、夢の一覧では今の状態で迎えるエンディングが分かります。',
+   'Gifted outfits stay on across scenes. The schedule previews success rates and lesson costs after earlier activities, and the dream list shows the ending you would reach from your current state.',
+  ),
+ },
+ dialogos: iosDec12Copy.dialogos,
+ 'pipi-sky': {
+  title:l('새로 그린 구름 비행과 밤하늘','雲の上の飛行と夜空を刷新','Redrawn cloud flight and night skies'),
+  summary:l(
+   '구름 사이로 땅과 강, 바다가 드러나고 밤에는 도시 불빛이 구름 밑을 비춰요. 날씨 자료에 맞춰 구름이 그려지며, 성층권에서 둥근 지평선을 내려다볼 수 있어요.',
+   '雲の隙間から大地や川、海が見え、夜は街の明かりが雲の下を照らします。気象データに合わせた雲が広がり、成層圏から丸い地平線を見下ろせます。',
+   'See land, rivers and sea through gaps in the clouds, and city lights illuminating them from below at night. Clouds follow weather data, and a stratosphere view shows the curved horizon.',
+  ),
+ },
+ 'pipi-legion': {
+  title:l('장터 추천과 전리품 안내 개선','市場のおすすめと戦利品の案内を改善','Better shop picks and clearer loot previews'),
+  summary:l(
+   '성문이 가득할 땐 회복 카드를 추천하지 않아요. 장터에서 구매 뒤 바뀔 확률을, 전리품에서 실제 추가 칸 수를 보여요. 화면 읽기로 전설 카드와 설정을 고를 수 있어요.',
+   '城門が満タンなら回復カードをすすめません。市場では購入後の確率を、戦利品では実際に増える枠数を表示します。スクリーンリーダーで伝説カードと設定を選べます。',
+   'The shop no longer recommends healing a full gate. It previews the odds after a purchase, and loot shows the actual number of slots it adds. Screen readers can select legendary cards and settings.',
+  ),
+ },
+};
+
+const tideVoiceover = l(
+ 'iOS에서는 VoiceOver의 화면 제목 읽기도 개선했어요.',
+ 'iOSではVoiceOverによる画面タイトルの読み上げも改善しました。',
+ 'On iOS, VoiceOver also reads screen titles more clearly.',
+);
+const dec13Events = Object.entries(dec13).filter(([p])=>p==='ios'||p==='android').flatMap(([platform,items])=>
+ Object.entries(items).map(([app,{markets}])=>{
+  const ios=platform==='ios';
+  const kr=checkMarkets(markets);
+  const id=`${app}-${platform}-${kr.version.replaceAll('.','')}-20261213`;
+  const date=ios ? kr.dateKST : kr.listingUpdated;
+  const copy=dec13Copy[app];
+  return {
+   id,app,platform,kind:'released',source:'public-store',version:kr.version,url:kr.storeUrl,
+   date,observedAt:dec13.observedAt,region:archivedMarkets(markets),
+   publication:ios ? {date,basis:'ios-released-kst',timestamp:kr.releaseTimestamp} : {date,basis:'play-updated',region:'KR'},
+   ...(!ios && {storeUpdated:date}),
+   title:copy.title,
+   summary:ios && app==='pipi-tide' ? Object.fromEntries(Object.entries(copy.summary).map(([lang,value])=>[lang,value+' '+tideVoiceover[lang]])) : copy.summary,
+   contentEvidence:{id,kind:'store-release-notes',checkedAt:dec13.observedAt,url:'/archive-store-check-20261213.json'},
+  };
+ })
+);
+
+// 2026-12-15: Dialogos Android 1.1.4 (24) — the Play Console production release shows it published
+// 2026-12-11 08:01 KST, so its card rests on that receipt rather than on the Dec 13 listing date (the same day).
+const consolePublished = {'dialogos-android-114-20261213': dialogos114Android};
+const dec13Cards = dec13Events.map(e => {
+ const r = consolePublished[e.id];
+ if (!r) return e;
+ if (r.platform !== e.platform || r.version !== e.version || r.date !== e.date) throw new Error(`${e.id}: Play Console receipt does not match the card`);
+ return {...e, source:'play-console', build:r.build, observedAt:r.checkedAt,
+  publication:{date:r.date,basis:'play-console-published'},
+  contentEvidence:{id:r.id,kind:r.kind,checkedAt:r.checkedAt,url:'/archive-dialogos-android-114-20261215.json'}};
+});
+
+const legion105Event = (() => {
+ const {markets,observedAt}=legion105;
+ const kr=checkMarkets(markets);
+ const id='pipi-legion-android-105-20261213', date=kr.listingUpdated;
+ return {
+  id, app:'pipi-legion', platform:'android', kind:'released', source:'public-store',
+  version:kr.version, url:kr.storeUrl, date, observedAt, region:archivedMarkets(markets), storeUpdated:date,
+  publication:{date,basis:'play-updated',region:'KR'},
+  title:l('공개 순위·첫 장터·저장 다시 시도','公開ランキング・最初の市場・保存の再試行','Public rankings, early shop tips and a save retry'),
+  summary:l(
+   '공개 순위를 켠 채 앱을 다시 열고 바로 플레이해도 점수가 반영돼요. 빛나는 기둥을 고르는 동안 자동 진행을 멈추고, 초반 장터에서 살 만한 룬을 안내해요. 판 기록 저장에 실패하면 다시 시도할 수 있어요.',
+   '公開ランキングに参加していれば、アプリを開き直してすぐ遊んでもスコアが反映されます。光る柱を選ぶ間は自動進行せず、序盤の市場ではおすすめが表示されます。記録の保存に失敗したら再試行できます。',
+   'Scores count for opted-in players who reopen the app and start immediately. The game waits while you choose a glowing pillar, Granny points out a useful early shop pick, and you can retry a failed run save.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-spinfantry-android-105-20261213.json'},
+ };
+})();
+
+const haruAndroid10Event = (() => {
+ const {id, kind, checkedAt:date, markets}=haruAndroid10;
+ const kr=checkMarkets(markets);
+ return {
+  id, app:'haru', platform:'android', kind:'released', source:'public-store',
+  version:kr.version, url:kr.storeUrl, date, observedAt:date, region:archivedMarkets(markets),
+  storeUpdated:kr.listingUpdated, publication:{date,basis:'play-first-observed',region:'KR'},
+  title:l('Google Play 첫 출시','Google Playで初公開','First release on Google Play'),
+  summary:l(
+   '바닷가 마을에서 하루의 일정을 짜고, 여섯 살 봄부터 열일곱 살 겨울까지 48계절을 보낼 수 있어요.',
+   '海辺の町でハルの予定を立て、6歳の春から17歳の冬までの48の季節を過ごせます。',
+   'Plan Haru’s days in a seaside town and play through 48 seasons, from spring at age six to winter at age seventeen.',
+  ),
+  contentEvidence:{id,kind,checkedAt:date,url:'/archive-haru-android-10-20261213.json'},
+ };
+})();
+
+const haru108Copy = {
+ title:l('엔딩 다시 보기와 이야기 화면 멈춤 수정','エンディングの見直しと物語画面の修正','Replay endings and reopen story outcomes'),
+ summary:l(
+  '엔딩 앨범에서 만난 결말을 다시 보고, 아직 못 본 결말의 단서를 확인해요. 홈에서 하루와 계절 이야기를 나눌 수 있어요. 일부 화면 크기에서 이야기 결과를 다시 열면 멈추던 문제를 고쳤어요.',
+  'アルバムで見たエンディングを振り返り、未到達の結末のヒントも確認できます。ホームではハルと季節の会話ができます。一部の画面サイズで物語の結果を開き直すと止まる不具合を修正しました。',
+  'Replay unlocked endings and see clues for undiscovered ones. Tap Haru at home for a seasonal conversation. This version fixes a freeze when reopening story outcomes at some screen sizes.',
+ ),
+};
+const dec16Copy = {
+ 'haru-ios-108-20261216':haru108Copy,
+ 'haru-android-108-20261216':haru108Copy,
+ 'haru-ios-106-20261216':{
+  title:l('첫 봄, 축제 그림과 밤 텐트','最初の春、祭りの絵と夜のテント','First spring, festival art and a night at camp'),
+  summary:l(
+   '첫 봄에 다음 랭크와 축하 용돈을 보고, 첫 이야기의 세 번째 길도 열 수 있어요. 가을 축제 이젤과 밤 텐트 장면을 새로 그렸어요.',
+   '最初の春に次のランクとお祝いのおこづかいが表示され、最初の物語の3つ目の道も開けます。秋の祭りのイーゼルと夜のテントの絵を更新しました。',
+   'The first spring shows the next rank and bonus allowance and lets you open a third path in the first story. The autumn festival easel and nighttime tent have new artwork.',
+  ),
+ },
+ 'pipi-sky-ios-110-20261216':dec13Copy['pipi-sky'],
+ 'pipi-sky-android-111-20261216':{
+  title:l('비행 바로가기와 구름층별 비행','飛行ショートカットと雲の層に合わせた飛行','Flight shortcut and layered cloud routes'),
+  summary:l(
+   '상단 비행 아이콘으로 날 수 있는 도시를 찾아요. 구름층에 따라 높은 구름 위나 낮은 구름 위로 올라가요. 지난 자료는 ‘저장된 하늘’로 표시하고, 일부 기기의 비행 중 종료를 고쳤어요.',
+   '上部の飛行アイコンで飛べる都市を探せます。雲の層に合わせて高い雲または低い雲の上へ。期限切れのデータを「保存した空」と表示し、一部端末で飛行中にアプリが閉じる問題を修正しました。',
+   'The flight shortcut finds a city where you can fly. Climb above high or low clouds depending on the layers. Expired data is marked as saved sky, and a crash during flight on some devices was fixed.',
+  ),
+ },
+};
+const dec16Events = Object.entries(dec16.releases).map(([id,{app,platform,markets}])=>{
+ const ios=platform==='ios', kr=checkMarkets(markets);
+ const date=ios ? kr.dateKST : kr.listingUpdated;
+ return {
+  id,app,platform,kind:'released',source:'public-store',
+  version:kr.version,url:kr.storeUrl,date,observedAt:dec16.observedAt,region:archivedMarkets(markets),
+  publication:ios ? {date,basis:'ios-released-kst',timestamp:kr.releaseTimestamp} : {date,basis:'play-updated',region:'KR'},
+  ...(!ios && {storeUpdated:date}),
+  ...dec16Copy[id],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:dec16.observedAt,url:'/archive-store-check-20261216.json'},
+ };
+});
+
+// Same version, different widget fixes. Keep each note and release date on its own card.
+const tide131Events = (() => {
+ const {app,observedAt} = tide131;
+ const ios = tide131.ios.KR, android = tide131.android.KR;
+ const id = 'pipi-tide-ios-131-20261217';
+ const evidence = (id) => ({id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-131-20261217.json'});
+ return [
+  {
+   id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region:'KR',
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},
+   title:l('자정이 지나면 위젯에 오늘 물때가 보여요','日付に合わせて潮汐を更新','Today’s tides after midnight'),
+   summary:l(
+    '홈 화면 위젯에 전날 물때가 남던 문제를 고쳤어요. 멀리 이동한 뒤 ‘내 위치로’를 누르면 거리와 목록 순서가 갱신돼요. 연결이 잠시 끊겨도 물때 알림 설정은 유지돼요.',
+    'ホーム画面のウィジェットに前日の潮汐が残る不具合を修正しました。移動後に現在地を更新すると距離と表示順が変わり、一時的に通信が途切れても潮汐通知の設定が残ります。',
+    'The Home Screen widget no longer shows yesterday’s tides after midnight. Refresh your location after a trip to sort places by distance again. Brief outages no longer clear your alert settings.'
+   ),
+   contentEvidence:evidence(id),
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:'KR',storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},
+   title:l('관측소를 바꾸면 위젯의 물때도 바뀌어요','選んだ観測所の潮汐を表示','Your widget follows station changes'),
+   summary:l(
+    '홈 화면 위젯에 이전 관측소의 물때가 남던 문제를 고쳤어요. 멀리 이동한 뒤 ‘내 위치로’를 누르면 거리와 목록 순서가 갱신돼요. 연결이 잠시 끊겨도 물때 알림 설정은 유지돼요.',
+    'ホーム画面のウィジェットに前の観測所の潮汐が残る不具合を修正しました。移動後に現在地を更新すると距離と表示順が変わり、一時的に通信が途切れても潮汐通知の設定が残ります。',
+    'The home screen widget no longer keeps the previous station’s tides when you switch. Refresh your location after a trip to sort places by distance again. Brief outages no longer clear your alert settings.'
+   ),
+   contentEvidence:evidence(android.id),
+  },
+ ];
+})();
+
+const dec19Copy = {
+ 'haru-ios-121-20261219': {
+  title:l('하루의 소원과 지난 계절 이야기','ハルの願いと前の季節の思い出','Haru’s wishes and memories'),
+  summary:l('계절마다 하루가 해 보고 싶은 활동이 생겨요. 하루는 지난 계절의 선택을 기억하고, 생일에는 한 해를 돌아봐요.','季節ごとにハルがやってみたい活動が登場します。前の季節に選んだことを覚えていて、誕生日には一年を振り返ります。','Haru has an activity she wants to try each season, remembers your last story choice, and looks back on the year on her birthday.'),
+ },
+ 'haru-ios-120-20261219': {
+  title:l('영어와 일본어로도 즐겨요','英語と日本語に対応','Play in English and Japanese'),
+  summary:l('설정에서 한국어·영어·일본어를 고를 수 있어요. 기존에 한국어로 하던 이야기는 그대로 이어져요.','設定で韓国語・英語・日本語を選べます。韓国語で始めた物語はそのまま続けられます。','Choose Korean, English, or Japanese in Settings. Existing stories started in Korean continue in Korean.'),
+ },
+ 'haru-ios-112-20261219': {
+  title:l('바로 시작하고 첫 봄 뒤 그림 받기','すぐに開始、追加イラストは最初の春のあと','Start right away, with artwork after spring'),
+  summary:l('첫 봄은 추가 다운로드 없이 시작해요. 새 꿈 묶음에는 열여덟 살 하루가 쓴 편지 여섯 통을 더했어요.','追加ダウンロードなしで最初の春を始められます。新しい夢セットに、18歳のハルからの手紙が6通加わりました。','Start your first spring without an extra download. The New Dreams Bundle adds six letters from eighteen-year-old Haru.'),
+ },
+ 'haru-ios-111-20261219': {
+  title:l('새로운 나들이 장소를 홈에서 찾아요','ホームから新しいお出かけ先へ','Find new outings from home'),
+  summary:l('일곱 살부터 하루가 아직 안 가 본 장소를 알려 줘요. 안내를 누르면 장소 카드를 열고, 수업비가 부족하면 필요한 금액을 볼 수 있어요.','7歳から、まだ行っていない場所をハルが知らせます。タップすると場所カードが開き、授業料が足りないときは不足額が分かります。','From age seven, Haru points out unvisited places. Tap the hint to open the location card, and see how much more you need when you cannot afford a class.'),
+ },
+ 'haru-ios-110-20261219': {
+  title:l('하루의 첫날을 담은 짧은 영상','ハルの最初の一日を描く短い映像','A short film about Haru’s first day'),
+  summary:l('새 이야기를 시작하는 분에게 바닷가 마을에 온 첫날을 보여 줘요. 영상은 건너뛸 수 있고, 처음 가는 장소의 소개는 읽을 시간을 더 줘요.','はじめて遊ぶときに海辺の町へ来た初日を描きます。映像はスキップでき、初めて訪れる場所の紹介はゆっくり読めます。','New players see Haru’s arrival in the seaside town. You can skip the film, and first-visit introductions stay on screen longer.'),
+ },
+ 'pipi-draw-ios-131-20261219': {
+  title:l('사진을 새 장면으로, 변환은 기록에서','写真を新しい場面に、変換結果は履歴から','New scenes and conversion history'),
+  summary:l('사진 속 인물을 공룡, 달 표면, 오토바이 같은 새 장면에 그려요. 저장하지 않은 변환 결과를 다시 열고, 칠하던 도안에서 마지막 획부터 이어갈 수 있어요.','写真の人物を恐竜や月面、バイクの新しい場面に描きます。保存していない変換結果を開き直し、最後の一筆を残したままぬりえを続けられます。','Put the person in your photo into a dinosaur, moon, or motorbike scene. Reopen unsaved conversions and continue coloring without losing your last stroke.'),
+ },
+ 'pipi-word-voyage-ios-150-20261219': {
+  title:l('오늘의 퍼즐을 친구에게 도전장으로','今日のパズルを友だちへの挑戦状に','Challenge a friend to today’s puzzle'),
+  summary:l('오늘의 퍼즐을 마치면 같은 퍼즐을 친구에게 보내고 첫 시도 기록을 겨뤄요. 한 번에 두 낱말이 완성되면 두 칸의 연결을 보여 줘요.','今日のパズルを解いたら、同じ問題を友だちに送り、初回の記録を比べられます。一手で2語が完成すると、つながりが光ります。','Send a friend the same daily puzzle and compare first attempts. When one move completes two words, the connecting tiles light up.'),
+ },
+ 'pipi-sky-ios-113-20261219': {
+  title:l('구름 바다의 격자와 계단 현상 개선','雲海の格子模様と段差を改善','A smoother cloud sea'),
+  summary:l('비행 중 평평한 구름 바다에서 보이던 격자와 계단 모양을 줄였어요. 솟은 구름도 주변 구름층과 같은 햇빛과 노을빛을 받아요.','飛行中に平らな雲海に見えていた格子模様や段差を改善しました。盛り上がる雲も、周りの雲と同じ日差しや夕焼けに染まります。','Reduced grid and stair-step artifacts on flat cloud layers. Clouds rising above them now share the surrounding daylight and sunset colors.'),
+ },
+ 'pipi-sky-ios-111-20261219': {
+  title:l('비행 바로가기와 구름층별 경로','飛行ショートカットと雲の層に合わせた経路','Flight shortcuts and routes for cloud layers'),
+  summary:l('비행 가능한 도시를 찾고 구름층에 맞는 경로로 날아요. 기기의 동작 줄이기 설정을 켜면 비행 움직임도 줄어요.','飛べる街を探し、雲の層に合ったルートを飛べます。端末の視差効果を減らす設定を有効にすると、飛行時の動きも抑えられます。','Find a city where you can fly and take a route that fits the cloud layers. The device’s Reduce Motion setting also reduces flight motion.'),
+ },
+ 'pipi-sky-android-114-20261219': {
+  title:l('기기가 뜨거울 때 구름 비행 부담 완화','端末が熱いときに雲の描画負荷を軽減','Lighter cloud rendering when your device heats up'),
+  summary:l('구름 비행 중 기기가 많이 뜨거워지면 구름 그리기 품질을 한 단계 낮춰 부담을 덜어요. 평소 화면은 바뀌지 않아요.','雲の上を飛行中に端末が熱くなると、雲の描画負荷を一段階下げます。通常時の表示は変わりません。','During cloud flight, rendering steps down one level if the device gets hot. The usual view stays unchanged otherwise.'),
+ },
+ 'kkachi-android-111-20261219': {
+  title:l('까치 이름 통일과 저장 안정화','アプリ内の名前表記と保存を改善','Consistent naming and safer saves'),
+  summary:l('앱 안 이름을 까치로 통일했어요. 읽지 못한 저장 기록을 삭제하지 않고, 다시 저장할 때 중복되지 않게 했어요. 아침 알림을 끄면 예약 알림도 취소돼요.','アプリ内の名前表記を統一し、読み込めない保存データは残します。再保存時の重複を防ぎ、朝の通知をオフにすると予約分も取り消します。','The app uses a consistent name. It preserves unreadable saves, avoids duplicates on retry, and cancels scheduled morning alerts when you turn them off.'),
+ },
+ 'pipi-legion-android-1017-20261219': {
+  title:l('마지막 대장 공격과 승리 카드','最後のボスの攻撃と勝利カード','Final boss attacks and a victory card'),
+  summary:l('최종 대장이 체력 절반부터 성문을 공격해요. 쓰러뜨리면 별을 되찾은 군단 카드가 나오고, 철벽 업적 판정도 새 공격에 맞췄어요.','最後のボスは体力が半分になると城門を攻撃します。倒すと勝利カードが登場し、鉄壁の実績の判定も新しい攻撃に合わせました。','The final boss attacks the gate below half health. Defeating it shows a victory card, and the defense achievement accounts for the new attack.'),
+ },
+};
+
+const dec19MatchingAndroid = {
+ 'haru-android-121-20261219':'haru-ios-121-20261219',
+ 'pipi-draw-android-131-20261219':'pipi-draw-ios-131-20261219',
+ 'pipi-word-voyage-android-150-20261219':'pipi-word-voyage-ios-150-20261219',
+};
+
+const dec19Events = Object.entries(dec19.releases).map(([id,{app,platform,version,markets}])=>{
+ const ios=platform==='ios', kr=markets.KR;
+ const date=ios ? kr.dateKST : kr.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:kr.url,date,observedAt:dec19.observedAt,region:archivedMarkets(markets),
+  publication:ios ? {date,basis:'ios-released-kst',timestamp:kr.releaseTimestamp} : {date,basis:'play-updated',region:'KR'},
+  ...(!ios && {storeUpdated:date}),
+  ...dec19Copy[dec19MatchingAndroid[id] ?? id],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:dec19.observedAt,url:'/archive-store-check-20261219.json'},
+ };
+});
+
+const dec20Copy = {
+ 'haru-ios-122-20261220': {
+  title:l('하루의 소원 영어 문장 개선','ハルのおねがいの英文を改善','More natural wishes in English'),
+  summary:l('하루의 소원에 나오는 영어 표현을 더 자연스럽게 다듬었어요.','ハルのおねがいに出てくる英文を、より自然な表現に整えました。','Haru’s wishes read more naturally in English.'),
+ },
+ 'haru-android-125-20261220': {
+  title:l('계절 대사 137줄과 축제 결과 안내','季節のセリフ137行とお祭り結果の案内','137 new lines and clearer festival results'),
+  summary:l('9세 이후 계절 장면과 쉬거나 놀거나 지친 날의 대사를 늘렸어요. 축제에서 점수 차와 작년보다 자란 점을 알려 주고, 일정이 차면 계절 보내기를 안내해요.','9歳以降の季節の場面や、休む日・遊ぶ日・疲れた日のセリフを増やしました。お祭りでは点差と去年からの成長を伝え、予定が埋まると季節の開始を案内します。','Haru has more to say from age nine and on rest, play, and tired days. Festival results show the score gap and growth since last year, and a full schedule points you to Start.'),
+ },
+ 'pipi-word-voyage-ios-151-20261220': {
+  title:l('결과 화면을 간결하게, 자정 도전장 오류 수정','結果をすっきり表示し、深夜の挑戦状を修正','Compact results and midnight challenge fixes'),
+  summary:l('작은 화면이나 큰 글씨에서는 이번 판 기록을 한 줄로 접고, 누르면 펼쳐져요. 지도를 불러오지 못하면 바로 재시도할 수 있고, 자정 무렵 도전장이 다른 날 퍼즐을 열던 오류를 고쳤어요.','小さい画面や大きい文字では記録が1行にまとまり、タップで展開できます。マップの読み込みをすぐ再試行でき、深夜に挑戦状から別の日の問題が開く不具合も直しました。','Results fold into one line on small screens or with large text. Tap to expand, retry a failed map load, and open the correct challenge puzzle around midnight.'),
+ },
+ 'pipi-sky-android-115-20261220': {
+  title:l('별똥별이 밤하늘을 더 자연스럽게 스쳐요','夜空をよぎる流れ星がより自然に','More natural meteors in the night sky'),
+  summary:l('유성이 작은 빛점과 가늘게 사라지는 꼬리를 남기며 1초도 안 돼 스쳐 가요.','小さな光が、細く消えていく尾を引きながら1秒足らずで流れます。','A small point of light with a thin, fading tail streaks by in less than a second.'),
+ },
+ 'pipi-legion-android-1020-20261220': {
+  title:l('할멈이 새 병종을 추천해요','ばあちゃんが新しい兵種をおすすめ','Granny recommends new recruits'),
+  summary:l('추천 카드를 고르면 새 병종이 군단에 합류해 판마다 다른 조합을 만들 수 있어요. 장터에선 보물을 가장 먼저 보여 줘요.','おすすめのカードを選ぶと新しい兵種が加わり、回ごとに違う軍団で戦えます。市場では宝物が最初に並びます。','Pick Granny’s recommended card to recruit a new soldier type and vary your army between runs. Treasures appear first in the market.'),
+ },
+};
+const dec20MatchingAndroid = {
+ 'pipi-word-voyage-android-151-20261220':'pipi-word-voyage-ios-151-20261220',
+};
+const dec20Events = Object.entries(dec20.releases).map(([id,{app,platform,version,markets}])=>{
+ const ios=platform==='ios', kr=markets.KR;
+ const date=ios ? kr.dateKST : kr.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:kr.url,date,observedAt:dec20.observedAt,region:archivedMarkets(markets),
+  publication:ios ? {date,basis:'ios-released-kst',timestamp:kr.releaseTimestamp} : {date,basis:'play-updated',region:'KR'},
+  ...(!ios && {storeUpdated:date}),
+  ...dec20Copy[dec20MatchingAndroid[id] ?? id],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:dec20.observedAt,url:'/archive-store-check-20261220.json'},
+ };
+});
+
 export const publicArchiveEvents = [
+ ...dec20Events,
+ ...dec19Events,
+ ...tide131Events,
+ ...dec16Events,
+ haruAndroid10Event,
+ legion105Event,
+ ...dec13Cards,
+ ...newestIOSEvents,
+ ...iosDecember,
+ ...androidDecember,
  ...auditedHistory.events,
+ ...marketIOSReleases.map(e=>e.app==='pipi-draw' ? refreshRegions(e,e.app) : e),
+ ...supplemental.events.map(e=>e.id==='pipi-bridge-ios-1.2.2-dec02' ? refreshRegions(e,e.app) : e),
+ words113,
+ draw128,
+ draw130,
+ sky100,
+ haru100,
  ...previousPublicArchiveEvents.filter(e=>!auditedKeys.has(historicalKey(e))),
 ].sort((a,b) => releaseDate(b).localeCompare(releaseDate(a)) || a.id.localeCompare(b.id));
 

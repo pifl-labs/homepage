@@ -19,8 +19,8 @@ const packages = { 'pipi-focus': 'focus', 'pipi-draw': 'draw', 'pipi-word-voyage
 
 test('the dated receipt preserves fourteen observed products; the later Spend entry has separate evidence', () => {
   assert.equal(current.length, 14);
-  assert.deepEqual(new Set([...current.map(a=>a.slug),'pipi-spend','pipi-bp','pipi-dream']), new Set(appList.map(a=>a.slug)));
-  assert.equal(appList.length,17);
+  assert.deepEqual(new Set([...current.map(a=>a.slug),'pipi-spend','pipi-bp','pipi-dream','haru']), new Set(appList.map(a=>a.slug)));
+  assert.equal(appList.length,18);
   for (const seen of current) {
     assert.equal(seen.observedAt, receipt.observedAt);
     assert.deepEqual(Object.keys(seen.android).sort(), [...langs].sort(), `${seen.slug}: three Play locales`);
@@ -81,14 +81,15 @@ for (const app of appList.filter(a=>current.some(s=>s.slug===a.slug))) {
       assert.equal(app.release.android.updated,androidDay(observed));
       assert.equal(app.release.android.checkedAt,checkedAtFor(app.slug,'android'));
     }else assert.equal(app.release?.android,undefined);
-    assert.equal(app.release?.checkedAt, iosLive || androidLive ? (app.slug==='pipi-sky'?'2026-11-16':seen.observedAt) : undefined, 'shared observation day');
+    assert.equal(app.release?.checkedAt, iosLive || androidLive ? (app.slug==='pipi-sky'?'2026-11-16':app.slug==='pipi-legion'?'2026-12-09':seen.observedAt) : undefined, 'shared observation day');
   });
 }
 
 test('apps without a public listing use their App Store Connect registered name in each language', () => {
   const locale = { ko: 'ko', ja: 'ja', en: 'en-US' };
-  // Legion registers only en-US, and that slot holds the Korean name: ja/en have no registered name to compare.
-  const exceptions = { 'pipi-legion': ['ja', 'en'] };
+  // The receipt's Legion record (6791804605, spike bundle) belongs to the cancelled naval game. Since 2026-11-19 the
+  // slug names 물레 군단 / Spinfantry (com.pifl.pipi.legion). Its ASC record (6837967262) exists but is unreleased, so the receipt has no entry.
+  const exceptions = { 'pipi-legion': ['ko', 'ja', 'en'] };
   for (const app of appList.filter((a) => a.status === 'soon')) {
     const registered = current.find((a) => a.slug === app.slug).appStoreConnectNames?.[0]?.names;
     assert.ok(registered, `${app.slug}: registered names recorded`);

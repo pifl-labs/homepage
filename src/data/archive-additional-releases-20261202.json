@@ -1,0 +1,319 @@
+{
+  "observedAt": "2026-12-02",
+  "events": [
+    {
+      "id": "dialogos-ios-1.1.2-dec02",
+      "app": "dialogos",
+      "platform": "ios",
+      "version": "1.1.2",
+      "url": "https://apps.apple.com/kr/app/id6780508628",
+      "source": "public-store",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-23",
+      "kind": "released",
+      "timeBasis": "public-store-update",
+      "publication": {
+        "date": "2026-11-23",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-11-22T18:21:00Z"
+      },
+      "title": {
+        "ko": "답을 준비하는 철학자 표시",
+        "ja": "返答を準備している哲学者を表示",
+        "en": "See which philosopher is preparing a reply"
+      },
+      "summary": {
+        "ko": "철학자가 답을 준비하는 동안 이름과 움직이는 점을 보여 줘요. 향연에서는 누구의 말을 받아 답하는지 화면과 화면 읽기로 알려 줘요.",
+        "ja": "返答を準備中の哲学者の名前と動く点を表示します。饗宴では誰の発言に応じるのか、画面と読み上げで分かります。",
+        "en": "While a philosopher prepares a reply, their name appears with animated dots. Symposium shows whose remark they are responding to, including in screen-reader announcements."
+      },
+      "timestamp": "2026-11-22T18:21:00Z",
+      "contentEvidence": {
+        "id": "dialogos-ios-1.1.2-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "dialogos-ios-1.1.1-dec02",
+      "app": "dialogos",
+      "platform": "ios",
+      "version": "1.1.1",
+      "url": "https://apps.apple.com/kr/app/id6780508628",
+      "source": "public-store",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-20",
+      "kind": "released",
+      "timeBasis": "public-store-update",
+      "publication": {
+        "date": "2026-11-20",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-11-19T21:29:05Z"
+      },
+      "title": {
+        "ko": "향연에서 철학자들이 서로 대화해요",
+        "ja": "饗宴で哲学者同士が対話",
+        "en": "Philosophers talk to each other in Symposium"
+      },
+      "summary": {
+        "ko": "한 철학자의 말에 다른 철학자가 답하고, 이름을 부르면 그 철학자가 먼저 답해요. 무료 향연은 하루 10판이고 홈에서 최근 대화를 이어갈 수 있어요.",
+        "ja": "一人の哲学者がもう一人の発言に応じ、名前を呼ぶとその哲学者が先に答えます。無料の饗宴は1日10回で、ホームから最近の会話を再開できます。",
+        "en": "One philosopher can respond to the other, and naming a philosopher lets them speak first. Free Symposium sessions increased to ten per day, and you can resume recent conversations from Home."
+      },
+      "timestamp": "2026-11-19T21:29:05Z",
+      "contentEvidence": {
+        "id": "dialogos-ios-1.1.1-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "pipi-bridge-ios-1.2.2-dec02",
+      "app": "pipi-bridge",
+      "platform": "ios",
+      "version": "1.2.2",
+      "url": "https://apps.apple.com/kr/app/id6801205183",
+      "source": "public-store",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-23",
+      "kind": "released",
+      "timeBasis": "public-store-update",
+      "publication": {
+        "date": "2026-11-23",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-11-23T05:48:28Z"
+      },
+      "title": {
+        "ko": "보호자·선생님 안내 정리",
+        "ja": "保護者・先生向けの案内を整理",
+        "en": "Clearer guidance for parents and teachers"
+      },
+      "summary": {
+        "ko": "진도를 초기화하면 어떤 기록이 지워지고 어떤 설정이 남는지 다섯 언어로 안내해요. 도서관, 진행자 안내, 요약 화면의 용어도 맞췄어요.",
+        "ja": "進み具合をリセットすると消える記録と残る設定を5言語で案内します。図書館、進行ガイド、まとめ画面の用語も統一しました。",
+        "en": "Five languages now explain what resetting progress removes and which settings stay. Terms are consistent across the library, facilitator guide and summary."
+      },
+      "timestamp": "2026-11-23T05:48:28Z",
+      "contentEvidence": {
+        "id": "pipi-bridge-ios-1.2.2-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "pipi-bridge-ios-1.2.0-dec02",
+      "app": "pipi-bridge",
+      "platform": "ios",
+      "version": "1.2.0",
+      "url": "https://apps.apple.com/kr/app/id6801205183",
+      "source": "public-store",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-20",
+      "kind": "released",
+      "timeBasis": "public-store-update",
+      "publication": {
+        "date": "2026-11-20",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-11-19T17:13:20Z"
+      },
+      "title": {
+        "ko": "공용 기기 활동과 진행자 요약",
+        "ja": "共用端末での活動と進行役向けまとめ",
+        "en": "Shared-device activities and a facilitator summary"
+      },
+      "summary": {
+        "ko": "보호자·선생님 화면에서 60개 주제 중 하나를 골라 활동을 시작해요. 마치면 저장되지 않는 진행자 요약을 보고, 짝 활동에서는 차례를 확인할 수 있어요.",
+        "ja": "保護者・先生向け画面で60テーマから共用活動を始められます。終了時には保存されない進行役向けのまとめが表示され、ペアでは順番を確認できます。",
+        "en": "Choose from 60 shared-device topics in the parent and teacher area. A facilitator can see a summary that is not saved, and partners can see whose turn it is."
+      },
+      "timestamp": "2026-11-19T17:13:20Z",
+      "contentEvidence": {
+        "id": "pipi-bridge-ios-1.2.0-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "pipi-bridge-android-1.2.1-dec02",
+      "app": "pipi-bridge",
+      "platform": "android",
+      "version": "1.2.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR",
+      "source": "play-console",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-26",
+      "kind": "released",
+      "timeBasis": "play-console-published",
+      "publication": {
+        "date": "2026-11-26",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "그림으로 보는 도서관 활동과 배움 목표",
+        "ja": "図書館の活動と学習目標をイラストで",
+        "en": "Illustrated library activities and learning goals"
+      },
+      "summary": {
+        "ko": "보호자·선생님용 도서관에서 주제와 배움 목표를 아이가 보는 그림과 함께 보여 줘요. 주제 카드, 활동 준비, 진행자 요약에도 같은 목표 그림을 넣었어요.",
+        "ja": "保護者・先生向けの図書館で、テーマと学習目標を子どもが見るイラストと一緒に表示します。テーマカード、活動準備、進行役向けまとめにも目標の絵を追加しました。",
+        "en": "The library for parents and teachers shows topics and learning goals with the illustrations children see. Those goal images also appear on topic cards, activity setup and the facilitator summary."
+      },
+      "build": "30",
+      "storeUpdated": "2026-11-22",
+      "contentEvidence": {
+        "id": "pipi-bridge-android-1.2.1-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "pipi-bp-android-1.1.0-dec02",
+      "app": "pipi-bp",
+      "platform": "android",
+      "version": "1.1.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&hl=ko&gl=KR",
+      "source": "play-console",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-24",
+      "kind": "released",
+      "timeBasis": "play-console-published",
+      "publication": {
+        "date": "2026-11-24",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "진료 준비와 Pro PDF 미리보기",
+        "ja": "受診準備とPro PDFのプレビュー",
+        "en": "Visit preparation and Pro PDF previews"
+      },
+      "summary": {
+        "ko": "무료 진료 준비에서 최대 30일의 아침·저녁 기록 여부, 평균, 날짜별 기록을 볼 수 있어요. Pro는 PDF에 넣을 항목을 골라 첫 페이지를 확인한 뒤 공유할 수 있어요.",
+        "ja": "無料の受診準備で、最長30日の朝・夜の記録状況、平均、日付ごとの記録を確認できます。ProではPDFの項目を選び、1ページ目を確認してから共有できます。",
+        "en": "Free visit preparation shows up to 30 days of morning and evening logging, averages and dated readings. Pro lets you select PDF sections and preview the first page before sharing."
+      },
+      "build": "4",
+      "storeUpdated": "2026-11-23",
+      "contentEvidence": {
+        "id": "pipi-bp-android-1.1.0-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "pipi-hello-android-1.1.1-dec02",
+      "app": "pipi-hello",
+      "platform": "android",
+      "version": "1.1.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&hl=ko&gl=KR",
+      "source": "play-console",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-19",
+      "kind": "released",
+      "timeBasis": "play-console-published",
+      "publication": {
+        "date": "2026-11-19",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "헷갈린 글자만 다시 연습해요",
+        "ja": "間違えた文字だけをもう一度",
+        "en": "Practice just the letters you missed"
+      },
+      "summary": {
+        "ko": "퀴즈 뒤 헷갈린 글자만 골라 다시 연습할 수 있어요. 쓰는 중에는 몇 번째 획인지 보여 주고, 앱으로 돌아오면 현재 문제를 다시 들려줘요.",
+        "ja": "クイズで間違えた文字だけを練習し直せます。書くときは今の画数が分かり、アプリに戻ると問題の音声をもう一度再生します。",
+        "en": "After a quiz, practice just the letters you missed. Writing shows which stroke comes next, and returning to the app replays the current prompt."
+      },
+      "build": "35",
+      "storeUpdated": "2026-11-16",
+      "contentEvidence": {
+        "id": "pipi-hello-android-1.1.1-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "dialogos-android-1.1.1-dec02",
+      "app": "dialogos",
+      "platform": "android",
+      "version": "1.1.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+      "source": "play-console",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-19",
+      "kind": "released",
+      "timeBasis": "play-console-published",
+      "publication": {
+        "date": "2026-11-19",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "향연에서 철학자들이 서로 대화해요",
+        "ja": "饗宴で哲学者同士が対話",
+        "en": "Philosophers talk to each other in Symposium"
+      },
+      "summary": {
+        "ko": "한 철학자의 말에 다른 철학자가 답하고, 이름을 부르면 그 철학자가 먼저 답해요. 무료 향연은 하루 10판이고 홈에서 최근 대화를 이어갈 수 있어요.",
+        "ja": "一人の哲学者がもう一人の発言に応じ、名前を呼ぶとその哲学者が先に答えます。無料の饗宴は1日10回で、ホームから最近の会話を再開できます。",
+        "en": "One philosopher can respond to the other, and naming a philosopher lets them speak first. Free Symposium sessions increased to ten per day, and you can resume recent conversations from Home."
+      },
+      "build": "21",
+      "contentEvidence": {
+        "id": "dialogos-android-1.1.1-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    },
+    {
+      "id": "dialogos-android-1.1.2-dec02",
+      "app": "dialogos",
+      "platform": "android",
+      "version": "1.1.2",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+      "source": "play-console",
+      "observedAt": "2026-12-02",
+      "region": "KR",
+      "date": "2026-11-22",
+      "kind": "released",
+      "timeBasis": "play-console-published",
+      "publication": {
+        "date": "2026-11-22",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "답을 준비하는 철학자 표시",
+        "ja": "返答を準備している哲学者を表示",
+        "en": "See which philosopher is preparing a reply"
+      },
+      "summary": {
+        "ko": "철학자가 답을 준비하는 동안 이름과 움직이는 점을 보여 줘요. 향연에서는 누구의 말을 받아 답하는지 화면과 화면 읽기로 알려 줘요.",
+        "ja": "返答を準備中の哲学者の名前と動く点を表示します。饗宴では誰の発言に応じるのか、画面と読み上げで分かります。",
+        "en": "While a philosopher prepares a reply, their name appears with animated dots. Symposium shows whose remark they are responding to, including in screen-reader announcements."
+      },
+      "build": "22",
+      "storeUpdated": "2026-11-22",
+      "contentEvidence": {
+        "id": "dialogos-android-1.1.2-dec02",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-02",
+        "url": "/archive-additional-releases-20261202.json"
+      }
+    }
+  ]
+}

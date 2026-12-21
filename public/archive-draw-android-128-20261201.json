@@ -1,0 +1,16 @@
+{
+  "id": "pipi-draw-android-128-20261201",
+  "kind": "store-release-notes",
+  "checkedAt": "2026-12-01",
+  "platform": "android",
+  "version": "1.2.8",
+  "build": "63",
+  "date": "2026-12-01",
+  "dateBasis": "play-console-published",
+  "releaseNotes": {
+    "ko": "보안을 강화했어요. 서버와 주고받는 연결을 최신 보안 기준으로 바꾸고, 앱 기반을 새로 다듬었어요. 화면과 사용 방법은 그대로예요.",
+    "ja": "セキュリティを強化しました。サーバーとの通信を最新のセキュリティ基準に合わせ、アプリの土台を新しくしました。画面や使い方は変わりません。",
+    "en": "Security update: connections to our servers now follow the latest security standards, and the app's foundation has been refreshed. Screens and how you use the app stay the same."
+  },
+  "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw"
+}

@@ -37,7 +37,7 @@ test('Platforms keep their own versions when they differ, and observations stay 
  assert.ok(block('words').includes(`ios: { version: '${currentIOS('pipi-words').version}'`));assert.ok(block('words').includes(`android: { version: '${currentAndroid('pipi-words').version}'`));
  for(const v of Object.values(variables))assert.match(block(v),/checkedAt: '2026-11-02',\n  \}/);
  const fleet=readFileSync(new URL('../src/components/AppCatalog.astro',import.meta.url),'utf8');assert.match(fleet,/liveApps\.flatMap\(releaseObservationDates\)/);
- assert.match(source,/app\.release\?\.checkedAt, app\.release\?\.ios\?\.checkedAt, app\.release\?\.android\?\.checkedAt/);
+ assert.match(source,/app\.release\?\.checkedAt, \.\.\.releaseRows\(app, 'ios'\)\.map\(r=>r\.checkedAt\), app\.release\?\.android\?\.checkedAt/);
 });
 
 test('Words readability repair uses a shorter factual section title and preserves Korean store-label words',()=>{

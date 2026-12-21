@@ -3,123 +3,311 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../i18n/ui';
 
 interface Props { lang?: Lang; homeHref?: string }
-// 본문은 한국어 + 영어 병기 페이지다. 3언어 경로에서 모두 렌더하되
-// canonical 은 ko 한 곳으로 모아 중복 색인을 막는다(언어 전환 404 방지가 목적).
-const { lang = 'ko', homeHref = '/ko/' } = Astro.props;
+// 물레 군단 / Spinfantry(번들 com.pifl.pipi.legion) 개인정보처리방침. 2026-11-19 폐기된 해전 게임
+// '피피 군단전기'의 방침을 대체한다(같은 pipi-legion 경로를 스토어가 링크한다).
+// 본문 SSOT: code/games/pipi_legion/docs/slot/impl/store/privacy-policy.md (앱 이름만 「물레 군단」으로 맞춤).
+// 게임은 한국어·영어만 지원한다. ko 경로 = 한국어 본문, en·무prefix 경로 = 영어 본문,
+// ja 경로 = 일본어 요약 + 영어 정문. 로케일마다 자기 canonical(sudoku·draw 와 같은 규칙).
+// 2026-12-07 대표 결정으로 출시판(1.0) 기준으로 고쳤다: 선택형 순위표(Game Center·Google Play 게임즈),
+// 정식판 1회 구매, 광고 없음. 보호책임자는 회사 표준(회사명 + privacy 메일, 하루의 계절·스도쿠와 같음),
+// 시행일 2026-12-07, 문의 메일(Google Workspace) 위탁·국외 이전 고지. 앱 동작 근거 = 게임 저장소
+// docs/slot/impl/build10-spec.md §3(공개 참여)·§5(정식판), 신고 방향 = docs/slot/impl/store/agent-report.md §5·§7.
+// 대표만 채울 수 있는 값이 다시 생기면 <mark class="ceo-fill">(대표 확인: …)</mark> 로 드러낸다(테스트·check_store_site.py 가 남은 자리표시를 막는다).
+const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 
-const canonical = 'https://pifl-labs.com/ko/apps/pipi-legion/privacy/';
+const BASE = 'https://pifl-labs.com';
+const PATH = '/apps/pipi-legion/privacy/';
+const canonical = `${BASE}/${lang}${PATH}`;
+const alternates = [
+  { hreflang: 'en', href: `${BASE}/en${PATH}` },
+  { hreflang: 'ko', href: `${BASE}/ko${PATH}` },
+  { hreflang: 'ja', href: `${BASE}/ja${PATH}` },
+  { hreflang: 'x-default', href: `${BASE}/ko${PATH}` },
+];
+
+const chrome = {
+  ko: {
+    docTitle: '물레 군단 개인정보처리방침 - PiFl Labs',
+    docDesc: '룬 물레 로그라이트 「물레 군단」의 개인정보처리방침입니다. 회사는 앱을 통해 개인정보를 모으지 않고 광고·추적이 없습니다. 게임 기록은 기기 안에 저장되고, 순위표는 고른 경우에만 Apple·Google 게임 서비스로 점수를 보냅니다.',
+    back: '홈으로 돌아가기',
+    kicker: '물레 군단 · Spinfantry',
+    support: '게임 지원 페이지',
+  },
+  en: {
+    docTitle: 'Spinfantry Privacy Policy - PiFl Labs',
+    docDesc: 'Privacy policy for Spinfantry, a rune-wheel army roguelite. We collect no personal information through the app and there are no ads or tracking. Progress stays on your device, and leaderboard scores go to Apple or Google game services only if you choose to post them.',
+    back: 'Back to Home',
+    kicker: 'Spinfantry · 물레 군단',
+    support: 'Game support page',
+  },
+  ja: {
+    docTitle: 'Spinfantry プライバシーポリシー - PiFl Labs',
+    docDesc: 'ルーン輪ローグライト「Spinfantry」のプライバシーポリシーです。当社はアプリを通じて個人情報を集めず、広告・トラッキングはありません。記録は端末に保存され、ランキングは選んだ場合だけ Apple・Google のゲームサービスにスコアを送ります。',
+    back: 'ホームに戻る',
+    kicker: 'Spinfantry',
+    support: 'サポートページ',
+  },
+}[lang];
+const supportHref = `/${lang}/apps/pipi-legion/support/`;
 ---
 <BaseLayout
   lang={lang}
-  title="피피 군단전기 개인정보처리방침 · PiPi Legion Chronicle Privacy Policy"
-  description="계정, 광고, 분석 SDK, 행동 추적 없이 오프라인으로 동작하는 피피 군단전기의 개인정보처리방침입니다."
+  title={chrome.docTitle}
+  description={chrome.docDesc}
   canonical={canonical}
-  alternates={[{ hreflang: 'ko', href: canonical }, { hreflang: 'x-default', href: canonical }]}
+  alternates={alternates}
   extraCss={["/styles.css"]}
 >
   <section class="legal-hero legion-policy-hero">
     <div class="container">
-      <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> PiFl Labs</a>
-      <p class="legion-kicker">PiPi Legion Chronicle · Offline-first</p>
-      <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">개인정보처리방침</span></h1>
-      <p class="legal-date">시행일: 2026년 8월 14일 · 버전 1.0</p>
-      <nav class="legion-language-nav" aria-label="문서 언어">
-        <a href="#ko" lang="ko">한국어</a>
-        <a href="#en" lang="en">English</a>
-      </nav>
+      <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {chrome.back}</a>
+      <p class="legion-kicker">{chrome.kicker}</p>
+      {lang === 'ko' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">물레 군단 개인정보처리방침</span></h1>}
+      {lang === 'ko' && <p class="legal-date">시행일: 2026년 12월 7일 · 버전 1.0</p>}
+      {lang === 'en' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">Spinfantry Privacy Policy</span></h1>}
+      {lang === 'en' && <p class="legal-date">Effective: December 7, 2026 · Version 1.0</p>}
+      {lang === 'ja' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">Spinfantry プライバシーポリシー</span></h1>}
     </div>
   </section>
 
-  <main class="legal-page">
+  <main id="main" class="legal-page">
     <div class="container">
-      <aside class="legion-summary" aria-label="개인정보 보호 요약">
-        <strong>함대의 기록은 기기에만 남습니다.</strong>
-        <span>계정 없음 · 광고 없음 · 분석 없음 · 추적 없음 · 인앱결제 없음</span>
-      </aside>
+      {lang === 'ko' && (
+      <article class="legal-card" lang="ko">
+        <p>주식회사 피플랩스(이하 "회사")가 만든 게임 <strong>물레 군단</strong>(이하 "앱")의 개인정보처리방침입니다.</p>
 
-      <article id="ko" lang="ko" class="legal-card policy-language">
-        <p class="language-label">한국어</p>
-        <h2>피피 군단전기 개인정보처리방침</h2>
-        <p>주식회사 피플랩스(이하 “회사”)는 오프라인 함대 전투 게임 <strong>피피 군단전기</strong>(이하 “앱”)를 제공합니다. 앱은 개인정보를 최소한으로 처리하도록 설계되었으며, 게임 이용을 위한 회원가입이나 계정을 요구하지 않습니다.</p>
+        <aside class="legion-summary" aria-label="한눈에 보기">
+          <strong>한눈에 보기</strong>
+          <ul>
+            <li>회사는 앱을 통해 이름, 나이, 이메일, 사진, 위치 같은 <strong>개인정보를 모으지 않아요.</strong> 회원가입도 없어요.</li>
+            <li>게임 기록은 내 기기 안에 저장돼요. 본편은 <strong>인터넷 없이</strong> 즐길 수 있어요.</li>
+            <li><strong>순위표는 내가 고른 경우에만</strong> 점수가 Apple(Game Center)이나 Google(Google Play 게임즈)로 가요. 다른 플레이어에게는 그 서비스의 닉네임과 순위가 보여요.</li>
+            <li><strong>광고와 추적이 없어요.</strong> 정식판 결제는 스토어가 직접 처리해요.</li>
+            <li>궁금한 점은 아래 이메일로 보내 주세요.</li>
+          </ul>
+        </aside>
 
-        <h3>1. 앱이 처리하는 정보</h3>
-        <p>앱은 함장·기함 꾸미기, 함대 진행도, 출석과 임무 상태, 전투 기록, 튜토리얼 완료 여부, 음향·진동·움직임 줄이기 설정을 <strong>사용자의 기기 안에만</strong> 저장합니다. 회사 서버로 전송하지 않으며 이용자를 식별하는 데 사용하지 않습니다.</p>
-
-        <h3>2. 수집하거나 사용하지 않는 정보와 기능</h3>
-        <p>앱에는 계정, 광고, 인앱결제, 구독, 분석 SDK, 원격 오류 수집 SDK, 행동 추적 또는 타사 광고 식별자가 없습니다. 이름, 이메일, 전화번호, 위치, 연락처, 사진, 카메라, 마이크, 건강정보 또는 결제정보를 앱에서 요구하거나 수집하지 않습니다.</p>
-
-        <h3>3. 이용 목적과 보관</h3>
-        <p>기기 안의 게임 기록은 이전 진행 상황과 설정을 복원하는 데만 사용됩니다. 앱을 삭제하면 로컬 데이터도 삭제됩니다. 다만 운영체제의 백업·복원 기능을 사용한 경우에는 해당 운영체제와 사용자의 설정에 따라 데이터가 복원될 수 있습니다.</p>
-
-        <h3>4. 제3자 제공과 국외 이전</h3>
-        <p>앱은 게임 기록이나 개인정보를 회사 서버 또는 제3자에게 전송·판매·공유하지 않으므로 앱 이용 과정에서의 제3자 제공이나 국외 이전이 없습니다. Flutter, Flame과 플랫폼 플러그인은 화면 표시, 로컬 오디오 재생, 기기 내 설정 저장에만 사용되며 개인정보 수집이나 전송 기능으로 구성하지 않았습니다.</p>
-
-        <h3>5. 지원 문의</h3>
-        <p>사용자가 이메일로 지원을 요청할 때에는 이메일 주소, 문의 내용과 사용자가 자발적으로 첨부한 정보가 이메일 서비스 제공자를 통해 처리될 수 있습니다. 이 정보는 문의 답변과 분쟁 대응에만 사용하며, 처리 종료 후 최대 3년 보관할 수 있습니다. 민감한 개인정보나 게임과 관계없는 정보를 보내지 마세요.</p>
-
-        <h3>6. 이용자의 권리와 삭제</h3>
-        <p>앱 삭제로 기기 내 기록을 지울 수 있습니다. 지원 이메일 정보의 열람·정정·삭제·처리정지를 요청하려면 아래 개인정보 보호 연락처로 문의해 주세요. 회사는 관련 법령에 따라 요청을 처리합니다.</p>
-
-        <h3>7. 어린이 보호</h3>
-        <p>앱은 만 14세 미만 아동을 주요 대상으로 하지 않으며, 회사는 아동의 개인정보를 알면서 수집하지 않습니다. 그러한 정보가 지원 이메일에 포함된 사실을 알게 되면 지체 없이 삭제합니다.</p>
-
-        <h3>8. 정책 변경과 연락처</h3>
-        <p>중요한 변경이 있을 때에는 이 페이지의 시행일과 내용을 갱신합니다.</p>
+        <h2>1. 앱이 기기 안에 저장하는 정보</h2>
+        <p>앱은 게임을 이어 하기 위해 아래 정보를 <strong>이용자의 기기 안에</strong> 저장합니다.</p>
         <ul>
-          <li>개인정보 보호 책임자: 주식회사 피플랩스</li>
-          <li>개인정보 문의: <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a></li>
-          <li>게임 지원: <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></li>
+          <li>게임 진행: 진행 중인 판, 훈장·해금·도감·업적, 내 군단 기록, 오늘의 판·주간 도전 점수와 그 백업 파일. 앱 전용 저장 공간에 저장합니다.</li>
+          <li>설정: 효과음·음악·진동, 기본 속도, 모션 줄이기, 글자 크기, 언어, 순위표마다 점수를 게시할지 고른 값 같은 선택값. 기기의 설정 저장소에 저장합니다.</li>
+          <li>정식판 보유 여부.</li>
+          <li>순위표 계정 구별값: 게시를 고른 Apple·Google 계정을 구별하려고 플레이어 ID를 원래대로 복원할 수 없는 방식으로 변환한 값. 원본 ID는 저장하지 않으며, 기기의 설정 저장소에 둡니다.</li>
         </ul>
-      </article>
+        <p>이 정보는 회사 서버로 보내지지 않습니다. 회사는 이 정보를 볼 수 없고, 이용자가 누구인지 알아내는 데 쓰지 않습니다.</p>
 
-      <article id="en" lang="en" class="legal-card policy-language">
-        <p class="language-label">English</p>
-        <h2>PiPi Legion Chronicle Privacy Policy</h2>
-        <p>PiFl Labs Co., Ltd. ("we") provides <strong>PiPi Legion Chronicle</strong> (the "app"), an offline fleet-combat game. The app is designed to minimize data processing and does not require registration or an account.</p>
-
-        <h3>1. Information handled by the app</h3>
-        <p>Captain and flagship customization, fleet progress, attendance and mission status, battle records, tutorial completion, and audio, haptic and reduced-motion settings are stored <strong>only on your device</strong>. They are not sent to our servers or used to identify you.</p>
-
-        <h3>2. Information and features we do not use</h3>
-        <p>The app has no account system, advertising, in-app purchases, subscriptions, analytics SDK, remote crash-reporting SDK, behavioral tracking or third-party advertising identifier. It does not request or collect your name, email address, phone number, location, contacts, photos, camera, microphone, health information or payment information.</p>
-
-        <h3>3. Purpose and retention</h3>
-        <p>On-device game records are used only to restore your progress and settings. Deleting the app deletes local data. If you use operating-system backup or restore, data may be restored according to the operating system and your settings.</p>
-
-        <h3>4. Sharing and international transfer</h3>
-        <p>The app does not transmit, sell or share game records or personal data with our servers or third parties, so there is no app-use data sharing or international transfer. Flutter, Flame and platform plugins are used only for rendering, local audio playback and on-device preferences; they are not configured to collect or transmit personal data.</p>
-
-        <h3>5. Support inquiries</h3>
-        <p>If you contact support by email, your email address, message and anything you voluntarily attach may be processed through email service providers. We use this information only to answer the request and handle disputes, and may retain it for up to three years after resolution. Please do not send sensitive or unrelated personal information.</p>
-
-        <h3>6. Your choices and rights</h3>
-        <p>You can erase on-device records by deleting the app. To request access, correction, deletion or restriction of support-email information, contact the privacy address below. We will handle the request under applicable law.</p>
-
-        <h3>7. Children</h3>
-        <p>The app is not directed primarily to children under 14, and we do not knowingly collect children's personal information. If we learn that such information was included in a support email, we will delete it without undue delay.</p>
-
-        <h3>8. Changes and contact</h3>
-        <p>We will update this page and its effective date if the policy changes materially.</p>
+        <h2>2. 순위표 (Game Center · Google Play 게임즈)</h2>
+        <p>앱에는 「오늘의 판」과 「주간 도전」 두 순위표가 있습니다. 순위표마다 점수를 게시할지 <strong>이용자가 따로 고르며</strong>, 고르지 않아도 본편, 내 기록, 도전 플레이를 그대로 즐길 수 있습니다.</p>
         <ul>
-          <li>Privacy contact: PiFl Labs Co., Ltd.</li>
+          <li>게시를 고르면 앱은 그 순위표의 점수를 iPhone·iPad에서는 Apple의 <strong>Game Center</strong>로, Android에서는 Google의 <strong>Google Play 게임즈 서비스</strong>로 보냅니다. 회사 서버를 거치지 않습니다.</li>
+          <li>순위표에는 그 서비스에 등록된 이용자의 닉네임, 프로필 사진, 점수, 순위가 다른 플레이어에게 보입니다. 공개 범위는 Apple·Google 계정의 프로필 설정을 따릅니다.</li>
+          <li>앱은 Apple·Google의 원본 플레이어 ID, 닉네임, 프로필 사진을 기기에 저장하거나 회사로 보내지 않습니다(기기에는 제1조의 변환값만 둡니다). 회사는 순위표 정보를 따로 모으지 않습니다.</li>
+          <li>Android에서는 순위표 게시를 고르지 않아도, Google 계정 설정에 따라 앱을 열 때 Google Play 게임즈에 자동으로 로그인될 수 있습니다(앱이 직접 로그인을 요청하지는 않습니다). 이때 Google Play 게임즈 서비스는 Google의 안내에 따라 게이머 ID와 게이머 프로필(닉네임·아바타), 점수 같은 게임 활동, 서비스 안정화를 위한 분석·진단 정보를 처리하며, 이 정보는 암호화된 연결로 전송됩니다. 회사는 이 정보를 받지 않습니다.</li>
+          <li>이 정보는 Apple과 Google이 각자의 개인정보처리방침에 따라 처리합니다. 게시는 앱 설정에서 언제든 멈출 수 있고, 이미 게시한 점수와 프로필은 Game Center 설정이나 Google Play 게임즈 프로필, Google 계정에서 관리·삭제할 수 있습니다. 앱 안에서 이미 게시된 점수를 지울 수는 없습니다.</li>
+        </ul>
+
+        <h2>3. 모으지 않는 정보와 쓰지 않는 기능</h2>
+        <p>앱에는 회사 계정·회원가입, 광고, 광고 식별자, 회사가 쓰는 분석 도구, 원격 오류 보고, 행동 추적, 채팅, 이용자가 만든 글이나 그림을 나누는 기능이 없습니다. 앱은 위치, 연락처, 카메라, 마이크, 알림 권한을 요청하지 않고, 사진을 읽지 않습니다. iPhone·iPad에서 공유 창의 '이미지 저장'을 고르면 공유 카드를 사진 앱에 저장해도 되는지 묻는데, 이는 저장만 하는 권한이며 앱이 사진을 보거나 가져가지 않습니다. 앱이 인터넷을 쓰는 때는 순위표 게시·조회와 Android의 Google Play 게임즈 자동 로그인(제2조), 스토어 구매 확인(제4조)입니다.</p>
+
+        <h2>4. 인앱 구매</h2>
+        <p>1회 구매 상품인 '정식판'의 결제는 Apple(App Store) 또는 Google(Google Play)이 직접 처리합니다. 회사는 이름, 카드 번호 같은 결제 정보를 받지 않습니다. 앱은 구매가 끝났다는 확인(상품, 구매 상태, 스토어가 발급한 구매 확인 정보)만 기기 안에서 받아 정식판 내용을 열고, 보유 사실을 기기에 저장합니다. 결제 정보는 Apple과 Google의 개인정보처리방침에 따라 처리됩니다. Apple '구매 요청'과 Google 가족 결제 승인 기능은 그대로 작동합니다.</p>
+
+        <h2>5. 결과 공유</h2>
+        <p>이용자가 '공유'를 누를 때만 기기의 공유 창이 열립니다. 공유 카드에는 군단 그림, 도달한 웨이브나 점수, 날짜만 담기며 개인정보는 없습니다. 어디로 보낼지는 이용자가 직접 고르고, 보낸 뒤에는 받는 앱의 방침이 적용됩니다. 앱은 공유한 내용을 따로 보관하거나 전송하지 않습니다.</p>
+
+        <h2>6. 보관 기간, 파기 절차와 방법</h2>
+        <ul>
+          <li>기기 안의 게임 기록은 앱을 삭제하면 함께 삭제됩니다.</li>
+          <li>기기 백업(iCloud 백업, Android 자동 백업)을 켠 경우 운영체제 설정에 따라 게임 기록이 백업되고 복원될 수 있습니다. 이 백업은 이용자의 Apple·Google 계정에서 관리되며 회사는 볼 수 없습니다.</li>
+          <li>순위표에 게시한 점수는 Apple·Google이 각자의 방침에 따라 보관하며, 제2조의 방법으로 관리·삭제할 수 있습니다.</li>
+          <li><strong>파기 절차</strong>: 보유 기간이 지나는 등 불필요해진 이메일 문의 정보는 개인정보 보호책임자의 승인을 거쳐 지체 없이 파기합니다.</li>
+          <li><strong>파기 방법</strong>: 전자적 파일은 복원할 수 없는 방법으로 영구 삭제합니다.</li>
+        </ul>
+
+        <h2>7. 제3자 제공, 처리 위탁, 국외 이전</h2>
+        <p>회사는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 순위표 점수는 이용자가 고른 경우에만 이용자의 기기에서 Apple·Google의 게임 서비스로 직접 전송되며, 회사가 그 정보를 받아 넘기는 것이 아닙니다.</p>
+        <p>회사는 이메일 문의를 처리하기 위해 다음과 같이 위탁하며, 수탁자가 국외 사업자이므로 문의 정보가 국외로 이전될 수 있습니다.</p>
+        <ul>
+          <li>수탁자·이전받는 자: Google LLC (Google Workspace)</li>
+          <li>위탁 업무·이전 목적: 회사 이메일(문의 메일) 수신·보관</li>
+          <li>이전 국가: 미국</li>
+          <li>이전 항목: 이메일 주소, 이름(적은 경우), 문의 내용, 이용자가 첨부한 자료</li>
+          <li>이전 시기·방법: 이메일을 받을 때 암호화된 연결로 전송</li>
+          <li>보유 기간: 문의 처리 완료 후 3년</li>
+        </ul>
+        <p>이전받는 자의 연락처는 다음과 같습니다.</p>
+        <ul>
+          <li><strong>Google LLC (Google Workspace)</strong>: 미국 · 1600 Amphitheatre Parkway, Mountain View, CA 94043 · 개인정보 문의: <a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">Google 개인정보 문의 양식</a></li>
+        </ul>
+        <p><strong>이전 거부 방법과 효과</strong>: 이메일 문의를 보내지 않으면 이전되지 않으며, 게임 이용에는 영향이 없습니다. 다만 이메일로 문의하려면 이 이전이 필요합니다.</p>
+        <p>앱에 들어 있는 Flutter, Flame과 플랫폼 플러그인은 화면 표시, 기기 안 오디오 재생, 기기 안 저장, 공유 창 열기, 스토어 구매 확인, 순위표 게시·조회에만 쓰입니다.</p>
+
+        <h2>8. 어린이의 개인정보</h2>
+        <p>앱은 13세 이상을 주 이용층으로 합니다. 회사는 앱을 통해 만 14세 미만 아동을 포함한 이용자의 개인정보를 수집하지 않으므로, 회사가 따로 법정대리인 동의를 받는 처리는 없습니다. 순위표 게시는 이용자가 고를 때만 이루어지며, Apple·Google 계정의 연령 설정과 보호자 관리 기능(스크린 타임, Family Link 등)이 그대로 적용됩니다. 문의 이메일에 아동의 개인정보가 담겨 있다는 사실을 알게 되면 지체 없이 삭제합니다.</p>
+
+        <h2>9. 이메일 문의</h2>
+        <p>이용자가 이메일로 문의하면 이메일 주소, 문의 내용, 이용자가 직접 첨부한 자료가 제7조의 이메일 서비스를 통해 처리됩니다. 회사는 이 정보를 답변과 분쟁 대응에만 쓰고, 처리가 끝난 뒤 최대 3년 동안 보관한 다음 삭제합니다. 민감한 정보나 게임과 관계없는 정보는 보내지 말아 주세요.</p>
+
+        <h2>10. 이용자의 권리</h2>
+        <p>기기 안의 기록은 앱 삭제로 언제든 지울 수 있고, 순위표에 게시한 정보는 제2조의 방법으로 관리할 수 있습니다. 이메일 문의 정보의 열람, 정정, 삭제, 처리 정지를 원하면 아래 연락처로 요청해 주세요. 회사는 관련 법령에 따라 지체 없이 처리합니다. 만 14세 미만 아동의 법정대리인도 같은 권리를 행사할 수 있습니다.</p>
+
+        <h2>11. 안전성 확보 조치</h2>
+        <p>회사는 앱을 통해 개인정보를 처리하지 않습니다. 순위표와 구매 확인은 운영체제와 Apple·Google 서비스가 제공하는 암호화된 연결을 씁니다. 이메일 문의 정보는 접근 권한을 담당자로 제한한 업무용 계정에서만 다룹니다.</p>
+
+        <h2>12. 방침의 변경</h2>
+        <p>내용이 바뀌면 이 페이지의 시행일과 내용을 새로 씁니다. 처리하는 정보가 늘어나는 변경이라면 앱 업데이트 전에 이 페이지와 스토어의 개인정보 표시를 함께 바꿉니다.</p>
+
+        <h2>13. 개인정보 보호책임자와 연락처</h2>
+        <ul>
+          <li>개인정보 보호책임자: 주식회사 피플랩스 (PiFl Labs Co., Ltd.)</li>
+          <li>개인정보 문의: <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a></li>
+          <li>게임 문의: <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></li>
+        </ul>
+
+        <h2>14. 권익침해 구제방법</h2>
+        <p>정보주체는 개인정보침해로 인한 구제를 받기 위하여 다음 기관에 분쟁해결이나 상담 등을 신청할 수 있습니다.</p>
+        <ul>
+          <li>개인정보분쟁조정위원회: (국번없이) 1833-6972 (www.kopico.go.kr)</li>
+          <li>개인정보침해신고센터: (국번없이) 118 (privacy.kisa.or.kr)</li>
+          <li>대검찰청: (국번없이) 1301 (www.spo.go.kr)</li>
+          <li>경찰청: (국번없이) 182 (ecrm.cyber.go.kr)</li>
+        </ul>
+        <p><a href={supportHref}>{chrome.support} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+      </article>
+      )}
+
+      {lang === 'ja' && (
+      <aside class="legal-card legion-summary" lang="ja" aria-labelledby="legion-ja-summary">
+        <strong id="legion-ja-summary">要点</strong>
+        <p>このゲームは韓国語と英語で提供しています。下の英語の本文が正式な内容です。</p>
+        <ul>
+          <li>当社はアプリを通じて名前・年齢・メールアドレス・写真・位置情報などの個人情報を集めません。会員登録もありません。</li>
+          <li>ゲームの記録は端末の中に保存されます。本編はインターネットなしで遊べます。</li>
+          <li>ランキングは自分で選んだ場合だけ、スコアが Apple（Game Center）または Google（Google Play ゲーム）に送られます。Android では Google アカウントの設定により、アプリを開いたときに Google Play ゲームへ自動でログインされることがあります。</li>
+          <li>広告・トラッキングはありません。一回限りの「Full Version」の決済はストアが直接処理し、当社は決済情報を受け取りません。</li>
+          <li>メールでのお問い合わせは Google LLC（Google Workspace）を通じて処理され、米国に移転されることがあります。</li>
+        </ul>
+      </aside>
+      )}
+
+      {lang !== 'ko' && (
+      <article class="legal-card" lang="en">
+        {lang === 'ja' && <h2 class="legion-doc-title">Spinfantry Privacy Policy</h2>}
+        {lang === 'ja' && <p class="legal-date">Effective: December 7, 2026 · Version 1.0</p>}
+        <p>This policy covers <strong>Spinfantry</strong> (the "app"), a game made by PiFl Labs Co., Ltd. ("we").</p>
+
+        <aside class="legion-summary" aria-label="The short version">
+          <strong>The short version</strong>
+          <ul>
+            <li>We <strong>do not collect personal information</strong> such as your name, age, email, photos or location through the app. There is no sign-up.</li>
+            <li>Your progress is saved on your device, and the main game <strong>plays without an internet connection.</strong></li>
+            <li><strong>Leaderboards are opt-in:</strong> your score goes to Apple (Game Center) or Google (Google Play Games) only if you choose to post it, and other players see your name and rank on that service.</li>
+            <li><strong>No ads and no tracking.</strong> The store handles Full Version payments.</li>
+            <li>Questions? Email us at the address below.</li>
+          </ul>
+        </aside>
+
+        <h2>1. What the app saves on your device</h2>
+        <p>To let you keep playing, the app saves the following <strong>on your device</strong>:</p>
+        <ul>
+          <li>Game progress: the game in progress, medals, unlocks, codex, achievements, your army records, Today's Game and Weekly Challenge scores, and backup copies of these files, in the app's private storage.</li>
+          <li>Settings: sound effects, music, vibration, default speed, reduced motion, text size, language, whether you chose to post scores to each leaderboard, and similar choices, in the device's settings storage.</li>
+          <li>Whether you own the Full Version.</li>
+          <li>Leaderboard account keys: values derived one-way from player IDs so the app can tell apart the Apple or Google accounts you chose to post with. The original IDs are not saved; the keys stay in the device's settings storage.</li>
+        </ul>
+        <p>None of this is sent to our servers. We cannot see it, and we never use it to identify you.</p>
+
+        <h2>2. Leaderboards (Game Center and Google Play Games)</h2>
+        <p>The app has two leaderboards, Today's Game and Weekly Challenge. <strong>You choose separately for each one</strong> whether to post your score. Without posting, the main game, your records and the challenge all work the same.</p>
+        <ul>
+          <li>If you choose to post, the app sends that leaderboard's score to Apple's <strong>Game Center</strong> on iPhone and iPad, or to Google's <strong>Google Play Games services</strong> on Android. It does not pass through our servers.</li>
+          <li>Other players see your name, profile picture, score and rank as registered with that service. Who can see your profile follows your Apple or Google profile settings.</li>
+          <li>The app does not save original Apple or Google player IDs, names or profile pictures on your device or send them to us (only the derived keys in section 1 stay on the device). We do not collect leaderboard information ourselves.</li>
+          <li>On Android, even if you never post a score, Google Play Games may sign you in automatically when you open the app, depending on your Google account settings (the app itself does not ask you to sign in at launch). As Google describes, Google Play Games services then processes your gamer ID, gamer profile (name and avatar), game activity such as scores, and analytics and diagnostics used to keep the service stable, and sends this information over encrypted connections. We do not receive this information.</li>
+          <li>Apple and Google handle this information under their own privacy policies. You can stop posting at any time in the app's settings, and you can manage or delete posted scores and your profile in Game Center settings, your Google Play Games profile or your Google account. The app cannot delete scores that have already been posted.</li>
+        </ul>
+
+        <h2>3. What the app does not collect or use</h2>
+        <p>The app has no account or sign-up of ours, no advertising, no advertising identifier, no analytics tools of ours, no remote crash reporting, no behavioral tracking, no chat and no way to share posts or drawings with other players. It does not ask for location, contacts, camera, microphone or notification permission, and it never reads your photos. On iPhone and iPad, if you choose "Save Image" in the share sheet, you will be asked whether the share card may be added to Photos; this permission only adds the image, and the app cannot see or take any photos. The app uses the internet to post and view leaderboards and for Google Play Games' automatic sign-in on Android (section 2), and to confirm store purchases (section 4).</p>
+
+        <h2>4. In-app purchase</h2>
+        <p>Payment for the one-time "Full Version" purchase is handled directly by Apple (App Store) or Google (Google Play). We never receive payment details such as your name or card number. The app only receives, on your device, a confirmation that the purchase is complete (the product, its status and the store's purchase confirmation details), opens the Full Version content and remembers that you own it on your device. Payment data is handled under Apple's and Google's privacy policies. Apple's Ask to Buy and Google's family purchase approvals work as usual.</p>
+
+        <h2>5. Sharing a result</h2>
+        <p>The system share sheet opens only when you tap Share. The share card shows your army, the wave or score you reached and the date, and no personal information. You choose where it goes, and the receiving app's policy applies after that. The app does not store or send what you share.</p>
+
+        <h2>6. Retention and destruction</h2>
+        <ul>
+          <li>Progress saved on your device is deleted when you delete the app.</li>
+          <li>If device backup is on (iCloud Backup, Android Auto Backup), your operating system may back up and restore your progress. These backups are managed in your Apple or Google account, and we cannot see them.</li>
+          <li>Scores you post to a leaderboard are kept by Apple or Google under their own policies, and you can manage or delete them as described in section 2.</li>
+          <li><strong>Procedure</strong>: Support email information that is no longer needed, for example because its retention period has ended, is destroyed without delay with the approval of the privacy officer.</li>
+          <li><strong>Method</strong>: Electronic files are permanently deleted so they cannot be recovered.</li>
+        </ul>
+
+        <h2>7. Sharing, processors and international transfers</h2>
+        <p>We do not provide your personal information to third parties. Leaderboard scores go directly from your device to Apple's or Google's game service, and only if you choose to post them; we do not receive or pass them on.</p>
+        <p>We use a processor to handle support email, and because it is based outside Korea, your support email may be transferred abroad:</p>
+        <ul>
+          <li>Processor and recipient: Google LLC (Google Workspace)</li>
+          <li>Purpose: receiving and storing our company email (support email)</li>
+          <li>Country: United States</li>
+          <li>Information: your email address, your name if you give it, your message and anything you attach</li>
+          <li>When and how: sent over an encrypted connection when the email is received</li>
+          <li>Retention: three years after the matter is closed</li>
+        </ul>
+        <p>The recipient's contact details:</p>
+        <ul>
+          <li><strong>Google LLC (Google Workspace)</strong>: United States · 1600 Amphitheatre Parkway, Mountain View, CA 94043 · privacy contact: <a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">Google privacy inquiry form</a></li>
+        </ul>
+        <p><strong>How to refuse a transfer and what happens</strong>: Nothing from a support email is transferred unless you send one, and this does not affect the game. Emailing us requires this transfer.</p>
+        <p>Flutter, Flame and the platform plugins inside the app are used only for drawing the screen, playing sound on the device, saving on the device, opening the share sheet, confirming store purchases and posting and viewing leaderboards.</p>
+
+        <h2>8. Children</h2>
+        <p>The app is mainly for players aged 13 and up. We do not collect personal information from anyone through the app, including children under 14, so nothing we process needs parental consent. Posting to a leaderboard happens only when the player chooses it, and the age settings and parental controls of the Apple or Google account (such as Screen Time or Family Link) still apply. If we learn that a support email contains a child's personal information, we will delete it without delay.</p>
+
+        <h2>9. Email support</h2>
+        <p>If you email us, your email address, your message and anything you attach are processed through the email service in section 7. We use them only to answer you and to handle disputes, keep them for up to three years after the matter is closed, and then delete them. Please do not send sensitive or unrelated information.</p>
+
+        <h2>10. Your rights</h2>
+        <p>You can erase the progress on your device at any time by deleting the app, and you can manage what you posted to leaderboards as described in section 2. To access, correct, delete or restrict the information in a support email, contact us below. We will respond without delay under applicable law. A parent or guardian can make these requests for a child.</p>
+
+        <h2>11. Security</h2>
+        <p>We do not process personal information through the app. Leaderboards and purchase confirmation use the encrypted connections provided by the operating system and Apple's or Google's services. Support emails are handled only in work accounts limited to the staff who answer them.</p>
+
+        <h2>12. Changes</h2>
+        <p>If this policy changes, we will update this page and its effective date. If a change would mean handling more information, we will update this page and the store privacy labels before releasing that app update.</p>
+
+        <h2>13. Contact</h2>
+        <ul>
+          <li>Privacy officer: PiFl Labs Co., Ltd.</li>
           <li>Privacy: <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a></li>
           <li>Game support: <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></li>
         </ul>
+
+        <h2>14. Remedies</h2>
+        <p>To seek remedies for a privacy infringement, you may apply for dispute resolution or consultation to the following Korean authorities.</p>
+        <ul>
+          <li>Personal Information Dispute Mediation Committee: 1833-6972 (www.kopico.go.kr)</li>
+          <li>KISA Privacy Center: 118 (privacy.kisa.or.kr)</li>
+          <li>Supreme Prosecutors' Office: 1301 (www.spo.go.kr)</li>
+          <li>National Police Agency: 182 (ecrm.cyber.go.kr)</li>
+        </ul>
+        <p lang={lang}><a href={supportHref}>{chrome.support} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
       </article>
+      )}
     </div>
   </main>
 
   <style>
     .legion-policy-hero { padding-bottom: 2rem; }
-    .legion-kicker { color: var(--text-secondary); font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-    .legion-language-nav { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
-    .legion-language-nav a { border: 1px solid var(--border); border-radius: 999px; color: var(--text-primary); font-weight: 800; padding: .55rem 1rem; text-decoration: none; }
-    .legion-language-nav a:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
-    .legion-summary { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1.25rem; display: grid; gap: .35rem; margin-bottom: 1.25rem; padding: 1.25rem 1.5rem; }
-    .legion-summary strong { color: var(--accent-primary); font-size: 1.15rem; }
-    .policy-language { margin-bottom: 1.5rem; scroll-margin-top: 6rem; }
-    .policy-language h2 { margin-top: 0; }
-    .policy-language h3 { font-size: 1.15rem; margin-top: 1.7rem; }
-    .language-label { color: var(--accent-primary); font-size: .85rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .legion-kicker { color: var(--text-secondary); font-weight: 800; letter-spacing: .05em; }
+    .legion-summary { background: var(--bg-card); border: 1px solid var(--border); border-radius: 1.25rem; display: grid; gap: .35rem; margin: 0 0 1.5rem; padding: 1.25rem 1.5rem; }
+    .legion-summary > strong { color: var(--accent-primary); font-size: 1.1rem; }
+    .legion-summary ul { margin: .25rem 0 0; }
+    .legion-doc-title { margin-top: 0; }
+    /* 한국어 본문만 어절 단위로 줄바꿈한다(영어·일본어는 기본 규칙). */
+    .legal-hero h1:lang(ko), .legal-card:lang(ko) { overflow-wrap: break-word; word-break: keep-all; }
   </style>
 </BaseLayout>

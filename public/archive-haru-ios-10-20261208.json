@@ -1,0 +1,24 @@
+{
+  "id": "haru-ios-10-20261208",
+  "kind": "store-check",
+  "checkedAt": "2026-12-08",
+  "releaseNotes": null,
+  "summaryBasis": "No release notes for the first version. Summary follows the public Korean App Store description.",
+  "markets": {
+    "KR": {
+      "sourceUrl": "https://itunes.apple.com/lookup?id=6832961707&country=kr",
+      "observedAt": "2026-12-08T14:17:09.218272+09:00",
+      "HTTP": 200,
+      "appId": 6832961707,
+      "bundleId": "com.pifl.pipi.haru",
+      "artistId": 1893574694,
+      "trackName": "하루의 계절",
+      "version": "1.0",
+      "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88/id6832961707",
+      "releaseTimestamp": "2026-12-07T16:06:39Z",
+      "dateKST": "2026-12-08",
+      "sourceBodySHA256": "57c81f32cc2df330c3293515d11fe258f7df63d6de8ee76df0dc7312d086571f",
+      "descriptionSHA256": "4f04b6c23d2f23615a101fd4b580f2f4a98658d94723a662d69524fd25b6623a"
+    }
+  }
+}

@@ -13,7 +13,14 @@ test('the shared layout requests the current script bytes without changing its l
   assert.deepEqual(scriptSources(layout), [scriptUrl]);
   assert.ok(layout.includes(`<script is:inline src="${scriptUrl}"></script>`));
   assert.ok(layout.indexOf('<Footer lang={lang} />') < layout.indexOf(`src="${scriptUrl}"`));
-  assert.ok(layout.indexOf(`src="${scriptUrl}"`) < layout.indexOf('src="/store-links.js"'));
+  const storeEntry = readFileSync(new URL('../public/store-links.js', import.meta.url));
+  const storeModule = readFileSync(new URL('../public/store-attribution.mjs', import.meta.url));
+  const moduleHash = createHash('sha256').update(storeModule).digest('hex').slice(0, 12);
+  const entryHash = createHash('sha256').update(storeEntry).digest('hex').slice(0, 12);
+  const storeSrc = 'src="/store-links.js?v=' + entryHash + '"';
+  assert.ok(storeEntry.toString().includes('./store-attribution.mjs?v=' + moduleHash));
+  assert.ok(layout.includes(storeSrc));
+  assert.ok(layout.indexOf(`src="${scriptUrl}"`) < layout.indexOf(storeSrc));
 });
 
 test('the built script check is required by the separate built-artifact command', () => {

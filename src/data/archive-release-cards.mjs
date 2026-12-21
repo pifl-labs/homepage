@@ -4,7 +4,35 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
-const sharedReleasePairs = auditedHistory.matchedPairs;
+const sharedReleasePairs = [
+ ['pipi-word-voyage-android-151-20261220','pipi-word-voyage-ios-151-20261220'],
+ ['haru-android-121-20261219','haru-ios-121-20261219'],
+ ['pipi-draw-android-131-20261219','pipi-draw-ios-131-20261219'],
+ ['pipi-word-voyage-android-150-20261219','pipi-word-voyage-ios-150-20261219'],
+ // The Korean storefront notes document matching changes for these pairs.
+ ['haru-android-108-20261216','haru-ios-108-20261216'],
+ ['pipi-sky-android-110-20261213','pipi-sky-ios-110-20261216'],
+ // Same store-noted changes; retain a separate date and source for each platform.
+ ['pipi-sudoku-android-103-20261213','pipi-sudoku-ios-103-20261213'],
+ ['pipi-words-android-114-20261213','pipi-words-ios-114-20261213'],
+ ['dialogos-android-114-20261213','dialogos-ios-114-20261212'],
+ // Tidewalk’s VoiceOver change is iOS-specific, so its two cards stay separate.
+ // Both stores document the AI four-panel comic and AI Sketch picture cards.
+ ['pipi-draw-android-130-20261211','pipi-draw-ios-130-20261212'],
+ ['dialogos-android-1.1.3-dec09','dialogos-ios-1.1.3-dec09'],
+ // Skylayer's iOS approximate-location change is platform-specific. Focus also
+ // has different store-noted changes, so both keep separate platform cards.
+
+ ...auditedHistory.matchedPairs,
+ // Store notes confirm the same Dialogue scope; timestamps remain platform-specific.
+ ['dialogos-android-1.1.1-dec02','dialogos-ios-1.1.1-dec02'],
+ ['dialogos-android-1.1.2-dec02','dialogos-ios-1.1.2-dec02'],
+ // Exact matching Korean store notes on both platforms.
+ ['pipi-hello-android-1.1.1-dec02','pipi-hello-ios-observed-20261117'],
+ // Same security-maintenance release per iOS KR/US and Play notes, not
+ // just a version match. The card still keeps both dates and source regions.
+ ['pipi-draw-android-128-20261201','pipi-draw-ios-128-20261202'],
+];
 
 export function buildReleaseCards(events, pairs = sharedReleasePairs) {
  const byId = new Map(events.filter(e=>e.publication).map(e=>[e.id,e]));

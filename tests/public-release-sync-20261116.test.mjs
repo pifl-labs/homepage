@@ -15,9 +15,9 @@ test('fresh evidence distinguishes complete KR inventory, partial anonymous resp
  for(const c of ['KR','JP','US']){assert.equal(syncReceipt.ios[c].HTTP,200);assert.equal(syncReceipt.anonymousAndroidInventory[c].HTTP,200);assert.equal(syncReceipt.anonymousAndroidInventory[c].apps.length,10);for(const a of syncReceipt.ios[c].apps){assert.equal(a.artistId,1893574694);assert.equal(a.sellerName,'PiFl Labs Co., Ltd.');}}
  for(const c of ['JP','US']){assert.equal(syncReceipt.nativeAndroidNames[c].apps.length,15);assert(!syncReceipt.ios[c].apps.some(a=>a.bundleId==='com.pifl.pipi.tide'));}
 });
-test('all sixteen observed Android products appear exactly once; Legion alone stays upcoming',()=>{
- assert.equal(appList.length,17);assert.equal(liveAppCount,16);assert.equal(new Set(appList.map(a=>a.slug)).size,17);
- assert.deepEqual(appList.filter(a=>a.status==='soon').map(a=>a.slug),['pipi-legion']);
+test('all historically observed Android products still appear once; Legion is live',()=>{
+ assert.equal(appList.length,18);assert.equal(liveAppCount,18);assert.equal(new Set(appList.map(a=>a.slug)).size,18);
+ assert.deepEqual(appList.filter(a=>a.status==='soon').map(a=>a.slug),[]);
  assert.deepEqual(new Set(publicPortfolioEvidence.packages),new Set(syncReceipt.android.apps.map(a=>a.package)));
  for(const row of syncReceipt.android.apps){const app=appList.find(a=>packageFor(a.slug)===row.package);assert.ok(app,row.package);assert.equal(app.status,'live');assert.equal(new URL(app.stores.android).searchParams.get('id'),row.package);assert.equal(app.release.android.version,currentAndroid(app.slug).version);assert.equal(app.release.android.updated,androidDay(currentAndroid(app.slug)));}
 });
@@ -26,7 +26,7 @@ test('each published iOS version is sourced from its own current public response
 });
 for(const lang of ['ko','ja','en'])test(lang+': displayed names and actual store labels respect current localized or explicitly KR destinations',()=>{
  for(const app of appList.filter(a=>a.status==='live')){
-  assert.equal(storeAppName(app,'android',lang),currentAndroidName(app.slug,lang),app.slug+' Android');
+  if(app.stores.android)assert.equal(storeAppName(app,'android',lang),currentAndroidName(app.slug,lang),app.slug+' Android');
   if(app.stores.ios)assert.equal(storeAppName(app,'ios',lang),currentIOSName(app.slug,lang),app.slug+' iOS');
   if(app.slug!=='pipi-tide')assert.equal(appName(app,lang),currentIOSName(app.slug,lang)??currentAndroidName(app.slug,lang),app.slug+' display');
  }
@@ -34,7 +34,8 @@ for(const lang of ['ko','ja','en'])test(lang+': displayed names and actual store
  if(lang==='ja'){const h=read(`dist/${lang}/apps/pipi-words/index.html`);assert(h.includes('ことば習慣：TOPIK韓国語単語帳'));assert(h.includes('ことば習慣：韓国語・TOPIK単語帳'));assert(h.includes('datetime="2026-11-16"'));}
 });
 for(const lang of ['ko','ja','en'])test(lang+': new public entries have working original links, no invented screenshots or iOS releases',()=>{
- for(const slug of ['pipi-bp','pipi-sky','pipi-dream']){const a=apps[slug],h=read(`dist/${lang}/apps/${slug}/index.html`),j=schema(h);assert.equal(a.catalogPreview,false);assert.equal(a.content[lang].shots.length,0);assert.equal(j.operatingSystem,'Android');assert.deepEqual(j.installUrl,[a.stores.android]);assert.equal(j.datePublished,undefined);assert.doesNotMatch(h,/class="app-soon-pill"|class="app-shots-scroll"|store-badge--soon/);assert(existsSync(new URL('../dist/'+lang+'/apps/'+slug+'/privacy/index.html',import.meta.url)));}
+ // 2026-12-07: Skylayer's iOS listing became public (public/archive-sky-ios-100-20261207.json); BP and Dream stay Android-only.
+ for(const slug of ['pipi-bp','pipi-sky','pipi-dream']){const a=apps[slug],h=read(`dist/${lang}/apps/${slug}/index.html`),j=schema(h),ios=slug==='pipi-sky';assert.equal(a.catalogPreview,false);assert.equal(a.content[lang].shots.length,0);assert.equal(j.operatingSystem,ios?'iOS, Android':'Android');assert.deepEqual(j.installUrl,ios?[a.stores.ios,a.stores.android]:[a.stores.android]);assert.equal(j.datePublished,undefined);assert.doesNotMatch(h,/class="app-soon-pill"|class="app-shots-scroll"|store-badge--soon/);assert(existsSync(new URL('../dist/'+lang+'/apps/'+slug+'/privacy/index.html',import.meta.url)));}
  const tide=apps['pipi-tide'],h=read(`dist/${lang}/apps/pipi-tide/index.html`);assert.equal(new URL(tide.stores.ios).pathname.split('/')[1],'kr');assert.equal(new URL(tide.stores.android).searchParams.get('gl'),'KR');assert.equal(new URL(tide.stores.android).searchParams.get('hl'),'ko');assert.equal((h.match(/\(KR\)/g)??[]).length,8);assert.match(h,/"operatingSystem":"iOS, Android"/);
 });
 test('BP and Dream public descriptions retain medical and transcription boundaries; no health data introduced',()=>{

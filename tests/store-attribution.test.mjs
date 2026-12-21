@@ -63,17 +63,69 @@ for (const [source, medium, campaign] of [
 test('every documented source and launch-channel medium is accepted; near-miss spellings stay unlisted', () => {
   const doc = readFileSync(new URL('../docs/campaign-attribution.md', import.meta.url), 'utf8');
   const sources = [...doc.match(/^\| source \| (.+) \|$/m)[1].matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]);
-  assert.equal(sources.length, 15);
+  assert.equal(sources.length, 16);
   for (const source of sources) assert.ok(readCampaign(`?utm_source=${source}&utm_campaign=doc_check`), `${source} is accepted`);
+  const mediums = [...doc.match(/^\| medium \| (.+) \|$/m)[1].matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]);
+  assert.equal(mediums.length, 6);
+  for (const medium of mediums) assert.ok(readCampaign(`?utm_source=pifl-labs&utm_medium=${medium}&utm_campaign=doc_check`), `${medium} is accepted`);
   const channels = [...doc.matchAll(/^\| [^|]+ \| `([a-z0-9-]+)` \| `([a-z]+)` \|$/gm)];
-  assert.equal(channels.length, 6);
+  assert.equal(channels.length, 7);
   for (const [, source, medium] of channels) {
     assert.ok(sources.includes(source), `${source} is in the source row`);
     assert.ok(readCampaign(`?utm_source=${source}&utm_medium=${medium}&utm_campaign=doc_check`), `${source}/${medium} is accepted`);
   }
-  for (const near of ['twitter', 'product-hunt', 'hada', 'X']) {
+  for (const near of ['twitter', 'product-hunt', 'hada', 'X', 'apps', 'App', 'in-app']) {
     assert.equal(readCampaign(`?utm_source=${near}&utm_campaign=doc_check`), null, `${near} stays unlisted`);
   }
+  for (const near of ['shared', 'Share', 'sharing', 'cpc']) {
+    assert.equal(readCampaign(`?utm_source=app&utm_medium=${near}&utm_campaign=doc_check`), null, `${near} medium stays unlisted`);
+  }
+});
+
+// Fixed in the shipped pipi_tide 1.3.0 binary (lib/utils/sea_road_share.dart); the site must accept it as-is.
+const TIDE_SHARE_QUERY = '?utm_source=app&utm_medium=share&utm_campaign=sea_road';
+const TIDE_PLAY = 'https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR';
+const TIDE_SHARE = { source: 'app', medium: 'share', campaign: 'sea_road' };
+
+test('Tide sea road share link reaches the Play listing and install referrer instead of website_*', () => {
+  assert.deepEqual(readCampaign(TIDE_SHARE_QUERY), TIDE_SHARE);
+  const result = new URL(storeUrl(TIDE_PLAY, readCampaign(TIDE_SHARE_QUERY)));
+  assert.equal(result.searchParams.get('id'), 'com.pifl.pipi.tide');
+  assert.equal(result.searchParams.get('hl'), 'ko');
+  assert.equal(result.searchParams.get('gl'), 'KR');
+  const referrer = new URLSearchParams(result.searchParams.get('referrer'));
+  assert.equal(referrer.toString(), 'utm_source=app&utm_medium=share&utm_campaign=sea_road');
+  for (const [key, value] of Object.entries(TIDE_SHARE)) assert.equal(result.searchParams.get(`utm_${key}`), value);
+  assert.ok(!result.href.includes('website_'));
+});
+
+test('Tide shares keep the KR path and owner gate: verified Tide gets ct, unverified IDs stay untouched', () => {
+  const tideIos = 'https://apps.apple.com/kr/app/tide/id6820126418';
+  const target = new URL(storeUrl(tideIos, TIDE_SHARE));
+  assert.equal(target.pathname, new URL(tideIos).pathname);
+  assert.equal(target.searchParams.get('ct'), 'sea_road');
+  assert.equal(target.searchParams.get('pt'), APPLE_PROVIDER_TOKEN);
+  assert.equal(target.searchParams.get('mt'), '8');
+  const unverified = 'https://apps.apple.com/kr/app/tide/id6820126419';
+  assert.equal(storeUrl(unverified, TIDE_SHARE), unverified);
+  assert.equal(storeUrl(tideIos, TIDE_SHARE, 'not-the-owner'), tideIos);
+  assert.equal(new URL(storeUrl(APPLE, TIDE_SHARE)).searchParams.get('ct'), 'sea_road');
+});
+
+for (const [label, query] of [
+  ['duplicate share source', TIDE_SHARE_QUERY + '&utm_source=app'],
+  ['share medium with unlisted source', '?utm_source=unknown&utm_medium=share&utm_campaign=sea_road'],
+  ['app source with unlisted medium', '?utm_source=app&utm_medium=cpc&utm_campaign=sea_road'],
+  ['app share without campaign', '?utm_source=app&utm_medium=share'],
+]) {
+  test(`share labels still reject ${label}`, () => assert.equal(readCampaign(query), null));
+}
+
+test('Tide share campaign follows home/app/locale links but not legal pages', () => {
+  const current = `https://pifl-labs.com/en/apps/pipi-tide/${TIDE_SHARE_QUERY}`;
+  const ko = new URL(campaignNavigation('/ko/apps/pipi-tide/', current, TIDE_SHARE), current);
+  assert.deepEqual(readCampaign(ko.search), TIDE_SHARE);
+  assert.equal(campaignNavigation('/en/apps/pipi-tide/privacy/', current, TIDE_SHARE), '/en/apps/pipi-tide/privacy/');
 });
 
 test('Play has matching listing UTM and exactly-once encoded install referrer', () => {

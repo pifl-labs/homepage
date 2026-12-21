@@ -2,6 +2,8 @@
 // 모든 카피는 실제 출시 앱 기능에 근거. 과장·미구현 기능 언급 금지.
 // 스크린샷은 public/assets/apps/{slug}/{lang}/*.webp (언어별 캡션 박힘).
 import type { Lang } from '../i18n/ui';
+import haru100Evidence from '../../public/archive-haru-ios-10-20261208.json' with {type:'json'};
+import iOSMarketEvidence from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 
 export interface AppShot {
   file: string;   // webp 파일명 (확장자 제외) — {slug}/{lang}/{file}.webp
@@ -30,6 +32,8 @@ export interface StoreLinks { ios?: string; android?: string }
 export interface StoreRelease { version: string; updated: string; checkedAt?: string } // updated = ISO yyyy-mm-dd
 export interface AppRelease {
   ios?: StoreRelease;
+  /** Same-day public evidence by storefront; not inferred from page language. */
+  iosMarkets?: Record<'KR' | 'US' | 'JP', StoreRelease>;
   android?: StoreRelease;
   /** 최초 공개일(양 스토어 중 빠른 쪽) */
   since?: string;
@@ -94,6 +98,16 @@ export const storeLabels: Record<Lang, { ios: string; android: string; soon: str
   en: { ios: 'App Store', android: 'Google Play', soon: 'Coming soon', onIos: 'Download on the App Store', onAndroid: 'Get it on Google Play' },
 };
 
+const observedIOSMarkets = (slug: keyof typeof iOSMarketEvidence.apps): AppRelease['iosMarkets'] => {
+  const markets = iOSMarketEvidence.apps[slug].markets;
+  const {observedAt: checkedAt} = iOSMarketEvidence;
+  return {
+    KR: {version: markets.KR.version, updated: markets.KR.dateKST, checkedAt},
+    US: {version: markets.US.version, updated: markets.US.dateKST, checkedAt},
+    JP: {version: markets.JP.version, updated: markets.JP.dateKST, checkedAt},
+  };
+};
+
 const focus: AppMeta = {
   slug: 'pipi-focus',
   schemaCategory: 'BusinessApplication',
@@ -113,8 +127,8 @@ const focus: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.2.4', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.2.4', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    ios: { version: '1.2.5', updated: '2026-12-09', checkedAt: '2026-12-09' },
+    android: { version: '1.2.5', updated: '2026-12-08', checkedAt: '2026-12-09' },
     // First release date unverified: May 15 was a review receipt, not launch.
     checkedAt: '2026-11-02',
   },
@@ -304,10 +318,11 @@ const words: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.words',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // 2026-11-19: both public stores show 1.1.2; retain separate dated evidence.
+  // Keep dated release evidence separate for Android and iOS.
   release: {
     ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },
-    android: { version: '1.1.2', updated: '2026-11-18', checkedAt: '2026-11-19' },
+    iosMarkets: observedIOSMarkets('pipi-words'),
+    android: { version: '1.1.3', updated: '2026-12-01', checkedAt: '2026-12-01' },
     since: '2026-05-29',
     checkedAt: '2026-11-02',
   },
@@ -584,8 +599,8 @@ const dialogos: AppMeta = {
   category: { ko: '라이프스타일 · 철학', ja: 'ライフスタイル · 哲学', en: 'Lifestyle · Philosophy' },
   stores: { ios: 'https://apps.apple.com/app/id6780508628', android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.thus' },
   release: {
-    ios: { version: '1.1.0', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.1.0', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    ios: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-12' },
+    android: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-15' },
     checkedAt: '2026-11-02',
   },
   heroShot: 'home-20261116',
@@ -601,7 +616,7 @@ const dialogos: AppMeta = {
       shots: [
         { file: 'home-20261116',         label: '철학자와 마주 앉다', desc: '철학자마다 말하는 방식과 이야기하기 좋은 고민을 보고, 오늘의 대화 상대를 고릅니다.' },
         { file: 'chat_marcus-20261116',  label: '원전에 근거한 답, 출처까지', desc: '모든 답변에 퍼블릭 도메인 원전 출처가 함께 붙습니다.' },
-        { file: 'symposium-20261116',    label: '한 고민에 두 철학자가 답하다', desc: '향연에서는 두 철학자가 같은 고민에 각자 자기 원전을 근거로 답하고, 한 사람이 상대의 말에 응수합니다.' },
+        { file: 'symposium-20261119',    label: '한 철학자의 답을 다른 철학자가 이어받다', desc: '향연에서는 한 철학자가 답하면 다른 철학자가 그 말을 받아 이어 말하고, 끝에는 당신에게 묻습니다.' },
         { file: 'mentor_sheet-20261116', label: '대화 전에, 그 사람을 먼저 만나다', desc: '철학자를 누르면 다른 철학자와의 관계를 근거가 된 책·절과 함께 볼 수 있습니다.' },
       ],
       features: [
@@ -622,7 +637,7 @@ const dialogos: AppMeta = {
       shots: [
         { file: 'home-20261116',         label: '賢者と向き合う', desc: '哲学者ごとの語り口と、どんな悩みに向いているかを見て、今日の相手を選ぶ。' },
         { file: 'chat_marcus-20261116',  label: '原典に基づく答え、出典つき', desc: 'すべての返答にパブリックドメイン原典の出典が添えられます。' },
-        { file: 'symposium-20261116',    label: 'ひとつの悩みに、二人の哲学者が答える', desc: '饗宴では、二人の哲学者が同じ悩みにそれぞれの原典をもとに答え、一人が相手の言葉に応じます。' },
+        { file: 'symposium-20261119',    label: '一人が答え、もう一人が受けて語る', desc: '饗宴では、一人の哲学者が答えると、もう一人がその言葉を受けて話を続け、最後にあなたに問いかけます。' },
         { file: 'mentor_sheet-20261116', label: '話す前に、その人に出会う', desc: '哲学者をタップすると、ほかの哲学者との関係を、根拠となる書物と節とあわせて確かめられます。' },
       ],
       features: [
@@ -643,7 +658,7 @@ const dialogos: AppMeta = {
       shots: [
         { file: 'home-20261116',         label: 'Sit down with a philosopher', desc: "See how each philosopher talks and which worries suit them, then choose today's mentor." },
         { file: 'chat_marcus-20261116',  label: 'Grounded in sources, cited',   desc: 'Every reply carries a public-domain source citation.' },
-        { file: 'symposium-20261116',    label: 'Two philosophers, one question', desc: 'In the Symposium, two philosophers answer the same worry from their own works, then one responds to the other.' },
+        { file: 'symposium-20261119',    label: 'One answers, the other takes it up', desc: 'In the Symposium, one philosopher answers, the other takes up what he said and then turns to you.' },
         { file: 'mentor_sheet-20261116', label: 'Meet them before you talk',    desc: 'Tap a philosopher to see how they relate to the others, with the book and section behind it.' },
       ],
       features: [
@@ -676,9 +691,10 @@ const draw: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // updated는 iOS 공식 출시 시각의 UTC 날짜, Android는 Google Play 표시 날짜.
-    ios: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.
+    ios: { version: '1.3.0', updated: '2026-12-12', checkedAt: '2026-12-12' },
+    // iOS release date is in KST; Google Play keeps its separate production date.
+    android: { version: '1.3.0', updated: '2026-12-11', checkedAt: '2026-12-11' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
   },
@@ -700,9 +716,9 @@ const draw: AppMeta = {
         { file: 'home',      label: '작품 보관함',           desc: '그린 작품이 홈에 차곡차곡 — 이어 그리기도 한 번에.' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 라인 두께·디테일·대비·배경도 조절할 수 있어요.' },
-        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요.' },
-        { icon: 'fa-ban',                 title: '드로잉 중 광고 없음', desc: '색칠에 빠져 있는 동안에는 광고를 띄우지 않습니다.' },
+        { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 배경은 ‘주인공만’ 또는 ‘배경도 함께’로 고르고, 선 굵기는 결과 화면에서 조절해요.' },
+        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. iOS에서는 내가 그린 그림을 조각 퍼즐로 즐길 수 있어요.' },
+        { icon: 'fa-table-cells-large',   title: 'AI 네컷 만화', desc: '사진 속 주인공(사진이 없으면 이야기 속 아이)이 나오는 네 칸 만화를 만들어요. 만화체 6가지, 이야기 8가지 또는 직접 쓰기, 대사는 AI·직접·없이 중에서 골라요. 만화 한 편에 AI 변환 1회를 써요. iOS와 Android에서 이용할 수 있어요.' },
         { icon: 'fa-image',               title: 'AI 없이 사진에 바로 색칠', desc: '사진 위 그리기는 AI 변환 횟수를 쓰지 않는 무료 기능입니다. Android의 23종 무료 필터는 기기 안에서 처리해요. 필터 사진 저장 후 광고가 표시될 수 있고, AI 변환은 별도로 사진을 서버로 보냅니다.' },
       ],
     },
@@ -722,9 +738,9 @@ const draw: AppMeta = {
         { file: 'home',      label: '作品コレクション',       desc: '描いた作品がホームに整列 — 続きを描くのもワンタップ。' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選べます。線の太さ・細かさ・コントラスト・背景も調整できます。' },
-        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。' },
-        { icon: 'fa-ban',                 title: 'お絵かき中は広告なし', desc: '塗りに集中している間は広告を表示しません。' },
+        { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選べます。背景は「主役だけ」か「背景も一緒に」を選び、線の太さは結果画面で調整できます。' },
+        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。iOSでは、描いた絵をジグソーパズルにして遊べます。' },
+        { icon: 'fa-table-cells-large',   title: 'AI 4コマまんが', desc: '写真の主人公（写真がなければおはなしの中の子）が登場する4コマまんがを作れます。絵柄6種、おはなし8つか自分で書く、セリフはAI・自分で・なしから選べます。1作でAI変換を1回使います。iOSとAndroidで利用できます。' },
         { icon: 'fa-image',               title: 'AIなしで写真に直接お絵かき', desc: '写真を元の色のまま読み込み、その上に描くこともできます。AI変換の回数を使わない無料機能です。' },
       ],
     },
@@ -744,9 +760,9 @@ const draw: AppMeta = {
         { file: 'home',      label: 'Your gallery',                desc: 'Every piece lined up on the home screen — pick up where you left off.' },
       ],
       features: [
-        { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Digital Comic, then adjust line thickness, detail, contrast and background.' },
-        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color.' },
-        { icon: 'fa-ban',                 title: 'No ads while drawing',  desc: 'We never interrupt you with an ad while you are coloring.' },
+        { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Choose True to Photo, Storybook, Chibi or Digital Comic, and pick “Subject only” or “With background”. Adjust line thickness on the result screen.' },
+        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. On iOS, turn your artwork into a jigsaw puzzle.' },
+        { icon: 'fa-table-cells-large',   title: 'AI 4-Panel Comics', desc: 'Make a four-panel comic starring the person in your photo, or a child from the story. Choose from 6 comic styles and 8 stories or write your own, with AI lines, your own lines or no text. Each comic uses 1 AI conversion. Available on iOS and Android.' },
         { icon: 'fa-image',               title: 'Draw on photos without AI', desc: 'Import a photo in its original colors and draw over it for free. This uses no AI conversion credits.' },
       ],
     },
@@ -865,10 +881,9 @@ const bridge: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // 2026-11-19: iOS 1.1.3 공개 확인. Android 프로덕션 공개 버전은 1.0.3 유지.
   release: {
-    ios: { version: '1.1.3', updated: '2026-11-19', checkedAt: '2026-11-19' },
-    android: { version: '1.0.3', updated: '2026-11-10', checkedAt: '2026-11-17' },
+    ios: { version: '1.2.2', updated: '2026-11-23', checkedAt: '2026-12-09' },
+    android: { version: '1.2.2', updated: '2026-12-02', checkedAt: '2026-12-09' },
     // 양 스토어 중 실제 최초 공개일은 확인되지 않아 since를 표시하지 않는다.
     checkedAt: '2026-11-02',
   },
@@ -924,63 +939,73 @@ const bridge: AppMeta = {
   },
 };
 
-// PiPi Legion Chronicle(피피 군단전기) — 스토어 미등재(출시 예정).
-// 근거 = code/games/pipi_legion/HANDOFF.md + 사이트 내 지원·방침 페이지(0.6.0).
+// 물레 군단 / Spinfantry — 스토어 미등재(출시 예정). 번들 com.pifl.pipi.legion.
+// 2026-11-19 같은 슬러그를 쓰던 해전 게임 '피피 군단전기'(스파이크 번들)는 폐기됐다. 개명이 아니라 다른 게임이라 previousName 을 두지 않는다.
+// 근거 = code/games/pipi_legion/game/ios/fastlane/metadata/{ko,en-US}/description.txt,
+//        docs/slot/impl/store/{review-notes,declarations,privacy-policy}.md. 게임 언어는 한국어·영어뿐이다.
+// 2026-12-07 대표 결정: 출시판(1.0)은 정식판(1회 구매)과 선택형 순위표(Game Center·Google Play 게임즈)를 켜고 광고는 없다.
+// 그래서 '데이터 수집 없음'·'오프라인' 대신 '본편은 인터넷 없이'·'순위표는 원할 때만'으로 쓴다. 가격은 페이지에 적지 않는다.
+// 13세 이상 대상(어린이 대상 표현 금지, declarations.md §8). 금칙어(슬롯·코인·뽑기 등)는 tests/legion-spinfantry-pages.test.mjs 가 막는다.
 const legion: AppMeta = {
   slug: 'pipi-legion',
-  name: 'PiPi Legion Chronicle',
-  nameByLang: { ko: '피피 군단전기', ja: 'ピピ軍団戦記' },
-  status: 'soon',
-  category: { ko: '게임 · 해상 전투', ja: 'ゲーム · 海戦', en: 'Games · Naval duels' },
+  name: 'Spinfantry',
+  nameByLang: { ko: '물레 군단' },
+  status: 'live',
+  category: { ko: '게임 · 로그라이트 디펜스', ja: 'ゲーム · ローグライト防衛', en: 'Games · Roguelite defense' },
   schemaCategory: 'GameApplication',
-  stores: {},
+  stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.legion' },
+  release: { android: { version: '1.0.0', updated: '2026-12-08', checkedAt: '2026-12-09' }, since: '2026-12-08', checkedAt: '2026-12-09' },
+  catalogPreview: false,
   content: {
     ko: {
-      tagline: '한 척을 직접 몰고\n바다에서 겨룬다',
-      lede: '기함 한 척을 손으로 조종하는 소규모 해상 결투. 1:1로 시작해 3:3, 5:5로 넓어지고, 이긴 배는 나포해 이름을 붙여 함대에 넣습니다. 광고도 뽑기도, 부활 결제도 없습니다.',
-      metaDesc: '기함을 직접 조종하는 1:1 해상 결투 게임. 현측 포격과 충각, 나포와 명명, 1:1에서 5:5까지. 광고·가챠·인앱결제 없음.',
+      tagline: '물레를 돌리면\n군단이 쏟아진다',
+      lede: '성문 위 낡은 소환 물레를 돌려 병사를 부르고, 몰려오는 몬스터 떼에게서 성문을 지키는 픽셀 로그라이트예요. 주머니에 룬을 채우면 싸움은 군단이 알아서 해요. 한 판 12웨이브, 10분 안팎.',
+      metaDesc: '룬 물레를 돌려 병사를 부르고 12웨이브 동안 성문을 지키는 픽셀 로그라이트. 확률은 늘 화면에 공개. 광고 없음. Google Play 공개.',
       shotsTitle: '',
-      featuresTitle: '왜 피피 군단전기인가',
-      ctaTitle: '드라이독에서 단장 중',
-      ctaSub: '준비가 끝나면 iOS · Android에 조용히 올립니다.',
+      featuresTitle: '왜 물레 군단인가',
+      ctaTitle: 'Google Play에서 받기',
+      ctaSub: 'Android에서 물레 군단의 첫 이야기를 시작해 보세요.',
+      downloadNote: '본편은 인터넷 없이 즐기고, 광고가 없어요. 오늘의 판·주간 도전 순위표는 원할 때만 Google Play 게임즈에 점수를 보내요. 정식판(1회 구매)은 선택이고, 사지 않아도 엔딩까지 즐길 수 있어요.',
       shots: [],
       features: [
-        { icon: 'fa-gamepad',   title: '한 척을 직접 조종',    desc: '조이스틱으로 침로와 속력을 잡고, 두 손가락으로 확대·이동하며 위치를 만듭니다.' },
-        { icon: 'fa-crosshairs', title: '현측 포격과 충각',     desc: '거리와 각도가 모두 맞으면 완벽 조준, 정면으로 파고들면 충각입니다.' },
-        { icon: 'fa-anchor',    title: '나포하고 이름 붙이기',  desc: '이긴 배를 나포해 이름을 붙이고 다음 임무에 데려갑니다.' },
-        { icon: 'fa-ban',       title: '광고·가챠·결제 없음',   desc: '부활 결제나 뽑기가 없고, 전투 표식은 능력치에 영향을 주지 않는 기념 기록입니다.' },
+        { icon: 'fa-rotate',       title: '돌리고, 고르고, 지켜보기', desc: '같은 병사 얼굴이 3칸 이상 붙으면 그 병사가 달려 나와요. 웨이브가 끝나면 전리품 3장 중 1장을 골라 주머니를 키워요.' },
+        { icon: 'fa-chess-rook',   title: '막마다 규칙을 비트는 대장', desc: '3막 12웨이브. 대장마다 물레 규칙을 하나씩 비틀고, 마지막엔 별을 삼킨 꿀꺽왕이 기다려요. 지면 처음부터지만 훈장은 남아요.' },
+        { icon: 'fa-eye',          title: '확률은 늘 화면에',      desc: '주머니 보기에서 칸당 확률, 이번 스핀 보정, 다음 스핀 예측을 확인해요. 첫 판 연습 스핀 4번만 정해진 결과예요.' },
+        { icon: 'fa-shield-heart', title: '편하게, 걱정 없이',      desc: '광고·추적이 없고 회원가입도 필요 없어요. 피 표현 없는 픽셀 판타지 전투에 오토·모션 줄이기·큰 글자를 지원하고, 45분이 넘으면 쉬어 가자고 해요.' },
       ],
     },
     ja: {
-      tagline: '一隻を自分で操り\n海で競う',
-      lede: '旗艦一隻を自分の手で操る小規模な海戦。1対1から始まり、3対3、5対5へと広がります。勝った船は捕獲して名前をつけ、艦隊に加えます。広告もガチャも、復活課金もありません。',
-      metaDesc: '旗艦を自分で操る1対1の海戦ゲーム。舷側砲撃と衝角、捕獲と命名、1対1から5対5まで。広告・ガチャ・アプリ内課金なし。',
+      tagline: '輪を回せば\n軍団があふれ出す',
+      lede: '城門の上の古い召喚の輪を回して兵士を呼び、押し寄せるモンスターの群れから城門を守るピクセルのローグライトです。袋にルーンを詰めたら、戦いは軍団にまかせます。1回12ウェーブ、約10分。ゲームは韓国語と英語に対応しています。',
+      metaDesc: 'ルーンの輪を回して兵士を呼び、12ウェーブのあいだ城門を守るピクセル・ローグライト。確率はいつも画面に表示。広告なし。韓国語・英語対応。Google Playで公開中。',
       shotsTitle: '',
-      featuresTitle: 'ピピ軍団戦記を選ぶ理由',
-      ctaTitle: 'ドライドックで仕上げ中',
-      ctaSub: '仕上がったら iOS · Android に静かに公開します。',
+      featuresTitle: 'Spinfantry の特長',
+      ctaTitle: 'Google Playで入手',
+      ctaSub: 'Androidで最初の物語を始めましょう。',
+      downloadNote: '本編はインターネットなしで遊べて、広告はありません。今日の一戦・週間チャレンジのランキングは、選んだときだけ Google Play ゲームにスコアを送ります。Full Version（一回限りの購入）は任意で、購入しなくてもエンディングまで遊べます。ゲームの表示は韓国語と英語です。',
       shots: [],
       features: [
-        { icon: 'fa-gamepad',   title: '一隻を自分で操る',      desc: 'ジョイスティックで針路と速力を決め、二本指で拡大・移動して位置を作ります。' },
-        { icon: 'fa-crosshairs', title: '舷側砲撃と衝角',       desc: '距離と角度が揃えば完璧な照準、正面から突っ込めば衝角です。' },
-        { icon: 'fa-anchor',    title: '捕獲して名前をつける',   desc: '勝った船を捕獲し、名前をつけて次の任務に連れて行きます。' },
-        { icon: 'fa-ban',       title: '広告・ガチャ・課金なし', desc: '復活課金もガチャもなく、戦いの印は能力値に影響しない記念の記録です。' },
+        { icon: 'fa-rotate',       title: '回して、選んで、見守る',   desc: '同じ兵士の顔が3マス以上つながると、その兵士が駆けだします。ウェーブのあとは報酬3枚から1枚を選んで袋を育てます。' },
+        { icon: 'fa-chess-rook',   title: '幕ごとにルールを変えるボス', desc: '3幕12ウェーブ。ボスごとに輪のルールがひとつ変わり、最後には星をのみこんだ大王が待っています。負けても勲章は残ります。' },
+        { icon: 'fa-eye',          title: '確率はいつも画面に',       desc: '袋の画面で1マスごとの確率、今回の補正、次の予測を確認できます。決まった結果は最初の練習の4回だけです。' },
+        { icon: 'fa-shield-heart', title: '安心して、気楽に',         desc: '広告・トラッキングはなく、会員登録も不要です。血の表現のないピクセルのファンタジー戦闘で、オート・モーション軽減・大きな文字に対応。' },
       ],
     },
     en: {
-      tagline: 'Steer one ship,\nwin one duel',
-      lede: 'A small-scale naval duel where you steer the flagship yourself. It starts one on one, then opens up to three and five a side. Ships you beat are captured, named, and added to your fleet. No ads, no gacha, no paying to revive.',
-      metaDesc: 'A naval duel game where you steer the flagship yourself: broadsides and ramming, capture and naming, one-on-one up to five a side. No ads, gacha or in-app purchases.',
+      tagline: 'Spin the wheel,\nunleash the legion',
+      lede: 'Spin the old summoning wheel above the castle gate, call up soldiers and hold back waves of monsters in a pixel roguelite. Fill your bag with runes and let your army do the fighting. Twelve waves, about ten minutes a game.',
+      metaDesc: 'A pixel roguelite: spin a rune wheel to summon soldiers and hold the gate for 12 waves. Odds always on screen. No ads. Available on Google Play.',
       shotsTitle: '',
-      featuresTitle: 'Why PiPi Legion Chronicle',
-      ctaTitle: 'Fitting out in drydock',
-      ctaSub: 'When it is ready, it goes quietly to iOS and Android.',
+      featuresTitle: 'Why Spinfantry',
+      ctaTitle: 'Get it on Google Play',
+      ctaSub: 'Start the first story on Android.',
+      downloadNote: 'The main game plays offline, with no ads. The Today\'s Game and Weekly Challenge leaderboards send your score to Google Play Games only if you choose to. The one-time Full Version is optional, and the game plays through to the ending without it.',
       shots: [],
       features: [
-        { icon: 'fa-gamepad',   title: 'You steer the ship',   desc: 'Set heading and throttle with the stick; pinch to zoom and pan while you work for position.' },
-        { icon: 'fa-crosshairs', title: 'Broadsides and ramming', desc: 'Line up range and angle for a perfect shot, or drive straight in and ram.' },
-        { icon: 'fa-anchor',    title: 'Capture and name',     desc: 'Take the ship you beat, give it a name, and bring it on the next mission.' },
-        { icon: 'fa-ban',       title: 'No ads, gacha or purchases', desc: 'Nothing to buy and nothing to roll for; battle marks are keepsakes, not stats.' },
+        { icon: 'fa-rotate',       title: 'Spin, choose, watch',      desc: 'When 3 or more matching soldier faces touch, that soldier marches out. After each wave, pick 1 of 3 rewards to grow your bag.' },
+        { icon: 'fa-chess-rook',   title: 'Bosses that bend the rules', desc: '3 acts, 12 waves. Every boss twists one wheel rule, and the Gulp King who swallowed the stars waits at the end. Lose, and your medals stay.' },
+        { icon: 'fa-eye',          title: 'Odds always on screen',    desc: 'Open your bag to see the chance per cell, any assist on this spin and a forecast for the next. Only the first 4 practice spins are scripted.' },
+        { icon: 'fa-shield-heart', title: 'Easygoing by design',      desc: 'No ads, no tracking and no sign-up, and pixel fantasy battles with no blood. Auto, Reduce Motion and large text, plus a break reminder after 45 minutes.' },
       ],
     },
   },
@@ -1014,40 +1039,46 @@ const tide: AppMeta = {
     "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
-  // iOS public KR lookup 2026-11-16; absent in queried JP/US storefronts. Android observation remains independent.
+  // KR public App Store + Play production, 2026-12-17. See public/archive-tide-131-20261217.json.
   release: {
-    ios: { version: '1.2.0', updated: '2026-11-13', checkedAt: '2026-11-17' },
-    android: { version: '1.2.0', updated: '2026-10-31', checkedAt: '2026-11-17' },
+    ios: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
+    android: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
     checkedAt: '2026-11-02',
   },
   "content": {
     "ko": {
       "tagline": "날씨 · 물때",
-      "lede": "갯벌·바닷길에서 '건너가기 시작'이나 '지금 들어가요'를 누르면 나올 시각까지 남은 시간을 알림창에서 카운트다운해 줘요. 전국 바닷길 13곳의 열림 시간과 물때표, 간조 전 알림도 확인해요. Android 앱의 기능 안내입니다. Android·iOS 모두 한국 스토어에서 이용할 수 있어요.",
+      "lede": "전국 바닷길 13곳이 언제 열리는지 확인하고 물때표를 살펴보세요. '건너가기 시작'이나 '지금 들어가요'를 누르면 돌아올 때까지 남은 시간이 보여요. Android는 알림창에서, iOS 16.2 이상은 실시간 현황을 켜면 잠금 화면에서 볼 수 있어요.",
+      "metaDesc": "바닷길은 언제 열리고, 갯벌에서는 언제 나와야 할까요? 물시계로 전국 바닷길 13곳의 시간표와 물때, 돌아올 시각까지 남은 시간을 확인하세요. 한국 App Store와 Google Play에서 제공해요.",
+      "downloadNote": "예보로 계산한 시각은 참고용이에요. 현장 통제와 안내를 먼저 따르세요.",
       "shotsTitle": "",
       "featuresTitle": "앱 소개",
       "ctaTitle": "공식 스토어에서 만나세요",
-      "ctaSub": "갯벌·바닷길에서 '건너가기 시작'이나 '지금 들어가요'를 누르면 나올 시각까지 남은 시간을 알림창에서 카운트다운해 줘요. 전국 바닷길 13곳의 열림 시간과 물때표, 간조 전 알림도 확인해요. Android 앱의 기능 안내입니다. Android·iOS 모두 한국 스토어에서 이용할 수 있어요.",
+      "ctaSub": "한국 스토어에서 받아요. 멀리 이동한 뒤에는 ‘내 위치로’ 버튼을 눌러 가까운 곳부터 확인하세요.",
       "shots": [],
       "features": []
     },
     "ja": {
       "tagline": "天気 · 潮汐",
-      "lede": "干潟や海の道に入るときにボタンを押すと、戻る時刻までの残り時間を通知でカウントダウンします。韓国の海の道13か所の通れる時間、潮汐表、干潮前の通知も確認できます。Android版の機能案内です。Android・iOSとも韓国のストアで公開中です。",
+      "lede": "韓国の海の道13か所の通行時間と潮汐表を確認できます。干潟や海の道でタイマーを始めると、引き返すまでの残り時間がAndroidの通知に表示されます。iOS 16.2以降ではライブアクティビティをオンにするとロック画面で確認できます。",
+      "metaDesc": "韓国の海の道13か所の通行時間と潮汐表を確認。干潟や海の道から引き返すまでの残り時間を、Androidの通知やiPhoneのロック画面で確認できます。韓国のApp StoreとGoogle Playで配信中。",
+      "downloadNote": "予報に基づく時刻は目安です。現地の規制や案内を優先してください。",
       "shotsTitle": "",
       "featuresTitle": "アプリについて",
       "ctaTitle": "公式ストアで入手",
-      "ctaSub": "干潟や海の道に入るときにボタンを押すと、戻る時刻までの残り時間を通知でカウントダウンします。韓国の海の道13か所の通れる時間、潮汐表、干潮前の通知も確認できます。Android版の機能案内です。Android・iOSとも韓国のストアで公開中です。",
+      "ctaSub": "遠くまで移動したら、現在地を更新して近い順に見直せます。韓国のApp StoreとGoogle Playで配信中です。",
       "shots": [],
       "features": []
     },
     "en": {
       "tagline": "Weather · Tides",
-      "lede": "Tap “Start crossing” or “I’m going in” on a mudflat or sea road and a notification counts down to your head-back time. Check open times for 13 Korean sea roads, tide tables and low-tide alerts. This describes the Android app. Android and iOS versions are available in the Korean stores.",
+      "lede": "Check tide tables and opening times for 13 Korean sea roads. Tap “Start crossing” or “I’m going in” to see how long you have before heading back. Look in Android notifications or on your Lock Screen with Live Activities enabled on iOS 16.2 or later.",
+      "metaDesc": "Check tide tables and opening times for 13 Korean sea roads. Count down to your return time on a mudflat walk. Available in the Korean app stores.",
+      "downloadNote": "Times are estimates based on forecasts. Follow local closures and on-site instructions first.",
       "shotsTitle": "",
       "featuresTitle": "About the app",
       "ctaTitle": "Find it on the official stores",
-      "ctaSub": "Tap “Start crossing” or “I’m going in” on a mudflat or sea road and a notification counts down to your head-back time. Check open times for 13 Korean sea roads, tide tables and low-tide alerts. This describes the Android app. Android and iOS versions are available in the Korean stores.",
+      "ctaSub": "After a long trip, refresh your location to see nearby places first. Get Tidewalk from the App Store or Google Play in Korea.",
       "shots": [],
       "features": []
     }
@@ -1421,23 +1452,21 @@ const sky: AppMeta = {
   },
   "schemaCategory": "LifestyleApplication",
   "stores": {
+    "ios": "https://apps.apple.com/app/id6797726159",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky"
   },
   "release": {
-    "android": {
-      "version": "1.0.0",
-      "updated": "2026-11-16",
-      "checkedAt": "2026-11-17"
-    },
+    "ios": { version: '1.0.1', updated: '2026-12-09', checkedAt: '2026-12-09' },
+    "android": { version: '1.0.1', updated: '2026-12-08', checkedAt: '2026-12-09' },
     "checkedAt": "2026-11-16"
   },
   "catalogPreview": false,
   "content": {
     "ko": {
       "tagline": "구름층에서 우주까지",
-      "lede": "NOAA GFS 모델과 주변 공항의 METAR 자료로 그린 가상 하늘을 둘러보세요. 구름층·제트기류·차가운 고도를 살펴보고, 마음에 드는 길목을 기기에 남길 수 있어요. Android에서 이용할 수 있어요.",
+      "lede": "NOAA GFS 모델과 주변 공항의 METAR 자료로 그린 가상 하늘을 둘러보세요. 구름층·제트기류·차가운 고도를 살펴보고, 마음에 드는 길목을 기기에 남길 수 있어요. iOS · Android에서 이용할 수 있어요.",
       "featuresTitle": "하늘을 둘러보는 방법",
-      "ctaTitle": "Android에서 하늘을 만나세요",
+      "ctaTitle": "공식 스토어에서 만나세요",
       "ctaSub": "실시간 카메라 영상이나 일기예보가 아닌 모델 기반 시각화예요.",
       "shotsTitle": "",
       "shots": [],
@@ -1461,9 +1490,9 @@ const sky: AppMeta = {
     },
     "ja": {
       "tagline": "雲の層から宇宙へ",
-      "lede": "NOAA GFSモデルと近くの空港のMETAR資料から描いた仮想の空へ。雲の層、ジェット気流、冷たい高度を眺め、気になる場所を端末に記録できます。Androidで公開中です。",
+      "lede": "NOAA GFSモデルと近くの空港のMETAR資料から描いた仮想の空へ。雲の層、ジェット気流、冷たい高度を眺め、気になる場所を端末に記録できます。iOS・Androidで公開中です。",
       "featuresTitle": "空の楽しみ方",
-      "ctaTitle": "Androidで空を眺めよう",
+      "ctaTitle": "公式ストアで入手",
       "ctaSub": "ライブカメラや天気予報ではなく、モデルに基づく可視化です。",
       "shotsTitle": "",
       "shots": [],
@@ -1487,9 +1516,9 @@ const sky: AppMeta = {
     },
     "en": {
       "tagline": "From cloud layers to space",
-      "lede": "Explore a virtual sky drawn from NOAA GFS model data and nearby airport METAR reports. Look at cloud layers, jet streams and cold altitudes, then save a waypoint on your device. Available on Android.",
+      "lede": "Explore a virtual sky drawn from NOAA GFS model data and nearby airport METAR reports. Look at cloud layers, jet streams and cold altitudes, then save a waypoint on your device. Available on iOS and Android.",
       "featuresTitle": "Ways to explore the sky",
-      "ctaTitle": "Explore the sky on Android",
+      "ctaTitle": "Find it on the official stores",
       "ctaSub": "A model-based visualization, not a live camera feed or a weather forecast.",
       "shotsTitle": "",
       "shots": [],
@@ -1580,9 +1609,31 @@ const dream: AppMeta = {
   },
 };
 
-export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp };
+const haru: AppMeta = {
+  slug: 'haru',
+  schemaCategory: 'GameApplication',
+  name: '하루의 계절: 육성 시뮬레이션',
+  status: 'live',
+  category: { ko: '게임 · 육성', ja: 'ゲーム · 育成', en: 'Games · Life simulation' },
+  stores: { ios: haru100Evidence.markets.KR.storeUrl, android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.haru' },
+  iosStorefront: 'KR',
+  release: {
+    // 2026-12-17 공개 확인: docs/release/haru-store-20261217.json
+    ios: { version: '1.1.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
+    android: { version: '1.1.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
+    since: haru100Evidence.markets.KR.dateKST, checkedAt: haru100Evidence.checkedAt,
+  },
+  catalogPreview: false,
+  content: {
+    ko: {"tagline": "바닷가 마을의 계절을 함께 보내요", "lede": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. App Store(한국)와 Google Play에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "하루의 계절 받기", "ctaSub": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. App Store(한국)와 Google Play에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shots": [], "features": []},
+    ja: {"tagline": "海辺の町で、ハルと季節を重ねる", "lede": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。韓国語のみ。韓国のApp StoreとGoogle Playで最初の物語をエンディングまで無料で遊べます。", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "韓国のApp Storeで入手", "ctaSub": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。韓国語のみ。韓国のApp StoreとGoogle Playで最初の物語をエンディングまで無料で遊べます。", "shots": [], "features": []},
+    en: {"tagline": "Grow up a season at a time", "lede": "Choose three activities each season and see what Haru grows up to become. Korean-language game, on the Korean App Store and Google Play. The first story is free through its ending.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "Get it on the Korean App Store", "ctaSub": "Choose three activities each season and see what Haru grows up to become. Korean-language game, on the Korean App Store and Google Play. The first story is free through its ending.", "shots": [], "features": []},
+  },
+};
+
+export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru };
 // 출시 앱을 먼저, 출시 예정 앱을 뒤에 둔다. Bridge는 공개 앱이다.
-export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, legion];
+export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion];
 /** 출시 완료 앱 수 — 카피·구조화 데이터가 수동 숫자를 들고 있지 않게 파생시킨다. */
 export const liveAppCount: number = appList.filter((a) => a.status === 'live').length;
 /** 출시 완료 앱만 — 함대 정비 기록·구조화 데이터가 공유한다. */
@@ -1593,9 +1644,27 @@ export const homeReleaseApps = liveApps.filter(app =>
   Boolean((app.stores.ios && app.release?.ios?.version) || (app.stores.android && app.release?.android?.version)),
 );
 
+/** Renders a market label only from a recorded storefront, not the page locale. */
+export function releaseRows(app: AppMeta, platform: 'ios' | 'android'): (StoreRelease & { market?: string })[] {
+  const r = app.release;
+  if (!r) return [];
+  if (platform === 'ios' && r.iosMarkets) {
+    const groups = new Map<string, StoreRelease & { market: string }>();
+    for (const [market, value] of Object.entries(r.iosMarkets)) {
+      const key = `${value.version}:${value.updated}`;
+      const previous = groups.get(key);
+      if (previous) previous.market += `/${market}`;
+      else groups.set(key, { ...value, market });
+    }
+    return [...groups.values()];
+  }
+  const data = r[platform];
+  return data ? [data] : [];
+}
+
 /** 앱의 최신 스토어 업데이트일(양 스토어 중 늦은 쪽). 릴리스 정보 없으면 빈 문자열. */
 export function latestUpdate(app: AppMeta): string {
-  const d = [app.release?.ios?.updated, app.release?.android?.updated].filter(Boolean) as string[];
+  const d = [...releaseRows(app, 'ios'), ...releaseRows(app, 'android')].map(r=>r.updated);
   return d.length ? d.sort().slice(-1)[0] : '';
 }
 
@@ -1603,7 +1672,8 @@ export function latestUpdate(app: AppMeta): string {
 export function displayVersion(app: AppMeta): string {
   const r = app.release;
   if (!r?.ios || !r.android) return '';
-  return r.ios.version === r.android.version ? r.ios.version : '';
+  const ios = releaseRows(app, 'ios');
+  return ios.every(row => row.version === r.android?.version) ? r.android.version : '';
 }
 
 /** 화면용 버전 — 서로 다르면 플랫폼 이름과 함께 둘 다 표시한다. */
@@ -1612,7 +1682,8 @@ export function releaseVersionLabel(app: AppMeta): string {
   if (!r) return '';
   const common = displayVersion(app);
   if (common) return `v${common}`;
-  return [r.ios ? `iOS v${r.ios.version}` : '', r.android ? `Android v${r.android.version}` : ''].filter(Boolean).join(' · ');
+  return [...releaseRows(app, 'ios').map(r => `iOS${r.market ? ` ${r.market}` : ''} v${r.version}`),
+    ...releaseRows(app, 'android').map(r => `Android v${r.version}`)].join(' · ');
 }
 
 /** 개명 전환기에는 버튼의 접근성 이름도 실제 목적지 표시명을 따른다. */
@@ -1627,7 +1698,7 @@ export const previousNameOf = (app: AppMeta, lang: Lang): string | undefined => 
 
 /** 공통 스냅샷과 플랫폼 재관측일을 함께 보존한다. 한 플랫폼 확인으로 다른 플랫폼을 오늘 확인했다고 하지 않는다. */
 export function releaseObservationDates(app: AppMeta): string[] {
-  return [...new Set([app.release?.checkedAt, app.release?.ios?.checkedAt, app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();
+  return [...new Set([app.release?.checkedAt, ...releaseRows(app, 'ios').map(r=>r.checkedAt), app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();
 }
 
 /** 함대 최신 업데이트일 / 첫 출항일 — 수동 숫자·날짜 하드코딩을 없애기 위한 파생값. */

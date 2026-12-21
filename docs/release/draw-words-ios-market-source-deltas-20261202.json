@@ -1,0 +1,62 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "553522f2e0b24ad6180569e81c6e60d1fefd831724af4096d76b68f0ae9b0f7b",
+    "afterSHA256": "056b7ba0c8abcc4a5615140c38f1e7f4997ee4976fec366a0f91695271c73404",
+    "deltas": [
+      {
+        "old": "// 모든 카피는 실제 출시 앱 기능에 근거. 과장·미구현 기능 언급 금지.\n// 스크린샷은 public/assets/apps/{slug}/{lang}/*.webp (언어별 캡션 박힘).\nimport type { Lang } from '../i18n/ui';\n\nexport interface AppShot {\n  file: string;   // webp 파일명 (확장자 제외) — {slug}/{lang}/{file}.webp\n",
+        "new": "// 모든 카피는 실제 출시 앱 기능에 근거. 과장·미구현 기능 언급 금지.\n// 스크린샷은 public/assets/apps/{slug}/{lang}/*.webp (언어별 캡션 박힘).\nimport type { Lang } from '../i18n/ui';\nimport iOSMarketEvidence from '../../public/archive-ios-market-updates-20261202.json' with {type:'json'};\n\nexport interface AppShot {\n  file: string;   // webp 파일명 (확장자 제외) — {slug}/{lang}/{file}.webp\n"
+      },
+      {
+        "old": "export interface StoreRelease { version: string; updated: string; checkedAt?: string } // updated = ISO yyyy-mm-dd\nexport interface AppRelease {\n  ios?: StoreRelease;\n  android?: StoreRelease;\n  /** 최초 공개일(양 스토어 중 빠른 쪽) */\n  since?: string;\n",
+        "new": "export interface StoreRelease { version: string; updated: string; checkedAt?: string } // updated = ISO yyyy-mm-dd\nexport interface AppRelease {\n  ios?: StoreRelease;\n  /** Same-day public evidence by storefront; not inferred from page language. */\n  iosMarkets?: Record<'KR' | 'US' | 'JP', StoreRelease>;\n  android?: StoreRelease;\n  /** 최초 공개일(양 스토어 중 빠른 쪽) */\n  since?: string;\n"
+      },
+      {
+        "old": "  ko: { ios: 'App Store', android: 'Google Play', soon: '출시 예정', onIos: 'App Store에서 받기', onAndroid: 'Google Play에서 받기' },\n  ja: { ios: 'App Store', android: 'Google Play', soon: '公開予定', onIos: 'App Storeで入手', onAndroid: 'Google Playで入手' },\n  en: { ios: 'App Store', android: 'Google Play', soon: 'Coming soon', onIos: 'Download on the App Store', onAndroid: 'Get it on Google Play' },\n};\n\nconst focus: AppMeta = {\n",
+        "new": "  ko: { ios: 'App Store', android: 'Google Play', soon: '출시 예정', onIos: 'App Store에서 받기', onAndroid: 'Google Play에서 받기' },\n  ja: { ios: 'App Store', android: 'Google Play', soon: '公開予定', onIos: 'App Storeで入手', onAndroid: 'Google Playで入手' },\n  en: { ios: 'App Store', android: 'Google Play', soon: 'Coming soon', onIos: 'Download on the App Store', onAndroid: 'Get it on Google Play' },\n};\n\nconst observedIOSMarkets = (slug: keyof typeof iOSMarketEvidence.apps): AppRelease['iosMarkets'] => {\n  const markets = iOSMarketEvidence.apps[slug].markets;\n  const {observedAt: checkedAt} = iOSMarketEvidence;\n  return {\n    KR: {version: markets.KR.version, updated: markets.KR.dateKST, checkedAt},\n    US: {version: markets.US.version, updated: markets.US.dateKST, checkedAt},\n    JP: {version: markets.JP.version, updated: markets.JP.dateKST, checkedAt},\n  };\n};\n\nconst focus: AppMeta = {\n"
+      },
+      {
+        "old": "  // Keep dated release evidence separate for Android and iOS.\n  release: {\n    ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },\n    android: { version: '1.1.3', updated: '2026-12-01', checkedAt: '2026-12-01' },\n    since: '2026-05-29',\n    checkedAt: '2026-11-02',\n",
+        "new": "  // Keep dated release evidence separate for Android and iOS.\n  release: {\n    ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },\n    iosMarkets: observedIOSMarkets('pipi-words'),\n    android: { version: '1.1.3', updated: '2026-12-01', checkedAt: '2026-12-01' },\n    since: '2026-05-29',\n    checkedAt: '2026-11-02',\n"
+      },
+      {
+        "old": "  release: {\n    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.\n    ios: { version: '1.2.6', updated: '2026-11-26', checkedAt: '2026-11-26' },\n    android: { version: '1.2.8', updated: '2026-12-01', checkedAt: '2026-12-01' },\n    // July 14 was version 1.0 submission, not a verified first release.\n    checkedAt: '2026-11-02',\n",
+        "new": "  release: {\n    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.\n    ios: { version: '1.2.6', updated: '2026-11-26', checkedAt: '2026-11-26' },\n    iosMarkets: observedIOSMarkets('pipi-draw'),\n    android: { version: '1.2.8', updated: '2026-12-01', checkedAt: '2026-12-01' },\n    // July 14 was version 1.0 submission, not a verified first release.\n    checkedAt: '2026-11-02',\n"
+      },
+      {
+        "old": "  Boolean((app.stores.ios && app.release?.ios?.version) || (app.stores.android && app.release?.android?.version)),\n);\n\n/** 앱의 최신 스토어 업데이트일(양 스토어 중 늦은 쪽). 릴리스 정보 없으면 빈 문자열. */\nexport function latestUpdate(app: AppMeta): string {\n  const d = [app.release?.ios?.updated, app.release?.android?.updated].filter(Boolean) as string[];\n  return d.length ? d.sort().slice(-1)[0] : '';\n}\n\n",
+        "new": "  Boolean((app.stores.ios && app.release?.ios?.version) || (app.stores.android && app.release?.android?.version)),\n);\n\n/** Renders a market label only from a recorded storefront, not the page locale. */\nexport function releaseRows(app: AppMeta, platform: 'ios' | 'android'): (StoreRelease & { market?: string })[] {\n  const r = app.release;\n  if (!r) return [];\n  if (platform === 'ios' && r.iosMarkets) {\n    const groups = new Map<string, StoreRelease & { market: string }>();\n    for (const [market, value] of Object.entries(r.iosMarkets)) {\n      const key = `${value.version}:${value.updated}`;\n      const previous = groups.get(key);\n      if (previous) previous.market += `/${market}`;\n      else groups.set(key, { ...value, market });\n    }\n    return [...groups.values()];\n  }\n  const data = r[platform];\n  return data ? [data] : [];\n}\n\n/** 앱의 최신 스토어 업데이트일(양 스토어 중 늦은 쪽). 릴리스 정보 없으면 빈 문자열. */\nexport function latestUpdate(app: AppMeta): string {\n  const d = [...releaseRows(app, 'ios'), ...releaseRows(app, 'android')].map(r=>r.updated);\n  return d.length ? d.sort().slice(-1)[0] : '';\n}\n\n"
+      },
+      {
+        "old": "export function displayVersion(app: AppMeta): string {\n  const r = app.release;\n  if (!r?.ios || !r.android) return '';\n  return r.ios.version === r.android.version ? r.ios.version : '';\n}\n\n/** 화면용 버전 — 서로 다르면 플랫폼 이름과 함께 둘 다 표시한다. */\n",
+        "new": "export function displayVersion(app: AppMeta): string {\n  const r = app.release;\n  if (!r?.ios || !r.android) return '';\n  const ios = releaseRows(app, 'ios');\n  return ios.every(row => row.version === r.android?.version) ? r.android.version : '';\n}\n\n/** 화면용 버전 — 서로 다르면 플랫폼 이름과 함께 둘 다 표시한다. */\n"
+      },
+      {
+        "old": "  if (!r) return '';\n  const common = displayVersion(app);\n  if (common) return `v${common}`;\n  return [r.ios ? `iOS v${r.ios.version}` : '', r.android ? `Android v${r.android.version}` : ''].filter(Boolean).join(' · ');\n}\n\n/** 개명 전환기에는 버튼의 접근성 이름도 실제 목적지 표시명을 따른다. */\n",
+        "new": "  if (!r) return '';\n  const common = displayVersion(app);\n  if (common) return `v${common}`;\n  return [...releaseRows(app, 'ios').map(r => `iOS${r.market ? ` ${r.market}` : ''} v${r.version}`),\n    ...releaseRows(app, 'android').map(r => `Android v${r.version}`)].join(' · ');\n}\n\n/** 개명 전환기에는 버튼의 접근성 이름도 실제 목적지 표시명을 따른다. */\n"
+      },
+      {
+        "old": "\n/** 공통 스냅샷과 플랫폼 재관측일을 함께 보존한다. 한 플랫폼 확인으로 다른 플랫폼을 오늘 확인했다고 하지 않는다. */\nexport function releaseObservationDates(app: AppMeta): string[] {\n  return [...new Set([app.release?.checkedAt, app.release?.ios?.checkedAt, app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();\n}\n\n/** 함대 최신 업데이트일 / 첫 출항일 — 수동 숫자·날짜 하드코딩을 없애기 위한 파생값. */\n",
+        "new": "\n/** 공통 스냅샷과 플랫폼 재관측일을 함께 보존한다. 한 플랫폼 확인으로 다른 플랫폼을 오늘 확인했다고 하지 않는다. */\nexport function releaseObservationDates(app: AppMeta): string[] {\n  return [...new Set([app.release?.checkedAt, ...releaseRows(app, 'ios').map(r=>r.checkedAt), app.release?.android?.checkedAt].filter(Boolean) as string[])].sort();\n}\n\n/** 함대 최신 업데이트일 / 첫 출항일 — 수동 숫자·날짜 하드코딩을 없애기 위한 파생값. */\n"
+      }
+    ]
+  },
+  "src/components/AppLanding.astro": {
+    "beforeSHA256": "10e74411d8f4e41e9cfa565b58cd600a7753a9ec6e39e579d002d5aa17e8e1da",
+    "afterSHA256": "9d5517931c1335f75fe9728d65eb196ee945891abeec36af29ae0a7925654a55",
+    "deltas": [
+      {
+        "old": "import DrawPhotoChecklist from './DrawPhotoChecklist.astro';\nimport HelloLetterMatch from './HelloLetterMatch.astro';\nimport { japaneseAppNameParts, japaneseReadingParts } from './app-name-parts.mjs';\nimport { appName, apps, displayVersion, formatDate, latestUpdate, previousNameLabels, previousNameOf, releaseVersionLabel, storeAppName, storeLabels, updatedLabels } from '../data/apps';\nimport { localeBase, type Lang } from '../i18n/ui';\nimport { storeUrl, websiteCampaign } from '../../public/store-attribution.mjs';\n\n",
+        "new": "import DrawPhotoChecklist from './DrawPhotoChecklist.astro';\nimport HelloLetterMatch from './HelloLetterMatch.astro';\nimport { japaneseAppNameParts, japaneseReadingParts } from './app-name-parts.mjs';\nimport { appName, apps, displayVersion, formatDate, latestUpdate, previousNameLabels, previousNameOf, releaseRows, releaseVersionLabel, storeAppName, storeLabels, updatedLabels } from '../data/apps';\nimport { localeBase, type Lang } from '../i18n/ui';\nimport { storeUrl, websiteCampaign } from '../../public/store-attribution.mjs';\n\n"
+      },
+      {
+        "old": "const relUpdated = rel ? formatDate(latestUpdate(app), lang) : '';\nconst relSince = rel?.since ? formatDate(rel.since, lang) : '';\nconst relVersion = releaseVersionLabel(app);\nconst pairedRelease = (app.slug === 'pipi-draw' || app.slug === 'pipi-words') && rel?.ios && rel.android && rel.ios.version !== rel.android.version\n  ? {ios: rel.ios.version, android: rel.android.version} : undefined;\nconst ul = updatedLabels[lang];\n\n// 섹션 번호는 실제로 렌더되는 섹션만 센다(스크린샷 없는 앱은 기능이 01).\n",
+        "new": "const relUpdated = rel ? formatDate(latestUpdate(app), lang) : '';\nconst relSince = rel?.since ? formatDate(rel.since, lang) : '';\nconst relVersion = releaseVersionLabel(app);\nconst marketRelease = rel?.iosMarkets ? releaseRows(app, 'ios') : undefined;\nconst pairedRelease = marketRelease && rel?.android ? { ios: marketRelease, android: rel.android.version } : undefined;\nconst ul = updatedLabels[lang];\n\n// 섹션 번호는 실제로 렌더되는 섹션만 센다(스크린샷 없는 앱은 기능이 01).\n"
+      },
+      {
+        "old": "          {rel && (pairedRelease ? (\n              <p class=\"app-rel-line\" data-release-pair>\n                <span class=\"app-rel-ver\" data-release-platforms>\n                  <span class=\"app-rel-platform\">iOS v{pairedRelease.ios}</span>{' '}\n                  <span class=\"app-rel-platform\">Android v{pairedRelease.android}</span>\n                </span>\n                <time datetime={latestUpdate(app)}>{relUpdated} {ul.updated}</time>\n",
+        "new": "          {rel && (pairedRelease ? (\n              <p class=\"app-rel-line\" data-release-pair>\n                <span class=\"app-rel-ver\" data-release-platforms>\n                  {pairedRelease.ios.map(row => <span class=\"app-rel-platform\" data-release-market={row.market}>iOS {row.market} v{row.version}</span>)}{' '}\n                  <span class=\"app-rel-platform\">Android v{pairedRelease.android}</span>\n                </span>\n                <time datetime={latestUpdate(app)}>{relUpdated} {ul.updated}</time>\n"
+      }
+    ]
+  }
+}

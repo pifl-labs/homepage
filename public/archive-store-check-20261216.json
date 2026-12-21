@@ -1,0 +1,127 @@
+{
+  "observedAt": "2026-12-16",
+  "releases": {
+    "haru-ios-108-20261216": {
+      "app": "haru",
+      "platform": "ios",
+      "source": "Apple public store lookup",
+      "markets": {
+        "KR": {
+          "appId": 6832961707,
+          "bundleId": "com.pifl.pipi.haru",
+          "version": "1.0.8",
+          "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88/id6832961707",
+          "releaseTimestamp": "2026-12-15T18:49:26Z",
+          "dateKST": "2026-12-16",
+          "releaseNotes": "엔딩 앨범에서 만난 엔딩을 다시 볼 수 있어요. 아직 못 만난 칸에는 어떤 꿈인지 작은 단서가 보여요.\n홈에서 하루를 누르면 그 계절의 대화가 돼요.\n목표를 고르지 않았을 때 홈 알약은 '가까운 꿈'을 알려 줘요. 추가 그림 받기 창의 안내도 더 분명하게 다듬었어요.\n일부 화면 크기에서 이야기 결과를 다시 열 때 화면이 멈추던 문제를 고쳤어요.",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software"
+        }
+      }
+    },
+    "pipi-sky-ios-110-20261216": {
+      "app": "pipi-sky",
+      "platform": "ios",
+      "source": "Apple public store lookup",
+      "markets": {
+        "KR": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "version": "1.1.0",
+          "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159",
+          "releaseTimestamp": "2026-12-13T11:03:21Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "‘구름 위를 날기’를 새로 그렸어요. 구름이 더 또렷하고, 빠르게 둘러볼 때도 더 매끄러워요.\n구름 아래나 구름 틈으로 땅과 강, 바다가 보여요. 밤에는 도시 불빛과 그 빛을 받은 구름 밑면이 보여요.\n해 질 녘과 밤에도 노을빛과 달빛, 별과 은하수를 보며 날 수 있어요.\n‘성층권으로’를 누르면 30 km 위에서 둥근 지평선과 구름 무리를 내려다봐요.\n비행 화면의 구름 양이 날씨 자료의 구름 양에 맞게 그려져요.",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=kr&entity=software"
+        },
+        "JP": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "version": "1.1.0",
+          "storeUrl": "https://apps.apple.com/jp/app/skylayer-%E9%9B%B2%E3%81%AE%E5%B1%A4%E3%81%8B%E3%82%89%E5%AE%87%E5%AE%99%E3%81%B8/id6797726159",
+          "releaseTimestamp": "2026-12-13T11:03:21Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "「雲の上を飛ぶ」を新しく描き直しました。雲がよりくっきりし、すばやく見回してもなめらかです。\n雲の下や雲のすき間から、地面や川、海が見えます。夜は街の明かりと、その光を受けた雲の底が見えます。\n夕暮れや夜も、夕焼けの光や月明かり、星と天の川を見ながら飛べます。\n「成層圏へ」を押すと、30 km の高さから丸い地平線と雲の群れを見下ろせます。\n飛行画面の雲の量が、気象データの雲量に合わせて描かれます。",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=jp&entity=software"
+        },
+        "US": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "version": "1.1.0",
+          "storeUrl": "https://apps.apple.com/us/app/skylayer-clouds-to-space/id6797726159",
+          "releaseTimestamp": "2026-12-13T11:03:21Z",
+          "dateKST": "2026-12-13",
+          "releaseNotes": "“Fly over the clouds” has been redrawn. Clouds are sharper and stay smooth as you look around quickly.\nBelow the clouds and through gaps you see land, rivers and the sea. At night you see city lights and the cloud undersides they light.\nFly at dusk and at night with sunset glow, moonlight, stars and the Milky Way.\nTap “To the stratosphere” to look down from 30 km on the curved horizon and the clouds.\nThe amount of cloud in flight now follows the weather data.",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=us&entity=software"
+        }
+      }
+    },
+    "haru-ios-106-20261216": {
+      "app": "haru",
+      "platform": "ios",
+      "source": "Apple public Store version history",
+      "markets": {
+        "KR": {
+          "appId": 6832961707,
+          "bundleId": "com.pifl.pipi.haru",
+          "version": "1.0.6",
+          "storeUrl": "https://apps.apple.com/kr/app/id6832961707",
+          "releaseTimestamp": "2026-12-14T14:44:28Z",
+          "dateKST": "2026-12-14",
+          "releaseNotes": "처음 가는 곳은 소개 글을 다 읽을 만큼 천천히 보여 주고, 첫 봄 홈에는 다음 랭크와 축하 용돈이 보여요.\n첫 이야기 '받는 사람 없는 편지'의 세 번째 길을 첫 봄에도 열 수 있어요.\n가을 축제 이젤에 그림이 걸리고, 밤 텐트 장면을 새로 그렸어요. 카페 사장 엔딩은 쟁반을 든 모습이에요.\n장면 문장과 하루의 자세가 서로 맞도록 여러 줄을 다듬었어요."
+        }
+      }
+    },
+    "haru-android-108-20261216": {
+      "app": "haru",
+      "platform": "android",
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.haru",
+          "version": "1.0.8",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+          "releaseNotes": "엔딩 앨범에서 만난 엔딩을 다시 볼 수 있어요. 아직 못 만난 칸에는 어떤 꿈인지 작은 단서가 보여요.\n홈에서 하루를 누르면 그 계절의 대화가 돼요.\n목표를 고르지 않았을 때 홈 알약은 '가까운 꿈'을 알려 줘요. 추가 그림 받기 창의 안내도 더 분명하게 다듬었어요.\n일부 화면 크기에서 이야기 결과를 다시 열 때 화면이 멈추던 문제를 고쳤어요.",
+          "listingUpdated": "2026-12-15"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.haru",
+          "version": "1.0.8",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ja",
+          "releaseNotes": "엔딩 앨범에서 만난 엔딩을 다시 볼 수 있어요. 아직 못 만난 칸에는 어떤 꿈인지 작은 단서가 보여요.\n홈에서 하루를 누르면 그 계절의 대화가 돼요.\n목표를 고르지 않았을 때 홈 알약은 '가까운 꿈'을 알려 줘요. 추가 그림 받기 창의 안내도 더 분명하게 다듬었어요.\n일부 화면 크기에서 이야기 결과를 다시 열 때 화면이 멈추던 문제를 고쳤어요."
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.haru",
+          "version": "1.0.8",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=en",
+          "releaseNotes": "엔딩 앨범에서 만난 엔딩을 다시 볼 수 있어요. 아직 못 만난 칸에는 어떤 꿈인지 작은 단서가 보여요.\n홈에서 하루를 누르면 그 계절의 대화가 돼요.\n목표를 고르지 않았을 때 홈 알약은 '가까운 꿈'을 알려 줘요. 추가 그림 받기 창의 안내도 더 분명하게 다듬었어요.\n일부 화면 크기에서 이야기 결과를 다시 열 때 화면이 멈추던 문제를 고쳤어요."
+        }
+      }
+    },
+    "pipi-sky-android-111-20261216": {
+      "app": "pipi-sky",
+      "platform": "android",
+      "source": "Google Play public store listing",
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.sky",
+          "version": "1.1.1",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+          "releaseNotes": "• 위 줄에 비행 아이콘이 생겼어요. 여기서 날 수 없으면 구름 위를 날 수 있는 낮 도시로 데려가고, 한 번 더 누르면 날아요.\n• 흐린 날 높은 구름이 덮여 있어도 그 위 층들에 구름이 적으면 ‘구름 위로’가 높은 구름 대부분의 위까지 데려가요.\n• 높은 구름이 남아 있어도 아래 구름층 위로 갈 수 있으면 ‘낮은 구름 위로’가 떠요.\n• 흐린 날 구름 위에서 하늘을 보내면 같은 시각 지상에서 본 하늘이 아래 절반에 함께 담겨요.\n• 자료가 유효기간을 지나면 출처 줄이 ‘저장된 하늘’로 시작해요. 위치 권한이 있으면 앱으로 돌아올 때 지금 자리를 다시 재요.\n• 구름 비행의 솟은 구름이 더 자연스러워졌어요. 기기에서 애니메이션을 끄면 비행 움직임도 줄어요.\n• 일부 기기에서 구름 비행 중 앱이 갑자기 닫히던 문제를 고쳤어요.",
+          "listingUpdated": "2026-12-14"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.sky",
+          "version": "1.1.1",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=JP&hl=ja",
+          "releaseNotes": "• 画面上部のボタンに飛行アイコンが加わりました。ここで飛べないときは、雲の上を飛べる昼の都市へ連れて行き、もう一度タップすると飛びます。\n• 曇りの日に高い雲が覆っていても、その上の層の雲が少なければ「雲の上へ」で高い雲の大部分より上まで行けます。\n• 高い雲が残っていても下の雲の層の上へ行けるときは「低い雲の上へ」が出ます。\n• 曇りの日に雲の上から空を送ると、同じ時刻に地上から見た空が下半分に入ります。\n• データの有効期限が過ぎると、出典の行が「保存した空」で始まります。位置の許可があれば、アプリに戻ったときに今いる場所を測り直します。\n• 雲の上の飛行で見えるそびえる雲が、より自然になりました。端末でアニメーションをオフにすると飛行の動きも控えめになります。\n• 一部の端末で、雲の上の飛行中にアプリが閉じてしまう問題を修正しました。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.sky",
+          "version": "1.1.1",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=US&hl=en",
+          "releaseNotes": "• Top-row airplane icon: if you can't fly here, it goes to a daytime city where you can; tap again to fly.\n• “Above the clouds” now rises over most high cloud when the layers above are mostly clear.\n• “Above the low clouds” shows when only lower layers can be cleared.\n• Cloudy-day shares from above the clouds add the view from the ground.\n• Expired data shows “Saved sky”.\n• More natural towering clouds; gentler flight with animations off.\n• Fixed cloud flight closing the app on some devices."
+        }
+      }
+    }
+  }
+}

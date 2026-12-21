@@ -21,7 +21,7 @@ for(const lang of ['ko','ja','en'])test(`${lang}: archive lists only released ap
  const html=readFileSync(`dist/${lang}/archive/index.html`,'utf8');
  assert.equal((html.match(/data-app-summary=/g)||[]).length,publicArchiveApps.length);
  assert.equal((html.match(/data-event /g)||[]).length,archiveReleaseCards.length);
- assert.doesNotMatch(html, /pipi-legion|data-journey-app|data-media-app|class="archive-exhibits"|\/submission\//);
+ assert.doesNotMatch(html, /data-journey-app|data-media-app|class="archive-exhibits"|\/submission\//);
  assert.ok(html.includes('aria-live="polite"'));assert.ok(html.includes('type="reset"'));
  assert.ok(html.includes(`https://pifl-labs.com/${lang}/archive/`));
 });

@@ -1,0 +1,206 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Control names follow the published 1.3.0 app. The free allowance and the
+// purchased-credit counter in Settings are independent.
+// In Japanese steps, | marks a phrase boundary, not a forced line break.
+const guide = {
+  ko: {
+    title: '첫 그림 시작하기',
+    intro: '꽃의 윤곽만 남길까요? 원래 색을 살려 꽃잎 위에 무늬를 그릴 수도 있어요.',
+    topics: [
+      {
+        title: '사진을 색칠 도안으로 바꾸려면?',
+        steps: [
+          '‘AI 스케치’에서 ‘색칠 밑그림’을 고르세요. 배경을 빼려면 ‘주인공만’ 옵션을 켜세요.',
+          '‘사진 가져오기’에서 사진을 고르고 영역을 맞추세요. ‘변환하기’를 누르면 사진이 서버로 전송되고 AI 변환 1회를 사용합니다.',
+          '결과 화면에서 선 굵기를 조절한 뒤 ‘색칠 시작’을 누르세요.',
+        ],
+      },
+      {
+        title: '무료 변환을 다 써도 그릴 수 있나요?',
+        steps: [
+          '‘AI 스케치’에서 ‘AI 없이 바로’ 아래의 ‘사진에 색칠’을 선택하세요.',
+          '원본 사진 위에 그리는 방법입니다. 선 도안으로 바꾸지 않으므로 AI 변환 횟수를 쓰지 않아요.',
+        ],
+      },
+      {
+        title: '변환권은 언제 필요한가요?',
+        steps: [
+          '‘설정’에서 ‘변환권’을 확인하세요. ‘구매한 변환권’이 0회여도 오늘의 무료 변환이 남아 있을 수 있어요.',
+          '하루 두 번은 무료예요. 모두 쓴 뒤 보상 광고가 보이면 광고를 보고 하루 한 번 더 변환할 수 있어요.',
+          '더 필요하면 ‘변환권 구매’에서 가격을 확인하세요. 20회를 쓸 계획이라면 5회권 네 장과 20회권 한 장의 총액을 비교해 보세요.',
+        ],
+      },
+      {
+        title: '그림이나 구매한 변환권이 안 보이나요?',
+        steps: [
+          '‘AI 스케치’에 받지 못한 그림 안내가 보이면 ‘보기’를 누른 뒤 해당 그림에서 ‘받기’를 누르세요. 최근 7일 안에 완성된 그림을 다시 받을 때는 변환 횟수를 쓰지 않습니다.',
+          '결제는 됐는데 잔액이 그대로라면 다시 구매하지 마세요. ‘설정’에서 ‘구매한 변환권’을 확인하고, 계속 다르면 ‘문의하기’를 이용하세요.',
+        ],
+      },
+    ],
+  },
+  en: {
+    title: 'Your first coloring page',
+    intro: 'Want just the outline of a flower? Or would you rather draw on the original photo?',
+    topics: [
+      {
+        title: 'How do I turn a photo into an outline?',
+        steps: [
+          'In “AI Sketch”, choose “Coloring Page”. Select “Subject only” to leave out the background.',
+          'Under “Add a photo”, pick your picture and frame it. Tapping “Convert” sends it to a server and uses one AI conversion.',
+          'Adjust the line thickness on the result screen, then tap “Start Coloring”.',
+        ],
+      },
+      {
+        title: 'Can I draw after my free conversions run out?',
+        steps: [
+          'Open “AI Sketch”. Under “Without AI”, tap “Color a photo”.',
+          'Draw on the original photo in full color. This skips the outline step and uses no conversion credits.',
+        ],
+      },
+      {
+        title: 'When would I need a conversion pack?',
+        steps: [
+          'Open “Settings” and look under “Conversion packs”. A zero next to “Purchased credits” doesn’t mean you’ve used up your free tries.',
+          'You get two free AI conversions a day. Once you’ve used both, a rewarded ad can give you one more that day if available.',
+          '“Buy conversion pack” shows packs of 5 and 20. If you need 20 conversions, compare the price of four smaller packs with one large pack.',
+        ],
+      },
+      {
+        title: 'What if my drawing or credits are missing?',
+        steps: [
+          'If “AI Sketch” shows a missing drawing, tap “View”, then “Get”. Retrieving a finished drawing from the last 7 days doesn’t use another conversion.',
+          'Charged but no credits? Don’t buy again. Check “Purchased credits” in “Settings”, then choose “Contact us” if the balance is still wrong.',
+        ],
+      },
+    ],
+  },
+  ja: {
+    title: 'はじめてのぬりえ',
+    intro: '花の写真を線画にしたいときと、写真の上に直接描きたいときでは、使う機能が違います。',
+    topics: [
+      {
+        title: '写真を線画にするには？',
+        steps: [
+          'AIスケッチで|「ぬりえ下絵」|を選びます。|背景なしなら|「主役だけ」|を選びます。',
+          '「写真を|用意する」で|写真を選び、|範囲を|決めます。|「変換する」|を押すと、|写真が|サーバーに|送られ、|AI変換を|1回使います。',
+          '結果画面で|線の太さを|調整し、|「ぬり絵を|始める」を|押します。',
+        ],
+      },
+      {
+        title: '無料の変換回数を使い切っても描けますか？',
+        steps: [
+          'AIスケッチの|「AIなしで|すぐ」から|「写真にぬる」|を選びます。',
+          '元の写真の|色を残して|直接描けます。|線画に|しないので、|AI変換の|回数は|減りません。',
+        ],
+      },
+      {
+        title: '変換チケットが必要なのはいつですか？',
+        steps: [
+          '「設定」の|変換チケット|欄を見ます。|「購入した|チケット」が|0枚でも、|今日の無料分が|残っている|ことが|あります。',
+          'AI変換は|1日2回まで|無料です。|使い切ったあと|リワード広告が|表示されたら、|視聴すると|その日に|もう1回|変換できます。',
+          '追加分は|「変換チケット|を購入」で|確認できます。|20回使うなら、|5回分の価格の|4倍と20回分の|価格を比べて|ください。',
+        ],
+      },
+      {
+        title: '絵が届かないときや、購入が反映されないときは？',
+        steps: [
+          'AIスケッチに|届かなかった|絵の案内が|あれば、|「見る」から|「受け取る」|を押します。|過去7日間に|完成した絵を|受け取っても、|変換回数は|減りません。',
+          '決済後に|残高が|変わらない|ときは、|再購入せずに|「設定」の|「購入した|チケット」を|確認します。|反映されない|場合は、|設定画面の|お問い合わせ|からご連絡|ください。',
+        ],
+      },
+    ],
+  },
+}[lang];
+---
+<section class="container first-page" aria-labelledby="draw-start" data-draw-guide>
+  <div class="guide-inner">
+    <header>
+      <h2 id="draw-start">{guide.title}</h2>
+      <p>{guide.intro}</p>
+    </header>
+    <div class="questions">
+      {guide.topics.map(({ title, steps }) => (
+        <details>
+          <summary>{title}</summary>
+          <ol>
+            {steps.map(step => (
+              <li>{lang === 'ko'
+                ? step.split(/‘([^’]+)’/u).map((part, index) => index % 2 ? <strong>{part}</strong> : part)
+                : lang === 'ja'
+                  ? step.split('|').map(phrase => <span class="phrase">{phrase}</span>)
+                  : step}</li>
+            ))}
+          </ol>
+        </details>
+      ))}
+      {lang === 'en' && (
+        <details lang="pt-BR">
+          <summary id="guia-em-portugues">Guia em português</summary>
+          <p>Se o celular estiver em português, os botões do app aparecem em inglês.</p>
+          <ol>
+            <li><strong>Para criar o contorno:</strong> em <span lang="en">AI Sketch</span>, escolha <span lang="en">Coloring Page</span>. Para tirar o fundo, selecione <span lang="en">Subject only</span>.</li>
+            <li>Escolha a foto em <span lang="en">Add a photo</span> e ajuste o enquadramento. Ao tocar em <span lang="en">Convert</span>, você envia a foto ao servidor e usa uma conversão de IA. Para colorir, toque em <span lang="en">Start Coloring</span>.</li>
+            <li><strong>Para desenhar sem IA:</strong> em <span lang="en">AI Sketch</span>, vá até <span lang="en">Without AI</span> e toque em <span lang="en">Color a photo</span>. Você desenha sobre a foto original sem usar créditos.</li>
+            <li><strong>Para ver o saldo:</strong> abra <span lang="en">Settings</span> e procure <span lang="en">Conversion packs</span>. As duas conversões grátis por dia não entram em <span lang="en">Purchased credits</span>. A compra é opcional.</li>
+            <li>Em <span lang="en">Buy conversion pack</span>, compare o preço de quatro pacotes de 5 conversões com o de um pacote de 20.</li>
+            <li>Se aparecer um aviso de desenho não recebido em <span lang="en">AI Sketch</span>, toque em <span lang="en">View</span> e depois em <span lang="en">Get</span>. Recuperar um desenho concluído nos últimos 7 dias não gasta outra conversão.</li>
+            <li>Se o pagamento foi feito e o saldo não mudou, não compre de novo. Em <span lang="en">Settings</span>, toque em <span lang="en">Contact us</span>.</li>
+          </ol>
+        </details>
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .first-page { padding-inline: max(12px, var(--page-gutter)); }
+  .guide-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1.25rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+    border-block: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    line-height: 1.7;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .guide-inner :lang(ko) { word-break: keep-all; }
+  .guide-inner :lang(ja) { line-break: strict; word-break: auto-phrase; }
+  h2 {
+    margin-block: .25rem .65rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    color: var(--text-primary);
+    line-height: 1.24;
+    text-wrap: balance;
+    scroll-margin-top: 7rem;
+  }
+  .questions { min-width: 0; }
+  details + details { border-top: 1px solid var(--border-default); }
+  summary {
+    padding-block: .75rem;
+    min-height: 44px;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-wrap: balance;
+    cursor: pointer;
+    scroll-margin-block: 7rem 4rem;
+  }
+  summary::marker { color: var(--accent-highlight); }
+  summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+  summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+  ol { padding-inline-start: 1.65em; margin-block: .45rem 1.25rem; }
+  li { padding-inline-start: .3em; }
+  li + li { margin-block-start: .65rem; }
+  li::marker { color: var(--accent-highlight); font-weight: 700; }
+  strong, li [lang="en"] { color: var(--text-primary); }
+  li [lang="en"] { font-weight: 600; }
+  .phrase { display: inline-block; max-width: 100%; }
+  @media (max-width: 850px) { .guide-inner { grid-template-columns: minmax(0, 1fr); } }
+</style>

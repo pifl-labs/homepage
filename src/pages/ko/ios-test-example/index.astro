@@ -1,0 +1,66 @@
+---
+import BookLesson from '../../../components/BookLesson.astro';
+---
+<BookLesson topic="testing">
+  <p slot="intro">예약을 한&nbsp;번 저장했는데 목록에 두&nbsp;줄이 생겼습니다. 같은 요청이 두&nbsp;번 왔는지, 서로 다른 예약이 들어왔는지 어떻게 구분할까요?</p>
+  <figure>
+    <figcaption>같은 요청 A를 두&nbsp;번 저장한 결과</figcaption>
+    <div class="cases">
+      <div>
+        <p>수정 전 · 실패</p>
+        <strong>2건</strong>
+        <p>예약 A, 예약 A</p>
+      </div>
+      <div>
+        <p>수정 후 · 통과</p>
+        <strong>1건</strong>
+        <p>예약 A</p>
+      </div>
+    </div>
+  </figure>
+  <section>
+    <h2>실패부터 확인하기</h2>
+    <p>Mac의 Xcode에서 연습용 프로젝트의 단위 테스트 대상에 새 Swift 파일을 만드세요. 아래 파일을 열어 코드 전체를 새 파일에 붙여 넣습니다. 앱 본체가 아닌 테스트 대상에만 넣으세요.</p>
+    <a class="practice-file" href="/assets/printables/booking-xctest-ko.txt" download>무료 XCTest 예제 받기 (TXT)</a>
+    <p>예제는 수정된 상태입니다. <strong>guard</strong>로 시작하는 줄 맨 앞에 빗금 두&nbsp;개를 붙이세요. 그 줄이 <strong>//&nbsp;guard</strong>로 시작하면 중복 검사가 꺼집니다. 테스트 세&nbsp;개를 실행하세요. 같은 요청을 두&nbsp;번 저장한&nbsp;검사만 실패해야 합니다.</p>
+    <details>
+      <summary>왜 한&nbsp;검사만 실패할까요?</summary>
+      <p>처음에는 목록이 비어 있고 서로 다른 예약도 잘 들어갑니다. 문제는 두&nbsp;번째로 들어온 A입니다. 이미 받은 요청인지 확인하지 않으면 같은 예약을 또 추가합니다.</p>
+    </details>
+  </section>
+  <section>
+    <h2>다른 예약도 저장되나요?</h2>
+    <p>앞에 붙인 빗금 두&nbsp;개를 지우고 다시 실행하세요. 이미 받은 요청만 건너뛰면 세&nbsp;검사가 모두 통과합니다.</p>
+    <dl>
+      <div><dt>저장 전</dt><dd>빈 목록</dd></div>
+      <div><dt>같은 요청 A와 A</dt><dd>예약 A 한&nbsp;건</dd></div>
+      <div><dt>다른 요청 A와 B</dt><dd>예약 A와 B 두&nbsp;건</dd></div>
+    </dl>
+    <p>첫&nbsp;예약만 남기고 그 뒤를 모두 막아도 중복 검사는 통과합니다. 세&nbsp;번째 검사가 있어야 새 예약까지 막은 실수를 찾을 수 있습니다.</p>
+    <p>이 예제는 같은 요청에 같은 식별자가 붙는다고 가정합니다. 요청은 한&nbsp;번에 하나씩 처리합니다. 동시 요청, 서버 중복 처리, 실제 결제 여부는 별도로 확인해야 합니다.</p>
+  </section>
+</BookLesson>
+
+<style>
+  figure { margin: 1.7rem 0 0; }
+  figcaption { margin-bottom: .65rem; font-weight: 680; }
+  .cases { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .cases div {
+    flex: 1 1 12rem;
+    padding: 1rem;
+    border-left: .28rem solid var(--accent-highlight);
+    background: var(--bg-raised);
+    border-radius: .2rem .8rem .8rem .2rem;
+  }
+  .cases div + div { border-color: var(--neon-cyan); }
+  .cases strong { display: block; font-size: 1.95em; line-height: 1.35; margin: .3rem 0; }
+  .practice-file + p { margin-top: .65rem; }
+  details { margin-top: 1rem; border-block: 1px solid var(--border-strong); }
+  summary { cursor: pointer; padding-block: .8em; }
+  summary::marker { color: var(--accent-highlight); }
+  summary:hover { text-decoration: underline; }
+  details p { padding-top: .5em; margin-bottom: 1rem; }
+  dl { margin: 1.25rem 0; }
+  dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3em .8em; padding-block: .8rem; border-bottom: 1px solid var(--border-default); }
+  dd { margin: 0; color: var(--text-primary); font-weight: 700; }
+</style>

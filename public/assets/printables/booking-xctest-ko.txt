@@ -1,0 +1,36 @@
+import XCTest
+
+// 피플랩스 무료 연습: 하나의 저장 요청을 두 번 받아도 한 건만 남길 수 있을까요?
+// 새 XCTest 파일의 내용을 이 코드로 교체하세요. 앱 본체에는 추가하지 않습니다.
+// 아래 guard 한 줄을 주석 처리하면 수정 전, 되살리면 수정 후입니다.
+// 같은 요청에는 같은 ID가 들어온다고 가정합니다. 서버나 동시 요청은 다루지 않습니다.
+
+private struct PracticeBookings {
+    private(set) var ids: [String] = []
+
+    mutating func save(id: String) {
+        guard !ids.contains(id) else { return }
+        ids.append(id)
+    }
+}
+
+final class PracticeBookingTests: XCTestCase {
+    func testEmptyList() {
+        let bookings = PracticeBookings()
+        XCTAssertTrue(bookings.ids.isEmpty)
+    }
+
+    func testSameRequest() {
+        var bookings = PracticeBookings()
+        bookings.save(id: "A")
+        bookings.save(id: "A")
+        XCTAssertEqual(bookings.ids, ["A"])
+    }
+
+    func testDifferentRequests() {
+        var bookings = PracticeBookings()
+        bookings.save(id: "A")
+        bookings.save(id: "B")
+        XCTAssertEqual(bookings.ids, ["A", "B"])
+    }
+}
