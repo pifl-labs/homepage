@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
-    "beforeSHA256": "b1902fb096620695edf66e1476d784f34874f87158281bdf34f5b35a85be7ffe",
-    "afterSHA256": "5a5b27c463084179dd07fc658e439dc5b729a53264dfb437f9c5137540c59339",
+    "beforeSHA256": "f04797c4faed98dc90868cc859e4e2ad93003190a93e77eca261f6a81b706f77",
+    "afterSHA256": "ae3f43e68fb23f69a02dc2473e2e13805356117e64ef519572d6a46392dd4389",
     "deltas": [
       {
         "old": "    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.\n    ios: { version: '1.3.0', updated: '2026-12-12', checkedAt: '2026-12-12' },\n    // iOS release date is in KST; Google Play keeps its separate production date.\n    android: { version: '1.3.0', updated: '2026-12-11', checkedAt: '2026-12-11' },\n    // July 14",

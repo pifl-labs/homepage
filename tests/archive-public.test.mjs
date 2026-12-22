@@ -370,7 +370,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -404,6 +404,19 @@ test('audit evidence preserves exact dates and version-specific changes without 
     assert.equal(e.storeUpdated,a.listingUpdated);
     assert.deepEqual(e.publication,{date:a.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
    }
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-gathering-android-100-20261120.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url)), kr=proof.publicListing.markets.KR;
+   assert.deepEqual([e.app,e.platform,e.version,e.build],['gathering-scroll','android','1.0.0','5']);
+   assert.deepEqual([proof.version,proof.build,kr.version],[e.version,e.build,e.version]);
+   assert.equal(e.source,'play-console');
+   assert.equal(e.observedAt,proof.checkedAt);
+   assert.equal(e.region,'KR');
+   assert.deepEqual(e.publication,{date:'2026-11-19',basis:'play-console-published'});
+   assert.equal(e.publication.date,proof.date);
+   assert.equal(e.storeUpdated,kr.listingUpdated);
+   for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang]);
    continue;
   }
   if(e.contentEvidence?.url==='/archive-tide-131-20261217.json') {
@@ -605,4 +618,19 @@ test('Photo Outlines 1.4.0: one card for identical store notes, separate platfor
  const draw=liveApps.find(a=>a.slug==='pipi-draw');
  for(const r of card.releases) assert.deepEqual(draw.release[r.platform],{version:'1.4.0',updated:r.publication.date,checkedAt:proof.observedAt});
  assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-draw-shared-1.3.1').releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-19'],['android','2026-12-18']]);
+});
+test('Hanpok has both public releases, Android only, under the name each one was published with',()=>{
+ const mine=publicArchiveEvents.filter(e=>e.app==='gathering-scroll');
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
+ assert.ok(liveApps.some(a=>a.slug==='gathering-scroll'&&!a.stores.ios));
+ const names={ko:['한 폭: 그림일기 엽서','모임 한 폭'],ja:['一幅 — 絵日記はがき','集いの一幅'],en:['Hanpok: Picture Diary Postcard','Gathering Scroll']};
+ for(const [lang,[name,former]] of Object.entries(names)) {
+  assert.ok(mine[1].summary[lang].includes(former),lang+' first release keeps its old name');
+  const html=read(`dist/${lang}/archive/index.html`);
+  for(const e of mine) assert.ok(html.includes(`data-event-id="${e.id}"`),e.id);
+  // The picker shows the short name; the Japanese listing name uses an em dash, not a colon.
+  const button=html.match(/<button\b[^>]*data-app-toggle="gathering-scroll"[^>]*>[\s\S]*?<\/button>/)[0];
+  assert.ok(button.includes(`aria-label="${name}"`),lang);
+  assert.match(button,new RegExp(`<span[^>]*>${name.split(/[:]| — /)[0]}</span>`),lang);
+ }
 });

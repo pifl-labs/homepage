@@ -9,6 +9,7 @@
 .archive h2{font-size:1.6rem}.archive h3{font-size:1.2rem}
 .archive p{line-height:1.7;text-wrap:pretty}.archive :is(p,a,dd){overflow-wrap:anywhere}
 :lang(ko) .archive{word-break:keep-all}:lang(ja) .archive{line-break:strict}
+:lang(ja) .archive :is(h2,h3){word-break:auto-phrase}
 .archive-hero{padding-bottom:1.7rem;border-bottom:1px solid var(--border-default)}
 .archive-eyebrow{font-weight:700;color:var(--accent-warm)}.archive-eyebrow span{margin-inline-start:1rem;color:var(--text-muted)}
 .archive-lede{max-width:65ch;color:var(--text-secondary)}.archive-meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.85rem;color:var(--text-muted);margin-top:1rem}

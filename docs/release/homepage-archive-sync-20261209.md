@@ -15,3 +15,5 @@ The archive is a public release history, not a review or beta tracker. Store rec
 Apple dates are calculated from `currentVersionReleaseDate`. Play dates are the publication dates displayed in Production > Releases with the matching release marked available, not the dates the store listing was updated. The original receipts remain in place. Existing product screenshots are not relabeled as latest-version verification.
 
 Skylayer's Three.js TestFlight build and other internal, in-review and unconfirmed builds are not added. The existing homepage exclusion for Gathering Scroll is not changed.
+
+Update, December 23, 2026: the Gathering Scroll exclusion has ended. The app, now called Hanpok, is on the site; see [the December 23 sync](homepage-archive-sync-20261223.md).

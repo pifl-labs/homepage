@@ -17,7 +17,7 @@ const laterIOS = { 'pipi-log': laterLogIOS, 'pipi-bridge': laterBridgeIOS };
 const laterAndroid = { 'pipi-word-voyage': laterVoyageAndroid };
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json',import.meta.url),'utf8'));
 const recheckPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-store-recheck-20261118.json',import.meta.url),'utf8'));
-const packageFor=slug=>'com.pifl.pipi.'+({'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi'}[slug]??slug.replace('pipi-',''));
+const packageFor=slug=>'com.pifl.pipi.'+({'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi','gathering-scroll':'gathering'}[slug]??slug.replace('pipi-',''));
 const latest = JSON.parse(readFileSync(new URL('../docs/release/homepage-current-store-20261119.json',import.meta.url),'utf8'));
 const draw126 = JSON.parse(readFileSync(new URL('../public/archive-draw-ios-126-20261126.json',import.meta.url),'utf8'));
 // 2026-12-07: Skylayer iOS 1.0.0 public in KR/JP/US (Apple Lookup receipt).
@@ -42,7 +42,10 @@ const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-2026
 const playReceipts = {...dec1Android,'pipi-draw':exactPlayReceipt('archive-draw-android-130-20261211.json')};
 for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 // 2026-12-15: Dialogos Android 1.1.4 (24) — a Play production receipt newer than the Dec 9 store check.
-const newestPlay = {'pipi-draw':draw140.android,'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+// 2026-12-23: Hanpok (gathering-scroll) 1.1.0, public listing read in KR/JP/US.
+const dec23Store = exactPlayReceipt('archive-store-check-20261223.json');
+const hanpok110 = dec23Store.releases['gathering-scroll-android-110-20261223'].markets.KR;
+const newestPlay = {'pipi-draw':draw140.android,'gathering-scroll':{...hanpok110,date:hanpok110.listingUpdated,checkedAt:dec23Store.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
@@ -231,7 +234,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
     const row = fleetRows.find((r) => r.includes(`href="/${lang}/apps/pipi-sky/"`));
     assert.ok(row && row.includes('data-fleet-platform="ios"') && row.includes('data-fleet-platform="android"'), `${lang}/pipi-sky: both stores on the home card`);
   }
-  for (const slug of ['kkachi', 'pipi-bp', 'pipi-dream', 'pipi-spend']) {
+  for (const slug of ['kkachi', 'pipi-bp', 'pipi-dream', 'pipi-spend', 'gathering-scroll']) {
     const page = read(lang, `apps/${slug}`);
     assert.ok(!Object.hasOwn(appSchema(page), 'softwareVersion'), `${lang}/${slug}: no shared softwareVersion`);
     assert.ok(!Object.hasOwn(homeItems.find((a) => a.url.endsWith(`/${slug}/`)), 'softwareVersion'), `${lang}/${slug}: home schema has no shared version`);

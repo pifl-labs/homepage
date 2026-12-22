@@ -114,7 +114,18 @@ for (const [lang, checks] of Object.entries(expected)) {
     if (!file.includes('/pipi-words/')) assert.ok(!other.includes('styles-words-web-trial.css'), `${file}: Words-only CSS does not leak`);
     if (!file.includes('/pipi-word-voyage/') || lang === 'ja') assert.ok(!other.includes('styles-voyage-web-trial.css'), `${file}: Voyage-only CSS does not leak`);
     if (!file.includes('/pipi-dday/') || lang !== 'ko') assert.ok(!other.includes('styles-dday-date-help.css') && !other.includes('data-date-help="dday"'), `${file}: Korean D-Day-only help does not leak`);
-    if(file.includes('/pipi-bp/') || file.includes('/pipi-dream/') || file.includes('/pipi-legion/')) {
+    if(file.includes('/gathering-scroll/')) {
+      // Hanpok (gathering-scroll): free, no ads, purchases or account, and Android only.
+      const notes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
+      assert.equal(notes.length,1,`${file}: one own cost and privacy note`);
+      assert.match(notes[0][1],{ko:/광고도, 인앱 결제도, 계정도 없어요/,ja:/広告も、アプリ内課金も、アカウントもありません/,en:/no ads, no in-app purchases and no account/}[lang],`${file}: free with no ads, purchases or account`);
+      assert.doesNotMatch(notes[0][1],/iPhone|iOS|App Store/,`${file}: no Apple version is implied`);
+      // Group pictures stop at 8 to 12 people depending on the style, postcards arrive in the app, and the headline breaks between its two sentences.
+      assert.ok(other.includes({ko:'8~12명까지',ja:'8〜12人まで',en:'8 to 12 people'}[lang]),`${file}: group size limit is stated`);
+      assert.match(other.match(/class="app-hero-lede"[^>]*>(.*?)<\/p>/s)[1].replace(/<[^>]+>/g,''),{ko:/앱에 그림엽서/,ja:/アプリに絵はがき/,en:/arrives in the app/}[lang],`${file}: the postcard arrives in the app`);
+      assert.equal((other.match(/<h1\b[^>]*class="app-hero-title"[^>]*>(.*?)<\/h1>/s)[1].match(/<br\b/g)??[]).length,1,`${file}: headline line break`);
+      for(const text of [checks.note[0],checks.note[3]])assert.ok(!notes[0][1].includes(text),`${file}: Draw-specific conversion claim leaked`);
+    } else if(file.includes('/pipi-bp/') || file.includes('/pipi-dream/') || file.includes('/pipi-legion/')) {
       const ownNotes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
       assert.equal(ownNotes.length,1,`${file}: one own factual boundary note`);
       // Legion (물레 군단 / Spinfantry): main game offline, opt-in leaderboards, no ads, and the optional one-time Full Version.

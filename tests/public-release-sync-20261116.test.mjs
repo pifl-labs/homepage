@@ -16,7 +16,7 @@ test('fresh evidence distinguishes complete KR inventory, partial anonymous resp
  for(const c of ['JP','US']){assert.equal(syncReceipt.nativeAndroidNames[c].apps.length,15);assert(!syncReceipt.ios[c].apps.some(a=>a.bundleId==='com.pifl.pipi.tide'));}
 });
 test('all historically observed Android products still appear once; Legion is live',()=>{
- assert.equal(appList.length,18);assert.equal(liveAppCount,18);assert.equal(new Set(appList.map(a=>a.slug)).size,18);
+ assert.equal(appList.length,19);assert.equal(liveAppCount,19);assert.equal(new Set(appList.map(a=>a.slug)).size,19);
  assert.deepEqual(appList.filter(a=>a.status==='soon').map(a=>a.slug),[]);
  assert.deepEqual(new Set(publicPortfolioEvidence.packages),new Set(syncReceipt.android.apps.map(a=>a.package)));
  for(const row of syncReceipt.android.apps){const app=appList.find(a=>packageFor(a.slug)===row.package);assert.ok(app,row.package);assert.equal(app.status,'live');assert.equal(new URL(app.stores.android).searchParams.get('id'),row.package);assert.equal(app.release.android.version,currentAndroid(app.slug).version);assert.equal(app.release.android.updated,androidDay(currentAndroid(app.slug)));}
