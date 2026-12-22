@@ -53,9 +53,11 @@ const haruStoreDeltas1222=JSON.parse(readFileSync(new URL('../../docs/release/ha
 const haruStoreDeltas=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-source-deltas-20261217.json',import.meta.url),'utf8'));
 /** 2026-12-21: Korean Bridge 1.2.2 (31) listing images, one set per page language; AppLanding picks the image and the note by language. */
 const bridge122MediaDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-media-source-deltas-20261221.json',import.meta.url),'utf8'));
+/** 2026-12-22: Korean Bridge copy states the public app's own counts (60 topics, 300 learning goals and their audio); bridge block only. */
+const bridge122CountsDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-counts-source-deltas-20261222.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
 const newestPlay={'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
-export const laterLayers=[haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+export const laterLayers=[bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
