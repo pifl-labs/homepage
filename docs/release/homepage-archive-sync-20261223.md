@@ -13,8 +13,10 @@ The three public listings were read on December 23 at 00:14 KST. They show 1.1.0
 
 The landing page uses the 1.1.0 store icon and the five store screenshots in each language. The 1080×2160 store images were scaled to 540 pixels wide, and their own background colour was extended at the top to fit the site's screenshot frame. The screens themselves are unchanged. File names carry the version because `/assets/*` is cached for a year.
 
-The page says the art was prepared in advance. It makes no health or mood-tracking claim, and does not offer printing by post or an iPhone version.
+The page says the art was prepared in advance. It makes no health or mood-tracking claim, and does not offer printing by post or an iPhone version. It says the postcard arrives in the app, and that a group picture holds 8 to 12 people depending on the style (`maxPeople` of each style in the app).
 
-Exact source changes to `src/data/apps.ts` are recorded in [the delta layer](gathering-hanpok110-source-deltas-20261223.json).
+The headline breaks between its two sentences on this page only, and its Japanese phrases stay whole on phones. The shared landing template joins the lines of every other app's headline with a space, and that is unchanged.
+
+Exact source changes to `src/data/apps.ts` and `src/components/AppLanding.astro` are recorded in [the delta layer](gathering-hanpok110-source-deltas-20261223.json).
 
 Two shared archive details changed with it. The app picker now also shortens names at an em dash, which only the Japanese name 一幅 — 絵日記はがき uses. Japanese archive headings now break between phrases instead of inside words.
