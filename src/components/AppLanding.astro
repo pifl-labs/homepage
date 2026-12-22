@@ -154,7 +154,7 @@ const jsonLd = {
 
           {app.status === 'soon' && <div class="app-soon-pill">{sl.soon}</div>}
 
-          <h1 class="app-hero-title"><span class="gradient">{c.tagline.split('\n').map((line, i) => (<>{i > 0 && " "}{lang === 'ja' ? japaneseReadingParts(line, 'title').map(part => part.keepWhole ? <span class="ja-reading-unit">{part.text}</span> : part.text) : line}</>))}</span></h1>
+          <h1 class="app-hero-title"><span class="gradient">{c.tagline.split('\n').map((line, i) => (<>{i > 0 && (app.slug === 'gathering-scroll' ? <br /> : " ")}{lang === 'ja' ? japaneseReadingParts(line, 'title').map(part => part.keepWhole ? <span class="ja-reading-unit" style={app.slug === 'gathering-scroll' ? 'display: inline; white-space: normal; word-break: keep-all' : undefined}>{part.text}</span> : part.text) : line}</>))}</span></h1>
           <p class="app-hero-lede">{lang === 'ja' ? japaneseReadingParts(c.lede, app.slug === 'pipi-log' ? 'logLede' : app.slug === 'pipi-draw' ? 'drawLede' : 'lede').map(part => part.keepWhole ? <span class="ja-reading-unit">{part.text}</span> : part.text) : c.lede}</p>
 
           <div class="app-stores" id={app.slug === 'pipi-hello' && lang === 'en' ? 'hello-download' : undefined}>

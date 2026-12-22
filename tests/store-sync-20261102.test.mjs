@@ -19,8 +19,8 @@ const packages = { 'pipi-focus': 'focus', 'pipi-draw': 'draw', 'pipi-word-voyage
 
 test('the dated receipt preserves fourteen observed products; the later Spend entry has separate evidence', () => {
   assert.equal(current.length, 14);
-  assert.deepEqual(new Set([...current.map(a=>a.slug),'pipi-spend','pipi-bp','pipi-dream','haru']), new Set(appList.map(a=>a.slug)));
-  assert.equal(appList.length,18);
+  assert.deepEqual(new Set([...current.map(a=>a.slug),'pipi-spend','pipi-bp','pipi-dream','haru','gathering-scroll']), new Set(appList.map(a=>a.slug)));
+  assert.equal(appList.length,19);
   for (const seen of current) {
     assert.equal(seen.observedAt, receipt.observedAt);
     assert.deepEqual(Object.keys(seen.android).sort(), [...langs].sort(), `${seen.slug}: three Play locales`);

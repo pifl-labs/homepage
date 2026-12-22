@@ -6,7 +6,7 @@ const audit = JSON.parse(readFileSync(new URL('../docs/release/homepage-app-audi
 const src = readFileSync(new URL('../src/data/app-catalog.ts', import.meta.url), 'utf8');
 const copy = runInNewContext(src.slice(src.indexOf('export const catalogCopy')).replace('export const catalogCopy: Record<string, Record<Lang, string>> =', 'const copy =') + '\ncopy');
 test('all fifteen registered products have concise localized purpose copy, with no inferred beta launch', () => {
-  assert.equal(Object.keys(copy).length, 18);
+  assert.equal(Object.keys(copy).length, 19);
   for (const value of Object.values(copy)) for (const lang of ['ko','ja','en']) assert.ok(value[lang].length > 30 && value[lang].length < 190);
   for (const slug of ['pipi-legion']) assert.match(copy[slug].en, /on Android/);
 });
@@ -25,8 +25,8 @@ for (const lang of ['ko','ja','en']) test(`${lang}: built catalog has a purpose 
   const html=readFileSync(new URL(`../dist/${lang}/index.html`, import.meta.url),'utf8');
   const catalog=html.match(/<section class="apps-home"[\s\S]*?<\/section>/)[0];
   const {APP_GROUPS}=await import('../src/data/app-groups.ts');
-  assert.equal((catalog.match(/class="fleet-card-main"/g)||[]).length,18);
-  assert.equal((catalog.match(/class="fleet-card-stores"/g)||[]).length,18);
+  assert.equal((catalog.match(/class="fleet-card-main"/g)||[]).length,19);
+  assert.equal((catalog.match(/class="fleet-card-stores"/g)||[]).length,19);
   assert.doesNotMatch(html,/fleet-disclosure|class="app-card|app-card-preview|app-media-footnote/);
   const radios=[...catalog.matchAll(/<input\b[^>]*name="fleet-filter"[^>]*value="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(radios,['all',...APP_GROUPS.map(g=>g.key)]);
@@ -56,10 +56,10 @@ test('filter needs no script and falls back to the full list where :has() is uns
 
 test('account union is represented and unreleased apps cannot advertise downloads', async () => {
   const {appList} = await import('../src/data/apps.ts');
-  assert.equal(appList.length,18);
+  assert.equal(appList.length,19);
   // 2026-11-02 public listings: Kkachi is live on Google Play; Sudoku is live on both stores.
   const current = JSON.parse(readFileSync(new URL('../docs/release/homepage-app-audit-20261102.json', import.meta.url))).apps;
-  assert.equal(appList.filter(a=>a.status==='live').length,18);
+  assert.equal(appList.filter(a=>a.status==='live').length,19);
   for(const slug of ['pipi-legion']) {
     const app=appList.find(a=>a.slug===slug);assert.equal(app.status,'live');assert.equal(new URL(app.stores.android).searchParams.get('id'),'com.pifl.pipi.legion');assert.equal(app.stores.ios,undefined);
     const seen=current.find(a=>a.slug===slug);assert.equal(seen.ios,undefined);assert.deepEqual(Object.values(seen.android).map(v=>v.publicStatus),[404,404,404]);
@@ -67,7 +67,7 @@ test('account union is represented and unreleased apps cannot advertise download
   const sudoku=appList.find(a=>a.slug==='pipi-sudoku');
   assert.equal(sudoku.stores.ios,`https://apps.apple.com/app/id${current.find(a=>a.slug==='pipi-sudoku').ios.en.trackViewUrl.match(/id(\d+)/)[1]}`);
   assert.match(readFileSync(new URL('../dist/en/apps/pipi-sudoku/index.html',import.meta.url),'utf8'),/"operatingSystem":"iOS, Android"/);
-  for(const slug of ['kkachi','pipi-spend','pipi-bp','pipi-dream']) {
+  for(const slug of ['kkachi','pipi-spend','pipi-bp','pipi-dream','gathering-scroll']) {
     const app=appList.find(a=>a.slug===slug);assert.equal(app.status,'live');assert.ok(app.stores.android);assert.equal(app.stores.ios,undefined);
     const html=readFileSync(new URL(`../dist/en/apps/${slug}/index.html`,import.meta.url),'utf8');
     assert.match(html,/"operatingSystem":"Android"/);

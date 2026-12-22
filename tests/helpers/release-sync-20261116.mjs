@@ -55,9 +55,12 @@ const haruStoreDeltas=JSON.parse(readFileSync(new URL('../../docs/release/haru-s
 const bridge122MediaDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-media-source-deltas-20261221.json',import.meta.url),'utf8'));
 /** 2026-12-22: Korean Bridge copy states the public app's own counts (60 topics, 300 learning goals and their audio); bridge block only. */
 const bridge122CountsDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-counts-source-deltas-20261222.json',import.meta.url),'utf8'));
+/** 2026-12-23: Hanpok (Gathering Scroll until 1.1.0) joins the catalog: Android only, public listing in three markets; adds its block and two list entries. */
+export const dec23Store=JSON.parse(readFileSync(new URL('../../public/archive-store-check-20261223.json',import.meta.url),'utf8'));
+const gathering110Deltas=JSON.parse(readFileSync(new URL('../../docs/release/gathering-hanpok110-source-deltas-20261223.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
 const newestPlay={'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
-export const laterLayers=[bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+export const laterLayers=[gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
@@ -89,7 +92,9 @@ export function beforeReleaseSync(file,text){
  for(const d of row.deltas){assert.equal(text.split(d.new).length-1,1,`exact delta once: ${file}`);text=text.replace(d.new,d.old);}
  assert.equal(sha(text),row.beforeSHA256,`historical source restored: ${file}`);return text;
 }
-const suffixes={'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi'};
+const suffixes={'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi','gathering-scroll':'gathering'};
+/** Hanpok has one public receipt: its three-market 1.1.0 listing (2026-12-23). */
+const gatheringPlay=dec23Store.releases['gathering-scroll-android-110-20261223'].markets;
 export const packageFor=slug=>'com.pifl.pipi.'+(suffixes[slug]??slug.replace('pipi-',''));
 /** Same-receipt iOS markets for apps first published after the 2026-11-16 sync (names differ per storefront). */
 const laterIOSMarkets={'pipi-sky':sky100,haru:haru100};
@@ -101,12 +106,12 @@ export const dec1Android = {'pipi-draw':dec1Receipt('archive-draw-android-128-20
 export const playReceipts = {...dec1Android,'pipi-draw':draw130};
 const currentAndroidBefore=slug=>{const m=laterStore.android[slug]?.markets.KR;if(m)return {...refreshReceipt.android.find(a=>a.package===packageFor(slug)),...m,package:m.packageId,updated:m.listingUpdated};const prior=refreshReceipt.android.find(a=>a.package===packageFor(slug));const latest=historyLatest.android.find(a=>a.app===slug);return playReceipts[slug]?{...prior,...latest,...playReceipts[slug],updated:playReceipts[slug].date}:latest?{...prior,...latest}:slug==='pipi-dday'?{...prior,...storeRecheck.android.find(a=>a.package===packageFor(slug))}:prior;};
 // A newer Play receipt keeps only the identity fields (package, name) of the older record; its notes and dates are its own.
-export const currentAndroid=slug=>{if(slug==='haru'){const h=haruStore.android.KR;return {...h,package:h.packageId,updated:h.listingUpdated};}const base=currentAndroidBefore(slug);const n=newestPlay[slug];if(!n)return base;const {releaseNotes,listingUpdated,observedAt,screenshotSHA256,...identity}=base;return {...identity,version:n.version,updated:n.date,releaseNotes:n.releaseNotes,observedAt:n.checkedAt};};
+export const currentAndroid=slug=>{if(slug==='gathering-scroll'){const h=gatheringPlay.KR;return {...h,package:new URL(h.url).searchParams.get('id'),updated:h.listingUpdated};}if(slug==='haru'){const h=haruStore.android.KR;return {...h,package:h.packageId,updated:h.listingUpdated};}const base=currentAndroidBefore(slug);const n=newestPlay[slug];if(!n)return base;const {releaseNotes,listingUpdated,observedAt,screenshotSHA256,...identity}=base;return {...identity,version:n.version,updated:n.date,releaseNotes:n.releaseNotes,observedAt:n.checkedAt};};
 export const androidDay=a=>a.updated.match(/\d+/g).map((s,i)=>i?s.padStart(2,'0'):s).join('-');
 
-export const checkedAtFor=(slug,platform)=>slug==='pipi-tide'?tideStore.observedAt:slug==='haru'?haruStore.observedAt:platform==='ios'&&newestIOS.ios[slug]?newestIOS.observedAt:platform==='android'&&newestPlay[slug]?newestPlay[slug].checkedAt:laterStore[platform][slug]?laterStore.observedAt:platform==='android'&&playReceipts[slug]?playReceipts[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:platform==='ios'&&laterIOSMarkets[slug]?laterIOSMarkets[slug].checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
+export const checkedAtFor=(slug,platform)=>slug==='gathering-scroll'?dec23Store.observedAt:slug==='pipi-tide'?tideStore.observedAt:slug==='haru'?haruStore.observedAt:platform==='ios'&&newestIOS.ios[slug]?newestIOS.observedAt:platform==='android'&&newestPlay[slug]?newestPlay[slug].checkedAt:laterStore[platform][slug]?laterStore.observedAt:platform==='android'&&playReceipts[slug]?playReceipts[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:platform==='ios'&&laterIOSMarkets[slug]?laterIOSMarkets[slug].checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
 export const currentIOSName=(slug,lang)=>{const C={ko:'KR',ja:'JP',en:'US'}[lang];if(slug==='haru')return haruStore.ios[C].name;if(laterIOSMarkets[slug])return (marketIOS(slug,C)??marketIOS(slug)).trackName;return syncReceipt.ios[C].apps.find(a=>a.bundleId===packageFor(slug))?.trackName??currentIOS(slug)?.trackName};
-export const currentAndroidName=(slug,lang)=>slug==='haru'?haruStore.android[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='pipi-legion'?{ko:'물레 군단',en:'Spinfantry',ja:'Spinfantry'}[lang]:lang==='ko'||slug==='pipi-tide'?currentAndroid(slug)?.name:syncReceipt.nativeAndroidNames[{ja:'JP',en:'US'}[lang]].apps.find(a=>new URL(a.url).searchParams.get('id')===packageFor(slug))?.name;
+export const currentAndroidName=(slug,lang)=>slug==='gathering-scroll'?gatheringPlay[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='haru'?haruStore.android[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='pipi-legion'?{ko:'물레 군단',en:'Spinfantry',ja:'Spinfantry'}[lang]:lang==='ko'||slug==='pipi-tide'?currentAndroid(slug)?.name:syncReceipt.nativeAndroidNames[{ja:'JP',en:'US'}[lang]].apps.find(a=>new URL(a.url).searchParams.get('id')===packageFor(slug))?.name;
 
 const kstDay = timestamp => new Intl.DateTimeFormat('sv-SE',{
 timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',
