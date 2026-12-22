@@ -9,9 +9,9 @@ const topics = JSON.parse(readFileSync(new URL('src/data/bridge-library-cards.js
 const topicCount = topics.length;
 const goalCount = topics.reduce((sum, topic) => sum + topic.lessons.length, 0);
 const COPY = {
-  ko: { counts: `${topicCount}개 주제와 ${goalCount}개 학습 목표`, audio: `낱말과 문장 음성 ${goalCount}개` },
-  ja: { counts: `${topicCount}のテーマと${goalCount}の学習目標`, audio: `単語と文の音声${goalCount}個` },
-  en: { counts: `${topicCount} topics and ${goalCount} learning goals`, audio: `${goalCount} word and sentence clips` },
+  ko: { counts: `${topicCount}개 주제, ${goalCount}개 학습 목표`, audio: `${goalCount}개 학습 목표의 한국어 음성` },
+  ja: { counts: `${topicCount}のテーマと${goalCount}の学習目標`, audio: `${goalCount}の学習目標すべての韓国語音声` },
+  en: { counts: `${topicCount} topics and ${goalCount} learning goals`, audio: `Korean audio for all ${goalCount} learning goals` },
 };
 
 for (const [lang, copy] of Object.entries(COPY)) test(`${lang}: the Korean Bridge page states the app's own topic and goal counts`, () => {

@@ -53,7 +53,7 @@ const haruStoreDeltas1222=JSON.parse(readFileSync(new URL('../../docs/release/ha
 const haruStoreDeltas=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-source-deltas-20261217.json',import.meta.url),'utf8'));
 /** 2026-12-21: Korean Bridge 1.2.2 (31) listing images, one set per page language; AppLanding picks the image and the note by language. */
 const bridge122MediaDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-media-source-deltas-20261221.json',import.meta.url),'utf8'));
-/** 2026-12-22: Korean Bridge copy states the public app's own counts (60 topics, 300 learning goals, word and sentence audio); bridge block only. */
+/** 2026-12-22: Korean Bridge copy states the public app's own counts (60 topics, 300 learning goals and their audio); bridge block only. */
 const bridge122CountsDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-counts-source-deltas-20261222.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
 const newestPlay={'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
