@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { Lang } from '../../i18n/ui';
+
+interface Props { lang?: Lang; homeHref?: string }
+// 별빛 방파제 / Starlight Breakwater(com.pifl.pipi.gullshoal) 개인정보처리방침.
+// 본문 원본: starbreak 저장소 docs/game/PRIVACY.md(앱 안 설정 › 개인정보 처리방침과 같은 글). 고칠 때는 두 곳을 함께 고친다.
+// 게임은 한국어·영어만 지원한다. ko 경로 = 한국어 본문, en·무prefix 경로 = 영어 본문,
+// ja 경로 = 일본어 요약 + 영어 정문(pipi-legion 과 같은 규칙). 로케일마다 자기 canonical.
+const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
+
+const BASE = 'https://pifl-labs.com';
+const PATH = '/apps/starbreak/privacy/';
+const canonical = `${BASE}/${lang}${PATH}`;
+const alternates = [
+  { hreflang: 'en', href: `${BASE}/en${PATH}` },
+  { hreflang: 'ko', href: `${BASE}/ko${PATH}` },
+  { hreflang: 'ja', href: `${BASE}/ja${PATH}` },
+  { hreflang: 'x-default', href: `${BASE}/ko${PATH}` },
+];
+
+const chrome = {
+  ko: {
+    docTitle: '별빛 방파제 개인정보처리방침 - PiFl Labs',
+    docDesc: '타워 디펜스 게임 「별빛 방파제」의 개인정보처리방침입니다. 게임은 개인정보를 모으지 않고 인터넷에 연결하지 않으며, 광고·추적·인앱 결제가 없습니다. 진행 상황은 기기 안에 저장됩니다.',
+    back: '홈으로 돌아가기',
+  },
+  en: {
+    docTitle: 'Starlight Breakwater Privacy Policy - PiFl Labs',
+    docDesc: 'Privacy policy for Starlight Breakwater, a lighthouse tower defense game. The game collects no personal information and does not connect to the internet. No ads, no tracking, no in-app purchases. Progress stays on your device.',
+    back: 'Back to Home',
+  },
+  ja: {
+    docTitle: 'Starlight Breakwater プライバシーポリシー - PiFl Labs',
+    docDesc: '灯台のタワーディフェンス「Starlight Breakwater」のプライバシーポリシーです。ゲームは個人情報を集めず、インターネットに接続しません。広告・トラッキング・アプリ内課金はありません。進行状況は端末の中に保存されます。',
+    back: 'ホームに戻る',
+  },
+}[lang];
+---
+<BaseLayout
+  lang={lang}
+  title={chrome.docTitle}
+  description={chrome.docDesc}
+  canonical={canonical}
+  alternates={alternates}
+  extraCss={["/styles.css"]}
+>
+  <section class="legal-hero">
+    <div class="container">
+      <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {chrome.back}</a>
+      {lang === 'ko' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">별빛 방파제 개인정보처리방침</span></h1>}
+      {lang === 'ko' && <p class="legal-date">시행일: 2026년 12월 23일</p>}
+      {lang === 'en' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">Starlight Breakwater Privacy Policy</span></h1>}
+      {lang === 'en' && <p class="legal-date">Effective: December 23, 2026</p>}
+      {lang === 'ja' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">Starlight Breakwater プライバシーポリシー</span></h1>}
+    </div>
+  </section>
+
+  <main id="main" class="legal-page">
+    <div class="container">
+      {lang === 'ko' && (
+      <article class="legal-card" lang="ko">
+        <p>별빛 방파제(이하 "게임")는 주식회사 피플랩스(PiFl Labs Co., Ltd., 이하 "회사")가 만들었습니다. 이 방침은 게임이 이용자 정보를 어떻게 다루는지 설명합니다.</p>
+        <h2>수집하는 정보</h2>
+        <p>없습니다. 게임은 개인정보를 수집하지 않고, 서버에 저장하거나 공유·판매하지 않습니다. 계정, 로그인, 분석, 광고, 인앱 결제가 없으며, 인터넷에 연결하지 않습니다.</p>
+        <h2>기기에 남는 정보</h2>
+        <p>진행 상황(클리어한 레벨, 별, 수첩 강화, 무한 모드 최고 기록)과 설정(음량, 언어, 편의 설정)은 기기 안 게임 전용 저장 공간에 저장됩니다. 이 데이터는 운영체제가 이용자 본인의 기기 백업에 앱 데이터를 포함하는 경우를 빼고는 기기 밖으로 나가지 않습니다.</p>
+        <h2>데이터 보안</h2>
+        <p>게임은 개인정보를 수집하지 않으므로 어떤 네트워크로도 보내지 않고, 회사가 게임에서 받는 정보도 없습니다. 기기에 저장된 진행 상황과 설정은 게임 전용 저장 공간에 있으며, 운영체제의 앱 샌드박스가 다른 앱과 분리해 보호합니다.</p>
+        <h2>보관과 삭제</h2>
+        <p>진행 상황과 설정은 이용자가 지울 때까지 기기에 남습니다. 게임을 삭제하면 함께 지워지고, 설정 › 진행 초기화에서 진행 상황을 언제든 지울 수 있습니다. 이용자 본인의 기기 백업에 들어간 사본은 그 백업의 설정을 따릅니다. 회사는 게임 데이터의 사본을 갖고 있지 않으므로 따로 지울 것이 없습니다. 이메일로 보내신 문의는 다음 항목을 따릅니다.</p>
+        <h2>이메일 문의</h2>
+        <p>이메일로 문의하시면 이메일 주소, 이름(적으신 경우), 문의 내용, 첨부하신 자료를 받습니다. 답변과 분쟁 대응에만 쓰고, 처리가 끝난 뒤 최대 3년 동안 보관한 다음 개인정보 보호책임자의 승인을 거쳐 지체 없이, 복원할 수 없게 삭제합니다. 문의 정보는 접근 권한을 담당자로 제한한 업무용 계정에서만 다룹니다.</p>
+        <p>회사 이메일은 Google Workspace를 쓰므로 Google LLC(1600 Amphitheatre Parkway, Mountain View, CA 94043, USA)에 문의 메일의 수신과 보관을 위탁합니다. 문의 정보는 회사가 메일을 받을 때 암호화된 연결로 전송되어 같은 기간 동안 미국에 보관될 수 있습니다. 이메일을 보내지 않으면 이전되지 않으며, 게임 이용에는 영향이 없습니다. 다만 이메일로 문의하시려면 이 이전이 필요합니다.</p>
+        <p>Google 개인정보 문의처: <a href="https://policies.google.com/" target="_blank" rel="noopener">policies.google.com</a></p>
+        <p>개인정보 보호책임자는 주식회사 피플랩스입니다. 보내신 정보의 열람, 정정, 삭제, 처리 정지는 아래 개인정보 문의처로 요청하실 수 있습니다. 만 14세 미만 아동의 법정대리인도 같은 권리를 행사할 수 있습니다.</p>
+        <h2>아동</h2>
+        <p>게임은 13세 미만 아동을 대상으로 하지 않습니다. 아동을 포함해 누구의 개인정보도 수집하지 않습니다. 문의 이메일에 아동의 개인정보가 담겨 있다는 사실을 알게 되면 지체 없이 삭제합니다.</p>
+        <h2>변경</h2>
+        <p>이후 버전에서 이 내용이 바뀌면(예: 온라인 기능 추가) 해당 버전 출시 전에 이 방침과 스토어 정보를 먼저 고칩니다.</p>
+        <h2>권익침해 구제방법</h2>
+        <p>개인정보 침해에 대한 상담이나 분쟁 해결은 다음 기관에 신청하실 수 있습니다.</p>
+        <p>개인정보 분쟁조정위원회: 1833-6972, www.kopico.go.kr</p>
+        <p>개인정보 침해신고센터: 118, privacy.kisa.or.kr</p>
+        <p>대검찰청: 1301, www.spo.go.kr</p>
+        <p>경찰청: 182, ecrm.cyber.go.kr</p>
+        <h2>문의</h2>
+        <p>개인정보 문의: <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a></p>
+        <p>게임 문의: <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
+      </article>
+      )}
+
+      {lang === 'ja' && (
+      <aside class="legal-card starbreak-summary" lang="ja" aria-labelledby="starbreak-ja-summary">
+        <strong id="starbreak-ja-summary">要点</strong>
+        <p>このゲームは韓国語と英語で提供しています。下の英語の本文が正式な内容です。</p>
+        <ul>
+          <li>ゲームは個人情報を集めません。会員登録はなく、インターネットにも接続しません。</li>
+          <li>進行状況と設定は端末の中に保存され、ゲームを削除すると一緒に消えます。端末のバックアップを使っている場合は、その中に含まれることがあります。</li>
+          <li>広告・トラッキング・アプリ内課金はありません。</li>
+          <li>メールでのお問い合わせは Google LLC（Google Workspace）を通じて処理され、米国に保管されることがあります。</li>
+        </ul>
+      </aside>
+      )}
+
+      {lang !== 'ko' && (
+      <article class="legal-card" lang="en">
+        {lang === 'ja' && <h2 class="starbreak-doc-title">Starlight Breakwater Privacy Policy</h2>}
+        {lang === 'ja' && <p class="legal-date">Effective: December 23, 2026</p>}
+        <p>Starlight Breakwater ("the game") is made by PiFl Labs Co., Ltd. ("we"). This policy explains what the game does with information about you.</p>
+        <h2>What we collect</h2>
+        <p>Nothing. The game does not collect, store on our servers, share or sell any personal information. It has no account, no login, no analytics, no advertising and no in-app purchases. It does not connect to the internet.</p>
+        <h2>What stays on your device</h2>
+        <p>The game saves your progress (levels cleared, stars, almanac upgrades, best endless run) and your settings (volume, language, comfort options) in the game's own storage on your device. This data never leaves your device unless your operating system backs up app data as part of your own device backup.</p>
+        <h2>Data security</h2>
+        <p>Because the game collects no personal information, it sends none over any network, and we receive nothing from the game. The progress and settings saved on your device stay in the game's own storage, which your operating system's app sandbox keeps apart from other apps.</p>
+        <h2>Retention and deletion</h2>
+        <p>Your progress and settings stay on your device until you delete them. Deleting the game deletes this data, and you can erase your progress at any time in Settings › Reset progress. A copy in your own device backup follows the settings of that backup. We hold no copy of your game data, so there is none for us to delete. Messages you e-mail to us are covered in the next section.</p>
+        <h2>If you e-mail us</h2>
+        <p>If you write to us, we receive your e-mail address, your name if you give it, your message and anything you attach. We use them only to answer you and to deal with a dispute, keep them for up to three years after your question is settled, and then delete them for good, with the approval of our privacy officer. Only the staff who answer inquiries can open these messages, in work accounts.</p>
+        <p>Our e-mail runs on Google Workspace, so Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA) handles these messages for us. They are sent over an encrypted connection when we receive your e-mail and may be stored in the United States for the same period. If you do not e-mail us, nothing is transferred, and the game works the same. E-mailing us requires this transfer.</p>
+        <p>Google's privacy contact: <a href="https://policies.google.com/" target="_blank" rel="noopener">policies.google.com</a></p>
+        <p>Our privacy officer is PiFl Labs Co., Ltd. You can ask us to show you, correct, delete or stop using what you sent, at the privacy address under Contact. A parent or guardian can make these requests for a child.</p>
+        <h2>Children</h2>
+        <p>The game is not directed at children under 13. It collects no personal information from anyone, children included. If we learn that an e-mail contains a child's personal information, we delete it without delay.</p>
+        <h2>Changes</h2>
+        <p>If a future version changes any of this (for example, by adding online features), we will update this policy and the store listings before that version is released.</p>
+        <h2>Remedies</h2>
+        <p>For help with a privacy infringement, you can turn to these Korean authorities.</p>
+        <p>Personal Information Dispute Mediation Committee: 1833-6972, www.kopico.go.kr</p>
+        <p>KISA Privacy Center: 118, privacy.kisa.or.kr</p>
+        <p>Supreme Prosecutors' Office: 1301, www.spo.go.kr</p>
+        <p>National Police Agency: 182, ecrm.cyber.go.kr</p>
+        <h2>Contact</h2>
+        <p>Privacy: <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a></p>
+        <p>Game support: <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
+      </article>
+      )}
+    </div>
+  </main>
+
+  <style>
+    .starbreak-summary { margin-bottom: 1.5rem; }
+    .starbreak-summary > strong { color: var(--accent-primary); font-size: 1.1rem; }
+    .starbreak-doc-title { margin-top: 0; }
+    /* 한국어 본문만 어절 단위로 줄바꿈한다(영어·일본어는 기본 규칙). */
+    .legal-hero h1:lang(ko), .legal-card:lang(ko) { overflow-wrap: break-word; word-break: keep-all; }
+  </style>
+</BaseLayout>
