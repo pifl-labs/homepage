@@ -21,11 +21,12 @@ const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'num
 // Both public apps have the puzzle and the on-device photo filters, so neither is described as one platform's feature.
 const puzzle = {ko:'내가 그린 그림은 조각 퍼즐로도 즐길 수 있어요',ja:'描いた絵は、ジグソーパズルにしても遊べます',en:'You can also turn your artwork into a jigsaw puzzle'};
 const onePlatformOnly = /iOS에서는 내가 그린|Android의 23종|iOSでは、描いた絵|On iOS, turn your artwork/;
-// Restyling covers AI pages made from a photo or words only, and each redraw costs one conversion.
-const restyle = {
-  ko:['사진이나 글로 만든 AI 밑그림은 ‘그림체 바꾸기’에서 30가지 그림체로 다시 그려요','그릴 때마다 AI 변환 1회'],
-  ja:['写真やことばでつくったAI下絵を「絵柄を変える」で30種の絵柄に描き直し','描くたびにAI変換1回'],
-  en:['“Change style” to redraw an AI page made from a photo or words in one of 30 styles','1 AI conversion each time'],
+// The first card stays short, so every fact is pinned: styles above, background, line thickness on the result,
+// New scene, and restyling of AI pages made from a photo or words only, at one conversion each.
+const firstCard = {
+  ko:['배경도 정해요','선 굵기는 결과 화면에서 조절해요','‘새 장면’은 자세와 장소를 바꾸고','‘그림체 바꾸기’는 사진·글로 만든 AI 밑그림을 30가지 그림체로 다시 그려요(각각 AI 변환 1회)'],
+  ja:['背景を選び','線の太さは結果画面で調整します','「新しい場面」はポーズと場所を変え','「絵柄を変える」は写真やことばでつくったAI下絵を30種の絵柄で描き直します（どちらもAI変換1回）'],
+  en:['a background','Set line thickness on the result','“New scene” changes pose and place','“Change style” redraws AI pages (photo or text) in 30 styles (1 AI conversion each)'],
 };
 // 1.4.0 renamed these screens and buttons; the first-page guide must use the current names.
 const renamedControls = /색칠 밑그림|AI 없이 바로|<strong[^>]*>(?:사진에 색칠|변환하기)<\/strong>|ぬりえ下絵|AIなしですぐ|写真にぬる|「変換する」|“Coloring Page”|“Convert”|“Without AI”|“Color a photo”|<span lang="en"[^>]*>(?:Coloring Page|Convert|Without AI|Color a photo)<\/span>/;
@@ -100,7 +101,8 @@ for (const [lang, checks] of Object.entries(expected)) {
   assert.doesNotMatch(html, removedControls, `${lang}: no pre-1.2.2 detail/contrast controls`);
   assert.ok(html.includes(puzzle[lang]), `${lang}: puzzle is described for both platforms`);
   assert.doesNotMatch(html, onePlatformOnly, `${lang}: no outdated one-platform limit`);
-  for (const text of restyle[lang]) assert.ok(html.includes(text), `${lang}: restyle scope and cost ${text}`);
+  const card = html.match(/<div\b[^>]*class="app-features"[^>]*>.*?<p\b[^>]*>(.*?)<\/p>/s)?.[1] ?? '';
+  for (const text of [...checks.styles, ...firstCard[lang]]) assert.ok(card.includes(text), `${lang}: first card ${text}`);
   assert.doesNotMatch(html.replace(/<span class="phrase"[^>]*>|(?<=[^>])<\/span>(?=<span class="phrase")/g, ''), renamedControls, `${lang}: no control names from before 1.4.0`);
   assert.equal(jsonLd.dateModified, [kstDate,drawAndroid.date].sort().at(-1));
   assert.equal(jsonLd.datePublished, undefined);
