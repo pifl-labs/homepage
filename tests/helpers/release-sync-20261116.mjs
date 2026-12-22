@@ -47,13 +47,15 @@ const dialogos114Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dial
  *  Its names are the public listing names. The archive does not rest on this receipt. */
 export const tideStore=JSON.parse(readFileSync(new URL('../../public/archive-tide-131-20261217.json',import.meta.url),'utf8'));
 const tideDeltas=JSON.parse(readFileSync(new URL('../../docs/release/tide-131-source-deltas-20261217.json',import.meta.url),'utf8'));
-export const haruStore=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-20261217.json',import.meta.url),'utf8'));
+/** 2026-12-22: Haru on both public stores in three markets; the listing name is per language since 1.2.0. */
+export const haruStore=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-20261222.json',import.meta.url),'utf8'));
+const haruStoreDeltas1222=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-source-deltas-20261222.json',import.meta.url),'utf8'));
 const haruStoreDeltas=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-source-deltas-20261217.json',import.meta.url),'utf8'));
 /** 2026-12-21: Korean Bridge 1.2.2 (31) listing images, one set per page language; AppLanding picks the image and the note by language. */
 const bridge122MediaDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-media-source-deltas-20261221.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
 const newestPlay={'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
-export const laterLayers=[bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+export const laterLayers=[haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
@@ -101,7 +103,7 @@ export const currentAndroid=slug=>{if(slug==='haru'){const h=haruStore.android.K
 export const androidDay=a=>a.updated.match(/\d+/g).map((s,i)=>i?s.padStart(2,'0'):s).join('-');
 
 export const checkedAtFor=(slug,platform)=>slug==='pipi-tide'?tideStore.observedAt:slug==='haru'?haruStore.observedAt:platform==='ios'&&newestIOS.ios[slug]?newestIOS.observedAt:platform==='android'&&newestPlay[slug]?newestPlay[slug].checkedAt:laterStore[platform][slug]?laterStore.observedAt:platform==='android'&&playReceipts[slug]?playReceipts[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:platform==='ios'&&laterIOSMarkets[slug]?laterIOSMarkets[slug].checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
-export const currentIOSName=(slug,lang)=>{if(slug==='haru')return haruStore.ios.KR.name;const C={ko:'KR',ja:'JP',en:'US'}[lang];if(laterIOSMarkets[slug])return (marketIOS(slug,C)??marketIOS(slug)).trackName;return syncReceipt.ios[C].apps.find(a=>a.bundleId===packageFor(slug))?.trackName??currentIOS(slug)?.trackName};
+export const currentIOSName=(slug,lang)=>{const C={ko:'KR',ja:'JP',en:'US'}[lang];if(slug==='haru')return haruStore.ios[C].name;if(laterIOSMarkets[slug])return (marketIOS(slug,C)??marketIOS(slug)).trackName;return syncReceipt.ios[C].apps.find(a=>a.bundleId===packageFor(slug))?.trackName??currentIOS(slug)?.trackName};
 export const currentAndroidName=(slug,lang)=>slug==='haru'?haruStore.android[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='pipi-legion'?{ko:'물레 군단',en:'Spinfantry',ja:'Spinfantry'}[lang]:lang==='ko'||slug==='pipi-tide'?currentAndroid(slug)?.name:syncReceipt.nativeAndroidNames[{ja:'JP',en:'US'}[lang]].apps.find(a=>new URL(a.url).searchParams.get('id')===packageFor(slug))?.name;
 
 const kstDay = timestamp => new Intl.DateTimeFormat('sv-SE',{

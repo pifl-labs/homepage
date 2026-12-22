@@ -1612,22 +1612,27 @@ const dream: AppMeta = {
 const haru: AppMeta = {
   slug: 'haru',
   schemaCategory: 'GameApplication',
-  name: '하루의 계절: 육성 시뮬레이션',
+  name: 'Haru Seasons: Cozy Life Sim',
+  nameByLang: { ko: '하루의 계절: 육성 시뮬레이션', ja: 'ハルの季節：ほのぼの育成ゲーム' },
+  storeNames: {
+    ios: { ko: '하루의 계절: 육성 시뮬레이션', ja: 'ハルの季節：ほのぼの育成ゲーム', en: 'Haru Seasons: Cozy Life Sim' },
+    android: { ko: '하루의 계절: 육성 시뮬레이션', ja: 'ハルの季節：ほのぼの育成ゲーム', en: 'Haru Seasons: Cozy Life Sim' },
+  },
   status: 'live',
   category: { ko: '게임 · 육성', ja: 'ゲーム · 育成', en: 'Games · Life simulation' },
   stores: { ios: haru100Evidence.markets.KR.storeUrl, android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.haru' },
   iosStorefront: 'KR',
   release: {
-    // 2026-12-17 공개 확인: docs/release/haru-store-20261217.json
-    ios: { version: '1.1.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
-    android: { version: '1.1.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
+    // 2026-12-22 공개 확인: docs/release/haru-store-20261222.json
+    ios: { version: '1.3.0', updated: '2026-12-22', checkedAt: '2026-12-22' },
+    android: { version: '1.3.1', updated: '2026-12-22', checkedAt: '2026-12-22' },
     since: haru100Evidence.markets.KR.dateKST, checkedAt: haru100Evidence.checkedAt,
   },
   catalogPreview: false,
   content: {
-    ko: {"tagline": "바닷가 마을의 계절을 함께 보내요", "lede": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. App Store(한국)와 Google Play에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "하루의 계절 받기", "ctaSub": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. App Store(한국)와 Google Play에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shots": [], "features": []},
-    ja: {"tagline": "海辺の町で、ハルと季節を重ねる", "lede": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。韓国語のみ。韓国のApp StoreとGoogle Playで最初の物語をエンディングまで無料で遊べます。", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "韓国のApp Storeで入手", "ctaSub": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。韓国語のみ。韓国のApp StoreとGoogle Playで最初の物語をエンディングまで無料で遊べます。", "shots": [], "features": []},
-    en: {"tagline": "Grow up a season at a time", "lede": "Choose three activities each season and see what Haru grows up to become. Korean-language game, on the Korean App Store and Google Play. The first story is free through its ending.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "Get it on the Korean App Store", "ctaSub": "Choose three activities each season and see what Haru grows up to become. Korean-language game, on the Korean App Store and Google Play. The first story is free through its ending.", "shots": [], "features": []},
+    ko: {"tagline": "바닷가 마을의 계절을 함께 보내요", "lede": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. App Store와 Google Play에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "하루의 계절 받기", "ctaSub": "수업·일하기·쉬기 중 세 칸을 골라 하루를 키워요. App Store와 Google Play에서 첫 이야기를 엔딩까지 무료로 즐길 수 있어요.", "shots": [], "features": []},
+    ja: {"tagline": "海辺の町で、ハルと季節を重ねる", "lede": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。日本語・英語・韓国語に対応。最初の物語をエンディングまで無料で遊べます。", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "ハルの季節を入手", "ctaSub": "授業、仕事、休息から予定を3つ選ぶ育成ゲーム。日本語・英語・韓国語に対応。最初の物語をエンディングまで無料で遊べます。", "shots": [], "features": []},
+    en: {"tagline": "Grow up a season at a time", "lede": "Choose three activities each season and see what Haru grows up to become. In English, Japanese and Korean. The first story is free through its ending.", "shotsTitle": "하루의 계절", "featuresTitle": "하루의 계절", "ctaTitle": "Get Haru Seasons", "ctaSub": "Choose three activities each season and see what Haru grows up to become. In English, Japanese and Korean. The first story is free through its ending.", "shots": [], "features": []},
   },
 };
 

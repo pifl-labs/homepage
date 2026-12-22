@@ -32,6 +32,6 @@ export const publicPortfolioEvidence = Object.freeze({
 export const exactIosPublicProducts = Object.freeze([haru100Evidence.markets.KR.bundleId]);
 // The archived Android inventory above is a dated snapshot. This later
 // separately verified public listings extend it without changing its date
-// (Haru: public/archive-haru-android-10-20261213.json, docs/release/haru-store-20261217.json).
+// (Haru: public/archive-haru-android-10-20261213.json, docs/release/haru-store-20261222.json).
 export const laterAndroidPublicProducts = Object.freeze(['com.pifl.pipi.legion', 'com.pifl.pipi.haru']);
 export const verifiedPublicAppCount = new Set([...publicPortfolioEvidence.packages, ...laterAndroidPublicProducts, ...exactIosPublicProducts]).size;
