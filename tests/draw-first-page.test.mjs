@@ -20,11 +20,13 @@ for (const lang of ['ko', 'ja', 'en']) {
 test('real controls are named separately for free drawing, AI, packs and missing results', () => {
   const src = component().replaceAll('|', '');
   const terms = [
-    ['AI 스케치','색칠 밑그림','사진에 색칠','색칠 시작','구매한 변환권','문의하기','5회','20회','7일'],
-    ['AIスケッチ','ぬりえ下絵','写真にぬる','ぬり絵を始める','購入したチケット','お問い合わせ','5回','20回','7日'],
-    ['AI Sketch','Coloring Page','Color a photo','Start Coloring','Purchased credits','Contact us','5 and 20','7 days'],
+    ['AI 스케치','사진으로 밑그림','밑그림 만들기','AI 횟수 없이','사진 위에 그리기','변환 기록','색칠 시작','구매한 변환권','문의하기','5회','20회','7일'],
+    ['AIスケッチ','写真から下絵','下絵をつくる','AIの回数を使わない','写真に描く','変換の記録','ぬり絵を始める','購入したチケット','お問い合わせ','5回','20回','7日'],
+    ['AI Sketch','Page from Photo','Make Coloring Page','No AI tries used','Draw on a Photo','Conversion history','Start Coloring','Purchased credits','Contact us','5 and 20','7 days'],
   ];
   for (const word of terms.flat()) assert.ok(src.includes(word), word);
+  // Names the app no longer shows since 1.4.0.
+  assert.doesNotMatch(src, /색칠 밑그림|AI 없이 바로|‘사진에 색칠’|‘변환하기’|ぬりえ下絵|AIなしですぐ|写真にぬる|「変換する」|[“>](?:Coloring Page|Convert|Without AI|Color a photo)[”<]/);
   assert.doesNotMatch(src, /unlimited|cheapest|best value|guarantee|最安|最もお得|무제한|최저가|mais barato/i);
 });
 

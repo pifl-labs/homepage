@@ -1,0 +1,40 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "b1902fb096620695edf66e1476d784f34874f87158281bdf34f5b35a85be7ffe",
+    "afterSHA256": "2ff992eb35e4c476eaaec323bfd708cbcb9e1df386d03b15c072315ddf729f1e",
+    "deltas": [
+      {
+        "old": "    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.\n    ios: { version: '1.3.0', updated: '2026-12-12', checkedAt: '2026-12-12' },\n    // iOS release date is in KST; Google Play keeps its separate production date.\n    android: { version: '1.3.0', updated: '2026-12-11', checkedAt: '2026-12-11' },\n    // July 14",
+        "new": "    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 프로덕션 게시일. See public/archive-draw-140-20261222.json.\n    ios: { version: '1.4.0', updated: '2026-12-22', checkedAt: '2026-12-22' },\n    android: { version: '1.4.0', updated: '2026-12-21', checkedAt: '2026-12-22' },\n    // July 14"
+      },
+      {
+        "old": "고르고, 선 굵기는 결과 화면에서 조절해요.' },",
+        "new": "고르고, 선 굵기는 결과 화면에서 조절해요. ‘새 장면’으로 사진 속 주인공의 자세와 장소를 바꾸고, 사진이나 글로 만든 AI 밑그림은 ‘그림체 바꾸기’에서 30가지 그림체로 다시 그려요(그릴 때마다 AI 변환 1회).' },"
+      },
+      {
+        "old": "iOS에서는 내가 그린 그림을 조각 퍼즐로 즐길 수 있어요.",
+        "new": "내가 그린 그림은 조각 퍼즐로도 즐길 수 있어요."
+      },
+      {
+        "old": "Android의 23종 무료 필터는 기기 안에서 처리해요.",
+        "new": "23종 무료 필터는 기기 안에서 처리해요."
+      },
+      {
+        "old": "選び、線の太さは結果画面で調整できます。' },",
+        "new": "選び、線の太さは結果画面で調整できます。「新しい場面」で写真の主人公のポーズと場所を変えたり、写真やことばでつくったAI下絵を「絵柄を変える」で30種の絵柄に描き直したりできます（描くたびにAI変換1回）。' },"
+      },
+      {
+        "old": "iOSでは、描いた絵をジグソーパズルにして遊べます。",
+        "new": "描いた絵は、ジグソーパズルにしても遊べます。"
+      },
+      {
+        "old": "Adjust line thickness on the result screen.' },",
+        "new": "Adjust line thickness on the result screen. Use “New scene” for a new pose and place, or “Change style” to redraw an AI page made from a photo or words in one of 30 styles (1 AI conversion each time).' },"
+      },
+      {
+        "old": "On iOS, turn your artwork into a jigsaw puzzle.",
+        "new": "You can also turn your artwork into a jigsaw puzzle."
+      }
+    ]
+  }
+}

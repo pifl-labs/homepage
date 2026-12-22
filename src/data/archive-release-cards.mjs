@@ -5,6 +5,7 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ ['pipi-draw-android-140-20261222','pipi-draw-ios-140-20261222'],
  ['pipi-word-voyage-android-151-20261220','pipi-word-voyage-ios-151-20261220'],
  ['haru-android-121-20261219','haru-ios-121-20261219'],
  ['pipi-draw-android-131-20261219','pipi-draw-ios-131-20261219'],

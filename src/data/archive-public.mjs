@@ -25,6 +25,7 @@ import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'js
 
 import dec19 from '../../public/archive-store-check-20261219.json' with {type:'json'};
 import dec20 from '../../public/archive-store-check-20261220.json' with {type:'json'};
+import draw140Evidence from '../../public/archive-draw-140-20261222.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -676,7 +677,38 @@ const dec20Events = Object.entries(dec20.releases).map(([id,{app,platform,versio
  };
 });
 
+// Both stores published identical KO/JA/EN notes for 1.4.0. The Android date is the
+// Play Console publication day; the App Store date is the public timestamp in KST.
+const draw140Events = (() => {
+ const {app,observedAt,ios,android} = draw140Evidence;
+ const iosId = 'pipi-draw-ios-140-20261222';
+ const evidence = id => ({id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-draw-140-20261222.json'});
+ const copy = {
+  title:l('AI 밑그림을 30가지 그림체로 다시 그려요','AI下絵を30種の絵柄で描き直し','Redraw AI coloring pages in 30 styles'),
+  summary:l(
+   '사진이나 글로 만든 AI 밑그림을 순정만화·애니·민화 문양·픽셀 게임 같은 그림체의 새 밑그림으로 바꿔요. 고르기는 무료, 다시 그릴 때 AI 변환 1회를 쓰고, 칠한 색은 새 밑그림에 따라가지 않아요. 새 장면은 사진에 주인공이 될 사람이나 동물이 없으면 횟수를 쓰기 전에 알려 줘요.',
+   '写真やことばでつくったAI下絵を、少女マンガ・アニメ・民画の文様・ドット絵ゲームなどの絵柄の新しい下絵にできます。えらぶのは無料、描き直すときにAI変換を1回使い、ぬった色は新しい下絵に引き継がれません。新しい場面は、写真に主役になる人や動物がいないとき、回数を使う前にお知らせします。',
+   'Turn an AI coloring page made from a photo or words into a new one in styles like Anime, Korean Folk Patterns or Pixel Game. Browsing is free; a redraw uses 1 AI conversion, and your colors don’t carry over. New scene lets you know before using a conversion if the photo shows no person or animal.',
+  ),
+ };
+ return [
+  {
+   id:iosId,app,platform:'ios',kind:'released',source:'public-store',version:ios.KR.version,
+   url:ios.KR.storeUrl,date:ios.KR.dateKST,observedAt,region:archivedMarkets(ios),
+   publication:{date:ios.KR.dateKST,basis:'ios-released-kst',timestamp:ios.KR.releaseTimestamp},
+   ...copy,contentEvidence:evidence(iosId),
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},
+   ...copy,contentEvidence:evidence(android.id),
+  },
+ ];
+})();
+
 export const publicArchiveEvents = [
+ ...draw140Events,
  ...dec20Events,
  ...dec19Events,
  ...tide131Events,

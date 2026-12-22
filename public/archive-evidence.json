@@ -1,7 +1,74 @@
 {
-  "checkedAt": "2026-12-20",
+  "checkedAt": "2026-12-22",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-draw-ios-140-20261222",
+      "app": "pipi-draw",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.4.0",
+      "url": "https://apps.apple.com/kr/app/%EB%B0%91%EA%B7%B8%EB%A6%BC-%EC%82%AC%EC%A7%84%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%83%89%EC%B9%A0%EA%B3%B5%EB%B6%80/id6779071131",
+      "date": "2026-12-22",
+      "observedAt": "2026-12-22",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-22",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-21T20:31:27Z"
+      },
+      "title": {
+        "ko": "AI 밑그림을 30가지 그림체로 다시 그려요",
+        "ja": "AI下絵を30種の絵柄で描き直し",
+        "en": "Redraw AI coloring pages in 30 styles"
+      },
+      "summary": {
+        "ko": "사진이나 글로 만든 AI 밑그림을 순정만화·애니·민화 문양·픽셀 게임 같은 그림체의 새 밑그림으로 바꿔요. 고르기는 무료, 다시 그릴 때 AI 변환 1회를 쓰고, 칠한 색은 새 밑그림에 따라가지 않아요. 새 장면은 사진에 주인공이 될 사람이나 동물이 없으면 횟수를 쓰기 전에 알려 줘요.",
+        "ja": "写真やことばでつくったAI下絵を、少女マンガ・アニメ・民画の文様・ドット絵ゲームなどの絵柄の新しい下絵にできます。えらぶのは無料、描き直すときにAI変換を1回使い、ぬった色は新しい下絵に引き継がれません。新しい場面は、写真に主役になる人や動物がいないとき、回数を使う前にお知らせします。",
+        "en": "Turn an AI coloring page made from a photo or words into a new one in styles like Anime, Korean Folk Patterns or Pixel Game. Browsing is free; a redraw uses 1 AI conversion, and your colors don’t carry over. New scene lets you know before using a conversion if the photo shows no person or animal."
+      },
+      "contentEvidence": {
+        "id": "pipi-draw-ios-140-20261222",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-22",
+        "url": "/archive-draw-140-20261222.json"
+      }
+    },
+    {
+      "id": "pipi-draw-android-140-20261222",
+      "app": "pipi-draw",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.4.0",
+      "build": "72",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw",
+      "date": "2026-12-21",
+      "observedAt": "2026-12-22",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-21",
+      "publication": {
+        "date": "2026-12-21",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "AI 밑그림을 30가지 그림체로 다시 그려요",
+        "ja": "AI下絵を30種の絵柄で描き直し",
+        "en": "Redraw AI coloring pages in 30 styles"
+      },
+      "summary": {
+        "ko": "사진이나 글로 만든 AI 밑그림을 순정만화·애니·민화 문양·픽셀 게임 같은 그림체의 새 밑그림으로 바꿔요. 고르기는 무료, 다시 그릴 때 AI 변환 1회를 쓰고, 칠한 색은 새 밑그림에 따라가지 않아요. 새 장면은 사진에 주인공이 될 사람이나 동물이 없으면 횟수를 쓰기 전에 알려 줘요.",
+        "ja": "写真やことばでつくったAI下絵を、少女マンガ・アニメ・民画の文様・ドット絵ゲームなどの絵柄の新しい下絵にできます。えらぶのは無料、描き直すときにAI変換を1回使い、ぬった色は新しい下絵に引き継がれません。新しい場面は、写真に主役になる人や動物がいないとき、回数を使う前にお知らせします。",
+        "en": "Turn an AI coloring page made from a photo or words into a new one in styles like Anime, Korean Folk Patterns or Pixel Game. Browsing is free; a redraw uses 1 AI conversion, and your colors don’t carry over. New scene lets you know before using a conversion if the photo shows no person or animal."
+      },
+      "contentEvidence": {
+        "id": "pipi-draw-android-140-20261222",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-22",
+        "url": "/archive-draw-140-20261222.json"
+      }
+    },
     {
       "id": "haru-android-125-20261220",
       "app": "haru",
