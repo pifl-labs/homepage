@@ -443,6 +443,20 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-haru-releases-20261223.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url));
+   const r=proof.releases[e.id];
+   assert.ok(r,e.id);
+   for(const key of ['app','platform','version','build','url']) assert.equal(e[key],r[key]);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.publication.date,r.dateKST);
+   assert.equal(e.publication.basis,r.releaseTimestamp?'ios-released-kst':r.platform==='ios'?'ios-store-date':'play-first-observed');
+   assert.equal(e.publication.timestamp,r.releaseTimestamp);
+   assert.equal(e.region,r.platform==='ios'?'KR':undefined);
+   assert.match(r.sourceRevision,/^[0-9a-f]{7,8}$/);
+   for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
+   continue;
+  }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
   const evidence=history.records.find(r=>r.id===e.historyEvidenceId);assert.ok(evidence,e.id);
   for(const key of ['app','platform','version','observedAt']) assert.equal(e[key],evidence[key],e.id+'/'+key);
@@ -580,7 +594,7 @@ test('December 20 releases keep verified regional and platform evidence',()=>{
  }
  const paired=archiveReleaseCards.find(c=>c.id==='pipi-word-voyage-shared-1.5.1');
  assert.deepEqual(paired.releases.map(r=>r.platform),['ios','android']);
- assert.equal(versions('haru','ios','1.2.4').length,0);
+ assert.equal(versions('haru','ios','1.2.4').length,1);
 });
 
 test('Photo Outlines 1.4.0: one card for identical store notes, separate platform dates, earlier records kept',()=>{
