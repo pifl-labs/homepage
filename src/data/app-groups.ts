@@ -14,7 +14,7 @@ export const APP_GROUPS: AppGroup[] = [
   { key: 'create', label: { ko: '그림·퍼즐', ja: 'お絵描き・パズル', en: 'Create & play' },
     slugs: ['pipi-draw', 'pipi-sudoku', 'haru', 'pipi-legion'] },
   { key: 'life', label: { ko: '기록·생활', ja: '記録・暮らし', en: 'Journal & life' },
-    slugs: ['pipi-log', 'dialogos', 'pipi-dream', 'kkachi', 'pipi-spend', 'pipi-bp', 'pipi-sky'] },
+    slugs: ['pipi-log', 'gathering-scroll', 'dialogos', 'pipi-dream', 'kkachi', 'pipi-spend', 'pipi-bp', 'pipi-sky'] },
 ];
 
 export const groupOf = (slug: string) => APP_GROUPS.find((g) => g.slugs.includes(slug))!.key;

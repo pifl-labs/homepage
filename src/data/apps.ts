@@ -1609,6 +1609,94 @@ const dream: AppMeta = {
   },
 };
 
+const gathering: AppMeta = {
+  slug: 'gathering-scroll',
+  schemaCategory: 'LifestyleApplication',
+  name: 'Hanpok: Picture Diary Postcard',
+  nameByLang: { ko: '한 폭: 그림일기 엽서', ja: '一幅 — 絵日記はがき' },
+  // Renamed with 1.1.0; the privacy pages and the slug keep the first name.
+  previousName: 'Gathering Scroll',
+  previousNameByLang: { ko: '모임 한 폭', ja: '集いの一幅' },
+  status: 'live',
+  category: { ko: '라이프스타일 · 그림일기', ja: 'ライフスタイル · 絵日記', en: 'Lifestyle · Picture diary' },
+  stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering' },
+  // Android only. 1.1.0: public/archive-store-check-20261223.json; first production date: public/archive-gathering-android-100-20261120.json.
+  release: { android: { version: '1.1.0', updated: '2026-12-22', checkedAt: '2026-12-23' }, since: '2026-11-19', checkedAt: '2026-12-23' },
+  heroShot: 'postcard-110',
+  catalogPreview: false,
+  content: {
+    ko: {
+      tagline: '하루에 기분\u00a0하나, 물건\u00a0하나.\n일주일이면 그림엽서 한\u00a0장.',
+      lede: '오늘 기분을 고르고, 오늘을 닮은 물건을 하나 올려요. 한 주가 끝나면 그림엽서 한 장이 도착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 여럿이 모인 날에는 모두를 그림 한 폭에 담아 한 부씩 나눠 가져요.',
+      metaDesc: '하루에 기분 하나와 물건 하나를 고르면 일주일이 그림엽서 한 장이 되는 그림일기. 여럿이 모인 날에는 모두를 그림 한 폭에 담아요. 광고·계정·인앱 결제 없이 무료. Android.',
+      shotsTitle: '일주일이 엽서가 되기까지',
+      featuresTitle: '이렇게 써요',
+      ctaTitle: '오늘 한 칸부터 채워 보세요',
+      ctaSub: 'Google Play에서 무료로 받을 수 있어요. 한국어·영어·일본어를 지원해요.',
+      downloadNote: '무료예요. 광고도, 인앱 결제도, 계정도 없어요. 인터넷 없이 쓰고, 쓴 내용은 저희에게 전송되지 않아요. Android 앱이에요.',
+      shots: [
+        { file: 'postcard-110',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요.' },
+        { file: 'pick-110',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },
+        { file: 'worlds-110',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
+        { file: 'letter-110',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 다음 주의 나에게도, 이름을 써서 다른 사람에게도 보내요.' },
+        { file: 'gathering-110', label: '모임 한 폭',             desc: '송별회나 생일에 모인 사람을 모두 한 그림에 담아요.' },
+      ],
+      features: [
+        { icon: 'fa-calendar-day',       title: '하루에 한 칸',           desc: '기분과 물건을 고르면 그날 칸이 채워져요. 빠뜨린 날은 나중에 채워도 되고, 비워 둬도 엽서는 도착해요. 원하면 매일 알림을 켤 수 있어요.' },
+        { icon: 'fa-envelope-open-text', title: '보내거나 간직하거나',     desc: '엽서를 그림으로 보내거나 사진첩에 저장해요. 100×148mm 엽서 크기라 집에서 인쇄할 수도 있어요. 마음에 드는 엽서는 1년 뒤에 다시 받을 수 있어요.' },
+        { icon: 'fa-users',              title: '모인 날에는 그림 한 폭',  desc: '송별회, 퇴임, 결혼, 생일에 써요. 사람마다 그림 하나를 고르고 이름과 한 줄을 남기면, 번호가 매겨진 자기 몫을 한 부씩 받아요. 그날을 내 엽서의 한 칸으로 남길 수도 있어요.' },
+        { icon: 'fa-lock',               title: '기록은 내 휴대폰에',      desc: '일기와 모임 그림은 휴대폰에 저장되고, 내가 보내거나 저장할 때만 앱 밖으로 나가요. 기기 백업을 켜 두었다면 백업에 담길 수 있어요. 그림은 미리 준비해 둔 것이고, 기기에서 새로 생성하지 않아요.' },
+      ],
+    },
+    ja: {
+      tagline: '一日に気分ひとつ、物ひとつ。\n一週間で絵はがき一枚。',
+      lede: '今日の気分を選んで、今日に似合う物をひとつ置きます。週が終わると、一枚の絵はがきになって届きます。絵が描けなくても、長い文章を書かなくても大丈夫。みんなで集まった日は、全員を一枚の絵に収めて、ひとりに一部ずつ渡せます。',
+      metaDesc: '一日に気分と物をひとつずつ選ぶと、一週間が一枚の絵はがきになる絵日記。みんなで集まった日は、全員を一枚の絵に。広告・アカウント・アプリ内課金なしで無料。Android用。',
+      shotsTitle: '絵はがきになるまで',
+      featuresTitle: '使い方',
+      ctaTitle: '今日のひと枠から',
+      ctaSub: 'Google Playから無料で入手できます。日本語・英語・韓国語に対応しています。',
+      downloadNote: '無料です。広告も、アプリ内課金も、アカウントもありません。オフラインで使えて、書いた内容が当社に送信されることはありません。Android用のアプリです。',
+      shots: [
+        { file: 'postcard-110',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。' },
+        { file: 'pick-110',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },
+        { file: 'worlds-110',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、冊架図など。週ごとに選べます。' },
+        { file: 'letter-110',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。来週の自分にも、名前を書いて誰かにも。' },
+        { file: 'gathering-110', label: '集いの一幅',               desc: '送別会や誕生日に集まった全員を、一枚の絵に収めます。' },
+      ],
+      features: [
+        { icon: 'fa-calendar-day',       title: '一日にひと枠',               desc: '気分と物を選ぶと、その日の枠が埋まります。書けなかった日はあとで埋めても、空けたままでも大丈夫。それでも絵はがきは届きます。お好みで毎日のお知らせも。' },
+        { icon: 'fa-envelope-open-text', title: '送っても、取っておいても',   desc: '絵はがきは画像として送ったり、写真に保存したりできます。100×148mmのはがきサイズなので、家で印刷することも。気に入った一枚は、一年後にもう一度受け取れます。' },
+        { icon: 'fa-users',              title: '集まった日は、全員を一枚に', desc: '送別会、退職、結婚、誕生日に。ひとりずつ絵を選んで名前とひと言を入れると、番号入りの自分の一部を受け取れます。その日を自分の絵はがきのひと枠に残すこともできます。' },
+        { icon: 'fa-lock',               title: '記録は自分の端末に',         desc: '日記も集まりの絵も端末に保存され、自分で送ったり保存したりしたときだけアプリの外に出ます。端末のバックアップを使っている場合は、そこに含まれることがあります。絵はあらかじめ用意したもので、端末で新しく生成することはありません。' },
+      ],
+    },
+    en: {
+      tagline: 'One mood, one thing a day.\nEvery week, a\u00a0postcard.',
+      lede: 'Pick how today felt, then one thing that stands for it. When the week ends, a picture postcard arrives. No drawing and no long entries. On a day you spend together, put everyone into one picture and give each person a copy.',
+      metaDesc: 'A picture diary for Android: pick one mood and one thing a day, and your week becomes a picture postcard. Put a whole gathering into one picture, too. Free, no ads, no account.',
+      shotsTitle: 'How a week becomes a postcard',
+      featuresTitle: 'How it works',
+      ctaTitle: 'Start with today',
+      ctaSub: 'Free on Google Play, in English, Korean and Japanese.',
+      downloadNote: 'Free, with no ads, no in-app purchases and no account. It works offline, and what you write is never sent to us. For Android.',
+      shots: [
+        { file: 'postcard-110',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard.' },
+        { file: 'pick-110',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },
+        { file: 'worlds-110',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
+        { file: 'letter-110',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter, to next week’s you or to someone you name.' },
+        { file: 'gathering-110', label: 'Everyone in one picture',   desc: 'For a farewell or a birthday, everyone who came gets a place in the picture.' },
+      ],
+      features: [
+        { icon: 'fa-calendar-day',       title: 'One square a day',          desc: 'Pick a mood and a thing, and the day is filled in. Missed one? Add it later or leave it empty; the postcard still comes. Turn on a daily reminder if you want one.' },
+        { icon: 'fa-envelope-open-text', title: 'Send it or keep it',        desc: 'Send a postcard as a picture or save it to your photos. It is postcard size (100 × 148 mm), so you can print it at home. Ask for one again and it comes back a year later.' },
+        { icon: 'fa-users',              title: 'One picture for a gathering', desc: 'For a farewell, a retirement, a wedding or a birthday. Each person picks a symbol, adds a name and a line, and gets a numbered copy. You can keep that day as a square in your own week, too.' },
+        { icon: 'fa-lock',               title: 'Kept on your phone',        desc: 'Your diary and group pictures are saved on your phone and leave the app only when you send or save them. Your own device backup may include them. The art was prepared in advance; nothing is generated on your phone.' },
+      ],
+    },
+  },
+};
+
 const haru: AppMeta = {
   slug: 'haru',
   schemaCategory: 'GameApplication',
@@ -1636,9 +1724,9 @@ const haru: AppMeta = {
   },
 };
 
-export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru };
+export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru, 'gathering-scroll': gathering };
 // 출시 앱을 먼저, 출시 예정 앱을 뒤에 둔다. Bridge는 공개 앱이다.
-export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion];
+export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion, gathering];
 /** 출시 완료 앱 수 — 카피·구조화 데이터가 수동 숫자를 들고 있지 않게 파생시킨다. */
 export const liveAppCount: number = appList.filter((a) => a.status === 'live').length;
 /** 출시 완료 앱만 — 함대 정비 기록·구조화 데이터가 공유한다. */

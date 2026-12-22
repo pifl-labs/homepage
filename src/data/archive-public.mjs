@@ -25,6 +25,8 @@ import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'js
 
 import dec19 from '../../public/archive-store-check-20261219.json' with {type:'json'};
 import dec20 from '../../public/archive-store-check-20261220.json' with {type:'json'};
+import gathering100 from '../../public/archive-gathering-android-100-20261120.json' with {type:'json'};
+import dec23 from '../../public/archive-store-check-20261223.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -676,7 +678,42 @@ const dec20Events = Object.entries(dec20.releases).map(([id,{app,platform,versio
  };
 });
 
+// Hanpok (Gathering Scroll until 1.1.0) stayed off the site while its privacy policy covered iOS only.
+// The policy was updated for Android on 2026-12-22, so its first release is recorded with 1.1.0.
+const gathering100Event = (() => {
+ const {id,kind,checkedAt,version,build,date,dateBasis,publicListing,url}=gathering100;
+ return {
+  id,app:'gathering-scroll',platform:'android',version,build,kind:'released',source:'play-console',
+  url,date,observedAt:checkedAt,region:Object.keys(publicListing.markets).join(' · '),
+  storeUpdated:publicListing.markets.KR.listingUpdated,publication:{date,basis:dateBasis},
+  title:l('아홉 가지 화풍으로 만드는 모임 기념 그림','九つの画風で、集まりを一枚の記念画に','A group keepsake in nine art styles'),
+  summary:l(
+   '‘모임 한 폭’이라는 이름으로 낸 첫 버전이에요. 모인 사람 모두를 그림 한 폭에 담고, 번호가 매겨진 한 부씩 나눠 가져요. 홈에서 완성된 예시를 먼저 볼 수 있어요.',
+   '「集いの一幅」の名前で公開した最初のバージョンです。集まった全員を一枚の絵にして、番号入りの一部をひとりずつ渡せます。ホームから完成した見本を見られます。',
+   'The first version, released as Gathering Scroll. Make one picture for the whole group, then give everyone a numbered copy. You can open a finished example from the home screen.',
+  ),
+  contentEvidence:{id,kind,checkedAt,url:'/archive-gathering-android-100-20261120.json'},
+ };
+})();
+const gathering110Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(dec23.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:dec23.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('하루 한 칸, 일주일이면 그림엽서 한 장','一日ひと枠、一週間で絵はがき一枚','A square a day, a picture postcard a week'),
+  summary:l(
+   '하루에 기분 하나와 물건 하나를 고르면 한 주가 끝날 때 그림엽서가 도착해요. 엽서는 아홉 가지 그림체로 만들 수 있고, 뒷면에는 그 주에 쓴 한 줄들이 편지로 적혀요. 앱 이름은 ‘모임 한 폭’에서 ‘한 폭’으로 바뀌었고, 모임 그림은 옆 탭에 그대로 있어요.',
+   '一日に気分と物をひとつずつ選ぶと、週の終わりに絵はがきが届きます。画風は九つ、裏面にはその週に書いたひと言が手紙のように並びます。アプリ名は「集いの一幅」から「一幅」に変わり、集まりの絵は隣のタブにそのままあります。',
+   'Pick one mood and one thing a day, and a picture postcard arrives when the week ends. It comes in nine styles, with the lines you wrote set out as a letter on the back. The app is now Hanpok instead of Gathering Scroll, and group pictures are still there in their own tab.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:dec23.observedAt,url:'/archive-store-check-20261223.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ gathering110Event,
+ gathering100Event,
  ...dec20Events,
  ...dec19Events,
  ...tide131Events,

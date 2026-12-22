@@ -88,5 +88,10 @@
     "file": "icon-f1c93654ce72.webp",
     "sourceSha256": "f1c93654ce722067209b60ea30c1f616f4a4477a58c3ad18aab2af81c8d2f21e",
     "webpSha256": "09df9ca18f28f7618456af73ae9a91c58c779e324af20a61471ec836f75c0853"
+  },
+  "gathering-scroll": {
+    "file": "icon-0d867ec7af40.webp",
+    "sourceSha256": "0d867ec7af40b6729985595d0fee351e43fd89ab6093b55bd25765beaf6dbcdd",
+    "webpSha256": "56d1047fde8fe1b495f75b167f3935d7bfc51652ae1dc8fbce055b3c543719b8"
   }
 }
