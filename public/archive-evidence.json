@@ -3,6 +3,70 @@
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
     {
+      "id": "haru-android-141-20261223",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.1",
+      "build": 60,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "일정표와 다국어 화면 다듬기",
+        "ja": "予定表と多言語の画面表示を改善",
+        "en": "Schedule and multilingual layout fixes"
+      },
+      "summary": {
+        "ko": "일정표의 빈 칸 표시를 고쳤어요. 일부 언어에서 상점이나 알림이 화면을 넘치거나 중국어 낱말이 어색하게 끊기는 문제도 줄였어요.",
+        "ja": "予定表の空き枠の表示を修正しました。一部の言語でショップやお知らせがはみ出したり、中国語の語句が不自然に改行されたりする問題も改善しました。",
+        "en": "Fixed empty slots in the schedule and improved layouts where shops, notices, or Chinese text didn’t fit."
+      },
+      "contentEvidence": {
+        "id": "haru-android-141-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-142-20261223",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.2",
+      "build": 61,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "네 언어 화면의 글자 배치 개선",
+        "ja": "4言語の画面で文字配置を改善",
+        "en": "More readable layouts in four languages"
+      },
+      "summary": {
+        "ko": "네 언어에서 글자가 화면과 버튼에 더 잘 맞도록 다듬고 한국어 줄바꿈을 개선했어요.",
+        "ja": "4言語で画面やボタンに文字が収まりやすいよう調整し、韓国語の改行も改善しました。",
+        "en": "Adjusted layouts so text fits screens and buttons more comfortably in all four languages, and improved Korean line breaks."
+      },
+      "contentEvidence": {
+        "id": "haru-android-142-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
       "id": "gathering-scroll-android-110-20261223",
       "app": "gathering-scroll",
       "platform": "android",
@@ -37,6 +101,168 @@
       }
     },
     {
+      "id": "haru-android-130-20261222",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.3.0",
+      "build": 54,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-22",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-22",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "첫 한 해와 엔딩 뒤에 별점 남기기",
+        "ja": "一年目とエンディングの後に評価",
+        "en": "Rate the game after year one or an ending"
+      },
+      "summary": {
+        "ko": "일곱 살 봄과 엔딩을 본 뒤 별점을 남길 수 있어요. 남기지 않아도 게임은 그대로 이어져요.",
+        "ja": "7歳の春とエンディングの後に評価できます。評価せずにそのまま遊ぶこともできます。",
+        "en": "You can rate the game in spring at age seven and after seeing an ending. Skipping the prompt won’t interrupt play."
+      },
+      "contentEvidence": {
+        "id": "haru-android-130-20261222",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-131-20261222",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.3.1",
+      "build": 55,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-22",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-22",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "활동 결과와 번역 문장 다듬기",
+        "ja": "活動結果の演出と翻訳を改善",
+        "en": "Clearer activity results and translations"
+      },
+      "summary": {
+        "ko": "활동 결과를 보여 주는 연출을 다듬고 일부 영어·일본어 문장을 고쳤어요.",
+        "ja": "活動結果の見せ方を整え、英語・日本語の一部の文章を修正しました。",
+        "en": "Activity results are presented more clearly, and some English and Japanese text was revised."
+      },
+      "contentEvidence": {
+        "id": "haru-android-131-20261222",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-140-20261222",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.0",
+      "build": 56,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-22",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-22",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "번체 중국어로도 즐겨요",
+        "ja": "繁体字中国語でも遊べます",
+        "en": "Now available in Traditional Chinese"
+      },
+      "summary": {
+        "ko": "앱에서 번체 중국어를 선택할 수 있어요.",
+        "ja": "アプリで繁体字中国語を選べるようになりました。",
+        "en": "Traditional Chinese is now available in the app."
+      },
+      "contentEvidence": {
+        "id": "haru-android-140-20261222",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-ios-129-20261222",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.2.9",
+      "build": 53,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/id6832961707",
+      "date": "2026-12-22",
+      "observedAt": "2026-12-23",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-22",
+        "basis": "ios-store-date"
+      },
+      "title": {
+        "ko": "꿈마다 만나는 열여덟 살 하루",
+        "ja": "夢ごとに出会う18歳のハル",
+        "en": "Meet 18-year-old Haru in each dream"
+      },
+      "summary": {
+        "ko": "꿈 목록과 엔딩 앨범에서 각 결말의 그림을 볼 수 있어요. 엔딩 그림 26장과 11세부터 17세까지의 이야기 그림 100장이 추가되고, 하루의 방도 나이에 맞춰 달라져요.",
+        "ja": "夢の一覧やエンディングアルバムで、それぞれの結末の絵が見られます。エンディング26枚、11歳から17歳までの物語100枚が加わり、部屋も年齢に合わせて変わります。",
+        "en": "See each ending’s artwork in the dream list and Ending Album. This update adds 26 ending illustrations and 100 story illustrations for ages 11–17; Haru’s room changes as she grows."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-129-20261222",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-ios-130-20261222",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.3.0",
+      "build": 54,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/id6832961707",
+      "date": "2026-12-22",
+      "observedAt": "2026-12-23",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-22",
+        "basis": "ios-store-date"
+      },
+      "title": {
+        "ko": "첫 한 해와 엔딩 뒤에 별점 남기기",
+        "ja": "一年目とエンディングの後に評価",
+        "en": "Rate the game after year one or an ending"
+      },
+      "summary": {
+        "ko": "일곱 살 봄과 엔딩을 본 뒤 별점을 남길 수 있어요. 남기지 않아도 게임은 그대로 이어져요.",
+        "ja": "7歳の春とエンディングの後に評価できます。評価せずにそのまま遊ぶこともできます。",
+        "en": "You can rate the game in spring at age seven and after seeing an ending. Skipping the prompt won’t interrupt play."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-130-20261222",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
       "id": "pipi-draw-ios-140-20261222",
       "app": "pipi-draw",
       "platform": "ios",
@@ -67,6 +293,136 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-22",
         "url": "/archive-draw-140-20261222.json"
+      }
+    },
+    {
+      "id": "haru-android-127-20261221",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.2.7",
+      "build": 51,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-21",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-21",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "하루와 함께 자라는 방",
+        "ja": "ハルと一緒に成長する部屋",
+        "en": "A room that grows with Haru"
+      },
+      "summary": {
+        "ko": "하루가 9·12·15세가 되면 방에 그 나이의 물건이 생겨요. 엔딩 후 새 판에서 이번에 될 어른을 고를 수 있어요.",
+        "ja": "9歳、12歳、15歳になると、その年齢らしい物が部屋に増えます。エンディング後の新しい物語で、目指す大人を選べます。",
+        "en": "Haru’s room changes at ages 9, 12, and 15. When starting again after an ending, choose the adult she hopes to become."
+      },
+      "contentEvidence": {
+        "id": "haru-android-127-20261221",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-128-20261221",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.2.8",
+      "build": 52,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-21",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-21",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "엔딩마다 한 장의 그림",
+        "ja": "エンディングごとに一枚の絵",
+        "en": "An illustration for every ending"
+      },
+      "summary": {
+        "ko": "26가지 엔딩 그림을 결과 화면과 앨범에서 볼 수 있어요. 집에서는 지치거나 회복할 때 하루의 자세가 달라져요.",
+        "ja": "26枚のエンディング絵を結果画面とアルバムで見られます。家では、疲れているときと元気を取り戻したときでハルの姿勢が変わります。",
+        "en": "See 26 ending illustrations on the results screen or in the album. Haru’s posture at home changes when she’s tired or feels better."
+      },
+      "contentEvidence": {
+        "id": "haru-android-128-20261221",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-129-20261221",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.2.9",
+      "build": 53,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-21",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-21",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "꿈 목록에 엔딩 그림 추가",
+        "ja": "夢の一覧にエンディング絵を追加",
+        "en": "Ending artwork in the dream list"
+      },
+      "summary": {
+        "ko": "꿈 목록에 해당 엔딩의 그림이 함께 나와요. 과학자와 상담가 등 일부 엔딩 그림도 새로 그렸어요.",
+        "ja": "夢の一覧にその夢のエンディング絵が表示されます。科学者やカウンセラーなど、一部の絵も描き直しました。",
+        "en": "The dream list now shows the artwork for each ending. Some illustrations, including the scientist and counselor, were redrawn."
+      },
+      "contentEvidence": {
+        "id": "haru-android-129-20261221",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-ios-124-20261221",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.2.4",
+      "build": 48,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/id6832961707",
+      "date": "2026-12-21",
+      "observedAt": "2026-12-23",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-21",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-20T15:51:11Z"
+      },
+      "title": {
+        "ko": "하루가 다음 날 저녁에 편지를 보내요",
+        "ja": "翌日の夕方、ハルから手紙が届きます",
+        "en": "A letter from Haru the next evening"
+      },
+      "summary": {
+        "ko": "알림을 선택하면 앱을 닫은 다음 날 저녁 하루의 편지 한 통이 와요. 첫 봄 일정 안내와 추가 그림 다운로드도 다듬었어요.",
+        "ja": "通知を選ぶと、アプリを閉じた翌日の夕方にハルから手紙が一通届きます。初めての春の予定案内と追加イラストのダウンロードも見直しました。",
+        "en": "Opt in to receive one letter from Haru the evening after you close the app. The first spring’s schedule guidance and optional art downloads were also refined."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-124-20261221",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
       }
     },
     {
@@ -135,6 +491,38 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-20",
         "url": "/archive-store-check-20261220.json"
+      }
+    },
+    {
+      "id": "haru-android-126-20261220",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.2.6",
+      "build": 50,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-20",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-20",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "잠긴 선택지에 지금 값과 목표를 함께",
+        "ja": "選択肢に現在値と必要値を表示",
+        "en": "See what a locked choice requires"
+      },
+      "summary": {
+        "ko": "잠긴 선택지에 현재 값과 필요한 값을 함께 표시해요. 장마철 바깥 장면의 우산과 일정의 반복 불가 표시도 다듬었어요.",
+        "ja": "選択肢に現在値と必要値を表示します。梅雨の屋外シーンの傘や、予定を繰り返せない場合の表示も見直しました。",
+        "en": "Locked choices show your current and required values. Rainy scenes and non-repeatable schedule labels also received updates."
+      },
+      "contentEvidence": {
+        "id": "haru-android-126-20261220",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
       }
     },
     {

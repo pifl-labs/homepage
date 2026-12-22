@@ -29,6 +29,8 @@ import draw140Evidence from '../../public/archive-draw-140-20261222.json' with {
 import gathering100 from '../../public/archive-gathering-android-100-20261120.json' with {type:'json'};
 import dec23 from '../../public/archive-store-check-20261223.json' with {type:'json'};
 
+import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -742,7 +744,19 @@ const gathering110Event = (() => {
  };
 })();
 
+const haruDec23Events = Object.entries(haruDec23.releases).map(([id,r]) => ({
+ id,app:r.app,platform:r.platform,version:r.version,build:r.build,kind:'released',source:'public-store',
+ url:r.url,date:r.dateKST,observedAt:haruDec23.observedAt,
+ ...(r.platform==='ios' && {region:'KR'}),
+ publication:r.releaseTimestamp
+  ? {date:r.dateKST,basis:'ios-released-kst',timestamp:r.releaseTimestamp}
+  : {date:r.dateKST,basis:r.platform==='ios'?'ios-store-date':'play-first-observed'},
+ title:r.title,summary:r.summary,
+ contentEvidence:{id,kind:'store-release-notes',checkedAt:haruDec23.observedAt,url:'/archive-haru-releases-20261223.json'},
+}));
+
 export const publicArchiveEvents = [
+ ...haruDec23Events,
  ...draw140Events,
  gathering110Event,
  gathering100Event,
