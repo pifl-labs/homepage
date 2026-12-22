@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
     "beforeSHA256": "b1902fb096620695edf66e1476d784f34874f87158281bdf34f5b35a85be7ffe",
-    "afterSHA256": "26909e06143c999dcade2019ff3b139f77a7f307d0bf050646d8caf885bd197c",
+    "afterSHA256": "5a5b27c463084179dd07fc658e439dc5b729a53264dfb437f9c5137540c59339",
     "deltas": [
       {
         "old": "    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.\n    ios: { version: '1.3.0', updated: '2026-12-12', checkedAt: '2026-12-12' },\n    // iOS release date is in KST; Google Play keeps its separate production date.\n    android: { version: '1.3.0', updated: '2026-12-11', checkedAt: '2026-12-11' },\n    // July 14",
@@ -9,7 +9,7 @@
       },
       {
         "old": "원본 느낌·동화풍·꼬마 캐릭터·만화풍 중 원하는 스타일을 고르세요. 배경은 ‘주인공만’ 또는 ‘배경도 함께’로 고르고, 선 굵기는 결과 화면에서 조절해요.' },",
-        "new": "원본 느낌·동화풍·꼬마 캐릭터·만화풍 중에서 고르고 배경도 정해요. 선 굵기는 결과 화면에서 조절해요. ‘새 장면’은 자세와 장소를 바꾸고, ‘그림체 바꾸기’는 사진·글로 만든 AI 밑그림을 30가지 그림체로 다시 그려요(각각 AI 변환 1회).' },"
+        "new": "원본 느낌·동화풍·꼬마 캐릭터·만화풍 중에서 고르고 배경을 넣을지도 정해요. 선 굵기는 결과 화면에서 조절해요. ‘새 장면’은 자세와 장소를 바꾸고, ‘그림체 바꾸기’는 사진·글로 만든 AI 밑그림을 30가지 그림체로 다시 그려요(각각 AI 변환 1회).' },"
       },
       {
         "old": "iOS에서는 내가 그린 그림을 조각 퍼즐로 즐길 수 있어요.",
@@ -21,7 +21,7 @@
       },
       {
         "old": "写真らしく・絵本風・ちびキャラ・マンガ風から選べます。背景は「主役だけ」か「背景も一緒に」を選び、線の太さは結果画面で調整できます。' },",
-        "new": "写真らしく・絵本風・ちびキャラ・マンガ風と背景を選び、線の太さは結果画面で調整します。「新しい場面」はポーズと場所を変え、「絵柄を変える」は写真やことばでつくったAI下絵を30種の絵柄で描き直します（どちらもAI変換1回）。' },"
+        "new": "写真らしく・絵本風・ちびキャラ・マンガ風から選び、背景を入れるかも決められます。線の太さは結果画面で調整します。「新しい場面」はポーズと場所を変え、「絵柄を変える」は写真やことばでつくったAI下絵を30種の絵柄で描き直します（どちらもAI変換1回）。' },"
       },
       {
         "old": "iOSでは、描いた絵をジグソーパズルにして遊べます。",
@@ -29,7 +29,7 @@
       },
       {
         "old": "Choose True to Photo, Storybook, Chibi or Digital Comic, and pick “Subject only” or “With background”. Adjust line thickness on the result screen.' },",
-        "new": "Pick True to Photo, Storybook, Chibi or Digital Comic and a background. Set line thickness on the result. “New scene” changes pose and place; “Change style” redraws AI pages (photo or text) in 30 styles (1 AI conversion each).' },"
+        "new": "Pick True to Photo, Storybook, Chibi or Digital Comic, with or without the background. Set line thickness on the result. “New scene” changes pose and place; “Change style” redraws AI pages (photo or text) in 30 styles (1 AI conversion each).' },"
       },
       {
         "old": "On iOS, turn your artwork into a jigsaw puzzle.",

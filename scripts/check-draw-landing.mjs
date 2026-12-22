@@ -24,9 +24,9 @@ const onePlatformOnly = /iOS에서는 내가 그린|Android의 23종|iOSでは�
 // The first card stays short, so every fact is pinned: styles above, background, line thickness on the result,
 // New scene, and restyling of AI pages made from a photo or words only, at one conversion each.
 const firstCard = {
-  ko:['배경도 정해요','선 굵기는 결과 화면에서 조절해요','‘새 장면’은 자세와 장소를 바꾸고','‘그림체 바꾸기’는 사진·글로 만든 AI 밑그림을 30가지 그림체로 다시 그려요(각각 AI 변환 1회)'],
-  ja:['背景を選び','線の太さは結果画面で調整します','「新しい場面」はポーズと場所を変え','「絵柄を変える」は写真やことばでつくったAI下絵を30種の絵柄で描き直します（どちらもAI変換1回）'],
-  en:['a background','Set line thickness on the result','“New scene” changes pose and place','“Change style” redraws AI pages (photo or text) in 30 styles (1 AI conversion each)'],
+  ko:['배경을 넣을지도 정해요','선 굵기는 결과 화면에서 조절해요','‘새 장면’은 자세와 장소를 바꾸고','‘그림체 바꾸기’는 사진·글로 만든 AI 밑그림을 30가지 그림체로 다시 그려요(각각 AI 변환 1회)'],
+  ja:['背景を入れるかも決められます','線の太さは結果画面で調整します','「新しい場面」はポーズと場所を変え','「絵柄を変える」は写真やことばでつくったAI下絵を30種の絵柄で描き直します（どちらもAI変換1回）'],
+  en:['with or without the background','Set line thickness on the result','“New scene” changes pose and place','“Change style” redraws AI pages (photo or text) in 30 styles (1 AI conversion each)'],
 };
 // 1.4.0 renamed these screens and buttons; the first-page guide must use the current names.
 const renamedControls = /색칠 밑그림|AI 없이 바로|<strong[^>]*>(?:사진에 색칠|변환하기)<\/strong>|ぬりえ下絵|AIなしですぐ|写真にぬる|「変換する」|“Coloring Page”|“Convert”|“Without AI”|“Color a photo”|<span lang="en"[^>]*>(?:Coloring Page|Convert|Without AI|Color a photo)<\/span>/;
