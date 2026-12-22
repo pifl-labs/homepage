@@ -1680,7 +1680,7 @@ const gathering: AppMeta = {
       ctaSub: 'Free on Google Play, in English, Korean and Japanese.',
       downloadNote: 'Free, with no ads, no in-app purchases and no account. It works offline, and what you write is never sent to us. For Android.',
       shots: [
-        { file: 'postcard-120',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. On a quilt, the day you most want to keep goes on the large block.' },
+        { file: 'postcard-120',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. On a quilt postcard, you can put the day you most want to keep on the large block.' },
         { file: 'pick-120',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },
         { file: 'worlds-120',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
         { file: 'letter-120',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write someone else’s name.' },

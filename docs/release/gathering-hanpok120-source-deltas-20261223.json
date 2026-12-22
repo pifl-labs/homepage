@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
     "beforeSHA256": "ae3f43e68fb23f69a02dc2473e2e13805356117e64ef519572d6a46392dd4389",
-    "afterSHA256": "5303923c32e14a619c4db12ee1826a64337d859619e5a71fa5add21974fbeb28",
+    "afterSHA256": "2f555b4a87d28dcf354edfdf5eaf2736d51add624a8cd395452890679fe5d0b5",
     "deltas": [
       {
         "old": "  // Android only. 1.1.0: public/archive-store-check-20261223.json; first",
@@ -21,7 +21,7 @@
       },
       {
         "old": "{ file: 'postcard-110',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard.' }",
-        "new": "{ file: 'postcard-120',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. On a quilt, the day you most want to keep goes on the large block.' }"
+        "new": "{ file: 'postcard-120',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. On a quilt postcard, you can put the day you most want to keep on the large block.' }"
       },
       {
         "old": "file: 'pick-110',      label: '기분과 물건 고르기'",
