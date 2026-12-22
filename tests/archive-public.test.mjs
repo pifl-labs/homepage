@@ -79,8 +79,8 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.publication.date,'2026-11-26');
    assert.equal(versions('pipi-draw','android','1.2.6').length,0);
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
-   assert.equal(draw.release.ios.version,'1.3.0');
-   assert.equal(draw.release.android.version,'1.3.0');
+   assert.equal(draw.release.ios.version,'1.4.0');
+   assert.equal(draw.release.android.version,'1.4.0');
    for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
     assert.equal(e.summary[lang],proof.markets[country].releaseNotes);
     assert.equal(proof.markets[country].version,e.version);
@@ -100,8 +100,8 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(versions('pipi-draw','ios','1.2.8').length,1);
    assert.equal(versions('pipi-draw','ios','1.2.6').length,1);
    assert.equal(versions('pipi-draw','android','1.2.5').length,1);
-   // 1.3.0 (Dec 11) replaced 1.2.8 as the current Android release; this record keeps its own date.
-   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.version,'1.3.0');
+   // Later releases replaced 1.2.8 as the current Android version; this record keeps its own date.
+   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.version,'1.4.0');
    continue;
   }
   if(e.id==='pipi-draw-android-130-20261211') {
@@ -127,10 +127,10 @@ test('audit evidence preserves exact dates and version-specific changes without 
    // Both stores document that the 1.3.0 comic update is public.
    assert.equal(versions('pipi-draw','ios','1.3.0').length,1);
    assert.equal(versions('pipi-draw','android','1.3.0').length,1);
+   // 1.4.0 is the current release on both stores; this record keeps its own version and dates.
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
-   assert.equal(draw.release.android.version,e.version);
-   assert.equal(draw.release.android.updated,e.publication.date);
-   assert.equal(draw.release.ios.version,'1.3.0');
+   assert.equal(draw.release.android.version,'1.4.0');
+   assert.equal(draw.release.ios.version,'1.4.0');
    assert.deepEqual(archiveReleaseCards.find(c=>c.releases.some(r=>r.id===e.id)).releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-12'],['android','2026-12-11']]);
    continue;
   }
@@ -384,6 +384,28 @@ test('audit evidence preserves exact dates and version-specific changes without 
     : {date:kr.listingUpdated,basis:'play-updated',region:'KR'});
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-draw-140-20261222.json') {
+   const proof=JSON.parse(read('public/archive-draw-140-20261222.json'));
+   assert.equal(e.app,proof.app);
+   assert.equal(e.version,'1.4.0');
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,'KR · JP · US');
+   if(e.platform==='ios') {
+    assert.equal(e.source,'public-store');
+    assert.equal(e.url,proof.ios.KR.storeUrl);
+    assert.equal(e.build,undefined);
+    assert.deepEqual(e.publication,{date:proof.ios.KR.dateKST,basis:'ios-released-kst',timestamp:proof.ios.KR.releaseTimestamp});
+   } else {
+    const a=proof.android;
+    assert.equal(e.id,a.id);
+    assert.equal(e.source,'play-console');
+    assert.equal(e.url,a.url);
+    assert.equal(e.build,a.build);
+    assert.equal(e.storeUpdated,a.listingUpdated);
+    assert.deepEqual(e.publication,{date:a.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   }
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-gathering-android-100-20261120.json') {
    const proof=JSON.parse(read('public'+e.contentEvidence.url)), kr=proof.publicListing.markets.KR;
    assert.deepEqual([e.app,e.platform,e.version,e.build],['gathering-scroll','android','1.0.0','5']);
@@ -561,6 +583,42 @@ test('December 20 releases keep verified regional and platform evidence',()=>{
  assert.equal(versions('haru','ios','1.2.4').length,0);
 });
 
+test('Photo Outlines 1.4.0: one card for identical store notes, separate platform dates, earlier records kept',()=>{
+ const proof=JSON.parse(read('public/archive-draw-140-20261222.json'));
+ const {ios,android}=proof;
+ assert.equal(new URL(android.url).searchParams.get('id'),'com.pifl.pipi.draw');
+ assert.deepEqual([android.build,...android.playConsole.versionCodes],['72','72']);
+ assert.equal(android.playConsole.track,'production');
+ for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+  const store=ios[country], listing=android.publicListing.markets[country];
+  assert.equal(store.appId,6779071131);
+  assert.equal(store.bundleId,'com.pifl.pipi.draw');
+  assert.equal(new URL(store.lookupUrl).searchParams.get('country'),country.toLowerCase());
+  assert.equal(store.version,'1.4.0');
+  assert.equal(listing.version,'1.4.0');
+  assert.equal(new URL(listing.url).searchParams.get('id'),'com.pifl.pipi.draw');
+  assert.equal(listing.releaseNotesLanguage,lang);
+  // The shared card rests on this: both stores show the same change list.
+  assert.equal(store.releaseNotes,android.releaseNotes[lang]);
+ }
+ const card=archiveReleaseCards.find(c=>c.id==='pipi-draw-shared-1.4.0');
+ assert.deepEqual(card.releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-22'],['android','2026-12-21']]);
+ for(const [lang,terms] of Object.entries({
+  ko:['사진이나 글로 만든 AI 밑그림','30가지','AI 변환 1회','칠한 색은','횟수를 쓰기 전에'],
+  ja:['写真やことばでつくったAI下絵','30種','AI変換を1回','ぬった色は','回数を使う前に'],
+  en:['from a photo or words','30 styles','1 AI conversion','carry over','before using a conversion'],
+ })) {
+  for(const term of terms) {
+   assert.ok((card.title[lang]+' '+card.summary[lang]).includes(term),lang+' card '+term);
+   assert.ok(android.releaseNotes[lang].includes(term),lang+' notes '+term);
+  }
+  // Restyling starts from AI pages only; ready-made pages and other drawings are not included.
+  assert.doesNotMatch(card.title[lang]+card.summary[lang],/모든 그림|도안|すべての絵|ぬりえ図案|any (?:drawing|picture)|every/i);
+ }
+ const draw=liveApps.find(a=>a.slug==='pipi-draw');
+ for(const r of card.releases) assert.deepEqual(draw.release[r.platform],{version:'1.4.0',updated:r.publication.date,checkedAt:proof.observedAt});
+ assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-draw-shared-1.3.1').releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-19'],['android','2026-12-18']]);
+});
 test('Hanpok has both public releases, Android only, under the name each one was published with',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='gathering-scroll');
  assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);

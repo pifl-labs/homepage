@@ -4,7 +4,7 @@ import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-// Control names follow the published 1.3.0 app. The free allowance and the
+// Control names follow the published 1.4.0 app. The free allowance and the
 // purchased-credit counter in Settings are independent.
 // In Japanese steps, | marks a phrase boundary, not a forced line break.
 const guide = {
@@ -15,15 +15,15 @@ const guide = {
       {
         title: '사진을 색칠 도안으로 바꾸려면?',
         steps: [
-          '‘AI 스케치’에서 ‘색칠 밑그림’을 고르세요. 배경을 빼려면 ‘주인공만’ 옵션을 켜세요.',
-          '‘사진 가져오기’에서 사진을 고르고 영역을 맞추세요. ‘변환하기’를 누르면 사진이 서버로 전송되고 AI 변환 1회를 사용합니다.',
+          '‘AI 스케치’에서 ‘사진으로 밑그림’을 고르세요. 배경을 빼려면 ‘주인공만’ 옵션을 켜세요.',
+          '‘사진 가져오기’에서 사진을 고르고 영역을 맞추세요. ‘밑그림 만들기’를 누르면 사진이 서버로 전송되고 AI 변환 1회를 사용합니다.',
           '결과 화면에서 선 굵기를 조절한 뒤 ‘색칠 시작’을 누르세요.',
         ],
       },
       {
         title: '무료 변환을 다 써도 그릴 수 있나요?',
         steps: [
-          '‘AI 스케치’에서 ‘AI 없이 바로’ 아래의 ‘사진에 색칠’을 선택하세요.',
+          '‘AI 스케치’에서 ‘AI 횟수 없이’ 아래의 ‘사진 위에 그리기’를 선택하세요.',
           '원본 사진 위에 그리는 방법입니다. 선 도안으로 바꾸지 않으므로 AI 변환 횟수를 쓰지 않아요.',
         ],
       },
@@ -38,7 +38,7 @@ const guide = {
       {
         title: '그림이나 구매한 변환권이 안 보이나요?',
         steps: [
-          '‘AI 스케치’에 받지 못한 그림 안내가 보이면 ‘보기’를 누른 뒤 해당 그림에서 ‘받기’를 누르세요. 최근 7일 안에 완성된 그림을 다시 받을 때는 변환 횟수를 쓰지 않습니다.',
+          '‘AI 스케치’ 맨 위에서 ‘변환 기록’을 여세요. ‘받지 못한 그림’이 있으면 ‘받기’를 누르세요. 최근 7일 안에 완성된 그림을 다시 받을 때는 변환 횟수를 쓰지 않습니다.',
           '결제는 됐는데 잔액이 그대로라면 다시 구매하지 마세요. ‘설정’에서 ‘구매한 변환권’을 확인하고, 계속 다르면 ‘문의하기’를 이용하세요.',
         ],
       },
@@ -51,15 +51,15 @@ const guide = {
       {
         title: 'How do I turn a photo into an outline?',
         steps: [
-          'In “AI Sketch”, choose “Coloring Page”. Select “Subject only” to leave out the background.',
-          'Under “Add a photo”, pick your picture and frame it. Tapping “Convert” sends it to a server and uses one AI conversion.',
+          'In “AI Sketch”, choose “Page from Photo”. Select “Subject only” to leave out the background.',
+          'Under “Add a photo”, pick your picture and frame it. Tapping “Make Coloring Page” sends it to a server and uses one AI conversion.',
           'Adjust the line thickness on the result screen, then tap “Start Coloring”.',
         ],
       },
       {
         title: 'Can I draw after my free conversions run out?',
         steps: [
-          'Open “AI Sketch”. Under “Without AI”, tap “Color a photo”.',
+          'Open “AI Sketch”. Under “No AI tries used”, tap “Draw on a Photo”.',
           'Draw on the original photo in full color. This skips the outline step and uses no conversion credits.',
         ],
       },
@@ -74,7 +74,7 @@ const guide = {
       {
         title: 'What if my drawing or credits are missing?',
         steps: [
-          'If “AI Sketch” shows a missing drawing, tap “View”, then “Get”. Retrieving a finished drawing from the last 7 days doesn’t use another conversion.',
+          'Open “Conversion history” at the top of “AI Sketch”. If a drawing didn’t arrive, tap “Get”. Retrieving a finished drawing from the last 7 days doesn’t use another conversion.',
           'Charged but no credits? Don’t buy again. Check “Purchased credits” in “Settings”, then choose “Contact us” if the balance is still wrong.',
         ],
       },
@@ -87,15 +87,15 @@ const guide = {
       {
         title: '写真を線画にするには？',
         steps: [
-          'AIスケッチで|「ぬりえ下絵」|を選びます。|背景なしなら|「主役だけ」|を選びます。',
-          '「写真を|用意する」で|写真を選び、|範囲を|決めます。|「変換する」|を押すと、|写真が|サーバーに|送られ、|AI変換を|1回使います。',
+          'AIスケッチで|「写真から下絵」|を選びます。|背景なしなら|「主役だけ」|を選びます。',
+          '「写真を|用意する」で|写真を選び、|範囲を|決めます。|「下絵を|つくる」|を押すと、|写真が|サーバーに|送られ、|AI変換を|1回使います。',
           '結果画面で|線の太さを|調整し、|「ぬり絵を|始める」を|押します。',
         ],
       },
       {
         title: '無料の変換回数を使い切っても描けますか？',
         steps: [
-          'AIスケッチの|「AIなしで|すぐ」から|「写真にぬる」|を選びます。',
+          'AIスケッチの|「AIの回数を|使わない」から|「写真に描く」|を選びます。',
           '元の写真の|色を残して|直接描けます。|線画に|しないので、|AI変換の|回数は|減りません。',
         ],
       },
@@ -110,7 +110,7 @@ const guide = {
       {
         title: '絵が届かないときや、購入が反映されないときは？',
         steps: [
-          'AIスケッチに|届かなかった|絵の案内が|あれば、|「見る」から|「受け取る」|を押します。|過去7日間に|完成した絵を|受け取っても、|変換回数は|減りません。',
+          'AIスケッチの|いちばん上で|「変換の記録」|を開きます。|「受け取れなかった|絵」が|あれば、|「受け取る」|を押します。|過去7日間に|完成した絵を|受け取っても、|変換回数は|減りません。',
           '決済後に|残高が|変わらない|ときは、|再購入せずに|「設定」の|「購入した|チケット」を|確認します。|反映されない|場合は、|設定画面の|お問い合わせ|からご連絡|ください。',
         ],
       },
@@ -144,12 +144,12 @@ const guide = {
           <summary id="guia-em-portugues">Guia em português</summary>
           <p>Se o celular estiver em português, os botões do app aparecem em inglês.</p>
           <ol>
-            <li><strong>Para criar o contorno:</strong> em <span lang="en">AI Sketch</span>, escolha <span lang="en">Coloring Page</span>. Para tirar o fundo, selecione <span lang="en">Subject only</span>.</li>
-            <li>Escolha a foto em <span lang="en">Add a photo</span> e ajuste o enquadramento. Ao tocar em <span lang="en">Convert</span>, você envia a foto ao servidor e usa uma conversão de IA. Para colorir, toque em <span lang="en">Start Coloring</span>.</li>
-            <li><strong>Para desenhar sem IA:</strong> em <span lang="en">AI Sketch</span>, vá até <span lang="en">Without AI</span> e toque em <span lang="en">Color a photo</span>. Você desenha sobre a foto original sem usar créditos.</li>
+            <li><strong>Para criar o contorno:</strong> em <span lang="en">AI Sketch</span>, escolha <span lang="en">Page from Photo</span>. Para tirar o fundo, selecione <span lang="en">Subject only</span>.</li>
+            <li>Escolha a foto em <span lang="en">Add a photo</span> e ajuste o enquadramento. Ao tocar em <span lang="en">Make Coloring Page</span>, você envia a foto ao servidor e usa uma conversão de IA. Para colorir, toque em <span lang="en">Start Coloring</span>.</li>
+            <li><strong>Para desenhar sem IA:</strong> em <span lang="en">AI Sketch</span>, vá até <span lang="en">No AI tries used</span> e toque em <span lang="en">Draw on a Photo</span>. Você desenha sobre a foto original sem usar créditos.</li>
             <li><strong>Para ver o saldo:</strong> abra <span lang="en">Settings</span> e procure <span lang="en">Conversion packs</span>. As duas conversões grátis por dia não entram em <span lang="en">Purchased credits</span>. A compra é opcional.</li>
             <li>Em <span lang="en">Buy conversion pack</span>, compare o preço de quatro pacotes de 5 conversões com o de um pacote de 20.</li>
-            <li>Se aparecer um aviso de desenho não recebido em <span lang="en">AI Sketch</span>, toque em <span lang="en">View</span> e depois em <span lang="en">Get</span>. Recuperar um desenho concluído nos últimos 7 dias não gasta outra conversão.</li>
+            <li>Abra <span lang="en">Conversion history</span> no topo de <span lang="en">AI Sketch</span>. Se algum desenho não chegou, toque em <span lang="en">Get</span>. Recuperar um desenho concluído nos últimos 7 dias não gasta outra conversão.</li>
             <li>Se o pagamento foi feito e o saldo não mudou, não compre de novo. Em <span lang="en">Settings</span>, toque em <span lang="en">Contact us</span>.</li>
           </ol>
         </details>
