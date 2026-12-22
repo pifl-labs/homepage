@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-23",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-23 at 08:21 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "gathering-scroll-android-120-20261223": {
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.2.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+          "name": "한 폭: 그림일기 엽서",
+          "version": "1.2.0",
+          "listingUpdated": "2026-12-23",
+          "source": "play-public-listing",
+          "releaseNotes": "퀼트 엽서가 진짜 조각이불이 되었어요.\n· 가장 남기고 싶은 날을 큰 조각에 놓아 보세요\n· 쓰지 못한 날은 별과 바람개비 조각이 채워 줘요\n· 새로 시작하는 퀼트 주부터 바뀌고, 이미 만든 엽서는 그대로예요\n· 모임 한 폭 목록에 함께한 사람들이 고른 그림이 보여요"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=JP&hl=ja",
+          "name": "一幅 — 絵日記はがき",
+          "version": "1.2.0",
+          "listingUpdated": "2026-12-23",
+          "source": "play-public-listing",
+          "releaseNotes": "キルトの絵はがきが、本物のパッチワークになりました。\n・いちばん残したい日を大きく載せられます\n・書かなかった日は、星や風車の模様の布が埋めてくれます\n・次に始めるキルトの週から変わります。これまでの絵はがきはそのままです\n・「集いの一幅」の一覧に、みんなが選んだ絵が並びます"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=US&hl=en",
+          "name": "Hanpok: Picture Diary Postcard",
+          "version": "1.2.0",
+          "listingUpdated": "2026-12-23",
+          "source": "play-public-listing",
+          "releaseNotes": "The quilt postcard is now a real patchwork.\n• Put the day you most want to keep on the large block\n• Days you didn't write become star and pinwheel blocks\n• It starts with your next quilt week; postcards you already have stay as they are\n• The list of your gathering scrolls now shows pictures your people picked"
+        }
+      },
+      "notesSummary": "퀼트 엽서가 조각이불로 바뀜. 하루를 큰 조각에 놓기, 쓰지 못한 날은 별·바람개비 조각. 새로 시작하는 퀼트 주부터이고 이미 만든 엽서는 그대로. 모임 한 폭 목록에 고른 그림 표시."
+    }
+  }
+}
