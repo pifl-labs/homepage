@@ -42,10 +42,10 @@ const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-2026
 const playReceipts = {...dec1Android,'pipi-draw':exactPlayReceipt('archive-draw-android-130-20261211.json')};
 for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 // 2026-12-15: Dialogos Android 1.1.4 (24) — a Play production receipt newer than the Dec 9 store check.
-// 2026-12-23: Hanpok (gathering-scroll) 1.1.0, public listing read in KR/JP/US.
-const dec23Store = exactPlayReceipt('archive-store-check-20261223.json');
-const hanpok110 = dec23Store.releases['gathering-scroll-android-110-20261223'].markets.KR;
-const newestPlay = {'pipi-draw':draw140.android,'gathering-scroll':{...hanpok110,date:hanpok110.listingUpdated,checkedAt:dec23Store.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+// 2026-12-23: Hanpok (gathering-scroll) 1.2.0, public listing read in KR/JP/US.
+const hanpokStore = exactPlayReceipt('archive-hanpok-120-20261223.json');
+const hanpok120 = hanpokStore.releases['gathering-scroll-android-120-20261223'].markets.KR;
+const newestPlay = {'pipi-draw':draw140.android,'gathering-scroll':{...hanpok120,date:hanpok120.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');

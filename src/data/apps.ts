@@ -1619,9 +1619,9 @@ const gathering: AppMeta = {
   status: 'live',
   category: { ko: '라이프스타일 · 그림일기', ja: 'ライフスタイル · 絵日記', en: 'Lifestyle · Picture diary' },
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering' },
-  // Android only. 1.1.0: public/archive-store-check-20261223.json; first production date: public/archive-gathering-android-100-20261120.json.
-  release: { android: { version: '1.1.0', updated: '2026-12-22', checkedAt: '2026-12-23' }, since: '2026-11-19', checkedAt: '2026-12-23' },
-  heroShot: 'postcard-110',
+  // Android only. 1.2.0: public/archive-hanpok-120-20261223.json; first production date: public/archive-gathering-android-100-20261120.json.
+  release: { android: { version: '1.2.0', updated: '2026-12-23', checkedAt: '2026-12-23' }, since: '2026-11-19', checkedAt: '2026-12-23' },
+  heroShot: 'postcard-120',
   catalogPreview: false,
   content: {
     ko: {
@@ -1634,11 +1634,11 @@ const gathering: AppMeta = {
       ctaSub: 'Google Play에서 무료로 받을 수 있어요. 한국어·영어·일본어를 지원해요.',
       downloadNote: '무료예요. 광고도, 인앱 결제도, 계정도 없어요. 인터넷 없이 쓰고, 쓴 내용은 저희에게 전송되지 않아요. Android 앱이에요.',
       shots: [
-        { file: 'postcard-110',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요.' },
-        { file: 'pick-110',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },
-        { file: 'worlds-110',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
-        { file: 'letter-110',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 받는 사람 칸에는 다음 주의 나도, 다른 사람 이름도 쓸 수 있어요.' },
-        { file: 'gathering-110', label: '모임 한 폭',             desc: '송별회나 생일에 모인 사람들을 한 그림에 담아요.' },
+        { file: 'postcard-120',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 퀼트 엽서에서는 가장 남기고 싶은 날을 큰 조각에 놓을 수 있어요.' },
+        { file: 'pick-120',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },
+        { file: 'worlds-120',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
+        { file: 'letter-120',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 받는 사람 칸에는 다음 주의 나도, 다른 사람 이름도 쓸 수 있어요.' },
+        { file: 'gathering-120', label: '모임 한 폭',             desc: '송별회나 생일에 모인 사람들을 한 그림에 담아요.' },
       ],
       features: [
         { icon: 'fa-calendar-day',       title: '하루에 한 칸',           desc: '기분과 물건을 고르면 그날 칸이 채워져요. 빠뜨린 날은 나중에 채워도 되고, 비워 둬도 엽서는 도착해요. 원하면 매일 알림을 켤 수 있어요.' },
@@ -1657,11 +1657,11 @@ const gathering: AppMeta = {
       ctaSub: 'Google Playから無料で入手できます。日本語・英語・韓国語に対応しています。',
       downloadNote: '無料です。広告も、アプリ内課金も、アカウントもありません。オフラインで使えて、書いた内容が当社に送信されることはありません。Android用のアプリです。',
       shots: [
-        { file: 'postcard-110',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。' },
-        { file: 'pick-110',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },
-        { file: 'worlds-110',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },
-        { file: 'letter-110',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。宛名は来週の自分でも、ほかの誰かでも。' },
-        { file: 'gathering-110', label: '集いの一幅',               desc: '送別会や誕生日に集まった人たちを、一枚の絵に収めます。' },
+        { file: 'postcard-120',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。キルトの絵はがきなら、いちばん残したい日を大きく載せられます。' },
+        { file: 'pick-120',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },
+        { file: 'worlds-120',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },
+        { file: 'letter-120',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。宛名は来週の自分でも、ほかの誰かでも。' },
+        { file: 'gathering-120', label: '集いの一幅',               desc: '送別会や誕生日に集まった人たちを、一枚の絵に収めます。' },
       ],
       features: [
         { icon: 'fa-calendar-day',       title: '一日にひと枠',               desc: '気分と物を選ぶと、その日の枠が埋まります。書けなかった日はあとで埋めても、空けたままでも大丈夫。それでも絵はがきは届きます。お好みで毎日のお知らせも。' },
@@ -1680,11 +1680,11 @@ const gathering: AppMeta = {
       ctaSub: 'Free on Google Play, in English, Korean and Japanese.',
       downloadNote: 'Free, with no ads, no in-app purchases and no account. It works offline, and what you write is never sent to us. For Android.',
       shots: [
-        { file: 'postcard-110',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard.' },
-        { file: 'pick-110',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },
-        { file: 'worlds-110',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
-        { file: 'letter-110',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write someone else’s name.' },
-        { file: 'gathering-110', label: 'One picture for a group',   desc: 'For a farewell or a birthday, with a place in the picture for each person.' },
+        { file: 'postcard-120',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. On a quilt, the day you most want to keep goes on the large block.' },
+        { file: 'pick-120',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },
+        { file: 'worlds-120',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
+        { file: 'letter-120',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write someone else’s name.' },
+        { file: 'gathering-120', label: 'One picture for a group',   desc: 'For a farewell or a birthday, with a place in the picture for each person.' },
       ],
       features: [
         { icon: 'fa-calendar-day',       title: 'One square a day',          desc: 'Pick a mood and a thing, and the day is filled in. Missed one? Add it later or leave it empty; the postcard still comes. Turn on a daily reminder if you want one.' },
