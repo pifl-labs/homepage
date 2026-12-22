@@ -11,3 +11,8 @@ App Store 의 마케팅 주소와 지원 주소가 모두 `/ko/apps/haru/` 인�
 - 영상은 누르기 전에는 받지 않는다(`preload="none"`).
 - `apps.ts` 는 하루 블록만 바꿨다: [haru-store-source-deltas-20261217.json](haru-store-source-deltas-20261217.json). 기록관의 기록 내용은 바꾸지 않았다(앱 이름 표시만 새 이름으로 바뀐다). 기록관에 같은 버전의 기록이 없는 앱은 홈 카드 날짜를 `apps.ts` 의 공개일로 보여 준다.
 - 다음 버전이 공개되면 근거 파일의 값과 하루 블록, 변경 기록을 함께 갱신한다.
+
+## 2026-12-22 갱신
+- 영상과 화면 6장을 그 언어 판으로 바꿨다(전에는 세 언어 모두 한국어 화면). 영상은 1.3.1 의 App Store 미리보기를 줄인 것이고, 옛 영상은 결과 버튼이 화면을 덮던 판이라 뺐다.
+- 목록·푸터·구조화 데이터의 이름은 언어별 스토어 이름이다. 근거: [haru-store-20261222.json](haru-store-20261222.json), 변경 기록 [haru-store-source-deltas-20261222.json](haru-store-source-deltas-20261222.json).
+- Android 1.3.1, iOS 1.3.0(1.3.1 은 심사 중)이다. iOS 가 공개되면 같은 근거 파일과 하루 블록의 iOS 줄만 고친다.

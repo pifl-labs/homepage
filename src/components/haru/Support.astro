@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import type { Lang } from '../../i18n/ui';
-import { apps } from '../../data/apps';
+import { appName, apps } from '../../data/apps';
 import Hero from './Hero.astro';
 import Showcase from './Showcase.astro';
 
@@ -59,13 +59,10 @@ const chrome = {
     support: '使い方・お問い合わせ',
   },
 }[lang];
-// 구조화 데이터는 그 언어의 1.2.0 스토어 이름과 세 언어를 적는다. apps.ts 의 이름(홈 카드·푸터)은 관측한 스토어 이름만 쓰므로
-// (tests/public-release-sync-20261116 — docs/release/haru-store-20261217.json 은 세 나라 모두 한국어 이름) 1.2.0 공개 뒤
-// 스토어 확인 기록과 함께 바꾼다. 그때 en·ja 도 appName(release, lang) 으로 돌린다.
-const ldName = { ko: release.name, en: 'Haru Seasons: Cozy Life Sim', ja: 'ハルの季節：ほのぼの育成ゲーム' }[lang];
+// 구조화 데이터의 이름은 그 언어의 스토어 이름(docs/release/haru-store-20261222.json 에서 확인한 값)이다.
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication',
-  name: ldName, applicationCategory: release.schemaCategory, description: chrome.docDesc,
+  name: appName(release, lang), applicationCategory: release.schemaCategory, description: chrome.docDesc,
   url: canonical, inLanguage: ['ko', 'en', 'ja'], operatingSystem: [release.stores.ios && 'iOS', release.stores.android && 'Android'].filter(Boolean).join(', '),
   image: OG_IMAGE, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
   publisher: { '@id': `${BASE}/#organization` },
