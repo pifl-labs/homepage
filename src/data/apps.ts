@@ -890,8 +890,8 @@ const bridge: AppMeta = {
   content: {
     ko: {
       tagline: '아이의 첫 한국어\n첫 학교 준비',
-      lede: '한국어가 낯선 4~8세 아이와 부모를 위한 배움 앱. 한국어와 기초 수학, 학교생활 표현, 감정·자연 활동을 네 개의 배움 세계에 80개 활동으로 담았습니다. 광고도 계정도 없고, 부모 안내는 다섯 개 언어로 제공합니다.',
-      metaDesc: '한국어가 낯선 4~8세 아이의 한국어·학교 준비 앱. 네 개 배움 세계 80개 활동, 하루 10분 루틴, 광고·계정 없음. 부모 안내 5개 언어.',
+      lede: '한국어가 낯선 4~8세 아이와 부모를 위한 배움 앱. 한국어와 기초 수학, 학교생활 표현, 감정·자연 활동을 네 개의 배움 세계, 60개 주제와 300개 학습 목표로 담았습니다. 광고도 계정도 없고, 부모 안내는 다섯 개 언어로 제공합니다.',
+      metaDesc: '한국어가 낯선 4~8세 아이의 한국어·학교 준비 앱. 네 개 배움 세계, 60개 주제와 300개 학습 목표, 하루 10분 루틴, 광고·계정 없음. 부모 안내 5개 언어.',
       shotsTitle: '',
       featuresTitle: '왜 Korean Bridge 인가',
       ctaTitle: '첫 배움을 시작해 보세요',
@@ -900,14 +900,14 @@ const bridge: AppMeta = {
       features: [
         { icon: 'fa-clock',        title: '하루 10분 루틴',      desc: '활동 10개, 다섯 번째 활동 뒤 짧은 쉼, 그리고 간격 복습 — 아이 호흡에 맞춰 진행합니다.' },
         { icon: 'fa-language',     title: '부모 안내 5개 언어',   desc: '한국어·영어·일본어·중국어 간체·베트남어로 부모 화면을 제공합니다.' },
-        { icon: 'fa-volume-high',  title: '한국어 문장 음성',     desc: '300개 문장 음성을 앱에 담아, 인터넷 없이도 발음을 들려줍니다.' },
+        { icon: 'fa-volume-high',  title: '한국어 음성',          desc: '낱말과 문장 음성 300개를 앱에 담아, 인터넷 없이도 발음을 들려줍니다.' },
         { icon: 'fa-shield-heart', title: '광고·계정·결제 없음',  desc: '아이 화면에 광고가 없고, 진도는 기기 안에만 저장됩니다.' },
       ],
     },
     ja: {
       tagline: '韓国語の第一歩\n学校への準備',
-      lede: '韓国語がはじめての4〜8歳の子どもと保護者のための学習アプリ。韓国語と基礎の算数、学校生活の表現、気持ち・自然の活動を、四つの学びの世界に80のアクティビティで収めました。広告もアカウントもなく、保護者向けの案内は五つの言語で提供します。',
-      metaDesc: '韓国語がはじめての4〜8歳向け、韓国語と学校準備のアプリ。四つの学びの世界に80のアクティビティ、1日10分、広告・アカウントなし。保護者案内は5言語。',
+      lede: '韓国語がはじめての4〜8歳の子どもと保護者のための学習アプリ。韓国語と基礎の算数、学校生活の表現、気持ち・自然の活動を、四つの学びの世界、60のテーマと300の学習目標にまとめました。広告もアカウントもなく、保護者向けの案内は五つの言語で提供します。',
+      metaDesc: '韓国語がはじめての4〜8歳向け、韓国語と学校準備のアプリ。四つの学びの世界、60のテーマと300の学習目標、1日10分、広告・アカウントなし。保護者案内は5言語。',
       shotsTitle: '',
       featuresTitle: 'Korean Bridge を選ぶ理由',
       ctaTitle: '学びをはじめよう',
@@ -916,14 +916,14 @@ const bridge: AppMeta = {
       features: [
         { icon: 'fa-clock',        title: '1日10分の習慣',        desc: 'アクティビティ10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。' },
         { icon: 'fa-language',     title: '保護者案内は5言語',     desc: '韓国語・英語・日本語・簡体中国語・ベトナム語で保護者画面を用意しています。' },
-        { icon: 'fa-volume-high',  title: '韓国語の文の音声',      desc: '300文の音声をアプリに収録。ネットがなくても発音を聞けます。' },
+        { icon: 'fa-volume-high',  title: '韓国語の音声',          desc: '単語と文の音声300個をアプリに収録。ネットがなくても発音を聞けます。' },
         { icon: 'fa-shield-heart', title: '広告・アカウント・課金なし', desc: '子どもの画面に広告はなく、進捗は端末内にのみ保存されます。' },
       ],
     },
     en: {
       tagline: 'Korean basics.\nSchool-ready.',
-      lede: 'A learning app for children aged 4–8 who are new to Korean, and for their parents. Korean, early math, classroom phrases and feelings-and-nature activities across four learning worlds and 80 activities. No ads, no account, and a parent guide in five languages.',
-      metaDesc: 'Korean and school-readiness for children aged 4–8 who are new to Korean. Four learning worlds, 80 activities, a 10-minute daily routine, no ads or account. Parent guide in 5 languages.',
+      lede: 'A learning app for children aged 4–8 who are new to Korean, and for their parents. Korean, early math, classroom phrases and feelings-and-nature activities across four learning worlds, 60 topics and 300 learning goals. No ads, no account, and a parent guide in five languages.',
+      metaDesc: 'Korean and school-readiness for children aged 4–8 who are new to Korean. Four learning worlds, 60 topics, 300 learning goals, a 10-minute daily routine, no ads or account. Parent guide in 5 languages.',
       shotsTitle: '',
       featuresTitle: 'Why Korean Bridge',
       ctaTitle: 'Start learning together',
@@ -932,7 +932,7 @@ const bridge: AppMeta = {
       features: [
         { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a short break after the fifth, and spaced review — paced to a small child.' },
         { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese.' },
-        { icon: 'fa-volume-high',  title: 'Korean sentence audio', desc: '300 sentence clips ship inside the app, so pronunciation works offline.' },
+        { icon: 'fa-volume-high',  title: 'Korean audio',         desc: '300 word and sentence clips ship inside the app, so pronunciation works offline.' },
         { icon: 'fa-shield-heart', title: 'No ads, account or purchases', desc: 'Nothing is sold to the child, and progress stays on the device.' },
       ],
     },

@@ -1,0 +1,44 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "9474047c0d148f41aaec853769570238114170a41160e6770fc96e4189e95b35",
+    "afterSHA256": "133fcc50714498fcdc7dbef92a7b8128f0e248e03b06dd6eec60f4289dc930a2",
+    "deltas": [
+      {
+        "old": "감정·자연 활동을 네 개의 배움 세계에 80개 활동으로 담았습니다.",
+        "new": "감정·자연 활동을 네 개의 배움 세계, 60개 주제와 300개 학습 목표로 담았습니다."
+      },
+      {
+        "old": "네 개 배움 세계 80개 활동, 하루 10분 루틴",
+        "new": "네 개 배움 세계, 60개 주제와 300개 학습 목표, 하루 10분 루틴"
+      },
+      {
+        "old": "title: '한국어 문장 음성',     desc: '300개 문장 음성을 앱에 담아,",
+        "new": "title: '한국어 음성',          desc: '낱말과 문장 음성 300개를 앱에 담아,"
+      },
+      {
+        "old": "四つの学びの世界に80のアクティビティで収めました。",
+        "new": "四つの学びの世界、60のテーマと300の学習目標にまとめました。"
+      },
+      {
+        "old": "四つの学びの世界に80のアクティビティ、1日10分、",
+        "new": "四つの学びの世界、60のテーマと300の学習目標、1日10分、"
+      },
+      {
+        "old": "title: '韓国語の文の音声',      desc: '300文の音声をアプリに収録。",
+        "new": "title: '韓国語の音声',          desc: '単語と文の音声300個をアプリに収録。"
+      },
+      {
+        "old": "activities across four learning worlds and 80 activities.",
+        "new": "activities across four learning worlds, 60 topics and 300 learning goals."
+      },
+      {
+        "old": "Four learning worlds, 80 activities, a 10-minute daily routine,",
+        "new": "Four learning worlds, 60 topics, 300 learning goals, a 10-minute daily routine,"
+      },
+      {
+        "old": "title: 'Korean sentence audio', desc: '300 sentence clips ship inside the app,",
+        "new": "title: 'Korean audio',         desc: '300 word and sentence clips ship inside the app,"
+      }
+    ]
+  }
+}
