@@ -8,6 +8,7 @@ import { appSlugs, builtAppLandingFiles } from './built-app-pages.mjs';
 import { focusWebTrialFor } from '../src/data/focus-web-trial.mjs';
 import { wordsWebTrialFor } from '../src/data/words-web-trial.mjs';
 import { voyageWebTrialFor } from '../src/data/voyage-web-trial.mjs';
+import { legionWebTrialFor } from '../src/data/legion-web-trial.mjs';
 import { ddayDateHelpFor } from '../src/data/dday-date-help.mjs';
 import { createHash } from 'node:crypto';
 
@@ -43,6 +44,9 @@ assert.deepEqual(readFileSync(join(dist, 'styles-words-web-trial.css')), wordsCs
 const voyageCss = readFileSync(new URL('../public/styles-voyage-web-trial.css', import.meta.url));
 const voyageCssUrl = `/styles-voyage-web-trial.css?v=${createHash('sha256').update(voyageCss).digest('hex').slice(0, 12)}`;
 assert.deepEqual(readFileSync(join(dist, 'styles-voyage-web-trial.css')), voyageCss, 'Voyage stylesheet built bytes match source');
+const legionCss = readFileSync(new URL('../public/styles-legion-landing.css', import.meta.url));
+const legionCssUrl = `/styles-legion-landing.css?v=${createHash('sha256').update(legionCss).digest('hex').slice(0, 12)}`;
+assert.deepEqual(readFileSync(join(dist, 'styles-legion-landing.css')), legionCss, 'Spinfantry stylesheet built bytes match source');
 const ddayCss = readFileSync(new URL('../public/styles-dday-date-help.css', import.meta.url));
 const ddayCssUrl = `/styles-dday-date-help.css?v=${createHash('sha256').update(ddayCss).digest('hex').slice(0, 12)}`;
 assert.deepEqual(readFileSync(join(dist, 'styles-dday-date-help.css')), ddayCss, 'D-Day stylesheet built bytes match source');
@@ -57,6 +61,7 @@ for (const [lang, checks] of Object.entries(expected)) {
   assert.ok(!html.includes('styles-focus-web-trial.css'), `${lang}: Focus-only CSS does not leak to Draw`);
   assert.ok(!html.includes('styles-words-web-trial.css'), `${lang}: Words-only CSS does not leak to Draw`);
   assert.ok(!html.includes('styles-voyage-web-trial.css'), `${lang}: Voyage-only CSS does not leak to Draw`);
+  assert.ok(!html.includes('styles-legion-landing.css'), `${lang}: Spinfantry-only CSS does not leak to Draw`);
   assert.ok(!html.includes('styles-dday-date-help.css') && !html.includes('data-date-help="dday"'), `${lang}: D-Day help does not leak to Draw`);
   const photoGuides = [...html.matchAll(/<section\b[^>]*id="draw-ja-photo-guide"[^>]*>(.*?)<\/section>/gs)];
   assert.equal(photoGuides.length, lang === 'ja' ? 1 : 0, `${lang}: photo guide is Japanese Draw only`);
@@ -113,6 +118,7 @@ for (const [lang, checks] of Object.entries(expected)) {
     if (!file.includes('/pipi-focus/')) assert.ok(!other.includes('styles-focus-web-trial.css'), `${file}: Focus-only CSS does not leak`);
     if (!file.includes('/pipi-words/')) assert.ok(!other.includes('styles-words-web-trial.css'), `${file}: Words-only CSS does not leak`);
     if (!file.includes('/pipi-word-voyage/') || lang === 'ja') assert.ok(!other.includes('styles-voyage-web-trial.css'), `${file}: Voyage-only CSS does not leak`);
+    if (!file.includes('/pipi-legion/')) assert.ok(!other.includes('styles-legion-landing.css') && !other.includes('data-web-trial="legion"'), `${file}: Spinfantry-only demo link and CSS do not leak`);
     if (!file.includes('/pipi-dday/') || lang !== 'ko') assert.ok(!other.includes('styles-dday-date-help.css') && !other.includes('data-date-help="dday"'), `${file}: Korean D-Day-only help does not leak`);
     if(file.includes('/gathering-scroll/')) {
       // Hanpok (gathering-scroll): free, no ads, purchases or account, and Android only.
@@ -129,8 +135,18 @@ for (const [lang, checks] of Object.entries(expected)) {
       const ownNotes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
       assert.equal(ownNotes.length,1,`${file}: one own factual boundary note`);
       // Legion (물레 군단 / Spinfantry): main game offline, opt-in leaderboards, no ads, and the optional one-time Full Version.
-      assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:file.includes('/pipi-legion/')?/(정식판|Full Version)/:/Android 13/);
+      assert.match(ownNotes[0][1],file.includes('/pipi-bp/')?/Pro/:file.includes('/pipi-legion/')?/(정식판|Full Version|製品版)/:/Android 13/);
       for(const text of [checks.note[0],checks.note[3]])assert.ok(!ownNotes[0][1].includes(text),`${file}: Draw-specific conversion claim leaked`);
+      if(file.includes('/pipi-legion/')) {
+        const demos=[...other.matchAll(/<div\b[^>]*data-web-trial="legion"[^>]*>(.*?)<\/div>/gs)];
+        const trial=legionWebTrialFor({ slug: 'pipi-legion', status: 'live', lang });
+        assert.equal(demos.length,1,`${file}: one browser demo entry`);
+        const links=[...demos[0][1].matchAll(/<a\b[^>]*href="([^"]+)"[^>]*hreflang="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+        assert.deepEqual(links.map(m=>m.slice(1)),[[trial.href,lang,trial.label]],`${file}: matching-language demo link`);
+        assert.equal(demos[0][1].match(/<p\b[^>]*>(.*?)<\/p>/s)?.[1],trial.note,`${file}: exact scope and no-transfer note`);
+        assert.ok(other.indexOf('data-store-link=')<demos[0].index && demos[0].index<ownNotes[0].index,`${file}: the demo comes right after the store button`);
+        assert.deepEqual([...other.matchAll(/<link\b[^>]*href="(\/styles-legion-landing\.css[^\"]*)"[^>]*>/g)].map(m=>m[1]),[legionCssUrl],`${file}: exact content-versioned stylesheet`);
+      }
     } else if(file.includes('/pipi-tide/')) {
       const notes=[...other.matchAll(/<p\b[^>]*class="app-download-note"[^>]*>(.*?)<\/p>/gs)];
       assert.equal(notes.length,1,`${file}: one tide forecast caveat`);

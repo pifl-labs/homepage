@@ -1,0 +1,20 @@
+// 물레 군단 / Spinfantry 무료 브라우저 체험판(1~2장·오늘의 판·도전). 설치 없이 열리고 진행은 그 브라우저에만 남는다.
+const copy = {
+  ko: {
+    label: '브라우저에서 무료로 해보기',
+    note: '설치 없는 체험판이에요. 1~2장, 오늘의 판, 도전을 할 수 있고 진행은 앱으로 옮겨지지 않아요. 최신 브라우저가 필요해요.',
+  },
+  ja: {
+    label: 'ブラウザで無料お試し',
+    note: 'インストール不要のお試し版です。第1〜2章、今日のラン、チャレンジを遊べます。進行はアプリに引き継がれません。新しいブラウザが必要です。',
+  },
+  en: {
+    label: 'Play the free browser demo',
+    note: 'Nothing to install. It has Chapters 1–2, Today’s Game and the Challenge, and progress does not move to the app. You need a recent browser.',
+  },
+};
+
+export function legionWebTrialFor({ slug, status, lang }) {
+  if (slug !== 'pipi-legion' || status !== 'live' || !Object.hasOwn(copy, lang)) return null;
+  return { ...copy[lang], href: `https://mohajing.com/spinfantry/${lang}/` };
+}

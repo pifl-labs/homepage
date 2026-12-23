@@ -48,7 +48,10 @@ const hanpok130 = hanpokStore.releases['gathering-scroll-android-130-20261224'].
 // 2026-12-24: Yesternight 1.1.0, public listing read in KR/JP/US.
 const dreamStore = exactPlayReceipt('archive-dream-android-110-20261224.json');
 const dream110 = dreamStore.releases['pipi-dream-android-110-20261224'].markets.KR;
-const newestPlay = {'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok130,date:hanpok130.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+// 2026-12-24: Spinfantry (pipi-legion) 1.2.1, public listing read in KR/JP/US.
+const legionStore = JSON.parse(readFileSync(new URL('../docs/release/legion-store-20261224.json',import.meta.url),'utf8'));
+const legion121 = legionStore.android.KR;
+const newestPlay = {'pipi-legion':{...legion121,url:legion121.storeUrl,date:legion121.listingUpdated,checkedAt:legionStore.observedAt},'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok130,date:hanpok130.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
@@ -237,7 +240,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
     const row = fleetRows.find((r) => r.includes(`href="/${lang}/apps/pipi-sky/"`));
     assert.ok(row && row.includes('data-fleet-platform="ios"') && row.includes('data-fleet-platform="android"'), `${lang}/pipi-sky: both stores on the home card`);
   }
-  for (const slug of ['kkachi', 'pipi-bp', 'pipi-dream', 'pipi-spend', 'gathering-scroll']) {
+  for (const slug of ['kkachi', 'pipi-bp', 'pipi-dream', 'pipi-spend', 'gathering-scroll', 'pipi-legion']) {
     const page = read(lang, `apps/${slug}`);
     assert.ok(!Object.hasOwn(appSchema(page), 'softwareVersion'), `${lang}/${slug}: no shared softwareVersion`);
     assert.ok(!Object.hasOwn(homeItems.find((a) => a.url.endsWith(`/${slug}/`)), 'softwareVersion'), `${lang}/${slug}: home schema has no shared version`);

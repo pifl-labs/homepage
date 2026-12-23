@@ -177,6 +177,61 @@ test('the landing promotes the Android release only', { skip }, () => {
   }
 });
 
+// 1.0.8 부터 게임에 일본어가 있다. 앱 소개와 지원 페이지는 세 언어를 말하고, 한국어·영어뿐이라는 옛 문장은 남지 않는다.
+test('the landing and support pages name all three game languages', { skip }, () => {
+  assert.match(text(main(read('ko', ''))), /한국어·영어·일본어를 지원/);
+  assert.match(text(main(read('en', ''))), /In English, Korean and Japanese/);
+  assert.match(text(main(read('ja', ''))), /日本語・英語・韓国語に対応/);
+  assert.match(text(main(read('ja', 'support'))), /日本語・英語・韓国語で遊べます/);
+  for (const page of ['', 'support']) {
+    const html = read('ja', page);
+    assert.doesNotMatch(`${head(html)}\n${text(main(html))}`, /韓国語と英語|韓国語・英語対応|日本語表示はありません/, page || 'landing');
+  }
+});
+
+// iPhone 판은 아직 공개되지 않았다. 앱 소개는 날짜도 예고도 하지 않는다.
+test('the landing says nothing about an iPhone version', { skip }, () => {
+  for (const prefix of LOCALES) assert.doesNotMatch(`${head(read(prefix, ''))}\n${text(main(read(prefix, '')))}`, /iPhone|iPad|iOS|App Store|아이폰|アイフォン/i, prefix);
+});
+
+test('the landing shows the eight store screens in store order, in its own language, and shares the first one', { skip }, () => {
+  const order = ['battle', 'map', 'pillar', 'summon', 'snow', 'shop', 'loot', 'ending'];
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    const shots = [...html.matchAll(/<img class="app-shot-img" src="([^"]+)" alt="([^"]+)"/g)];
+    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-121.webp`), prefix);
+    for (const [, src, alt] of shots) {
+      assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+      assert.ok(alt.startsWith(`${nameFor(prefix)} — `) && alt.length > nameFor(prefix).length + 3, `${prefix} ${src}: described`);
+    }
+    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/battle-121\\.webp"`));
+  }
+});
+
+test('the landing title and description say what the game is and that a browser demo exists', { skip }, () => {
+  const words = { ko: [/물레/, /로그라이크 디펜스 게임/, /브라우저/], en: [/wheel/, /roguelike defense game/, /in your browser/], ja: [/糸車/, /ローグライクディフェンス/, /ブラウザ/] };
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    for (const word of words[prefix]) assert.match(head(html), word, prefix);
+    assert.match(html.match(/<title>([^<]*)<\/title>/)[1], words[prefix][1], `${prefix}: title`);
+  }
+});
+
+test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
+  const { android, observedAt } = JSON.parse(readFileSync(new URL('../docs/release/legion-store-20261224.json', import.meta.url), 'utf8'));
+  const { apps } = await import('../src/data/apps.ts');
+  assert.deepEqual(Object.keys(android), ['KR', 'JP', 'US']);
+  for (const row of Object.values(android)) {
+    assert.equal(new URL(row.storeUrl).searchParams.get('id'), 'com.pifl.pipi.legion');
+    assert.deepEqual(apps['pipi-legion'].release.android, { version: row.version, updated: row.listingUpdated, checkedAt: observedAt });
+  }
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    assert.ok(html.includes(`Android v${android.KR.version}`), prefix);
+    assert.ok(html.includes(`"dateModified":"${android.KR.listingUpdated}"`), prefix);
+  }
+});
+
 test('legion policy URLs are no longer redirected to the Korean page', () => {
   const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
   assert.doesNotMatch(redirects, /pipi-legion/);
