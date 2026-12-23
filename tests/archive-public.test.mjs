@@ -370,7 +370,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');

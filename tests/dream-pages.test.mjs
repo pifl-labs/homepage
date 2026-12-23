@@ -29,13 +29,13 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 const canonical = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 const alternates = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
 
-// pipi_dream site/privacy/<lang>.html(2026-11-13, 시행일 2026-11-01)을 바이트 그대로 복사했다. 원본이 바뀌면 다시 복사하고 이 값을 고친다.
+// pipi_dream site/privacy/<lang>.html(1.1.0, 시행일 2026-12-24)을 바이트 그대로 복사했다. 원본이 바뀌면 다시 복사하고 이 값을 고친다.
 const SOURCE_SHA256 = {
-  ko: 'b33121ad3795369a716542fb38f9e610443a9fed77bc929a077e98637ac9e5f5',
-  en: '9d461b951eb5c5a7fa8474d74ffc6bc25b09bab9b6f93464f02c34a7ca810be4',
-  ja: '5d647c2d2bbcc07c8b46e13e4a685d053c51ee5ef0763929d1466bc4292a49c6',
-  'zh-Hans': '391d2060f376b44a0b92b852a9fd41af9bd5968ee2bfcb02391c4a4e8a13368e',
-  'zh-Hant': '499afca6cbb0ea7c04c558161e98ed1cf5b6b7f94ccb03fe8676b0e4fb9f9001',
+  ko: 'a7ffcb63383f08baef0479632d637c02598bb79d150e72cd917ecb1704e55110',
+  en: '21b7fbedaf06ab7775d918df97cf8397175d5cedbf44d3ae01960ca167af7280',
+  ja: 'fd4656fbac5fff2bcab888954f3da3a35c40600e81ceceeae679a275416049d9',
+  'zh-Hans': '51d026d985594c9cfeb3ae28f64a881c11a21583cbc156f2ea5d9f7c3b58a969',
+  'zh-Hant': 'ac5b9d29ee29a0bc1ef304750e3edf8047b0c2b15e49ee00d28c96ffe17ba366',
 };
 
 test('policy copies are the app repository pages byte for byte', () => {
