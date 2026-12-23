@@ -1,0 +1,48 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "b610f4d427fbfe93134e8cdce312d56e923b54a788c0564f77073b27d2cdfec7",
+    "afterSHA256": "633c75675b457facc5ab6a100fd28a17cba71f896610de794bef343c35e6a16d",
+    "deltas": [
+      {
+        "old": "  release: { android: { version: '1.0.0', updated: '2026-11-13', checkedAt: '2026-11-17' }, checkedAt: '2026-11-16' },",
+        "new": "  // Android only. 1.1.0: public/archive-dream-android-110-20261224.json\n  release: { android: { version: '1.1.0', updated: '2026-12-24', checkedAt: '2026-12-24' }, checkedAt: '2026-12-24' },"
+      },
+      {
+        "old": "목록·달력·통계와 상징 120개 사전으로 돌아봐요.",
+        "new": "목록·달력·통계와 상징 156개 사전으로 돌아봐요."
+      },
+      {
+        "old": "꿈에 자주 나오는 상징 120개를 8가지 분류로 담은 사전이 있어요. 풀이는 전해",
+        "new": "꿈에 자주 나오는 상징 156개를 8가지 분류로 담은 사전이 있고, 없는 말은 내 상징으로 만들어 나만의 뜻을 적어 둘 수 있어요. 풀이는 전해"
+      },
+      {
+        "old": "desc: '꿈 글·녹음·받아쓴 글은 휴대폰 안에 저장되고,",
+        "new": "desc: '꿈 글·녹음·받아쓴 글·내 상징은 휴대폰 안에 저장되고,"
+      },
+      {
+        "old": "一覧・カレンダー・統計と120個のシンボル辞典でふり返れます。",
+        "new": "一覧・カレンダー・統計と156個のシンボル辞典でふり返れます。"
+      },
+      {
+        "old": "夢によく出てくるシンボル120個を8つの分類にまとめた辞典があります。読み解きは",
+        "new": "夢によく出てくるシンボル156個を8つの分類にまとめた辞典があり、辞典にない言葉は自分のシンボルにして意味を書いておけます。読み解きは"
+      },
+      {
+        "old": "desc: '夢の記録・録音・文字起こしはスマホの中に保存され、",
+        "new": "desc: '夢の記録・録音・文字起こし・自分のシンボルはスマホの中に保存され、"
+      },
+      {
+        "old": "stats and a dictionary of 120 dream symbols. No account",
+        "new": "stats and a dictionary of 156 dream symbols. No account"
+      },
+      {
+        "old": "A dictionary of 120 common dream symbols in 8 categories. Readings are",
+        "new": "There\\'s a dictionary of 156 common dream symbols in 8 categories, and you can make your own symbol for anything it doesn\\'t have. Readings are"
+      },
+      {
+        "old": "desc: 'Dream entries, recordings and transcripts are stored on your phone, and the app never",
+        "new": "desc: 'Dream entries, recordings, transcripts and symbols you make are stored on your phone, and the app never"
+      }
+    ]
+  }
+}

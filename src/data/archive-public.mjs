@@ -34,6 +34,9 @@ import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {t
 
 import storeDec23 from '../../public/archive-store-releases-20261223.json' with {type:'json'};
 
+import dream101 from '../../public/archive-dream-android-101-20261223.json' with {type:'json'};
+import dream110 from '../../public/archive-dream-android-110-20261224.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -783,7 +786,37 @@ const storeDec23Events = Object.entries(storeDec23.releases).map(([id,r]) => ({
  contentEvidence:{id,kind:'store-release-notes',checkedAt:storeDec23.observedAt,url:'/archive-store-releases-20261223.json'},
 }));
 
+const dreamCopy = {
+ 'pipi-dream-android-101-20261223': {
+  title:l('글로 쓰기 단추를 찾기 쉽게','「文字で書く」ボタンを見つけやすく','The “Write it down” button is easier to find'),
+  summary:l(
+   '글로 쓰기 단추를 녹음 단추 바로 위로 옮겼어요. 상징이 붙지 않은 꿈에도 비슷한 상징을 골라 풀이를 볼 수 있어요. 저장과 되살리기도 더 튼튼하게 고쳤어요.',
+   '「文字で書く」ボタンを録音ボタンのすぐ上に移しました。シンボルが付いていない夢でも、近いものを選んで読み解きを見られます。保存と復元もより確実になりました。',
+   'The “Write it down” button now sits right above “Record.” If a dream has no symbols, you can pick a similar one and read about it. Saving and recovery are more reliable.',
+  ),
+ },
+ 'pipi-dream-android-110-20261224': {
+  title:l('상징 사전 156개와 내 상징 만들기','夢のシンボルが156個に。自分のシンボルも作れます','156 dream symbols, plus your own'),
+  summary:l(
+   '꿈 상징 사전이 120개에서 156개로 늘었어요. 사전에 없는 말은 내 상징으로 만들어 나에게 어떤 뜻인지 적어 둘 수 있어요. 이미 남긴 꿈에서도 새 상징을 한 번 다시 찾아요.',
+   '夢のシンボル辞典の収録数が120個から156個に増えました。辞典にない言葉は自分のシンボルにして、自分にとっての意味を書いておけます。これまでの夢からも、新しいシンボルを一度だけ探し直します。',
+   'The dream symbol dictionary grew from 120 to 156. Make your own symbol for a word it doesn’t have and write what it means to you. Dreams you already saved are searched once for the new symbols.',
+  ),
+ },
+};
+const dreamEvents = [[dream110,'/archive-dream-android-110-20261224.json'],[dream101,'/archive-dream-android-101-20261223.json']].map(([store,file]) => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(store.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:store.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  ...dreamCopy[id],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:store.observedAt,url:file},
+ };
+});
+
 export const publicArchiveEvents = [
+ ...dreamEvents,
  ...storeDec23Events,
  gathering120Event,
  ...haruDec23Events,

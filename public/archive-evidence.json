@@ -1,7 +1,41 @@
 {
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-dream-android-110-20261224",
+      "app": "pipi-dream",
+      "platform": "android",
+      "version": "1.1.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-24",
+      "title": {
+        "ko": "상징 사전 156개와 내 상징 만들기",
+        "ja": "夢のシンボルが156個に。自分のシンボルも作れます",
+        "en": "156 dream symbols, plus your own"
+      },
+      "summary": {
+        "ko": "꿈 상징 사전이 120개에서 156개로 늘었어요. 사전에 없는 말은 내 상징으로 만들어 나에게 어떤 뜻인지 적어 둘 수 있어요. 이미 남긴 꿈에서도 새 상징을 한 번 다시 찾아요.",
+        "ja": "夢のシンボル辞典の収録数が120個から156個に増えました。辞典にない言葉は自分のシンボルにして、自分にとっての意味を書いておけます。これまでの夢からも、新しいシンボルを一度だけ探し直します。",
+        "en": "The dream symbol dictionary grew from 120 to 156. Make your own symbol for a word it doesn’t have and write what it means to you. Dreams you already saved are searched once for the new symbols."
+      },
+      "contentEvidence": {
+        "id": "pipi-dream-android-110-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-dream-android-110-20261224.json"
+      }
+    },
     {
       "id": "gathering-scroll-android-120-20261223",
       "app": "gathering-scroll",
@@ -292,6 +326,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-23",
         "url": "/archive-store-releases-20261223.json"
+      }
+    },
+    {
+      "id": "pipi-dream-android-101-20261223",
+      "app": "pipi-dream",
+      "platform": "android",
+      "version": "1.0.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=KR&hl=ko",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-23",
+      "title": {
+        "ko": "글로 쓰기 단추를 찾기 쉽게",
+        "ja": "「文字で書く」ボタンを見つけやすく",
+        "en": "The “Write it down” button is easier to find"
+      },
+      "summary": {
+        "ko": "글로 쓰기 단추를 녹음 단추 바로 위로 옮겼어요. 상징이 붙지 않은 꿈에도 비슷한 상징을 골라 풀이를 볼 수 있어요. 저장과 되살리기도 더 튼튼하게 고쳤어요.",
+        "ja": "「文字で書く」ボタンを録音ボタンのすぐ上に移しました。シンボルが付いていない夢でも、近いものを選んで読み解きを見られます。保存と復元もより確実になりました。",
+        "en": "The “Write it down” button now sits right above “Record.” If a dream has no symbols, you can pick a similar one and read about it. Saving and recovery are more reliable."
+      },
+      "contentEvidence": {
+        "id": "pipi-dream-android-101-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-dream-android-101-20261223.json"
       }
     },
     {

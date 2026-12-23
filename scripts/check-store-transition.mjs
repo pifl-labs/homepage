@@ -45,7 +45,10 @@ for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.
 // 2026-12-23: Hanpok (gathering-scroll) 1.2.0, public listing read in KR/JP/US.
 const hanpokStore = exactPlayReceipt('archive-hanpok-120-20261223.json');
 const hanpok120 = hanpokStore.releases['gathering-scroll-android-120-20261223'].markets.KR;
-const newestPlay = {'pipi-draw':draw140.android,'gathering-scroll':{...hanpok120,date:hanpok120.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+// 2026-12-24: Yesternight 1.1.0, public listing read in KR/JP/US.
+const dreamStore = exactPlayReceipt('archive-dream-android-110-20261224.json');
+const dream110 = dreamStore.releases['pipi-dream-android-110-20261224'].markets.KR;
+const newestPlay = {'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok120,date:hanpok120.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
