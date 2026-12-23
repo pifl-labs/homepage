@@ -10,14 +10,14 @@ interface Props { lang?: Lang; homeHref?: string }
 // 위는 소개(Hero·Showcase), 아래 #support 는 원래 있던 지원 안내다. 두 쪽 다 지우지 않는다.
 // 지원·방침은 형제 앱처럼 ko·en·ja 로케일 경로마다 그 언어 본문 하나만 서빙한다
 // (자기 canonical + ko/en/ja alternate, x-default 는 사이트 규칙대로 /ko/). 무prefix 경로는 영어 본문(canonical /en/).
-// 1.2.0 부터 게임 화면은 한국어·영어·일본어다. 첫 실행 때 기기 언어를 따르고(한국어 기기 → 한국어, 일본어 → 일본어, 그 밖 → 영어),
+// 1.2.0 부터 게임 화면은 한국어·영어·일본어, 1.4.6(Android 1.4.0)부터 번체 중국어도다. 첫 실행 때 기기 언어를 따르고(한국어·일본어·중국어(간체 기기도 번체) → 그 언어, 그 밖 → 영어, l10n.gd),
 // 1.2.0 전 저장이 있던 사람은 한국어 그대로다. 언제든 기록 → 설정 → '언어 · Language'(language_row.gd, 모든 판에서 이 글자)에서 바꾼다.
 // 판매국은 중국 본토·베트남을 뺀 모든 App Store·Google Play 국가다. 값은 한국어 판만 ₩5,500 으로 적고,
 // en·ja 판은 한 번 사는 앱 내 구매이며 스토어가 그 나라 통화로 값을 보여 준다고만 쓴다.
 // 앱 화면 문구(버튼·메뉴)는 haru 저장소의 글자 그대로 쓴다. 한국어는 season/scripts/app:
 //   기록 → 설정 → 구매 → '구매 복원'(tab_purchase.gd) · 팩 안내 '이야기 그림을 더 받을까요?' · '약 NNNMB · Wi‑Fi 권장' ·
 //   나중에 → 다음 이야기 그림은 기본 배경, 아홉 살부터 장신구 안 보임, 다음 실행에 다시 물음 [받기] [나중에](pack_prompt.gd).
-//   묻는 때: 이 기기의 첫 판은 첫 봄을 마치고 첫 여름 집에서, 그 밖에는 켤 때(pack_when.gd). 팩 자리: iOS 는 OS 캐시,
+//   묻는 때(1.4.4 부터): 이 기기의 첫 판은 6세 겨울 집에서 앞의 두 팩, 10세 겨울 집에서 늦은 팩, 그 밖에는 켤 때(pack_when.gd). 팩 자리: iOS 는 OS 캐시,
 //   Android 는 앱 저장 공간(pack_loader.gd pack_root — 캐시는 저장 공간이 모자라면 지워져서 2026-12-05 옮김).
 // 영어·일본어는 season/assets/l10n/en.json·ja.json 에서 그 한국어 글자를 열쇠로 찾은 값이다
 //   (Records/記録 → Settings/設定 → Purchases/購入 → Restore Purchases/購入を復元, New Dreams Bundle/新しい夢セット,
@@ -50,12 +50,12 @@ const chrome = {
   },
   en: {
     docTitle: 'Haru Seasons: Cozy Life Sim - PiFl Labs',
-    docDesc: 'Raise Haru from age six through 48 seasons in a seaside town. A life-sim game in English, Japanese and Korean, free through the first ending, with no ads. Screens, video, FAQ and support.',
+    docDesc: 'Raise Haru from age six through 48 seasons in a seaside town. A life-sim game in English, Japanese, Korean and Traditional Chinese, free through the first ending, with no ads. Screens, video, FAQ and support.',
     support: 'Help and contact',
   },
   ja: {
     docTitle: 'ハルの季節：ほのぼの育成ゲーム - PiFl Labs',
-    docDesc: '6歳のハルの保護者になり、海辺の町で48の季節を過ごす育成シミュレーション。日本語・英語・韓国語に対応。最初の物語はエンディングまで無料、広告なし。画面・動画・よくある質問はこちら。',
+    docDesc: '6歳のハルの保護者になり、海辺の町で48の季節を過ごす育成シミュレーション。日本語・英語・韓国語・中国語（繁体字）に対応。最初の物語はエンディングまで無料、広告なし。画面・動画・よくある質問はこちら。',
     support: '使い方・お問い合わせ',
   },
 }[lang];
@@ -63,7 +63,7 @@ const chrome = {
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication',
   name: appName(release, lang), applicationCategory: release.schemaCategory, description: chrome.docDesc,
-  url: canonical, inLanguage: ['ko', 'en', 'ja'], operatingSystem: [release.stores.ios && 'iOS', release.stores.android && 'Android'].filter(Boolean).join(', '),
+  url: canonical, inLanguage: ['ko', 'en', 'ja', 'zh-Hant'], operatingSystem: [release.stores.ios && 'iOS', release.stores.android && 'Android'].filter(Boolean).join(', '),
   image: OG_IMAGE, offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
   publisher: { '@id': `${BASE}/#organization` },
   installUrl: stores, datePublished: release.release?.since,
@@ -96,7 +96,7 @@ const jsonLd = {
         <p>여섯 살 봄부터 열일곱 살 겨울까지, 하루와 함께 바다 마을의 48계절을 보내는 육성 시뮬레이션이에요.</p>
         <p>계절마다 수업·일하기·쉬기 가운데 일정 세 칸을 짜서 하루를 키워요. 가을에는 축제 대회에 나가고, 이야기 속 선택으로 하루의 길을 함께 정해요.</p>
         <p>열여덟 살이 되면 그동안 자란 모습에 따라 엔딩을 맞아요. 본 엔딩은 새 이야기를 시작해도 엔딩 앨범에 남아요.</p>
-        <p class="support-note">1.2.0 버전부터 게임을 한국어·영어·일본어로 즐길 수 있어요. 처음 켤 때는 기기 언어를 따라요(한국어 기기는 한국어, 일본어 기기는 일본어, 그 밖의 언어는 영어). 1.2.0 전부터 하던 저장이 있으면 한국어 그대로예요. 언어는 <strong>기록 → 설정 → '언어 · Language'</strong>에서 언제든 바꿀 수 있어요.</p>
+        <p class="support-note">게임은 한국어·영어·일본어·중국어(번체)로 즐길 수 있어요. 처음 켤 때는 기기 언어를 따라요(한국어·일본어·중국어 기기는 그 언어로, 그 밖의 기기는 영어로 열려요. 중국어는 번체로 나와요). 1.2.0 전부터 하던 저장이 있으면 한국어 그대로예요. 언어는 <strong>기록 → 설정 → '언어 · Language'</strong>에서 언제든 바꿀 수 있어요.</p>
         <p class="support-note">중국 본토와 베트남을 뺀 모든 나라의 App Store와 Google Play에서 받을 수 있어요.</p>
       </article>
 
@@ -116,7 +116,7 @@ const jsonLd = {
         <p>진행 중인 이야기와 엔딩 앨범, 설정은 이 기기 안에만 저장돼요. 회사 서버에 저장하거나 다른 기기와 동기화하지 않아서, 앱을 지우면 진행도 함께 사라지고 회사가 되살려 드릴 수 없어요. 산 '새 꿈 묶음'은 아래 '구매 복원'으로 되찾을 수 있어요.</p>
 
         <h3>그림을 받을지 물어봐요.</h3>
-        <p>게임 그림의 많은 부분은 추가 리소스 팩으로 따로 받아요. 이 기기에서 처음 하는 이야기라면 첫 봄을 마치고 첫 여름에 집 화면으로 돌아왔을 때, 그 밖에는 앱을 켤 때 <strong>'이야기 그림을 더 받을까요?'</strong> 안내가 떠요. 안내에는 받을 크기와 'Wi-Fi 권장'이 나와요. <strong>받기</strong>를 누르면 내려받기 시작하고, 받는 동안에도 계속 놀 수 있어요. <strong>나중에</strong>를 누르면 받지 않고 계속 놀 수 있지만, 다음 이야기 그림이 기본 배경으로 바뀌고 아홉 살부터는 장신구도 하루 몸에 보이지 않아요. 다음에 앱을 켤 때 다시 물어봐요.</p>
+        <p>게임 그림의 많은 부분은 추가 리소스 팩으로 따로 받아요. 이 기기에서 처음 하는 이야기라면 여섯 살 겨울에 집 화면에서 처음 묻고, 나머지는 열 살 겨울에 한 번 더 물어요. 엔딩을 본 뒤에는 앱을 켤 때 한 번에 물어요. 그때마다 <strong>'이야기 그림을 더 받을까요?'</strong> 안내가 떠요. 안내에는 받을 크기와 'Wi-Fi 권장'이 나와요. <strong>받기</strong>를 누르면 내려받기 시작하고, 받는 동안에도 계속 놀 수 있어요. <strong>나중에</strong>를 누르면 받지 않고 계속 놀 수 있지만, 다음 이야기 그림이 기본 배경으로 바뀌고 아홉 살부터는 장신구도 하루 몸에 보이지 않아요. 다음에 앱을 켤 때 다시 물어봐요.</p>
         <p>받은 팩은 iOS에서는 기기의 임시 저장 공간(캐시)에, Android에서는 앱 저장 공간에 있어요. iOS에서 저장 공간이 모자라 시스템이 캐시를 비우면 다음에 켤 때 다시 물어봐요.</p>
 
         <h3>구매를 복원하고 싶어요.</h3>
@@ -147,7 +147,7 @@ const jsonLd = {
         <p>A life-sim game in which you spend 48 seasons in a seaside town with Haru, from the spring she is six to the winter she is seventeen.</p>
         <p>Each season, you raise Haru by filling three schedule slots with classes, work and rest. In autumn she enters festival contests, and the choices you make in each story help decide her path.</p>
         <p>At eighteen she reaches an ending shaped by how she has grown. Endings you have seen stay in the Ending Album even when you start a new story.</p>
-        <p class="support-note">From version 1.2.0 the game is available in English, Japanese and Korean. The first time you open it, it follows your device language: Korean on a Korean device, Japanese on a Japanese device and English for any other language. If you already had a save from before 1.2.0, the game stays in Korean. You can switch at any time in <strong>Records → Settings → <span lang="ko">언어</span> · Language</strong> (Korean version: <span lang="ko">기록 → 설정 → 언어 · Language</span>).</p>
+        <p class="support-note">The game is available in English, Japanese, Korean and Traditional Chinese. The first time you open it, it follows your device language: Korean, Japanese and Chinese devices get their own language (Chinese is shown in Traditional characters), and any other device gets English. If you already had a save from before 1.2.0, the game stays in Korean. You can switch at any time in <strong>Records → Settings → <span lang="ko">언어</span> · Language</strong> (Korean version: <span lang="ko">기록 → 설정 → 언어 · Language</span>).</p>
         <p class="support-note">The original Korean title is <span lang="ko">하루의 계절</span>. The game is sold on the App Store and Google Play in every country except mainland China and Vietnam.</p>
       </article>
 
@@ -167,7 +167,7 @@ const jsonLd = {
         <p>Your current story, Ending Album and settings are saved only on this device. They are not stored on our servers or synced to other devices, so deleting the app also deletes your progress, and we cannot restore it. A New Dreams Bundle purchase can be recovered with Restore Purchases (see below).</p>
 
         <h3>The game asks whether to download more artwork.</h3>
-        <p>Much of the game's artwork comes in additional resource packs that are downloaded separately. In your first story on a device, the game asks when you return home in Haru's first summer, after the first spring; otherwise it asks when you open the game. The prompt, titled <strong>Download more story art?</strong> (Korean version: <span lang="ko">이야기 그림을 더 받을까요?</span>), shows the download size and recommends Wi-Fi. Tap <strong>Get Art</strong> (Korean version: <span lang="ko">받기</span>) to start; you can keep playing while it downloads. Tap <strong>Later</strong> (Korean version: <span lang="ko">나중에</span>) to keep playing without it, but upcoming story art switches to basic backgrounds, and from age nine, accessories won't show on Haru either. The game will ask again the next time you open it.</p>
+        <p>Much of the game's artwork comes in additional resource packs that are downloaded separately. In your first story on a device, the game asks on the home screen in the winter Haru is six, and once more for the rest in the winter she is ten. After you have seen an ending, it asks for everything at once when you open the game. The prompt, titled <strong>Download more story art?</strong> (Korean version: <span lang="ko">이야기 그림을 더 받을까요?</span>), shows the download size and recommends Wi-Fi. Tap <strong>Get Art</strong> (Korean version: <span lang="ko">받기</span>) to start; you can keep playing while it downloads. Tap <strong>Later</strong> (Korean version: <span lang="ko">나중에</span>) to keep playing without it, but upcoming story art switches to basic backgrounds, and from age nine, accessories won't show on Haru either. The game will ask again the next time you open it.</p>
         <p>On iOS, downloaded packs are kept in your device's cache; if the system clears the cache because storage is low, the game will ask again the next time you open it. On Android, they are kept in the app's own storage.</p>
 
         <h3>How do I restore my purchase?</h3>
@@ -198,7 +198,7 @@ const jsonLd = {
         <p>6歳の春から17歳の冬まで、海辺の町でハルと48の季節を過ごす育成シミュレーションです。</p>
         <p>季節ごとに授業・仕事・休みから3つの予定を組んで、ハルを育てます。秋には祭りの大会に出場し、物語の中の選択でハルの進む道を一緒に決めていきます。</p>
         <p>18歳になると、それまでの成長に応じたエンディングを迎えます。見たエンディングは、新しい物語を始めてもエンディングアルバムに残ります。</p>
-        <p class="support-note">バージョン1.2.0から、ゲームは日本語・英語・韓国語で遊べます。初めて起動したときは端末の言語に合わせて表示されます（日本語の端末なら日本語、韓国語の端末なら韓国語、それ以外は英語）。1.2.0より前のセーブデータがある場合は韓国語のままです。言語は<strong>記録 → 設定 → 「<span lang="ko">언어</span> · Language」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 언어 · Language</span>）でいつでも切り替えられます。</p>
+        <p class="support-note">ゲームは日本語・英語・韓国語・中国語（繁体字）で遊べます。初めて起動したときは端末の言語に合わせて表示されます（日本語・韓国語・中国語の端末ならその言語、それ以外は英語。中国語は繁体字で表示されます）。1.2.0より前のセーブデータがある場合は韓国語のままです。言語は<strong>記録 → 設定 → 「<span lang="ko">언어</span> · Language」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 언어 · Language</span>）でいつでも切り替えられます。</p>
         <p class="support-note">韓国語の原題は「<span lang="ko">하루의 계절</span>」です。中国本土とベトナムを除くすべての国と地域のApp Store・Google Playで販売しています。</p>
       </article>
 
@@ -218,7 +218,7 @@ const jsonLd = {
         <p>進行中の物語、エンディングアルバム、設定はこの端末の中にだけ保存されます。当社のサーバーに保存したり、ほかの端末と同期したりはしないため、アプリを削除すると進行状況も消え、当社で元に戻すことはできません。購入した「新しい夢セット」は、下の「購入を復元」で取り戻せます。</p>
 
         <h3>絵をダウンロードするか聞かれます。</h3>
-        <p>ゲームの絵の多くは、追加リソースパックとして別にダウンロードします。この端末で最初の物語なら最初の春を終えて最初の夏に家の画面へ戻ったとき、それ以外はアプリを起動したときに、<strong>「物語のイラストを追加でダウンロードしますか？」</strong>（韓国語版：「<span lang="ko">이야기 그림을 더 받을까요?</span>」）という案内が表示されます。案内にはダウンロードするサイズと「Wi-Fi推奨」が表示されます。<strong>「ダウンロード」</strong>（韓国語版：「<span lang="ko">받기</span>」）を押すとダウンロードが始まり、その間も遊び続けられます。<strong>「あとで」</strong>（韓国語版：「<span lang="ko">나중에</span>」）を押すとダウンロードせずに遊び続けられますが、この先の物語のイラストは基本の背景になり、9歳からはアクセサリーもハルの体に表示されません。次にアプリを起動したときにもう一度聞かれます。</p>
+        <p>ゲームの絵の多くは、追加リソースパックとして別にダウンロードします。この端末で最初の物語なら、ハルが6歳の冬に家の画面で、残りは10歳の冬にもう一度聞かれます。エンディングを見たあとは、アプリを起動したときにまとめて聞かれます。そのとき、<strong>「物語のイラストを追加でダウンロードしますか？」</strong>（韓国語版：「<span lang="ko">이야기 그림을 더 받을까요?</span>」）という案内が表示されます。案内にはダウンロードするサイズと「Wi-Fi推奨」が表示されます。<strong>「ダウンロード」</strong>（韓国語版：「<span lang="ko">받기</span>」）を押すとダウンロードが始まり、その間も遊び続けられます。<strong>「あとで」</strong>（韓国語版：「<span lang="ko">나중에</span>」）を押すとダウンロードせずに遊び続けられますが、この先の物語のイラストは基本の背景になり、9歳からはアクセサリーもハルの体に表示されません。次にアプリを起動したときにもう一度聞かれます。</p>
         <p>ダウンロードしたパックは、iOSでは端末のキャッシュに、Androidではアプリ専用の保存領域に保存されます。iOSで空き容量が足りずシステムがキャッシュを消去した場合は、次に起動したときにもう一度聞かれます。</p>
 
         <h3>購入を復元したいです。</h3>

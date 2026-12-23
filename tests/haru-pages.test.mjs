@@ -11,7 +11,7 @@ const PAGES = { support: '', privacy: 'privacy/' };
 const LOCALES = ['ko', 'en', 'ja'];
 const proof = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json', import.meta.url), 'utf8'));
 const exactStore = proof.markets.KR.storeUrl;
-const store = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261223.json', import.meta.url), 'utf8'));
+const store = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261224.json', import.meta.url), 'utf8'));
 const playStore = `https://play.google.com/store/apps/details?id=${store.android.KR.packageId}`;
 const file = (prefix, page) => new URL(`../dist/${prefix ? `${prefix}/` : ''}apps/haru/${PAGES[page]}index.html`, import.meta.url);
 const skip = !existsSync(file('ko', 'privacy')) && 'dist/ 가 없습니다 — npm run build 뒤에 실행하세요';
@@ -92,15 +92,15 @@ test('intro shows real game media and keeps support one tap away', { skip }, () 
   }
 });
 
-// 1.2.0 부터 게임 화면이 한국어·영어·일본어로 나온다. 각 판은 그 언어판 화면 글자(haru season/assets/l10n/{en,ja}.json 의 값)를
+// 1.2.0 부터 게임 화면이 한국어·영어·일본어로, 1.4.6(Android 1.4.0)부터 번체 중국어로도 나온다. 각 판은 그 언어판 화면 글자(haru season/assets/l10n/{en,ja}.json 의 값)를
 // 먼저 쓰고, en·ja 판은 한국어로 노는 사람을 위해 한국어판 글자를 괄호에 함께 적는다.
 // 팩 안내는 haru main 의 pack_prompt.gd(제목 '이야기 그림을 더 받을까요?', 나중에 → 다음 이야기 그림은 기본 배경·아홉 살부터 장신구 안 보임)
-// 와 pack_when.gd(첫 판은 첫 여름 집에서 묻는다)를 따른다.
+// 와 pack_when.gd(첫 판은 6세 겨울 집, 늦은 팩은 10세 겨울 집에서 묻는다)를 따른다.
 const KO_LABELS = ['새 꿈 묶음', '구매 복원', '받기', '나중에', '이야기 그림을 더 받을까요?'];
 const SUPPORT_LABELS = {
-  ko: ['₩5,500', '기록 → 설정 → \'언어 · Language\'', '중국 본토와 베트남', '아홉 살부터는 장신구', '첫 여름', ...KO_LABELS],
-  en: ['New Dreams Bundle', 'Restore Purchases', 'Download more story art?', 'Get Art', 'Later', 'Records → Settings → Purchases', '언어', '· Language', 'mainland China and Vietnam', 'from age nine', 'first summer', ...KO_LABELS],
-  ja: ['新しい夢セット', '購入を復元', '物語のイラストを追加でダウンロードしますか？', 'ダウンロード', 'あとで', '記録 → 設定 → 購入', '언어', '· Language', '中国本土とベトナム', '9歳からはアクセサリー', '最初の夏', ...KO_LABELS],
+  ko: ['₩5,500', '기록 → 설정 → \'언어 · Language\'', '중국 본토와 베트남', '아홉 살부터는 장신구', '여섯 살 겨울', '열 살 겨울', '중국어(번체)', ...KO_LABELS],
+  en: ['New Dreams Bundle', 'Restore Purchases', 'Download more story art?', 'Get Art', 'Later', 'Records → Settings → Purchases', '언어', '· Language', 'mainland China and Vietnam', 'from age nine', 'in the winter Haru is six', 'Traditional Chinese', ...KO_LABELS],
+  ja: ['新しい夢セット', '購入を復元', '物語のイラストを追加でダウンロードしますか？', 'ダウンロード', 'あとで', '記録 → 設定 → 購入', '언어', '· Language', '中国本土とベトナム', '9歳からはアクセサリー', '6歳の冬', '10歳の冬', '中国語（繁体字）', ...KO_LABELS],
 };
 test('support pages state the sales model and the exact in-app labels', { skip }, () => {
   for (const prefix of [...LOCALES, '']) {
@@ -130,7 +130,7 @@ test('Haru pages use the 1.2.0 names and drop Korean-only, Korean-storefront, ol
     }
     const app = [...read(prefix, 'support').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1])).find(d => d['@type'] === 'SoftwareApplication');
     assert.equal(app.name, storeName);
-    assert.deepEqual(app.inLanguage, ['ko', 'en', 'ja']);
+    assert.deepEqual(app.inLanguage, ['ko', 'en', 'ja', 'zh-Hant']);
   }
 });
 

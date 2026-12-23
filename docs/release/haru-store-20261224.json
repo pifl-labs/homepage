@@ -1,0 +1,69 @@
+{
+  "id": "haru-store-20261224",
+  "kind": "store-check",
+  "observedAt": "2026-12-24",
+  "ios": {
+    "KR": {
+      "appId": 6832961707,
+      "bundleId": "com.pifl.pipi.haru",
+      "name": "하루의 계절: 육성 시뮬레이션",
+      "version": "1.4.6",
+      "releaseTimestamp": "2026-12-23T21:13:53Z",
+      "dateKST": "2026-12-24",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software",
+      "observedAt": "2026-12-23T21:39:08Z"
+    },
+    "JP": {
+      "appId": 6832961707,
+      "bundleId": "com.pifl.pipi.haru",
+      "name": "ハルの季節：ほのぼの育成ゲーム",
+      "version": "1.4.6",
+      "releaseTimestamp": "2026-12-23T21:13:53Z",
+      "dateKST": "2026-12-24",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6832961707&country=jp&entity=software",
+      "observedAt": "2026-12-23T21:39:09Z"
+    },
+    "US": {
+      "appId": 6832961707,
+      "bundleId": "com.pifl.pipi.haru",
+      "name": "Haru Seasons: Cozy Life Sim",
+      "version": "1.4.6",
+      "releaseTimestamp": "2026-12-23T21:13:53Z",
+      "dateKST": "2026-12-24",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6832961707&country=us&entity=software",
+      "observedAt": "2026-12-23T21:39:10Z"
+    }
+  },
+  "android": {
+    "KR": {
+      "packageId": "com.pifl.pipi.haru",
+      "name": "하루의 계절: 육성 시뮬레이션",
+      "version": "1.4.7",
+      "listingUpdated": "2026-12-24",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "httpStatus": 200,
+      "observedAt": "2026-12-23T21:39:09Z",
+      "sourceBodySHA256": "75520c7ccf774133cd8491f58e07dc8654fcdcb84c6fe64bbf8d62ff132a3725"
+    },
+    "JP": {
+      "packageId": "com.pifl.pipi.haru",
+      "name": "ハルの季節：ほのぼの育成ゲーム",
+      "version": "1.4.7",
+      "listingUpdated": "2026-12-24",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ja",
+      "httpStatus": 200,
+      "observedAt": "2026-12-23T21:39:09Z",
+      "sourceBodySHA256": "0e7d54cfa7d9b27c6849cd7c7470e7081d6958c3b3d1167edcc49aca45f48eb9"
+    },
+    "US": {
+      "packageId": "com.pifl.pipi.haru",
+      "name": "Haru Seasons: Cozy Life Sim",
+      "version": "1.4.7",
+      "listingUpdated": "2026-12-24",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=en",
+      "httpStatus": 200,
+      "observedAt": "2026-12-23T21:39:10Z",
+      "sourceBodySHA256": "46514505a4adcdc9c3acc650ed5a9049ba94abbc2f7d8910be009f73d50a0783"
+    }
+  }
+}

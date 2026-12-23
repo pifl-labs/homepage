@@ -25,7 +25,7 @@ const sky100 = JSON.parse(readFileSync(new URL('../public/archive-sky-ios-100-20
 const haru100 = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json',import.meta.url),'utf8'));
 // 2026-12-17: Haru iOS 1.1.1 and its public Google Play listing (same-morning receipt).
 const tideStore = JSON.parse(readFileSync(new URL('../public/archive-tide-131-20261217.json',import.meta.url),'utf8'));
-const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261223.json',import.meta.url),'utf8'));
+const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261224.json',import.meta.url),'utf8'));
 const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json',import.meta.url),'utf8'));
 const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
 // 2026-12-22: Photo Outlines 1.4.0 (72) on both stores (Apple lookup + Play production receipt).
