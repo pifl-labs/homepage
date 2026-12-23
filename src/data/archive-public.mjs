@@ -29,6 +29,7 @@ import draw140Evidence from '../../public/archive-draw-140-20261222.json' with {
 import gathering100 from '../../public/archive-gathering-android-100-20261120.json' with {type:'json'};
 import dec23 from '../../public/archive-store-check-20261223.json' with {type:'json'};
 import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type:'json'};
+import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -761,6 +762,23 @@ const haruDec23Events = Object.entries(haruDec23.releases).map(([id,r]) => ({
  contentEvidence:{id,kind:'store-release-notes',checkedAt:haruDec23.observedAt,url:'/archive-haru-releases-20261223.json'},
 }));
 
+// Every style built its own way; weeks and postcards begun before keep their layout.
+const gathering130Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hanpok130.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hanpok130.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('아홉 가지 엽서가 저마다 다른 모습으로','九つの絵はがきが、それぞれ違う姿に','Nine postcards, each built its own way'),
+  summary:l(
+   '책가도는 책장으로, 타일은 타일 벽으로, 문장 두루마리는 방패로. 고른 그림체에 따라 엽서의 짜임이 달라져요. 새로 시작하는 주부터 바뀌고, 이미 만든 엽서는 그대로 남아요. 남기고 싶은 하루는 모든 그림체에서 크게 놓을 수 있어요. 엽서를 보낼 때 받는 사람에게 한마디를 적을 수 있고, 알림은 엽서가 도착할 때만 받을 수도 있어요. 기록을 파일 하나로 저장해 새 휴대폰으로 옮길 수 있고, 쓰다 만 모임 한 폭도 사라지지 않아요.',
+   '冊架図は本棚に、タイルはタイルの壁に、紋章は並んだ盾に。選んだ画風によって、絵はがきの組み立てが変わります。新しく始める週から変わり、これまでの絵はがきはそのまま残ります。残したい一日は、すべての画風で大きく載せられます。絵はがきを送るときは相手へのひとことを書け、お知らせは絵はがきが届いたときだけにもできます。記録はファイル一つに保存して新しい端末に移せ、書きかけの集いの一幅も消えません。',
+   'A bookcase, a tiled wall, a row of shields: the style you choose now changes how the whole card is put together. It starts with your next week, and postcards you already have stay as they are. One day can be shown large in every style. Add a line for the person you send a postcard to, and get a reminder only when a postcard arrives, if every day is too much. Save your postcards and scrolls to one file to move them to a new phone. A half-written gathering scroll is kept, too.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok130.observedAt,url:'/archive-hanpok-130-20261224.json'},
+ };
+})();
+
 // The quilt postcard sewn as a patchwork; postcards made before keep their layout.
 const gathering120Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hanpok120.releases), date=markets.KR.listingUpdated;
@@ -816,6 +834,7 @@ const dreamEvents = [[dream110,'/archive-dream-android-110-20261224.json'],[drea
 });
 
 export const publicArchiveEvents = [
+ gathering130Event,
  ...dreamEvents,
  ...storeDec23Events,
  gathering120Event,
