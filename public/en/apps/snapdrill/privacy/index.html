@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Snapdrill 1.0.0 privacy copy from pipi-drill 11e1752; website contact, effective date, and navigation adapted. -->
+<!-- Snapdrill 1.0.0 privacy copy from pipi-drill 6876532; website contact, effective date, and navigation adapted. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -44,7 +44,7 @@
       <h1>Snapdrill Privacy Policy</h1>
 
       <p class="meta">
-        Effective date: December 23, 2026<br />
+        Effective date: December 24, 2026<br />
         Applies to: the Snapdrill app (iPhone and Android)<br />
         Operator: PiFl Labs<br />
         Contact: <a href="mailto:hello@pifl-labs.com">hello@pifl-labs.com</a>
@@ -59,12 +59,12 @@
       <h2>2. Camera and photos</h2>
 
       <ul>
-        <li>The app uses the camera when you snap a question. On iPhone, the app asks for camera permission at that point. On Android, the app uses the document scanner screen of Google Play services and does not request camera permission itself. Google Play services may download this document scanner the first time you use it.</li>
+        <li>The app uses the camera when you snap a question. On iPhone, the app asks for camera permission at that point. On Android, the app uses the document scanner screen of Google Play services and does not request camera permission itself. Google Play services may download this document scanner the first time you use it. On devices where the scanner is not available, the app opens the device's own camera app.</li>
         <li>Camera permission is optional. If you do not allow it, you can still pick photos, use the sample deck and the rest of the app, and you can change the permission in your device settings at any time.</li>
-        <li>Picking a photo uses the system photo picker. The app receives only the photos you pick and does not request access to your whole photo library.</li>
+        <li>Picking a photo uses the system photo picker (or the system file picker on some Android versions). The app receives only the photos you pick and does not request access to your whole photo library.</li>
         <li>Text in photos is recognized on your device (Apple Vision on iPhone, the PaddleOCR text recognition models bundled with the app on Android). Photos and recognized text are not sent to any server.</li>
         <li>Copies of photos made by the app (straightened and resized pages, question and figure crops) do not keep photo metadata such as the shooting location.</li>
-        <li>When you finish snapping, the app deletes temporary processing files and the original scans. If the app closes while you are snapping, it keeps the temporary processing files (photo copies, recognized text, the questions you picked and your edits) on your device so that you can continue later, and deletes them when you finish or discard that snapping. You can continue for 7 days; after that, the app deletes them without asking the next time you open it. These temporary files are not included in device backups. Copies that the photo picker leaves in the app's temporary folder are cleaned up by the operating system.</li>
+        <li>When you finish snapping, the app deletes temporary processing files and the original scans. If the app closes while you are snapping, it keeps the temporary processing files (photo copies, recognized text, the questions you picked and your edits) on your device so that you can continue later, and deletes them when you finish or discard that snapping. You can continue for 7 days; after that, the app deletes them without asking the next time you open it. These temporary files are not included in device backups. Copies that the photo picker leaves in the app's temporary folder are also deleted when you finish or discard that snapping. When you add or change a photo on a saved question, that copy is deleted once you are done. If there is a snapping you can still continue, it is deleted when you finish or discard that snapping.</li>
       </ul>
 
       <h2>3. Information stored on your device</h2>
@@ -72,9 +72,9 @@
       <p>The following information, which the app needs to work, is stored in the app's storage on your device. We cannot see it.</p>
 
       <ul>
-        <li>Your questions: deck names and colors, photos of saved questions (question and figure crops), question, passage and choice text, answers, answer notes and answer photos (if you add them to check against when you review), and notes. If you add the sample deck, its questions are stored in the same place.</li>
+        <li>Your questions: deck names and colors, photos of saved questions (question and figure crops), question, passage and choice text, answers, answer notes and answer photos (if you add them to check against when you review), and notes. Each question is also stored with the date you saved it, its language, its question number, and an in-app ID that groups questions saved from the same photo. If you crop or replace the photo of a saved question, the first photo, including any part you cut off, is kept until you delete that question. If you leave the app while writing a note, the unsaved text is kept for the time being and deleted when you save or discard it (or the next time you open the app, if the question was deleted or its note has changed). If you add the sample deck, its questions are stored in the same place.</li>
         <li>Study history: results for each question, review schedule, wrong-answer notebook, bookmarks, today's set, study streak and the number of questions solved each day</li>
-        <li>Settings: question languages, app language, questions per day, text size, theme, whether you finished the first-run guide, and whether review reminders are on and their time</li>
+        <li>Settings: question languages, app language, questions per day, exam date (if you add one), the questions per day you had before raising it for the exam (if you raise it on the exam card), text size, theme and style, whether you finished the first-run guide, and whether review reminders are on and their time</li>
         <li>Usage counts: how often features are used, counted per day (for example, photos snapped, questions saved, questions edited on the review screen, questions reviewed and answered correctly, review time in ranges, and counts per question language). They contain no question text, photos, answers or notes. To count whether questions saved without review were edited later, the app also keeps those questions' internal IDs for 30 days. We do not receive these counts.</li>
       </ul>
 
@@ -83,10 +83,10 @@
       <ul>
         <li>Resetting study history in Settings deletes your answer history. Your decks and questions remain.</li>
         <li>Deleting a question, or deleting all your questions in Settings, deletes the photos and text together with their answer history.</li>
-        <li>Deleting the app deletes everything.</li>
+        <li>Deleting the app deletes everything in the app's storage on your device. A copy in your device backup may remain in that backup.</li>
       </ul>
 
-      <p>Usage counts older than 60 days are deleted automatically. The date you first saved a question is kept until you delete the app.</p>
+      <p>Usage counts older than 60 days are deleted automatically when you open the app. The date you first saved a question is kept until you delete the app.</p>
 
       <p>If you turn on review reminders, your device shows at most one notification a day at the time you choose. It can show how many questions are due, but never the question text. The app does not send your reminder settings or scheduled reminders off your device. On Android, the remaining reminder times and text are kept on the device so they can be set again after a restart. The app asks for notification permission only when you turn reminders on, and you can turn them off at any time in the app or in your device settings.</p>
 
