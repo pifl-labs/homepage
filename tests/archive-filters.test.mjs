@@ -15,7 +15,7 @@ test('app union intersects platform/year/type; empty app selection means all',()
  assert.deepEqual(filter(['pipi-focus','pipi-draw'],{year:'2026',platform:'android',kind:'all'}),archiveReleaseCards.filter(c=>['pipi-focus','pipi-draw'].includes(c.app)&&c.sortDate.startsWith('2026')&&c.releases.some(r=>r.platform==='android')));
  assert.ok(filter(['pipi-focus']).length>6);
  // The shared 1.1.0 card is eligible under either platform; the platform-specific 1.1.1 entries stay separate.
- assert.deepEqual(filter(['pipi-sky'],{year:'all',platform:'ios',kind:'released'}).map(c=>[c.id,c.version]),[['pipi-sky-ios-113-20261219','1.1.3'],['pipi-sky-ios-111-20261219','1.1.1'],['pipi-sky-shared-1.1.0','1.1.0'],['pipi-sky-ios-1.0.1-dec09','1.0.1'],['pipi-sky-ios-100-20261207','1.0.0']]);
+ assert.deepEqual(filter(['pipi-sky'],{year:'all',platform:'ios',kind:'released'}).map(c=>[c.id,c.version]),[['pipi-sky-ios-115-20261223','1.1.5'],['pipi-sky-ios-113-20261219','1.1.3'],['pipi-sky-ios-111-20261219','1.1.1'],['pipi-sky-shared-1.1.0','1.1.0'],['pipi-sky-ios-1.0.1-dec09','1.0.1'],['pipi-sky-ios-100-20261207','1.0.0']]);
  assert.ok(filter(['pipi-sky'],{year:'all',platform:'android',kind:'released'}).length>0);
  assert.ok(archiveReleaseCards.every(e=>e.releases.every(r=>r.platform!=='web')));
 });

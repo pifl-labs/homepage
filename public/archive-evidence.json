@@ -101,6 +101,294 @@
       }
     },
     {
+      "id": "haru-android-143-20261223",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.3",
+      "build": 62,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "첫 화면과 이야기 선택 개선",
+        "ja": "起動画面と物語の選択肢を改善",
+        "en": "A fuller opening screen and larger story choices"
+      },
+      "summary": {
+        "ko": "벤치에 앉은 하루가 시작 화면을 채우고, 이야기 선택 버튼을 더 쉽게 누를 수 있어요.",
+        "ja": "ベンチに座るハルが起動画面いっぱいに描かれ、物語の選択ボタンも押しやすくなりました。",
+        "en": "Haru on the bench fills the opening screen, and story choices are easier to tap."
+      },
+      "contentEvidence": {
+        "id": "haru-android-143-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-144-20261223",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.4",
+      "build": 63,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "첫해 이야기는 그림 다운로드 없이",
+        "ja": "一年目の物語は画像の追加ダウンロード不要",
+        "en": "First-year story art comes with the app"
+      },
+      "summary": {
+        "ko": "여섯 살 첫해의 이야기 그림이 앱에 들어 있어요. 추가 그림 다운로드 안내는 첫여름이 아니라 여섯 살 겨울에 처음 나와요.",
+        "ja": "六歳の一年目の物語イラストをアプリに収録しました。追加イラストの案内は最初の夏ではなく、六歳の冬に初めて表示されます。",
+        "en": "The app includes the story art for Haru’s first year. The first extra-art download prompt moves from summer to winter at age six."
+      },
+      "contentEvidence": {
+        "id": "haru-android-144-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-145-20261223",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.5",
+      "build": 64,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "첫 승급 축하와 편지 안내 분리",
+        "ja": "最初の昇級のお祝いと手紙の案内を分離",
+        "en": "The first promotion gets its own moment"
+      },
+      "summary": {
+        "ko": "편지 안내가 여섯 살 가을로 옮겨져 첫여름 승급 축하를 가리지 않아요. 일부 화면에서 이야기 끝과 축제 마지막 종목이 가리던 문제도 고쳤어요.",
+        "ja": "手紙の案内を六歳の秋に移し、最初の夏の昇級を邪魔しないようにしました。物語の末尾やお祭りの最後の競技が見切れる問題も修正しました。",
+        "en": "The letter prompt moves to autumn at age six so it no longer covers the first summer promotion. Clipped story endings and the final festival event were also fixed."
+      },
+      "contentEvidence": {
+        "id": "haru-android-145-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-android-146-20261223",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.6",
+      "build": 65,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "선택 결과 미리보기와 재시작 개선",
+        "ja": "選択前の表示と再起動時の復帰を改善",
+        "en": "More reliable previews and resume"
+      },
+      "summary": {
+        "ko": "선택 전에 보이는 수치와 조건을 실제 결과에 맞췄어요. 앱이 닫혔다 다시 열릴 때 저장된 진행 상태로 돌아오는 동작도 다듬었어요.",
+        "ja": "選択前に表示される数値と条件を実際の結果に合わせました。アプリを開き直したときに保存済みの進行状況へ戻る動作も改善しました。",
+        "en": "Choice previews now show numbers and requirements that match the outcome. Resuming saved progress after reopening the app is more reliable."
+      },
+      "contentEvidence": {
+        "id": "haru-android-146-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "haru-ios-131-20261223",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.3.1",
+      "build": 55,
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/id6832961707",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-23T13:09:26Z"
+      },
+      "title": {
+        "ko": "한 해를 마쳤을 때 한 번만 평점 요청",
+        "ja": "一年を終えたときに評価のお願い",
+        "en": "A rating prompt after a year of play"
+      },
+      "summary": {
+        "ko": "일곱 살 봄과 결말을 본 뒤에 평점을 묻는 작은 창이 각각 한 번씩 나와요. 건너뛰어도 계속 플레이할 수 있어요.",
+        "ja": "七歳の春とエンディングのあとに、評価のお願いがそれぞれ一度だけ表示されます。閉じてもそのまま遊べます。",
+        "en": "A small rating prompt can appear once in spring at age seven and once after an ending. Skip either prompt and keep playing."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-131-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-haru-releases-20261223.json"
+      }
+    },
+    {
+      "id": "pipi-bp-ios-130-20261223",
+      "app": "pipi-bp",
+      "platform": "ios",
+      "version": "1.3.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/us/app/id6762258878",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "region": "US",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "ios-store-date"
+      },
+      "title": {
+        "ko": "집중하며 항해하고 배를 키워요",
+        "ja": "集中して航海し、船を育てる",
+        "en": "Steer during a focus session and grow your ship"
+      },
+      "summary": {
+        "ko": "타이머를 멈추지 않고 물 위를 드래그해 배를 조종하거나 화면을 확대할 수 있어요. 항해를 마치면 얻는 상자로 배를 키우고, 해도에서 다음 섬을 확인할 수 있어요.",
+        "ja": "タイマーを止めずに海面をドラッグして船を操縦し、表示を拡大できます。航海で手に入る木箱で船が成長し、海図では次の島を確認できます。",
+        "en": "Steer by dragging on the sea or zoom without stopping the timer. Crates from completed voyages grow your ship, and the sea chart marks the next island."
+      },
+      "contentEvidence": {
+        "id": "pipi-bp-ios-130-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-store-releases-20261223.json"
+      }
+    },
+    {
+      "id": "pipi-legion-android-120-20261223",
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.2.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "전장 그림을 새로 그리고 지역을 추가",
+        "ja": "戦場を描き直し、新たな地域を追加",
+        "en": "Redrawn battlefields and new lands"
+      },
+      "summary": {
+        "ko": "전투 화면을 새로 그리고, 3장부터 11장에 새 지역 세 곳과 적 여섯 종, 우두머리 세 명을 더했어요. 진행 중인 전투로 돌아갈 때 잠깐 빈 화면이 나오던 문제도 고쳤어요.",
+        "ja": "戦闘画面を描き直し、第3章から第11章に三つの地域、六種の敵、三体のボスを追加しました。戦闘に戻る際に一瞬画面が空白になる問題も修正しました。",
+        "en": "Battlefields were redrawn. Chapters 3–11 gained three lands, six enemy types and three bosses. A blank screen when resuming a battle was fixed."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-120-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-store-releases-20261223.json"
+      }
+    },
+    {
+      "id": "pipi-legion-android-121-20261223",
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.2.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-first-observed"
+      },
+      "title": {
+        "ko": "무료 2장에 황금 밀밭과 허수아비 왕",
+        "ja": "無料の第2章に黄金の麦畑とカカシの王",
+        "en": "A golden wheat field and scarecrow king in free Chapter 2"
+      },
+      "summary": {
+        "ko": "무료 2장 2막에 황금 밀밭과 허수아비 왕이 나와요. 전투 전에 적을 미리 볼 수 있고, 장터는 지금 물레에 맞는 상품부터 보여줘요.",
+        "ja": "無料の第2章第2幕に黄金の麦畑とカカシの王が登場します。戦闘前に敵を確認でき、市場では今の糸車に合う品が先に並びます。",
+        "en": "Act 2 of free Chapter 2 adds a golden wheat field and a scarecrow king. See enemies before battle, and find items for your current wheel first in the shop."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-121-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-store-releases-20261223.json"
+      }
+    },
+    {
+      "id": "pipi-sky-ios-115-20261223",
+      "app": "pipi-sky",
+      "platform": "ios",
+      "version": "1.1.5",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/us/app/id6797726159",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-23",
+      "region": "US",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "ios-store-date"
+      },
+      "title": {
+        "ko": "더 자연스러운 유성 궤적",
+        "ja": "流星の軌跡がより自然に",
+        "en": "More natural-looking meteors"
+      },
+      "summary": {
+        "ko": "밤하늘의 유성이 작은 빛점과 가느다란 꼬리를 남기며 짧게 지나가요.",
+        "ja": "夜空の流星が小さな光の点と細い尾を残し、すっと通り過ぎるようになりました。",
+        "en": "Meteors now flash by as small points of light with thin, fading tails."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-ios-115-20261223",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-23",
+        "url": "/archive-store-releases-20261223.json"
+      }
+    },
+    {
       "id": "gathering-scroll-android-110-20261223",
       "app": "gathering-scroll",
       "platform": "android",

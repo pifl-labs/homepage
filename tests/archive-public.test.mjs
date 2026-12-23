@@ -443,6 +443,17 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-store-releases-20261223.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url));
+   const r=proof.releases[e.id];
+   assert.ok(r,e.id);
+   for(const key of ['app','platform','version','url','region','title','summary']) assert.deepEqual(e[key],r[key]);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.deepEqual(e.publication,{date:r.dateKST,basis:r.basis});
+   assert.equal(r.basis,r.platform==='ios'?'ios-store-date':'play-first-observed');
+   for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-haru-releases-20261223.json') {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id];
