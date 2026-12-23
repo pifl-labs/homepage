@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Snapdrill 1.0.0 privacy copy from pipi-drill 11e1752; website contact, effective date, and navigation adapted. -->
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Snapdrill 隐私政策</title>
+    <style>
+      :root {
+        --bg: #f6f9f8;
+        --surface: #ffffff;
+        --text: #17302d;
+        --muted: #4b6360;
+        --accent: #015a5e;
+        --line: #d6e4e1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1716;
+          --surface: #172321;
+          --text: #e6f1ef;
+          --muted: #a9c0bc;
+          --accent: #7fd0c6;
+          --line: #2a3b38;
+        }
+      }
+      body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.75; font-family: "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+      main { max-width: 720px; margin: 0 auto; padding: 24px 16px 72px; }
+      nav { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; margin-bottom: 28px; }
+      nav a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
+      h1 { font-size: clamp(24px, 6vw, 34px); line-height: 1.3; margin: 0 0 20px; }
+      h2 { font-size: 19px; margin: 36px 0 8px; color: var(--accent); }
+      p, li { color: var(--muted); }
+      ul { padding-left: 20px; }
+      a { color: var(--accent); overflow-wrap: anywhere; }
+      .meta { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; color: var(--text); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav><a href="/ko/apps/snapdrill/privacy/" lang="ko" hreflang="ko">한국어</a> <a href="/en/apps/snapdrill/privacy/" lang="en" hreflang="en">English</a> <a href="/ja/apps/snapdrill/privacy/" lang="ja" hreflang="ja">日本語</a> <a href="/zh-hans/apps/snapdrill/privacy/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a> <a href="/zh-hant/apps/snapdrill/privacy/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+
+      <h1>Snapdrill 隐私政策</h1>
+
+      <p class="meta">
+        生效日期：2026年12月23日<br />
+        适用范围：Snapdrill 应用（iPhone、Android）<br />
+        运营者：PiFl Labs<br />
+        联系方式：<a href="mailto:hello@pifl-labs.com">hello@pifl-labs.com</a>
+      </p>
+
+      <h2>1. 我们收集的个人信息</h2>
+
+      <p>运营者不收集个人信息。应用没有注册和登录，不会要求提供姓名、电话号码、电子邮件地址、位置、通讯录或广告标识符，也没有接收用户信息的服务器。</p>
+
+      <p>应用本身没有连接互联网的功能。应用不会把照片、从照片中识别出的文字、自己的题目、学习记录和使用次数记录发送到设备之外（设备备份见第 3 条）。但 Android 版应用扫描文档时使用的 Google Play 服务文档扫描器（Google ML Kit）可能会把第 4 条所述的诊断信息发送给 Google。</p>
+
+      <h2>2. 相机与照片</h2>
+
+      <ul>
+        <li>拍题时会使用相机。在 iPhone 上，此时会请求相机权限。在 Android 上，应用使用 Google Play 服务的文档扫描界面，应用本身不请求相机权限。文档扫描功能首次使用时可能由 Google Play 服务下载。</li>
+        <li>相机权限是可选的。即使不允许，也可以从照片中选择、使用示例题集等其他功能，并可随时在设备设置中更改权限。</li>
+        <li>从照片中选择时，使用系统的照片选择器。应用只接收你选择的照片，不请求访问整个相册的权限。</li>
+        <li>照片中的文字在设备上识别（iPhone 使用 Apple Vision，Android 使用应用内置的 PaddleOCR 文字识别模型）。照片和识别出的文字不会发送到任何服务器。</li>
+        <li>应用生成的照片副本（校正方向并缩小的照片、题目和图片部分）不保留拍摄地点等照片信息（元数据）。</li>
+        <li>拍题结束后，应用会删除处理用的临时文件和文档扫描原图。如果拍题过程中应用被关闭，为了下次能继续，应用会把处理用的临时文件（照片副本、识别出的文字、选中的题目和修改内容）保留在设备上，继续完成或放弃后删除。可以继续的期限为 7 天，超过 7 天后会在下次打开应用时直接删除。这些临时文件不会放入设备备份。照片选择器留在应用临时文件夹中的副本由系统清理。</li>
+      </ul>
+
+      <h2>3. 保存在设备上的信息</h2>
+
+      <p>应用运行所需的以下信息保存在设备上的应用存储空间中，运营者无法查看。</p>
+
+      <ul>
+        <li>自己的题目：题集名称和颜色、已保存题目的照片（题目和图片部分）、题干、材料和选项文字、答案、答案备注和答案照片（为做题时展开查看而添加时）、备注。添加示例题集时，其中的题目也保存在同一位置。</li>
+        <li>学习记录：每道题的作答结果、复习安排、错题本、书签、今日练习、连续学习天数、每天做题数</li>
+        <li>设置：题目语言、界面语言、每日题数、字号、主题，以及是否完成首次引导、复习提醒的开关和时间</li>
+        <li>使用次数记录：按天统计的功能使用次数（例如拍摄的照片数、保存的题目数、在确认界面修改过的题目数、复习的题目数和答对数、确认所用时间的区间计数、各题目语言的数量）。其中不含题目文字、照片、答案或备注。为了统计未经确认就保存的题目之后是否被修改，应用会同时保留这些题目在应用内的编号 30 天。运营者不会收到这些记录。</li>
+      </ul>
+
+      <p>这些信息会一直保存在设备上，直到你删除它们或删除应用。删除方法如下。</p>
+
+      <ul>
+        <li>在设置中重置学习记录：删除作答记录，题集和自己的题目会保留。</li>
+        <li>逐道删除题目，或在设置中删除全部题目：照片、文字及其作答记录一并删除。</li>
+        <li>删除应用：所有信息都会被删除。</li>
+      </ul>
+
+      <p>使用次数记录会从超过 60 天的日期起自动删除。首次保存题目的日期会保留到你删除应用为止。</p>
+
+      <p>开启复习提醒后，设备会在你选定的时间显示通知，每天最多一次。通知可能会显示当天要复习的题数，但不会显示题目文字。应用不会把提醒设置和已安排的提醒发送到设备之外。在 Android 上，为了在设备重启后重新设置提醒，应用会把剩余的提醒时间和文字保存在设备上。应用只在你开启提醒时请求通知权限，你可以随时在应用设置或设备设置中关闭。</p>
+
+      <p>如果开启了设备备份功能，系统可能会把应用数据（包括题目照片）放入该备份中。备份保存在你自己的账户中，运营者无法查看。拍题过程中保留的临时文件（第 2 条）和使用次数记录不会放入该备份。在 Android 上，如果要备份的应用数据超过 25 MB，云端备份将不会进行。</p>
+
+      <h2>4. Android 版的文字识别与文档扫描器（Google Play 服务、Google ML Kit）</h2>
+
+      <p>Android 版应用使用应用内置的 PaddleOCR 模型（由 ONNX Runtime 运行）在设备上识别照片中的文字。文字识别不连接互联网，也不发送任何信息。</p>
+
+      <p>扫描文档时，应用使用 Google Play 服务的文档扫描器（Google ML Kit）。根据 Google 的 ML Kit 条款，扫描的照片等输入及其处理结果都在设备上处理，不会发送到 Google 服务器。但根据 Google 的说明，ML Kit 可能会为诊断和使用情况分析收集以下信息，并通过 HTTPS 发送给 Google。</p>
+
+      <ul>
+        <li>设备信息：制造商、型号、操作系统版本和版本号、可用的机器学习硬件加速器</li>
+        <li>应用信息：包名、应用版本</li>
+        <li>标识符：每次安装生成的标识符（Google 表示它并非用于唯一识别用户或实体设备）。文档扫描器等通过 Google Play 服务运行的功能还会使用设备标识符。</li>
+        <li>处理时间等性能指标、图像格式和分辨率等设置、输入和输出大小、功能版本、事件类型和错误代码</li>
+      </ul>
+
+      <p>Google 表示会将这些信息用于衡量 ML Kit 的性能、排查错误、维护和改进以及发现滥用行为，并且不会转交给第三方。此外，ML Kit 可能会不时连接 Google 服务器，以获取错误修复、新模型和硬件加速器兼容性信息。应用内没有关闭这类传输的设置。这些信息可能在 Google 的服务器（包括境外）上按照 Google 隐私权政策（<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>）处理和保存。运营者不会收到也无法查看这些信息。详情见 <a href="https://developers.google.com/ml-kit/android-data-disclosure">https://developers.google.com/ml-kit/android-data-disclosure</a> 和 <a href="https://developers.google.com/ml-kit/terms">https://developers.google.com/ml-kit/terms</a> 。</p>
+
+      <p>iPhone 版应用没有此类外部工具，文字识别和文档扫描都由 Apple 系统功能（Vision、VisionKit）在设备上完成。</p>
+
+      <h2>5. 向第三方提供与委托处理</h2>
+
+      <p>由于运营者不收集个人信息，因此不会向第三方提供或出售个人信息，也不会委托他人处理或将其转移到境外。Android 版应用文档扫描器（ML Kit）的诊断信息如第 4 条所述，由 Google 直接收集。</p>
+
+      <h2>6. 广告与分析</h2>
+
+      <p>应用中没有广告，运营者也不使用任何使用情况分析或跟踪工具。第 3 条的使用次数记录在设备上统计，应用不会把它发送到设备之外。Android 版文档扫描器（ML Kit）可能发送的诊断和分析信息见第 4 条。</p>
+
+      <h2>7. 信息安全</h2>
+
+      <p>自己的题目和学习记录保存在系统禁止其他应用访问的应用专用存储空间中。运营者不设服务器，因此运营者一方不会积累或泄露任何信息。建议开启屏幕锁定，以免他人使用你的设备。</p>
+
+      <h2>8. 儿童个人信息</h2>
+
+      <p>运营者不收集任何人的个人信息，也不会要求儿童提供个人信息。</p>
+
+      <h2>9. 用户的权利</h2>
+
+      <p>应用保存的所有信息都在你的设备上，你可以随时在应用中删除学习记录和自己的题目，或删除应用来清除信息。运营者不持有关于你的任何信息，因此没有可供查阅或删除的信息。</p>
+
+      <h2>10. 政策变更</h2>
+
+      <p>本政策如有变更，我们会在本页公布变更内容和新的生效日期。今后如果增加处理个人信息的功能，会在发布该功能之前先修改本政策。</p>
+
+      <h2>11. 联系我们</h2>
+
+      <p>如有隐私相关问题，请发送邮件至 <a href="mailto:hello@pifl-labs.com">hello@pifl-labs.com</a>。</p>
+    </main>
+  </body>
+</html>
