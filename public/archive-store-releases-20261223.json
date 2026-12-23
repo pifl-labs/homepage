@@ -1,0 +1,80 @@
+{
+  "observedAt": "2026-12-23",
+  "scope": "iOS versions and change notes from public US App Store version history, observed on 2026-12-23 KST. Spinfantry Android releases are from the publisher’s production release records, with a public Play listing link; exact rollout time and country coverage are not asserted.",
+  "releases": {
+    "pipi-sky-ios-115-20261223": {
+      "app": "pipi-sky",
+      "platform": "ios",
+      "version": "1.1.5",
+      "url": "https://apps.apple.com/us/app/id6797726159",
+      "dateKST": "2026-12-23",
+      "basis": "ios-store-date",
+      "region": "US",
+      "title": {
+        "ko": "더 자연스러운 유성 궤적",
+        "ja": "流星の軌跡がより自然に",
+        "en": "More natural-looking meteors"
+      },
+      "summary": {
+        "ko": "밤하늘의 유성이 작은 빛점과 가느다란 꼬리를 남기며 짧게 지나가요.",
+        "ja": "夜空の流星が小さな光の点と細い尾を残し、すっと通り過ぎるようになりました。",
+        "en": "Meteors now flash by as small points of light with thin, fading tails."
+      }
+    },
+    "pipi-bp-ios-130-20261223": {
+      "app": "pipi-bp",
+      "platform": "ios",
+      "version": "1.3.0",
+      "url": "https://apps.apple.com/us/app/id6762258878",
+      "dateKST": "2026-12-23",
+      "basis": "ios-store-date",
+      "region": "US",
+      "title": {
+        "ko": "집중하며 항해하고 배를 키워요",
+        "ja": "集中して航海し、船を育てる",
+        "en": "Steer during a focus session and grow your ship"
+      },
+      "summary": {
+        "ko": "타이머를 멈추지 않고 물 위를 드래그해 배를 조종하거나 화면을 확대할 수 있어요. 항해를 마치면 얻는 상자로 배를 키우고, 해도에서 다음 섬을 확인할 수 있어요.",
+        "ja": "タイマーを止めずに海面をドラッグして船を操縦し、表示を拡大できます。航海で手に入る木箱で船が成長し、海図では次の島を確認できます。",
+        "en": "Steer by dragging on the sea or zoom without stopping the timer. Crates from completed voyages grow your ship, and the sea chart marks the next island."
+      }
+    },
+    "pipi-legion-android-120-20261223": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.2.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion",
+      "dateKST": "2026-12-23",
+      "basis": "play-first-observed",
+      "title": {
+        "ko": "전장 그림을 새로 그리고 지역을 추가",
+        "ja": "戦場を描き直し、新たな地域を追加",
+        "en": "Redrawn battlefields and new lands"
+      },
+      "summary": {
+        "ko": "전투 화면을 새로 그리고, 3장부터 11장에 새 지역 세 곳과 적 여섯 종, 우두머리 세 명을 더했어요. 진행 중인 전투로 돌아갈 때 잠깐 빈 화면이 나오던 문제도 고쳤어요.",
+        "ja": "戦闘画面を描き直し、第3章から第11章に三つの地域、六種の敵、三体のボスを追加しました。戦闘に戻る際に一瞬画面が空白になる問題も修正しました。",
+        "en": "Battlefields were redrawn. Chapters 3–11 gained three lands, six enemy types and three bosses. A blank screen when resuming a battle was fixed."
+      }
+    },
+    "pipi-legion-android-121-20261223": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.2.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion",
+      "dateKST": "2026-12-23",
+      "basis": "play-first-observed",
+      "title": {
+        "ko": "무료 2장에 황금 밀밭과 허수아비 왕",
+        "ja": "無料の第2章に黄金の麦畑とカカシの王",
+        "en": "A golden wheat field and scarecrow king in free Chapter 2"
+      },
+      "summary": {
+        "ko": "무료 2장 2막에 황금 밀밭과 허수아비 왕이 나와요. 전투 전에 적을 미리 볼 수 있고, 장터는 지금 물레에 맞는 상품부터 보여줘요.",
+        "ja": "無料の第2章第2幕に黄金の麦畑とカカシの王が登場します。戦闘前に敵を確認でき、市場では今の糸車に合う品が先に並びます。",
+        "en": "Act 2 of free Chapter 2 adds a golden wheat field and a scarecrow king. See enemies before battle, and find items for your current wheel first in the shop."
+      }
+    }
+  }
+}

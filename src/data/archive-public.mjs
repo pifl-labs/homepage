@@ -32,6 +32,8 @@ import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
+import storeDec23 from '../../public/archive-store-releases-20261223.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -773,7 +775,16 @@ const gathering120Event = (() => {
  };
 })();
 
+const storeDec23Events = Object.entries(storeDec23.releases).map(([id,r]) => ({
+ id,app:r.app,platform:r.platform,version:r.version,kind:'released',source:'public-store',
+ url:r.url,date:r.dateKST,observedAt:storeDec23.observedAt,
+ ...(r.region && {region:r.region}),publication:{date:r.dateKST,basis:r.basis},
+ title:r.title,summary:r.summary,
+ contentEvidence:{id,kind:'store-release-notes',checkedAt:storeDec23.observedAt,url:'/archive-store-releases-20261223.json'},
+}));
+
 export const publicArchiveEvents = [
+ ...storeDec23Events,
  gathering120Event,
  ...haruDec23Events,
  ...draw140Events,
