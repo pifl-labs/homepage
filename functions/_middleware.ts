@@ -80,6 +80,8 @@ const STATIC_FILE_RE = /\.(woff2?|ttf|otf|png|webp|jpe?g|svg|gif|ico|css|js|mjs|
 // 7개 언어(de·fr·es·pt·it·zh·id)를 이 한 페이지의 `#<languageCode>` 섹션으로 연다. 302 로 /ko/·/en/·/ja/ 판에 보내면
 // 그 판에는 해당 언어 섹션이 없어 앵커가 빈 곳에 떨어진다.
 const LANGUAGE_NEUTRAL_PATHS = new Set(['/apps/pipi-spend/privacy', '/apps/pipi-spend/privacy/']);
+// Snapdrill provides these translations without enabling Chinese site-wide.
+const SNAPDRILL_PRIVACY_PATH = /^\/zh-(hans|hant)\/apps\/snapdrill\/privacy\/?$/;
 
 type PagesContext = {
   request: Request;
@@ -128,7 +130,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
   }
 
   // 2-1) 앱이 앵커로 여는 언어 중립 페이지 통과
-  if (LANGUAGE_NEUTRAL_PATHS.has(path)) {
+  if (LANGUAGE_NEUTRAL_PATHS.has(path) || SNAPDRILL_PRIVACY_PATH.test(path)) {
     return next();
   }
 
