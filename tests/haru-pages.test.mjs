@@ -11,7 +11,7 @@ const PAGES = { support: '', privacy: 'privacy/' };
 const LOCALES = ['ko', 'en', 'ja'];
 const proof = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json', import.meta.url), 'utf8'));
 const exactStore = proof.markets.KR.storeUrl;
-const store = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261222.json', import.meta.url), 'utf8'));
+const store = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261223.json', import.meta.url), 'utf8'));
 const playStore = `https://play.google.com/store/apps/details?id=${store.android.KR.packageId}`;
 const file = (prefix, page) => new URL(`../dist/${prefix ? `${prefix}/` : ''}apps/haru/${PAGES[page]}index.html`, import.meta.url);
 const skip = !existsSync(file('ko', 'privacy')) && 'dist/ 가 없습니다 — npm run build 뒤에 실행하세요';
