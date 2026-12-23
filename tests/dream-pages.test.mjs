@@ -31,11 +31,11 @@ const alternates = (html) => Object.fromEntries([...html.matchAll(/<link rel="al
 
 // pipi_dream site/privacy/<lang>.html(1.1.0, 시행일 2026-12-24)을 바이트 그대로 복사했다. 원본이 바뀌면 다시 복사하고 이 값을 고친다.
 const SOURCE_SHA256 = {
-  ko: 'a7ffcb63383f08baef0479632d637c02598bb79d150e72cd917ecb1704e55110',
-  en: '21b7fbedaf06ab7775d918df97cf8397175d5cedbf44d3ae01960ca167af7280',
-  ja: 'fd4656fbac5fff2bcab888954f3da3a35c40600e81ceceeae679a275416049d9',
-  'zh-Hans': '51d026d985594c9cfeb3ae28f64a881c11a21583cbc156f2ea5d9f7c3b58a969',
-  'zh-Hant': 'ac5b9d29ee29a0bc1ef304750e3edf8047b0c2b15e49ee00d28c96ffe17ba366',
+  ko: '155ffb39bf72e9fc1f5ef9b842d54c4df5407780772c42f03d9388f5d4ee040b',
+  en: 'bd2ed1a66d6a44d36fbe08903d87ba28aa897ba81f494114315030c255bc3155',
+  ja: '5f86496680b315dea90efec064c6777b9ec82a124588fa81955e3da7f7f4ea92',
+  'zh-Hans': '6722a808c729839d8338acd84cd66b6c32c159f8a68dce11732902d97a47612d',
+  'zh-Hant': '64ff76af5b210c69a273b91a9d8b85a208e1aee4780ea0d825ec036b4351b259',
 };
 
 test('policy copies are the app repository pages byte for byte', () => {

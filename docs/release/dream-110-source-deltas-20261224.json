@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
     "beforeSHA256": "b610f4d427fbfe93134e8cdce312d56e923b54a788c0564f77073b27d2cdfec7",
-    "afterSHA256": "ddf2f3ccf7481d45c14304605b73fc602c5e5eef634427104ec4832dcd4ea5dd",
+    "afterSHA256": "633c75675b457facc5ab6a100fd28a17cba71f896610de794bef343c35e6a16d",
     "deltas": [
       {
         "old": "  release: { android: { version: '1.0.0', updated: '2026-11-13', checkedAt: '2026-11-17' }, checkedAt: '2026-11-16' },",
@@ -37,7 +37,7 @@
       },
       {
         "old": "A dictionary of 120 common dream symbols in 8 categories. Readings are",
-        "new": "A dictionary of 156 common dream symbols in 8 categories, and you can make your own for anything it doesn\\'t have. Readings are"
+        "new": "There\\'s a dictionary of 156 common dream symbols in 8 categories, and you can make your own symbol for anything it doesn\\'t have. Readings are"
       },
       {
         "old": "desc: 'Dream entries, recordings and transcripts are stored on your phone, and the app never",

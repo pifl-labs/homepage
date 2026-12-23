@@ -1602,7 +1602,7 @@ const dream: AppMeta = {
       features: [
         { icon: 'fa-microphone', title: 'Record in one tap', desc: 'Tap "Record" and recording starts right away. It keeps going if you turn off the screen, for up to 10 minutes at a time. Don\'t feel like talking? Write it down instead.' },
         { icon: 'fa-file-lines', title: 'Transcribed on your phone', desc: 'When you finish, the recording is transcribed on your phone. Transcription works on Android 13 or later (languages depend on your phone). Where it isn\'t available, the recording is still kept.' },
-        { icon: 'fa-book-open', title: 'A journal and dream symbols', desc: 'Add your feelings, how vivid it was, and whether it was lucid, recurring or a nightmare, then look back with a list, a calendar and stats. A dictionary of 156 common dream symbols in 8 categories, and you can make your own for anything it doesn\'t have. Readings are folklore and interpretation; they don\'t tell the future.' },
+        { icon: 'fa-book-open', title: 'A journal and dream symbols', desc: 'Add your feelings, how vivid it was, and whether it was lucid, recurring or a nightmare, then look back with a list, a calendar and stats. There\'s a dictionary of 156 common dream symbols in 8 categories, and you can make your own symbol for anything it doesn\'t have. Readings are folklore and interpretation; they don\'t tell the future.' },
         { icon: 'fa-lock', title: 'Your dreams stay yours', desc: 'Dream entries, recordings, transcripts and symbols you make are stored on your phone, and the app never sends your dreams anywhere. No accounts, ads, analytics or crash reports. Turn on the app lock to require unlocking before your dreams are shown.' },
       ],
     },
