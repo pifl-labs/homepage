@@ -48,8 +48,9 @@ const dialogos114Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dial
 export const tideStore=JSON.parse(readFileSync(new URL('../../public/archive-tide-131-20261217.json',import.meta.url),'utf8'));
 const tideDeltas=JSON.parse(readFileSync(new URL('../../docs/release/tide-131-source-deltas-20261217.json',import.meta.url),'utf8'));
 /** 2026-12-22: Haru on both public stores in three markets; the listing name is per language since 1.2.0. */
-export const haruStore=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-20261222.json',import.meta.url),'utf8'));
+export const haruStore=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-20261223.json',import.meta.url),'utf8'));
 const haruStoreDeltas1222=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-source-deltas-20261222.json',import.meta.url),'utf8'));
+const haruStoreDeltas1223=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-source-deltas-20261223.json',import.meta.url),'utf8'));
 const haruStoreDeltas=JSON.parse(readFileSync(new URL('../../docs/release/haru-store-source-deltas-20261217.json',import.meta.url),'utf8'));
 /** 2026-12-21: Korean Bridge 1.2.2 (31) listing images, one set per page language; AppLanding picks the image and the note by language. */
 const bridge122MediaDeltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-122-media-source-deltas-20261221.json',import.meta.url),'utf8'));
@@ -66,7 +67,7 @@ export const draw140=JSON.parse(readFileSync(new URL('../../public/archive-draw-
 const draw140Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-140-source-deltas-20261222.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
 const newestPlay={'pipi-draw':draw140.android,'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
-export const laterLayers=[gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+export const laterLayers=[haruStoreDeltas1223,gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
