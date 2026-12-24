@@ -1,0 +1,138 @@
+{
+  "observedAt": "2026-12-24",
+  "scope": "Public App Store lookup and Google Play listings of two apps, read in Korea, Japan and the US on 2026-12-24 at 12:32 KST. iOS dates are the storefront release timestamps in KST. Android dates are the listing update dates Google Play shows, not rollout timestamps; the public listing does not show a build number. Release notes are quoted as published in each language.",
+  "ios": {
+    "pipi-focus": {
+      "markets": {
+        "KR": {
+          "appId": 6762258878,
+          "bundleId": "com.pifl.pipi.focus",
+          "name": "집중항해: 포모도로 타이머",
+          "version": "1.3.0",
+          "storeUrl": "https://apps.apple.com/kr/app/%EC%A7%91%EC%A4%91%ED%95%AD%ED%95%B4-%ED%8F%AC%EB%AA%A8%EB%8F%84%EB%A1%9C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6762258878",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6762258878&country=kr",
+          "releaseTimestamp": "2026-12-23T07:02:04Z",
+          "dateKST": "2026-12-23",
+          "releaseNotes": "집중이 흐트러질 때는 배를 몰며 잠깐 숨을 돌려 보세요. 항해할수록 배도 자라요.\n- 살아 있는 바다: 집중할 때는 켜 두기만 하세요. 쉬고 싶을 때 물 위를 끌면 배를 몰 수 있고, 두 손가락으로 벌리면 배에 가까워져요. 타이머는 그대로 흘러가요. 조용한 바다가 좋으면 언제든 끌 수 있어요\n- 배 성장: 항해를 완주하면 떠내려온 상자가 실려요. 상자가 모이면 떠돌이 조각배가 여섯 단계를 거쳐 전설의 기함으로 자라요. 배를 몰지 않아도 상자는 똑같이 실려요. 이미 항해해 오셨다면 그만큼 자란 배로 시작해요\n- 새 지도: 지도의 섬이 항해 중에 보이는 섬과 같은 모습이 됐어요. 지나온 항로는 붉은 선으로, 다음에 정복할 섬은 붉은 동그라미로 보여 드려요\n- 다음 항해를 시작한 뒤에는 앞 항해의 전면 광고가 뒤늦게 뜨지 않아요\n- 난파 화면에서도 타이머 링을 눌러 다음 항해 시간을 바꿀 수 있어요\n- 아직 항해하지 않은 날 저녁에 앱을 열면, 연속 기록이 위험한지 방파제가 지키고 있는지를 중간이나 큰 홈 위젯에서도 볼 수 있어요\n- 항해 기록과 보물 저장, 구매 확인과 복원, 앱 언어를 바꿨을 때의 알림과 위젯 문구를 고쳤어요\n항해 기록과 구매 내역은 그대로 유지됩니다."
+        },
+        "JP": {
+          "appId": 6762258878,
+          "bundleId": "com.pifl.pipi.focus",
+          "name": "集中航海：ポモドーロタイマー",
+          "version": "1.3.0",
+          "storeUrl": "https://apps.apple.com/jp/app/%E9%9B%86%E4%B8%AD%E8%88%AA%E6%B5%B7-%E3%83%9D%E3%83%A2%E3%83%89%E3%83%BC%E3%83%AD%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC/id6762258878",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6762258878&country=jp",
+          "releaseTimestamp": "2026-12-23T07:02:04Z",
+          "dateKST": "2026-12-23",
+          "releaseNotes": "集中が切れそうなときは、船を操縦してひと息つきましょう。航海を重ねると船も育ちます。\n- いきいきした海：集中しているときは開いておくだけ。ひと息つきたいときに水面をなぞると船を操縦でき、2本の指で広げると船に近づきます。タイマーは止まりません。静かな海がよければ、いつでもオフにできます\n- 船の成長：航海を完走すると漂流木箱を積めます。木箱が集まると、流木の小舟が6段階を経て伝説の旗艦まで育ちます。操縦しなくても同じ数の木箱を積めます。これまで航海してきた方は、そのぶん育った船から始まります\n- 新しい地図：地図の島が、航海中に見える島と同じ姿になりました。通ってきた航路は赤い線で、次に制覇する島は赤い丸で表示します\n- 次の航海を始めたあとに、前の航海の全画面広告が遅れて表示されることがなくなりました\n- 難破画面でもタイマーのリングをタップして、次の航海の長さを変えられます\n- まだ航海していない日の夕方以降にアプリを開くと、連続記録が途切れそうか、防波堤が守っているかを中・大サイズのホームウィジェットでも確認できます\n- 航海の記録と宝物の保存、購入の確認と復元、アプリの言語を変えたときの通知とウィジェットの表示を修正しました\n航海の記録や購入内容はそのまま引き継がれます。"
+        },
+        "US": {
+          "appId": 6762258878,
+          "bundleId": "com.pifl.pipi.focus",
+          "name": "Pomodoro at Sea: Focus Timer",
+          "version": "1.3.0",
+          "storeUrl": "https://apps.apple.com/us/app/pomodoro-at-sea-focus-timer/id6762258878",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6762258878&country=us",
+          "releaseTimestamp": "2026-12-23T07:02:04Z",
+          "dateKST": "2026-12-23",
+          "releaseNotes": "When your focus slips, take the helm for a moment and reset. Your ship grows as you finish voyages.\n- Lively sea: while you focus, just leave the app open. When you need a breather, drag on the water to steer your ship, and pinch to move the camera closer or farther. The timer keeps running. Prefer calm water? Turn it off any time\n- A ship that grows: finishing a voyage brings drifting crates aboard. As crates add up, your Drifter's Skiff grows through six stages into the Legendary Flagship. You get the same crates without steering, and if you've sailed before, you start with a ship that reflects your past voyages\n- New sea chart: islands on the Map now look like the ones you see at sea. Your route is drawn in red, and a red circle marks the next island to conquer\n- A full-screen ad from your last voyage no longer shows up late, after you've set sail again\n- Tap the timer ring on the shipwreck screen to change the length of your next voyage\n- Open the app in the evening before you've sailed, and the medium or large widget shows whether your streak is at risk or protected by a breakwater\n- Fixes for saving voyages and treasure, confirming and restoring purchases, and notification and widget text after changing the app language\nYour voyage history and purchases are kept."
+        }
+      }
+    },
+    "pipi-sky": {
+      "markets": {
+        "KR": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "name": "하늘멍 - 구름층에서 우주까지",
+          "version": "1.1.5",
+          "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=kr",
+          "releaseTimestamp": "2026-12-23T07:32:14Z",
+          "dateKST": "2026-12-23",
+          "releaseNotes": "밤하늘의 유성이 실제 유성에 더 가까워졌어요. 작은 빛점이 가늘게 사라지는 꼬리를 끌며 1초도 안 돼 스쳐 가요."
+        },
+        "JP": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "name": "Skylayer - 雲の層から宇宙へ",
+          "version": "1.1.5",
+          "storeUrl": "https://apps.apple.com/jp/app/skylayer-%E9%9B%B2%E3%81%AE%E5%B1%A4%E3%81%8B%E3%82%89%E5%AE%87%E5%AE%99%E3%81%B8/id6797726159",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=jp",
+          "releaseTimestamp": "2026-12-23T07:32:14Z",
+          "dateKST": "2026-12-23",
+          "releaseNotes": "夜空の流れ星がより本物らしくなりました。小さな光の点が細く消えていく尾を引いて、1秒足らずで流れます。"
+        },
+        "US": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "name": "Skylayer: Clouds to Space",
+          "version": "1.1.5",
+          "storeUrl": "https://apps.apple.com/us/app/skylayer-clouds-to-space/id6797726159",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=us",
+          "releaseTimestamp": "2026-12-23T07:32:14Z",
+          "dateKST": "2026-12-23",
+          "releaseNotes": "Meteors in the night sky now look more like real ones: a small point of light with a thin, fading tail that streaks past in under a second."
+        }
+      }
+    }
+  },
+  "android": {
+    "pipi-focus": {
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.focus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&gl=KR&hl=ko",
+          "name": "집중항해: 포모도로 타이머",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-23",
+          "releaseNotes": "집중이 흐트러질 때는 배를 몰며 잠깐 숨을 돌려 보세요.\n살아 있는 바다: 집중할 때는 켜 두기만 하세요. 쉬고 싶을 때 물 위를 끌면 배를 몰 수 있어요. 타이머는 그대로 흘러가고, 조용한 바다가 좋으면 끌 수 있어요.\n배 성장: 완주하면 실리는 상자를 모아 조각배를 전설의 기함까지 키워요. 배를 몰지 않아도 상자는 똑같이 실려요.\n새 지도: 섬이 바다에서 보이는 섬과 같은 모습이 되고, 지나온 항로와 다음 섬을 붉은색으로 보여 드려요.\n다음 항해를 시작한 뒤에는 앞 항해의 전면 광고가 뒤늦게 뜨지 않아요.\n항해 중 뒤로 가기를 눌러도 항해와 소리가 이어져요.\nAndroid 15 이상에서 홈 위젯을 추가하면 앱이 꺼지던 문제를 고쳤어요.\n기록 저장, 구매 복원, 위젯 문구도 고쳤어요."
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.focus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&gl=JP&hl=ja",
+          "name": "集中航海：ポモドーロタイマー",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-23",
+          "releaseNotes": "集中が切れそうなときは、船を操縦してひと息つきましょう。\nいきいきした海：集中しているときは開いておくだけ。ひと息つきたいときに水面をなぞると船を操縦できます。タイマーは止まりません。オフにもできます。\n船の成長：完走すると積める木箱を集めて、小舟を伝説の旗艦まで育てましょう。操縦しなくても木箱の数は同じです。\n新しい地図：島が海で見える姿と同じになり、航路と次の島を赤で表示します。\n次の航海を始めたあとに、前の航海の全画面広告が遅れて表示されることがなくなりました。\n航海中に「戻る」を押しても、航海と音は続きます。\nAndroid 15以降でホームウィジェットを追加するとアプリが終了する問題を修正しました。\n記録の保存、購入の復元、ウィジェットの表示も修正しました。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.focus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&gl=US&hl=en",
+          "name": "Pomodoro at Sea: Focus Timer",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-23",
+          "releaseNotes": "When your focus slips, take the helm for a moment.\nLively sea: just leave the app open while you focus. Need a breather? Drag the water to steer.\nA ship that grows: crates from finished voyages turn your skiff into the Legendary Flagship.\nNew sea chart: islands match the ones at sea, with your next island circled in red.\nAds from your last voyage no longer show up after you set sail again.\nBack mid-voyage no longer stops the sound.\nFixed: adding the widget closed the app on Android 15 and up."
+        }
+      }
+    },
+    "pipi-sky": {
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.sky",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+          "name": "하늘멍 - 구름층에서 우주까지",
+          "version": "1.2.0",
+          "listingUpdated": "2026-12-23",
+          "releaseNotes": "• 비행기를 타고 오늘의 구름 위를 날 수 있어요. 구름 비행에서 비행기 버튼을 누르면 구름 바로 위로 내려가고, 비행기 그림자가 구름 위를 따라와요. 아래로 끌면 구름 속으로 들어가고, 덜컹거림에 맞춰 휴대폰도 함께 떨려요. 진동은 설정에서 끌 수 있어요."
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.sky",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=JP&hl=ja",
+          "name": "Skylayer - 雲の層から宇宙へ",
+          "version": "1.2.0",
+          "listingUpdated": "2026-12-23",
+          "releaseNotes": "• 飛行機に乗って、今日の雲の上を飛べるようになりました。雲の上の飛行で飛行機ボタンを押すと、雲のすぐ上まで降りて、飛行機の影が雲の上をついてきます。下へドラッグすると雲の中へ入り、揺れに合わせてスマホも振動します。振動は設定で切れます。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.sky",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=US&hl=en",
+          "name": "Skylayer: Clouds to Space",
+          "version": "1.2.0",
+          "listingUpdated": "2026-12-23",
+          "releaseNotes": "• New: fly a small plane over today's clouds. In cloud flight, tap the plane button to skim just above the cloud tops, with the plane's shadow on the clouds below. Drag down to dive into a cloud, and your phone vibrates along with the jolts. You can turn the vibration off in Settings."
+        }
+      }
+    }
+  }
+}

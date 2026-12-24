@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
+import {apps,liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
 import supplemental from '../public/archive-additional-releases-20261202.json' with {type:'json'};
 import marketUpdates from '../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 import {archiveReleaseCards} from '../src/data/archive-release-cards.mjs';
@@ -184,9 +184,12 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.match(proof.summaryBasis,/descriptionExcerpt/);
    assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
    const sky=liveApps.find(a=>a.slug==='pipi-sky');
-   assert.equal(sky.release.ios.version,current.ios['pipi-sky'].markets.KR.version);
+   const dec24=JSON.parse(read('public/archive-store-check-20261224.json'));
+   assert.equal(sky.release.ios.version,dec24.ios['pipi-sky'].markets.KR.version);
+   assert.equal(sky.release.android.version,dec24.android['pipi-sky'].markets.KR.version);
    assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
-   assert.equal(displayVersion(sky),'1.0.1');
+   assert.equal(displayVersion(sky),'','iOS 1.1.5 and Android 1.2.0 differ, so no shared version');
+   assert.equal(releaseVersionLabel(sky),'iOS v1.1.5 · Android v1.2.0');
    continue;
   }
   if(e.id==='haru-ios-10-20261208') {
@@ -370,7 +373,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -382,6 +385,26 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.deepEqual(e.publication,e.platform==='ios'
     ? {date:kr.dateKST,basis:'ios-released-kst',timestamp:kr.releaseTimestamp}
     : {date:kr.listingUpdated,basis:'play-updated',region:'KR'});
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-store-check-20261224.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url)), {markets}=proof.android[e.app], kr=markets.KR;
+   assert.deepEqual([e.platform,e.source,e.version,e.url,e.observedAt,e.build],['android','public-store',kr.version,kr.storeUrl,proof.observedAt,undefined]);
+   assert.deepEqual(e.publication,{date:kr.listingUpdated,basis:'play-updated',region:'KR'});
+   assert.deepEqual(e.region.split(' · '),Object.keys(markets));
+   for(const m of Object.values(markets)) {assert.equal(m.version,e.version);assert.ok(m.releaseNotes);}
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-bp-android-releases-20261224.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url)), r=proof.releases[e.id];
+   assert.deepEqual([e.app,e.platform,e.source,e.version,e.build,e.url],['pipi-bp','android','play-console',r.version,r.build,r.url]);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   assert.equal(r.date,e.date);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.storeUpdated,r.listingUpdated);
+   assert.deepEqual(r.publicListing.versions,{KR:e.version,JP:e.version,US:e.version});
+   assert.ok(r.publicListing.observedKST>r.playConsole.publishedKST,'seen in public after it was published');
+   for(const lang of ['ko','ja','en']) assert.ok(r.releaseNotes[lang].includes(e.version),lang);
    continue;
   }
   if(e.contentEvidence?.url==='/archive-draw-140-20261222.json') {
@@ -644,11 +667,11 @@ test('Photo Outlines 1.4.0: one card for identical store notes, separate platfor
  for(const r of card.releases) assert.deepEqual(draw.release[r.platform],{version:'1.4.0',updated:r.publication.date,checkedAt:proof.observedAt});
  assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-draw-shared-1.3.1').releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-19'],['android','2026-12-18']]);
 });
-test('Hanpok has its four public releases, Android only, under the name each one was published with',()=>{
+test('Hanpok has its five public releases, Android only, under the name each one was published with',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='gathering-scroll');
- assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.0','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
  // Only new weeks change, in 1.2.0 the quilt and in 1.3.0 every style; both records say earlier postcards stay as they were.
- for(const [lang,kept] of Object.entries({ko:/이미 만든 엽서는 그대로/,ja:/これまでの絵はがきはそのまま/,en:/postcards you already have stay as they are/})) for(const e of mine.slice(0,2)) assert.match(e.summary[lang],kept,lang+' '+e.version);
+ for(const [lang,kept] of Object.entries({ko:/이미 만든 엽서는 그대로/,ja:/これまでの絵はがきはそのまま/,en:/postcards you already have stay as they are/})) for(const e of mine.filter(e=>['1.2.0','1.3.0'].includes(e.version))) assert.match(e.summary[lang],kept,lang+' '+e.version);
  assert.ok(liveApps.some(a=>a.slug==='gathering-scroll'&&!a.stores.ios));
  const names={ko:['한 폭: 그림일기 엽서','모임 한 폭'],ja:['一幅 — 絵日記はがき','集いの一幅'],en:['Hanpok: Picture Diary Postcard','Gathering Scroll']};
  for(const [lang,[name,former]] of Object.entries(names)) {
@@ -660,4 +683,24 @@ test('Hanpok has its four public releases, Android only, under the name each one
   assert.ok(button.includes(`aria-label="${name}"`),lang);
   assert.match(button,new RegExp(`<span[^>]*>${name.split(/[:]| — /)[0]}</span>`),lang);
  }
+});
+// 2026-12-24: a Focus iOS release was filed under pipi-bp, so BP Diary showed a voyage game it never had.
+test('every archive record links to the store page of the app it is filed under',()=>{
+ const idOf=url=>new URL(url).searchParams.get('id') ?? url.match(/\/id(\d+)/)?.[1];
+ let checked=0;
+ for(const e of publicArchiveEvents) {
+  const own=apps[e.app]?.stores?.[e.platform];
+  assert.ok(own,`${e.id}: ${e.app} is not on ${e.platform}`);
+  assert.equal(idOf(e.url),idOf(own),e.id);
+  checked++;
+ }
+ assert.equal(checked,publicArchiveEvents.length);
+});
+test('BP Diary has its five public Android releases, and Focus keeps its own iOS 1.3.0',()=>{
+ const mine=publicArchiveEvents.filter(e=>e.app==='pipi-bp');
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.1.3','2026-12-24'],['android','1.1.2','2026-12-23'],['android','1.1.1','2026-12-21'],['android','1.1.0','2026-11-24'],['android','1.0.0','2026-11-05']]);
+ assert.deepEqual(apps['pipi-bp'].release.android,{version:'1.1.3',updated:'2026-12-24',checkedAt:'2026-12-24'});
+ // Readings from other apps are not offered in the EU/EEA, the UK or Switzerland; every language says so.
+ for(const [lang,limit] of Object.entries({ko:/EU·EEA와 영국, 스위스에서는 제공하지 않아요/,ja:/EU・EEA、英国、スイスでは利用できません/,en:/except in the EU\/EEA, the UK and Switzerland/})) assert.match(mine[1].summary[lang],limit,lang);
+ assert.ok(publicArchiveEvents.some(e=>e.app==='pipi-focus'&&e.platform==='ios'&&e.version==='1.3.0'));
 });
