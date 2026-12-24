@@ -6,12 +6,13 @@ interface Props { lang?: Lang; homeHref?: string }
 // 물레 군단 / Spinfantry(번들 com.pifl.pipi.legion) 개인정보처리방침. 2026-11-19 폐기된 해전 게임
 // '피피 군단전기'의 방침을 대체한다(같은 pipi-legion 경로를 스토어가 링크한다).
 // 본문 SSOT: code/games/pipi_legion/docs/slot/impl/store/privacy-policy.md (앱 이름만 「물레 군단」으로 맞춤).
-// 게임은 한국어·영어만 지원한다. ko 경로 = 한국어 본문, en·무prefix 경로 = 영어 본문,
+// 게임은 한국어·영어·일본어를 지원한다(일본어는 1.0.8부터). ko 경로 = 한국어 본문, en·무prefix 경로 = 영어 본문,
 // ja 경로 = 일본어 요약 + 영어 정문. 로케일마다 자기 canonical(sudoku·draw 와 같은 규칙).
 // 2026-12-07 대표 결정으로 출시판(1.0) 기준으로 고쳤다: 선택형 순위표(Game Center·Google Play 게임즈),
 // 정식판 1회 구매, 광고 없음. 보호책임자는 회사 표준(회사명 + privacy 메일, 하루의 계절·스도쿠와 같음),
-// 시행일 2026-12-07, 문의 메일(Google Workspace) 위탁·국외 이전 고지. 앱 동작 근거 = 게임 저장소
+// 문의 메일(Google Workspace) 위탁·국외 이전 고지. 앱 동작 근거 = 게임 저장소
 // docs/slot/impl/build10-spec.md §3(공개 참여)·§5(정식판), 신고 방향 = docs/slot/impl/store/agent-report.md §5·§7.
+// 2026-12-25 버전 1.1: 스토어의 별점 창과 별점 부탁 기록을 더하고, 일본어 요약의 지원 언어를 바로잡았다.
 // 대표만 채울 수 있는 값이 다시 생기면 <mark class="ceo-fill">(대표 확인: …)</mark> 로 드러낸다(테스트·check_store_site.py 가 남은 자리표시를 막는다).
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 
@@ -63,9 +64,9 @@ const supportHref = `/${lang}/apps/pipi-legion/support/`;
       <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {chrome.back}</a>
       <p class="legion-kicker">{chrome.kicker}</p>
       {lang === 'ko' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">물레 군단 개인정보처리방침</span></h1>}
-      {lang === 'ko' && <p class="legal-date">시행일: 2026년 12월 7일 · 버전 1.0</p>}
+      {lang === 'ko' && <p class="legal-date">시행일: 2026년 12월 25일 · 버전 1.1</p>}
       {lang === 'en' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">Spinfantry Privacy Policy</span></h1>}
-      {lang === 'en' && <p class="legal-date">Effective: December 7, 2026 · Version 1.0</p>}
+      {lang === 'en' && <p class="legal-date">Effective: December 25, 2026 · Version 1.1</p>}
       {lang === 'ja' && <h1><i class="fas fa-shield-halved" aria-hidden="true"></i> <span class="text-gradient">Spinfantry プライバシーポリシー</span></h1>}
     </div>
   </section>
@@ -157,7 +158,7 @@ const supportHref = `/${lang}/apps/pipi-legion/support/`;
         <p>회사는 앱을 통해 개인정보를 처리하지 않습니다. 순위표와 구매 확인은 운영체제와 Apple·Google 서비스가 제공하는 암호화된 연결을 씁니다. 이메일 문의 정보는 접근 권한을 담당자로 제한한 업무용 계정에서만 다룹니다.</p>
 
         <h2>12. 방침의 변경</h2>
-        <p>내용이 바뀌면 이 페이지의 시행일과 내용을 새로 씁니다. 처리하는 정보가 늘어나는 변경이라면 앱 업데이트 전에 이 페이지와 스토어의 개인정보 표시를 함께 바꿉니다.</p>
+        <p>이 방침은 2026년 12월 25일부터 적용됩니다. 이전 방침(2026년 12월 7일 시행)에 스토어의 별점 창과, 기기 안에만 저장하는 별점 부탁 기록을 더했습니다. 내용이 바뀌면 이 페이지의 시행일과 내용을 새로 씁니다. 처리하는 정보가 늘어나는 변경이라면 앱 업데이트 전에 이 페이지와 스토어의 개인정보 표시를 함께 바꿉니다.</p>
 
         <h2>13. 개인정보 보호책임자와 연락처</h2>
         <ul>
@@ -181,12 +182,13 @@ const supportHref = `/${lang}/apps/pipi-legion/support/`;
       {lang === 'ja' && (
       <aside class="legal-card legion-summary" lang="ja" aria-labelledby="legion-ja-summary">
         <strong id="legion-ja-summary">要点</strong>
-        <p>このゲームは韓国語と英語で提供しています。下の英語の本文が正式な内容です。</p>
+        <p>ゲームは日本語・韓国語・英語で遊べます。このページの正式な内容は、下の英語の本文です。</p>
         <ul>
           <li>当社はアプリを通じて名前・年齢・メールアドレス・写真・位置情報などの個人情報を集めません。会員登録もありません。</li>
           <li>ゲームの記録は端末の中に保存されます。本編はインターネットなしで遊べます。</li>
           <li>ランキングは自分で選んだ場合だけ、スコアが Apple（Game Center）または Google（Google Play ゲーム）に送られます。Android では Google アカウントの設定により、アプリを開いたときに Google Play ゲームへ自動でログインされることがあります。</li>
-          <li>広告・トラッキングはありません。一回限りの「Full Version」の決済はストアが直接処理し、当社は決済情報を受け取りません。</li>
+          <li>広告・トラッキングはありません。一回限りの「製品版（Full Version）」の決済はストアが直接処理し、当社は決済情報を受け取りません。</li>
+          <li>アプリがストアに評価画面の表示をお願いすることがあります。評価やレビューはストアに直接送られ、当社は受け取りません。端末には、最後にお願いした日付とそのときのアプリのバージョンだけを保存します。</li>
           <li>メールでのお問い合わせは Google LLC（Google Workspace）を通じて処理され、米国に移転されることがあります。</li>
         </ul>
       </aside>
@@ -195,7 +197,7 @@ const supportHref = `/${lang}/apps/pipi-legion/support/`;
       {lang !== 'ko' && (
       <article class="legal-card" lang="en">
         {lang === 'ja' && <h2 class="legion-doc-title">Spinfantry Privacy Policy</h2>}
-        {lang === 'ja' && <p class="legal-date">Effective: December 7, 2026 · Version 1.0</p>}
+        {lang === 'ja' && <p class="legal-date">Effective: December 25, 2026 · Version 1.1</p>}
         <p>This policy covers <strong>Spinfantry</strong> (the "app"), a game made by PiFl Labs Co., Ltd. ("we").</p>
 
         <aside class="legion-summary" aria-label="The short version">
@@ -279,7 +281,7 @@ const supportHref = `/${lang}/apps/pipi-legion/support/`;
         <p>We do not process personal information through the app. Leaderboards and purchase confirmation use the encrypted connections provided by the operating system and Apple's or Google's services. Support emails are handled only in work accounts limited to the staff who answer them.</p>
 
         <h2>12. Changes</h2>
-        <p>If this policy changes, we will update this page and its effective date. If a change would mean handling more information, we will update this page and the store privacy labels before releasing that app update.</p>
+        <p>This policy applies from December 25, 2026. It adds the store's rating window and the rating request record, which is saved only on your device, to the previous version (in effect from December 7, 2026). If this policy changes, we will update this page and its effective date. If a change would mean handling more information, we will update this page and the store privacy labels before releasing that app update.</p>
 
         <h2>13. Contact</h2>
         <ul>

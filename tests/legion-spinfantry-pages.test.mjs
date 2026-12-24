@@ -163,8 +163,8 @@ test('the published policy has its effective date and no CEO placeholder left', 
     assert.doesNotMatch(html, /<mark class="ceo-fill"/, `${prefix || '(unprefixed)'} privacy`);
     assert.doesNotMatch(text(html), /대표 확인|CEO to confirm/);
   }
-  assert.match(text(read('ko', 'privacy')), /시행일: 2026년 12월 7일/);
-  assert.match(text(read('en', 'privacy')), /Effective: December 7, 2026/);
+  assert.match(text(read('ko', 'privacy')), /시행일: 2026년 12월 25일/);
+  assert.match(text(read('en', 'privacy')), /Effective: December 25, 2026/);
 });
 
 test('the landing promotes the Android release only', { skip }, () => {
