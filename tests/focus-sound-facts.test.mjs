@@ -43,7 +43,7 @@ test('KO/JA sound cards explain public iOS1.1.0 layering without Android parity 
 test('KO/JA existing availability CTA and three earlier feature icons remain',()=>{
  assert.equal(focus.content.ko.ctaSub,'iOS · Android에서 무료로.');
  assert.equal(focus.content.ja.ctaSub,'iOS · Android で無料。');
- for(const lang of ['ko','ja'])assert.equal(focus.content[lang].features.slice(0,3).map(x=>x.icon).join(','),'fa-ban,fa-wifi,fa-gem');
+ for(const lang of ['ko','ja'])assert.equal(focus.content[lang].features.slice(0,3).map(x=>x.icon).join(','),'fa-ban,fa-wifi,fa-ship');
 });
 
 test('Korean sound wrap protection is scoped to the Focus sound card only',()=>{

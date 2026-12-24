@@ -78,13 +78,15 @@ export const draw140=JSON.parse(readFileSync(new URL('../../public/archive-draw-
 const draw140Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-140-source-deltas-20261222.json',import.meta.url),'utf8'));
 /** 2026-12-24: Focus 1.3.0 on both stores, Skylayer iOS 1.1.5 and Android 1.2.0, public listings in three markets; those two release blocks only. */
 export const dec24Store=JSON.parse(readFileSync(new URL('../../public/archive-store-check-20261224.json',import.meta.url),'utf8'));
+/** 2026-12-24: Focus ship growth and the corrected treasure rule; the Skylayer plane card. */
+const focusSkyCopyDeltas=JSON.parse(readFileSync(new URL('../../docs/release/focus-sky-copy-source-deltas-20261224.json',import.meta.url),'utf8'));
 const dec24Deltas=JSON.parse(readFileSync(new URL('../../docs/release/focus-sky-source-deltas-20261224.json',import.meta.url),'utf8'));
 /** 2026-12-24: BP Diary 1.1.1-1.1.3, Play production release history plus the public listing; bp block only. */
 export const bpDec24Store=JSON.parse(readFileSync(new URL('../../public/archive-bp-android-releases-20261224.json',import.meta.url),'utf8'));
 const bp113Deltas=JSON.parse(readFileSync(new URL('../../docs/release/bp-113-source-deltas-20261224.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
 const newestPlay={'pipi-bp':bpDec24Store.releases['pipi-bp-android-113-20261224'],'pipi-draw':draw140.android,'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
-export const laterLayers=[dec24Deltas,bp113Deltas,gathering131Deltas,gathering130Deltas,dream110Deltas,haruStoreDeltas1224,haruStoreDeltas1223,gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+export const laterLayers=[focusSkyCopyDeltas,dec24Deltas,bp113Deltas,gathering131Deltas,gathering130Deltas,dream110Deltas,haruStoreDeltas1224,haruStoreDeltas1223,gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
