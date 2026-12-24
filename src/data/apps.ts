@@ -137,7 +137,7 @@ const focus: AppMeta = {
   content: {
     ko: {
       tagline: '집중은 한 번의 항해다',
-      lede: '집중하는 동안 PiPi의 배가 바다를 건넙니다. 완주한 집중 시간이 25분 쌓일 때마다 보물을 얻고, 항해를 거듭할수록 배가 자라고 새로운 섬과 선장 꾸미기가 열려요. 포모도로를 대항해로 바꾼 집중 타이머.',
+      lede: '집중하는 동안 PiPi의 배가 바다를 건넙니다. 완주한 집중 시간이 25분 쌓일 때마다 보물을 얻고, 항해를 거듭할수록 배가 자라고 새로운 섬과 선장 꾸미기 아이템이 열려요. 포모도로를 대항해로 바꾼 집중 타이머.',
       metaDesc: '포모도로를 대항해로. 25분 집중하면 배가 바다를 건너고 보물이 쌓입니다. PiPi 선장 꾸미기와 항해 기록까지. iOS · Android 무료.',
       shotsTitle: '한 번의 세션, 한 번의 항해',
       featuresTitle: '왜 집중항해인가',
@@ -154,7 +154,7 @@ const focus: AppMeta = {
       features: [
         { icon: 'fa-ban',          title: '집중 중 광고 없음', desc: '집중을 깨는 광고는 항해 중 절대 띄우지 않습니다.' },
         { icon: 'fa-wifi',         title: '집중 기록 보관', desc: 'iOS: 계정 없이 시작해요. 집중 기록은 기기에 저장해요. 광고·구매에는 인터넷이 필요해요.' },
-        { icon: 'fa-ship',         title: '항해할수록 자라는 배', desc: '완주하면 실리는 상자로 조각배를 전설의 기함까지 여섯 단계로 키워요. 보물과 섬, 업적도 함께 쌓여요. 쉬고 싶을 땐 물 위를 끌어 배를 몰아 보세요. 타이머는 그대로 흘러가요.' },
+        { icon: 'fa-ship',         title: '항해할수록 자라는 배', desc: '완주하면 실리는 상자로 조각배를 전설의 기함까지 여섯 단계로 키워요. 보물과 훈장이 모이고 새 섬도 열려요. 쉬고 싶을 땐 물 위를 끌어 배를 몰아 보세요. 타이머는 그대로 흘러가요.' },
         { icon: 'fa-volume-high', title: '선실 라디오', desc: 'iOS 1.1.0: 로파이와 빗소리를 겹쳐요. 각각의 음량 조절과 항해 중 소리 변경도 가능해요.' },
       ],
     },
@@ -177,7 +177,7 @@ const focus: AppMeta = {
       features: [
         { icon: 'fa-ban',          title: '集中中は広告なし',   desc: '集中を妨げる広告は航海中に一切表示しません。' },
         { icon: 'fa-wifi',         title: '集中記録の保存',  desc: 'iOS：登録不要。集中記録は端末に保存。広告・購入には通信が必要です。' },
-        { icon: 'fa-ship',         title: '航海するほど育つ船', desc: '完走すると積める木箱で、小舟が6段階を経て伝説の旗艦まで育ちます。宝物や島、実績も増えていきます。ひと息つきたいときは、水面をなぞって船を操縦。タイマーは止まりません。' },
+        { icon: 'fa-ship',         title: '航海するほど育つ船', desc: '完走すると積める木箱で、小舟が6段階を経て伝説の旗艦まで育ちます。宝物や勲章が集まり、新しい島も開きます。ひと息つきたいときは、水面をなぞって船を操縦。タイマーは止まりません。' },
         { icon: 'fa-volume-high', title: '船室ラジオ', desc: 'iOS 1.1.0：ローファイと雨音を重ねて再生。音量は別々に調整。航海中も音を選べます。' },
       ],
     },
@@ -200,7 +200,7 @@ const focus: AppMeta = {
       features: [
         { icon: 'fa-ban',          title: 'No ads while focusing', desc: 'We never interrupt a voyage with a focus-breaking ad.' },
         { icon: 'fa-wifi',         title: 'Local focus records', desc: 'iOS: no account needed. Focus records stay on-device. Ads and purchases need internet.' },
-        { icon: 'fa-ship',         title: 'A ship that grows', desc: 'Crates from finished voyages grow your skiff through six stages into the Legendary Flagship, alongside treasure, islands and achievements. Need a breather? Drag on the water to steer. The timer keeps running.' },
+        { icon: 'fa-ship',         title: 'A ship that grows', desc: 'Crates from finished voyages grow your skiff through six stages into the Legendary Flagship. Treasure and medals add up, and new islands open. Need a breather? Drag on the water to steer. The timer keeps running.' },
         { icon: 'fa-volume-high', title: 'Cabin Radio', desc: "On iOS 1.1.0, layer lo-fi with rain, adjust each volume and switch sounds mid-voyage." },
       ],
     },
