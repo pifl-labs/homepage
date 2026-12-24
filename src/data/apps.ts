@@ -1025,7 +1025,7 @@ const legion: AppMeta = {
       downloadNote: 'Chapters 1–2 are free through the story ending, with no ads, and the main game plays offline. The one-time Full Version is optional: it opens 3 wheels, 3 soldiers and 6 treasures right away, and Chapters 3–11 open in order.',
       shots: [
         { file: 'battle-121', label: 'The last boss, the Gulp King', desc: 'Your army fights on its own. Tap Reinforce! when you need help.' },
-        { file: 'map-121',    label: 'A road of eleven chapters',    desc: 'Chapters 1–2 are free; 3–11 come with the Full Version. Upgrades earned with medals last into your next regular run.' },
+        { file: 'map-121',    label: 'A road of eleven chapters',    desc: 'Chapters 1–2 are free; 3–11 come with the Full Version. Spend medals on lasting upgrades for regular runs.' },
         { file: 'pillar-121', label: 'Shift a pillar to match',      desc: 'A shift drops in the face shown above the pillar. Compare shifting and staying put before you choose.' },
         { file: 'summon-121', label: 'Bigger matches, more soldiers', desc: 'Larger groups call more soldiers and can bring a hero.' },
         { file: 'snow-121',   label: 'The yeti of the snowy pass',   desc: 'A new boss in Chapters 6–8 of the Full Version.' },

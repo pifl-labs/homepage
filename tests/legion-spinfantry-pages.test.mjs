@@ -217,6 +217,25 @@ test('the landing title and description say what the game is and that a browser 
   }
 });
 
+// 홈 카드는 분류(apps.ts)와 소개 문장(app-catalog.ts)이 따로 있다. 둘이 다른 장르나 옛 이름을 말하지 않게 한다.
+test('the home card uses one genre and the same word for the wheel as the landing', { skip }, () => {
+  const words = { ko: [/로그라이크 디펜스/, /물레를 돌려/], en: [/Roguelike defense/, /wheel/], ja: [/ローグライクディフェンス/, /糸車を回して/] };
+  for (const prefix of LOCALES) {
+    const html = readFileSync(new URL(`../dist/${prefix}/index.html`, import.meta.url), 'utf8');
+    const cards = [...html.matchAll(/<article\b[^>]*class="fleet-card"[\s\S]*?<\/article>/g)].map(m => m[0]).filter(c => c.includes(`href="/${prefix}/apps/pipi-legion/"`));
+    assert.equal(cards.length, 1, prefix);
+    const card = text(cards[0]);
+    for (const word of words[prefix]) assert.match(card, word, prefix);
+    assert.doesNotMatch(card, /로그라이트|roguelite|ローグライト|룬 물레|ルーンの輪/i, prefix);
+    assert.deepEqual(BANNED.filter(w => card.toLowerCase().includes(w.toLowerCase())), [], prefix);
+  }
+});
+
+test('the Japanese intro never breaks a line inside ばあちゃん', { skip }, () => {
+  const lede = read('ja', '').match(/<p class="app-hero-lede"[^>]*>([\s\S]*?)<\/p>/)[1];
+  assert.match(lede, /ボクスン<span class="ja-reading-unit"[^>]*>ばあちゃん<\/span>と一緒に/);
+});
+
 test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
   const { android, observedAt } = JSON.parse(readFileSync(new URL('../docs/release/legion-store-20261224.json', import.meta.url), 'utf8'));
   const { apps } = await import('../src/data/apps.ts');
