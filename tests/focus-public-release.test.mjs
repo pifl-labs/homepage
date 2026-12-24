@@ -1,4 +1,4 @@
-import {currentIOS,currentAndroid,expectedRelease,refreshReceipt,historyLatest,draw126,playReceipts,marketUpdates,sky100,haru100,haruStore,draw140,hanpok120Store,hanpok130Store,hanpok131Store,laterStore,newestIOS} from './helpers/release-sync-20261116.mjs';
+import {currentIOS,currentAndroid,expectedRelease,refreshReceipt,historyLatest,dec24Store,draw126,playReceipts,marketUpdates,sky100,haru100,haruStore,draw140,hanpok120Store,hanpok130Store,hanpok131Store,laterStore,newestIOS} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -39,9 +39,9 @@ test('the update day remains the official UTC release day, not the KST observati
 });
 
 test('both platforms carry the latest public recheck while retaining the shared history', () => {
-  for (const c of ['KR','JP','US']) assert.equal(laterStore.ios['pipi-focus'].markets[c].version, expected.version);
-  assert.equal(focus.release.ios.checkedAt, laterStore.observedAt);
-  assert.equal(focus.release.android.checkedAt, laterStore.observedAt);
+  for (const c of ['KR','JP','US']) for (const p of ['ios','android']) assert.equal(dec24Store[p]['pipi-focus'].markets[c].version, expected.version);
+  assert.equal(focus.release.ios.checkedAt, dec24Store.observedAt);
+  assert.equal(focus.release.android.checkedAt, dec24Store.observedAt);
   assert.equal(focus.release.checkedAt, '2026-11-02');
 });
 
@@ -77,9 +77,9 @@ for (const lang of ['ko', 'ja', 'en']) {
     const kst = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
     const iosDates = [...historyLatest.ios.map(row=>row.currentVersionReleaseDate),draw126.markets.KR.releaseTimestamp,sky100.markets.KR.releaseTimestamp,haru100.markets.KR.releaseTimestamp].map(ts=>kst.format(new Date(ts)));
     const currentMarketDates=Object.values(marketUpdates.apps).flatMap(app=>Object.values(app.markets).map(r=>r.dateKST));
-    const latest = [...Object.values({...laterStore.ios,...newestIOS.ios}).map(r=>r.markets.KR.dateKST),...currentMarketDates,...iosDates,...Object.values(playReceipts).map(r=>r.date),haruStore.ios.KR.dateKST,haruStore.android.KR.listingUpdated,draw140.ios.KR.dateKST,draw140.android.date,...Object.values({...hanpok120Store.releases,...hanpok130Store.releases,...hanpok131Store.releases}).map(r=>r.markets.KR.listingUpdated)].sort().at(-1);
+    const latest = [...Object.values({...laterStore.ios,...newestIOS.ios,...dec24Store.ios}).map(r=>r.markets.KR.dateKST),...currentMarketDates,...iosDates,...Object.values(playReceipts).map(r=>r.date),haruStore.ios.KR.dateKST,haruStore.android.KR.listingUpdated,draw140.ios.KR.dateKST,draw140.android.date,...Object.values({...hanpok120Store.releases,...hanpok130Store.releases,...hanpok131Store.releases}).map(r=>r.markets.KR.listingUpdated)].sort().at(-1);
     assert.equal([...observedDates].sort().at(-1), latest, 'latest independently observed app update is shown on its card');
-    assert.match(focusRow, /iOS v1\.2\.5.*datetime="2026-12-09".*Android v1\.2\.5.*datetime="2026-12-09"/s);
+    assert.match(focusRow, /iOS v1\.3\.0.*datetime="2026-12-23".*Android v1\.3\.0.*datetime="2026-12-23"/s);
     const observation = catalog.match(/class="fleet-note"[^>]*>(.*?)<\/p>/s)?.[1];
     assert.ok(observation?.includes('datetime="2026-11-02"'));
   });

@@ -30,7 +30,9 @@ const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-2026
 const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
 // 2026-12-22: Photo Outlines 1.4.0 (72) on both stores (Apple lookup + Play production receipt).
 const draw140=JSON.parse(readFileSync(new URL('../public/archive-draw-140-20261222.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tideStore.ios.KR:slug==='haru'?haruStore.ios.KR:(newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+// 2026-12-24: Focus and Skylayer on both stores, public listings read in KR/JP/US.
+const dec24Store=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261224.json',import.meta.url),'utf8'));
+const recentIOS=slug=>slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tideStore.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -52,7 +54,7 @@ const dream110 = dreamStore.releases['pipi-dream-android-110-20261224'].markets.
 const bp113 = exactPlayReceipt('archive-bp-android-releases-20261224.json').releases['pipi-bp-android-113-20261224'];
 const newestPlay = {'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok131,date:hanpok131.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
-const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
+const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
 const marketFor = slug => !recentIOS(slug) ? marketUpdates.apps[slug]?.markets : undefined;
 const iosVersion = (slug) => iosRecord(slug)?.version;
@@ -68,7 +70,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, newestIOS.observedAt, tideStore.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {
@@ -221,16 +223,16 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
   assert.equal(appSchema(read(lang, 'apps/pipi-draw')).softwareVersion, shared('pipi-draw'));
   // Apps public on one platform only (or with differing versions) never get a shared version or both-store label.
   const fleetRows = [...home.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(.*?)<\/article>/gs)].map((m) => m[1]);
-  // 2026-12-07: Skylayer is public on both stores with the same verified 1.0.0, so it shares one version label.
+  // Skylayer is public on both stores. Since 2026-12-23 the versions differ, so each store keeps its own label and no shared version.
   {
     const page = read(lang, 'apps/pipi-sky');
     const item = homeItems.find((a) => a.url.endsWith('/pipi-sky/'));
     const country = { ko: 'KR', ja: 'JP', en: 'US' }[lang];
-    assert.equal(shared('pipi-sky'), '1.0.1', 'Skylayer iOS and Android receipts agree');
+    assert.deepEqual([iosVersion('pipi-sky'), androidVersion('pipi-sky'), shared('pipi-sky')], ['1.1.5', '1.2.0', undefined], 'Skylayer receipts per store');
     for (const schema of [appSchema(page), item]) {
       assert.equal(schema.name, sky100.markets[country].trackName, `${lang}/pipi-sky: store name`);
       assert.equal(schema.operatingSystem, 'iOS, Android', `${lang}/pipi-sky: both platforms`);
-      assert.equal(schema.softwareVersion, shared('pipi-sky'), `${lang}/pipi-sky: shared verified version`);
+      assert.equal(schema.softwareVersion, shared('pipi-sky'), `${lang}/pipi-sky: a shared version only when both stores agree`);
       assert.equal(schema.dateModified, latestDay('pipi-sky'), `${lang}/pipi-sky: latest public store date`);
     }
     expectVersionLabel(page.match(/class="app-rel-line"[^>]*>(.*?)<\/p>/s)?.[1] ?? '', 'pipi-sky', `${lang}/pipi-sky`);

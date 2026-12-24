@@ -184,9 +184,12 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.match(proof.summaryBasis,/descriptionExcerpt/);
    assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
    const sky=liveApps.find(a=>a.slug==='pipi-sky');
-   assert.equal(sky.release.ios.version,current.ios['pipi-sky'].markets.KR.version);
+   const dec24=JSON.parse(read('public/archive-store-check-20261224.json'));
+   assert.equal(sky.release.ios.version,dec24.ios['pipi-sky'].markets.KR.version);
+   assert.equal(sky.release.android.version,dec24.android['pipi-sky'].markets.KR.version);
    assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
-   assert.equal(displayVersion(sky),'1.0.1');
+   assert.equal(displayVersion(sky),'','iOS 1.1.5 and Android 1.2.0 differ, so no shared version');
+   assert.equal(releaseVersionLabel(sky),'iOS v1.1.5 · Android v1.2.0');
    continue;
   }
   if(e.id==='haru-ios-10-20261208') {
@@ -382,6 +385,14 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.deepEqual(e.publication,e.platform==='ios'
     ? {date:kr.dateKST,basis:'ios-released-kst',timestamp:kr.releaseTimestamp}
     : {date:kr.listingUpdated,basis:'play-updated',region:'KR'});
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-store-check-20261224.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url)), {markets}=proof.android[e.app], kr=markets.KR;
+   assert.deepEqual([e.platform,e.source,e.version,e.url,e.observedAt,e.build],['android','public-store',kr.version,kr.storeUrl,proof.observedAt,undefined]);
+   assert.deepEqual(e.publication,{date:kr.listingUpdated,basis:'play-updated',region:'KR'});
+   assert.deepEqual(e.region.split(' · '),Object.keys(markets));
+   for(const m of Object.values(markets)) {assert.equal(m.version,e.version);assert.ok(m.releaseNotes);}
    continue;
   }
   if(e.contentEvidence?.url==='/archive-bp-android-releases-20261224.json') {

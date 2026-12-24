@@ -48,8 +48,8 @@ for(const lang of ['ko','ja','en'])test(`${lang}: live stores share version 1.2.
   const home=read(`../dist/${lang}/index.html`);
   const row=[...home.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(.*?)<\/article>/gs)].map(m=>m[1]).find(s=>s.includes(`href="/${lang}/apps/pipi-bridge/"`));
   assert.ok(row);assert.match(row,/v1\.2\.2/);
-  // The fleet's latest observation advances for Voyage Android; Bridge's own Nov11 receipt stays above.
-  assert.ok(home.includes(`<time datetime="2026-12-09"`));
+  // Other cards move on their own: Focus and Skylayer advanced to Dec 23. Bridge's own date stays above.
+  assert.ok(home.includes(`<time datetime="2026-12-23"`));
   assert.match(read('../src/components/app-catalog.css'),/\.apps-home \.fleet-note \{[^}]*color: var\(--text-secondary\); \}/);
 });
 test('small light metadata uses the established foreground; only short version units stay intact',()=>{
