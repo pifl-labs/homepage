@@ -31,6 +31,7 @@ import dec23 from '../../public/archive-store-check-20261223.json' with {type:'j
 import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type:'json'};
 import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type:'json'};
 import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
+import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 
@@ -971,7 +972,25 @@ const tide140Event = (() => {
  };
 })();
 
+// Fixes only: long text told instead of cut, a gathering's missing field, sideways and large type, screen readers.
+const gathering132Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hanpok132.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hanpok132.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('길게 써도 글이 잘리지 않아요','長く書いても文が切れなくなりました','What you write is no longer cut'),
+  summary:l(
+   '글자 수를 넘겨도 쓴 글이 그대로 남고, 몇 자까지 쓸 수 있는지 알려 줘요. 모임 한 폭을 만들다 빠진 칸이 있으면 바로 그 칸으로 데려가고, 가로 화면과 큰 글자에서 그림과 날짜가 더 잘 보여요. 화면 읽어주기로도 엽서와 모임을 더 편하게 쓸 수 있어요.',
+   '文字数を超えても書いた文はそのまま残り、何文字まで書けるかをお知らせします。集いの一幅で足りない欄があるとその欄へすぐ移動し、横向きや大きな文字でも絵と日付が見やすくなりました。画面読み上げでも、はがきと集いが使いやすくなりました。',
+   'Text longer than fits now stays as you wrote it, and the app tells you how much fits. When something is missing in a gathering scroll, you are taken straight to that field. Pictures and dates fit better on a phone held sideways and with larger text, and postcards and gatherings work better with a screen reader.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok132.observedAt,url:'/archive-hanpok-132-20261225.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ gathering132Event,
  tide140Event,
  hello112Event,
  ...lateDec24Events,
