@@ -491,6 +491,18 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-late-releases-20261224.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url));
+   const r=proof.releases[e.id];
+   assert.ok(r,e.id);
+   for(const key of ['app','platform','version']) assert.equal(e[key],r[key],e.id+'/'+key);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.publication.date,r.date);
+   assert.equal(e.publication.basis,r.basis);
+   assert.equal(e.publication.timestamp,r.timestamp);
+   assert.equal(e.url,(r.markets.KR??r.markets.US).url);
+   continue;
+  }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
   const evidence=history.records.find(r=>r.id===e.historyEvidenceId);assert.ok(evidence,e.id);
   for(const key of ['app','platform','version','observedAt']) assert.equal(e[key],evidence[key],e.id+'/'+key);
