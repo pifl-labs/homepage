@@ -127,8 +127,9 @@ const focus: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.2.5', updated: '2026-12-09', checkedAt: '2026-12-09' },
-    android: { version: '1.2.5', updated: '2026-12-08', checkedAt: '2026-12-09' },
+    // 1.3.0 on both stores: public/archive-store-check-20261224.json
+    ios: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },
+    android: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },
     // First release date unverified: May 15 was a review receipt, not launch.
     checkedAt: '2026-11-02',
   },
@@ -1456,8 +1457,9 @@ const sky: AppMeta = {
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky"
   },
   "release": {
-    "ios": { version: '1.0.1', updated: '2026-12-09', checkedAt: '2026-12-09' },
-    "android": { version: '1.0.1', updated: '2026-12-08', checkedAt: '2026-12-09' },
+    // iOS 1.1.5, Android 1.2.0: public/archive-store-check-20261224.json
+    "ios": { version: '1.1.5', updated: '2026-12-23', checkedAt: '2026-12-24' },
+    "android": { version: '1.2.0', updated: '2026-12-23', checkedAt: '2026-12-24' },
     "checkedAt": "2026-11-16"
   },
   "catalogPreview": false,

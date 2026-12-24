@@ -39,6 +39,7 @@ import storeDec23 from '../../public/archive-store-releases-20261223.json' with 
 import dream101 from '../../public/archive-dream-android-101-20261223.json' with {type:'json'};
 import dream110 from '../../public/archive-dream-android-110-20261224.json' with {type:'json'};
 
+import dec24 from '../../public/archive-store-check-20261224.json' with {type:'json'};
 import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
@@ -888,7 +889,38 @@ const bpEvents = Object.entries(bpDec24.releases).map(([id,r]) => ({
  contentEvidence:{id,kind:'store-release-notes',checkedAt:bpDec24.observedAt,url:'/archive-bp-android-releases-20261224.json'},
 }));
 
+// Android builds that went public on December 23. Their notes differ from iOS, so they keep their own cards.
+const dec24Copy = {
+ 'pipi-focus': {
+  title:l('배 조종과 성장, 홈 위젯 오류 수정','船の操縦と成長、ホームウィジェットの不具合を修正','Steer and grow your ship, plus a home widget fix'),
+  summary:l(
+   '타이머를 멈추지 않고 물 위를 끌어 배를 조종할 수 있어요. 항해를 마치면 얻는 상자로 배를 키우고, 지도에서 지나온 항로와 다음 섬을 확인할 수 있어요. Android 15 이상에서 홈 위젯을 추가하면 앱이 꺼지던 문제를 고쳤고, 항해 중 뒤로 가기를 눌러도 소리가 이어져요.',
+   'タイマーを止めずに、水面をなぞって船を操縦できます。航海を終えると手に入る木箱で船が育ち、地図では通ってきた航路と次の島を確認できます。Android 15以降でホームウィジェットを追加するとアプリが終了する問題を修正し、航海中に「戻る」を押しても音が続くようになりました。',
+   'Drag on the water to steer without stopping the timer. Crates from finished voyages grow your ship, and the map shows your route and the next island. Adding the home widget no longer closes the app on Android 15 and up, and pressing Back mid-voyage no longer stops the sound.',
+  ),
+ },
+ 'pipi-sky': {
+  title:l('비행기를 타고 오늘의 구름 위로','飛行機で今日の雲の上へ','Fly a small plane over today’s clouds'),
+  summary:l(
+   '구름 비행에서 비행기 버튼을 누르면 구름 바로 위로 내려가고, 비행기 그림자가 구름 위를 따라와요. 아래로 끌면 구름 속으로 들어가고, 덜컹거림에 맞춰 휴대폰도 함께 떨려요. 진동은 설정에서 끌 수 있어요.',
+   '雲の上の飛行で飛行機ボタンを押すと、雲のすぐ上まで降りて、飛行機の影が雲の上をついてきます。下へドラッグすると雲の中へ入り、揺れに合わせてスマホも振動します。振動は設定で切れます。',
+   'In cloud flight, tap the plane button to skim just above the cloud tops, with the plane’s shadow on the clouds below. Drag down to dive into a cloud, and your phone vibrates along with the jolts. You can turn the vibration off in Settings.',
+  ),
+ },
+};
+const dec24Events = Object.entries(dec24.android).map(([app,{markets}]) => {
+ const kr=checkMarkets(markets), date=kr.listingUpdated, id=`${app}-android-${kr.version.replaceAll('.','')}-20261224`;
+ return {
+  id,app,platform:'android',version:kr.version,kind:'released',source:'public-store',
+  url:kr.storeUrl,date,observedAt:dec24.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  ...dec24Copy[app],
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:dec24.observedAt,url:'/archive-store-check-20261224.json'},
+ };
+});
+
 export const publicArchiveEvents = [
+ ...dec24Events,
  ...bpEvents,
  gathering131Event,
  gathering130Event,
