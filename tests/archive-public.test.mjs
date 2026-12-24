@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
+import {apps,liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
 import supplemental from '../public/archive-additional-releases-20261202.json' with {type:'json'};
 import marketUpdates from '../public/archive-ios-market-updates-20261202.json' with {type:'json'};
 import {archiveReleaseCards} from '../src/data/archive-release-cards.mjs';
@@ -384,6 +384,18 @@ test('audit evidence preserves exact dates and version-specific changes without 
     : {date:kr.listingUpdated,basis:'play-updated',region:'KR'});
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-bp-android-releases-20261224.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url)), r=proof.releases[e.id];
+   assert.deepEqual([e.app,e.platform,e.source,e.version,e.build,e.url],['pipi-bp','android','play-console',r.version,r.build,r.url]);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   assert.equal(r.date,e.date);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.storeUpdated,r.listingUpdated);
+   assert.deepEqual(r.publicListing.versions,{KR:e.version,JP:e.version,US:e.version});
+   assert.ok(r.publicListing.observedKST>r.playConsole.publishedKST,'seen in public after it was published');
+   for(const lang of ['ko','ja','en']) assert.ok(r.releaseNotes[lang].includes(e.version),lang);
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-draw-140-20261222.json') {
    const proof=JSON.parse(read('public/archive-draw-140-20261222.json'));
    assert.equal(e.app,proof.app);
@@ -660,4 +672,24 @@ test('Hanpok has its five public releases, Android only, under the name each one
   assert.ok(button.includes(`aria-label="${name}"`),lang);
   assert.match(button,new RegExp(`<span[^>]*>${name.split(/[:]| — /)[0]}</span>`),lang);
  }
+});
+// 2026-12-24: a Focus iOS release was filed under pipi-bp, so BP Diary showed a voyage game it never had.
+test('every archive record links to the store page of the app it is filed under',()=>{
+ const idOf=url=>new URL(url).searchParams.get('id') ?? url.match(/\/id(\d+)/)?.[1];
+ let checked=0;
+ for(const e of publicArchiveEvents) {
+  const own=apps[e.app]?.stores?.[e.platform];
+  assert.ok(own,`${e.id}: ${e.app} is not on ${e.platform}`);
+  assert.equal(idOf(e.url),idOf(own),e.id);
+  checked++;
+ }
+ assert.equal(checked,publicArchiveEvents.length);
+});
+test('BP Diary has its five public Android releases, and Focus keeps its own iOS 1.3.0',()=>{
+ const mine=publicArchiveEvents.filter(e=>e.app==='pipi-bp');
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.1.3','2026-12-24'],['android','1.1.2','2026-12-23'],['android','1.1.1','2026-12-21'],['android','1.1.0','2026-11-24'],['android','1.0.0','2026-11-05']]);
+ assert.deepEqual(apps['pipi-bp'].release.android,{version:'1.1.3',updated:'2026-12-24',checkedAt:'2026-12-24'});
+ // Readings from other apps are not offered in the EU/EEA, the UK or Switzerland; every language says so.
+ for(const [lang,limit] of Object.entries({ko:/EU·EEA와 영국, 스위스에서는 제공하지 않아요/,ja:/EU・EEA、英国、スイスでは利用できません/,en:/except in the EU\/EEA, the UK and Switzerland/})) assert.match(mine[1].summary[lang],limit,lang);
+ assert.ok(publicArchiveEvents.some(e=>e.app==='pipi-focus'&&e.platform==='ios'&&e.version==='1.3.0'));
 });
