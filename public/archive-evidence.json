@@ -273,6 +273,40 @@
       }
     },
     {
+      "id": "pipi-hello-android-112-20261224",
+      "app": "pipi-hello",
+      "platform": "android",
+      "version": "1.1.2",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-24",
+      "title": {
+        "ko": "정답·오답 소리가 또렷해졌어요",
+        "ja": "正解・まちがいの音がはっきり聞こえます",
+        "en": "Right and wrong sounds are easier to hear"
+      },
+      "summary": {
+        "ko": "글자 발음보다 작아 잘 들리지 않던 정답·오답 소리를 또렷한 소리로 바꿨어요. 쓰기 연습에서 획을 맞게 그으면 톡 소리가 나고, 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요.",
+        "ja": "文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習で一画を正しくなぞると軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。",
+        "en": "The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easy to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime."
+      },
+      "contentEvidence": {
+        "id": "pipi-hello-android-112-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-hello-android-112-20261224.json"
+      }
+    },
+    {
       "id": "pipi-legion-android-122-20261224",
       "app": "pipi-legion",
       "platform": "android",

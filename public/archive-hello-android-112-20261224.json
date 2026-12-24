@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-24",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-24 at 19:41 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language. The App Store still served 1.1.1 at the same time.",
+  "releases": {
+    "pipi-hello-android-112-20261224": {
+      "app": "pipi-hello",
+      "platform": "android",
+      "version": "1.1.2",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=KR&hl=ko",
+          "name": "말놀이 새싹: 어린이 일본어",
+          "version": "1.1.2",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "정답과 오답 소리가 또렷해졌어요. 지금까지는 글자 발음보다 많이 작아서 잘 들리지 않았어요. 쓰기 연습에서는 획을 맞게 그을 때마다 가볍게 톡 소리가 나고, 글자를 다 쓰면 완성 소리에 이어 글자 발음이 나와요. 섬 도전으로 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요. 한 라운드를 마칠 때 나는 소리도 새로 바꿨어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=JP&hl=ja",
+          "name": "ハングルの芽：子どもの韓国語",
+          "version": "1.1.2",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "正解とまちがいの音が、はっきり聞こえるようになりました。これまでは文字の発音よりずっと小さく、聞き取りにくい音でした。書く練習では、一画ずつ正しくなぞるたびに軽い音が鳴り、文字を書き終えると、完成の音に続いて発音が流れます。島のちょうせんで新しい島がひらいたときと、絵本を最後まで読んだときには、それぞれ専用のお祝いの音が鳴ります。ラウンドを終えたときの音も新しくなりました。端末の文字を大きくしていても、画面下のメニューの文字がアイコンの真下にそろいます。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=US&hl=en",
+          "name": "KanaSprout: Japanese for Kids",
+          "version": "1.1.2",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "The right-answer and wrong-answer sounds are now easier to hear. Until now they were much quieter than the spoken letters. In writing practice, each correct stroke plays a light tap, and finishing a letter plays a short chime, then the letter's pronunciation. An island challenge that opens a new island now ends with its own chime, and the end-of-round sound is new."
+        }
+      },
+      "notesSummary": "정답·오답 소리를 발음과 비슷한 크기의 새 소리로 교체. 쓰기 연습에서 맞게 그은 획마다 소리. 새 섬 열림과 그림책 완독(한국어·일본어 안내)에 전용 소리. 라운드 완료 소리 교체. 일본어 화면에서 큰 글씨 메뉴 정렬. 새 화면 없음."
+    }
+  }
+}

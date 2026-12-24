@@ -224,9 +224,10 @@ const hello: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.hello',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
+  // Android 1.1.2: public/archive-hello-android-112-20261224.json. iOS 1.1.2 is not public yet.
   release: {
     ios: { version: '1.1.1', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.1.0', updated: '2026-10-25', checkedAt: '2026-11-17' },
+    android: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-24' },
     since: '2026-06-24',
     checkedAt: '2026-11-02',
   },

@@ -31,6 +31,7 @@ import dec23 from '../../public/archive-store-check-20261223.json' with {type:'j
 import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type:'json'};
 import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type:'json'};
 import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
+import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -935,7 +936,25 @@ const lateDec24Events = Object.entries(lateDec24.releases).map(([id,r]) => {
  };
 });
 
+// KanaSprout 1.1.2 on Google Play: sounds only. Picture books exist in the Korean and Japanese editions, so English leaves them out.
+const hello112Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hello112.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hello112.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('정답·오답 소리가 또렷해졌어요','正解・まちがいの音がはっきり聞こえます','Right and wrong sounds are easier to hear'),
+  summary:l(
+   '글자 발음보다 작아 잘 들리지 않던 정답·오답 소리를 또렷한 소리로 바꿨어요. 쓰기 연습에서 획을 맞게 그으면 톡 소리가 나고, 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요.',
+   '文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習で一画を正しくなぞると軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。',
+   'The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easy to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello112.observedAt,url:'/archive-hello-android-112-20261224.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ hello112Event,
  ...lateDec24Events,
  ...dec24Events,
  ...bpEvents,
