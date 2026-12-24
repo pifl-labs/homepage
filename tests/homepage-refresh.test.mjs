@@ -24,7 +24,7 @@ test('every live platform matches its independently rechecked public metadata',(
  assert.equal(refreshReceipt.ios.KR.apps.length,11);
  for(const app of liveApps)for(const platform of ['ios','android'])if(app.stores[platform])assert.deepEqual(app.release[platform],expectedRelease(app.slug,platform),app.slug+'/'+platform);
  assert.equal(apps['pipi-hello'].release.ios.version,'1.1.1');
- assert.equal(apps['pipi-hello'].release.android.version,'1.1.0');
+ assert.equal(apps['pipi-hello'].release.android.version,'1.1.2');
  assert.equal(displayVersion(apps['pipi-hello']),'','unverified cross-platform parity must not be invented');
 });
 test('27 observation records retain independent public URLs, versions and date semantics',()=>{
