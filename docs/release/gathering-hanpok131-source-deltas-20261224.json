@@ -1,0 +1,16 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "b4f440c01dcf3cddb03c55a67da7a527d79300321c87acb808c435ef9ccc5d82",
+    "afterSHA256": "65a1153504b82f657baf7bbd728a53e41064e268d1f909b30a5dd18222382048",
+    "deltas": [
+      {
+        "old": "// Android only. 1.3.0: public/archive-hanpok-130-20261224.json; first",
+        "new": "// Android only. 1.3.1: public/archive-hanpok-131-20261224.json; first"
+      },
+      {
+        "old": "release: { android: { version: '1.3.0', updated: '2026-12-24', checkedAt: '2026-12-24' }, since: '2026-11-19', checkedAt: '2026-12-24' },\n  heroShot: 'postcard-130',",
+        "new": "release: { android: { version: '1.3.1', updated: '2026-12-24', checkedAt: '2026-12-24' }, since: '2026-11-19', checkedAt: '2026-12-24' },\n  heroShot: 'postcard-130',"
+      }
+    ]
+  }
+}

@@ -1620,8 +1620,8 @@ const gathering: AppMeta = {
   status: 'live',
   category: { ko: '라이프스타일 · 그림일기', ja: 'ライフスタイル · 絵日記', en: 'Lifestyle · Picture diary' },
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering' },
-  // Android only. 1.3.0: public/archive-hanpok-130-20261224.json; first production date: public/archive-gathering-android-100-20261120.json.
-  release: { android: { version: '1.3.0', updated: '2026-12-24', checkedAt: '2026-12-24' }, since: '2026-11-19', checkedAt: '2026-12-24' },
+  // Android only. 1.3.1: public/archive-hanpok-131-20261224.json; first production date: public/archive-gathering-android-100-20261120.json.
+  release: { android: { version: '1.3.1', updated: '2026-12-24', checkedAt: '2026-12-24' }, since: '2026-11-19', checkedAt: '2026-12-24' },
   heroShot: 'postcard-130',
   catalogPreview: false,
   content: {
