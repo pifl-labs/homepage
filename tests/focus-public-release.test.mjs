@@ -40,6 +40,8 @@ test('the update day remains the official UTC release day, not the KST observati
 
 test('both platforms carry the latest public recheck while retaining the shared history', () => {
   for (const c of ['KR','JP','US']) for (const p of ['ios','android']) assert.equal(dec24Store[p]['pipi-focus'].markets[c].version, expected.version);
+  // Every app in this receipt has one version per store across the three markets.
+  for (const p of ['ios','android']) for (const [slug,a] of Object.entries(dec24Store[p])) assert.deepEqual([Object.keys(a.markets).length, new Set(Object.values(a.markets).map(m=>m.version)).size], [3, 1], `${slug} ${p}`);
   assert.equal(focus.release.ios.checkedAt, dec24Store.observedAt);
   assert.equal(focus.release.android.checkedAt, dec24Store.observedAt);
   assert.equal(focus.release.checkedAt, '2026-11-02');
