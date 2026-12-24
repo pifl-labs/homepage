@@ -98,9 +98,9 @@ test('each store-linked policy URL serves its own language body', { skip }, () =
   assert.doesNotMatch(main(read('ko', 'privacy')), /Spinfantry Privacy Policy|The short version/);
   assert.match(read('en', 'privacy'), /<h1[^>]*>[\s\S]*?Spinfantry Privacy Policy[\s\S]*?<\/h1>/);
   assert.doesNotMatch(main(read('en', 'privacy')), /개인정보처리방침|한눈에 보기/);
-  // 게임에 일본어가 없다: 일본어 요약 + 영어 정문.
+  // 게임은 일본어도 지원한다(1.0.8부터). 방침은 일본어 요약 + 영어 정문.
   const ja = main(read('ja', 'privacy'));
-  assert.match(ja, /韓国語と英語/);
+  assert.match(ja, /日本語・韓国語・英語で遊べます/);
   assert.match(ja, /<article[^>]*lang="en"[\s\S]*Spinfantry Privacy Policy/);
 });
 
