@@ -3,6 +3,7 @@ import dec23Store from '../public/archive-store-check-20261223.json' with {type:
 import hanpok120Store from '../public/archive-hanpok-120-20261223.json' with {type:'json'};
 import hanpok130Store from '../public/archive-hanpok-130-20261224.json' with {type:'json'};
 import hanpok131Store from '../public/archive-hanpok-131-20261224.json' with {type:'json'};
+import hanpok132Store from '../public/archive-hanpok-132-20261225.json' with {type:'json'};
 import dream110Store from '../public/archive-dream-android-110-20261224.json' with {type:'json'};
 import dec20Store from '../public/archive-store-check-20261220.json' with {type:'json'};
 import dec19Store from '../public/archive-store-check-20261219.json' with {type:'json'};
@@ -24,7 +25,7 @@ test('every live platform matches its independently rechecked public metadata',(
  assert.equal(refreshReceipt.ios.KR.apps.length,11);
  for(const app of liveApps)for(const platform of ['ios','android'])if(app.stores[platform])assert.deepEqual(app.release[platform],expectedRelease(app.slug,platform),app.slug+'/'+platform);
  assert.equal(apps['pipi-hello'].release.ios.version,'1.1.1');
- assert.equal(apps['pipi-hello'].release.android.version,'1.1.0');
+ assert.equal(apps['pipi-hello'].release.android.version,'1.1.2');
  assert.equal(displayVersion(apps['pipi-hello']),'','unverified cross-platform parity must not be invented');
 });
 test('27 observation records retain independent public URLs, versions and date semantics',()=>{
@@ -44,7 +45,7 @@ test('archive adds to the prior 41 records without manufacturing releases for th
  const old=archiveEvents.filter(e=>!e.id.endsWith('-observed-20261117'));
  assert.equal(old.length,41);assert.equal(archiveEvents.length,68);
  assert.ok(archiveEvents.filter(e=>e.app==='pipi-legion').every(e=>e.kind==='asset'&&e.version===null));
- const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,[dream110Store.observedAt,hanpok131Store.observedAt,hanpok130Store.observedAt,hanpok120Store.observedAt,dec23Store.observedAt,draw140Store.observedAt,dec20Store.observedAt,dec19Store.observedAt,tideStore.observedAt,dec16Store.observedAt,dialogos114Android.checkedAt,dec13Store.observedAt,newestIOS.observedAt,laterStore.observedAt,marketUpdates.observedAt,draw126.checkedAt,sky100.checkedAt,haru100.checkedAt,...Object.values(playReceipts).map(r=>r.checkedAt)].sort().at(-1));assert.deepEqual(published,publicArchiveEvidence);
+ const published=JSON.parse(read('public/archive-evidence.json'));assert.equal(published.checkedAt,[hanpok132Store.observedAt,dream110Store.observedAt,hanpok131Store.observedAt,hanpok130Store.observedAt,hanpok120Store.observedAt,dec23Store.observedAt,draw140Store.observedAt,dec20Store.observedAt,dec19Store.observedAt,tideStore.observedAt,dec16Store.observedAt,dialogos114Android.checkedAt,dec13Store.observedAt,newestIOS.observedAt,laterStore.observedAt,marketUpdates.observedAt,draw126.checkedAt,sky100.checkedAt,haru100.checkedAt,...Object.values(playReceipts).map(r=>r.checkedAt)].sort().at(-1));assert.deepEqual(published,publicArchiveEvidence);
 });
 for(const lang of ['ko','ja','en'])test(`${lang}: crew stays complete and public archive starts with actual release records`,()=>{
  const home=read(`dist/${lang}/index.html`),archive=read(`dist/${lang}/archive/index.html`);

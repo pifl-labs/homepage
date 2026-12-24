@@ -224,9 +224,10 @@ const hello: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.hello',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
+  // Android 1.1.2: public/archive-hello-android-112-20261224.json. iOS 1.1.2 is not public yet.
   release: {
     ios: { version: '1.1.1', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.1.0', updated: '2026-10-25', checkedAt: '2026-11-17' },
+    android: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-24' },
     since: '2026-06-24',
     checkedAt: '2026-11-02',
   },
@@ -1040,9 +1041,10 @@ const tide: AppMeta = {
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
   // KR public App Store + Play production, 2026-12-17. See public/archive-tide-131-20261217.json.
+  // Android 1.4.0: public/archive-tide-android-140-20261224.json. iOS 1.4.0 is not public yet, so saved visits are described as Android only.
   release: {
     ios: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
-    android: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },
+    android: { version: '1.4.0', updated: '2026-12-24', checkedAt: '2026-12-24' },
     checkedAt: '2026-11-02',
   },
   "content": {
@@ -1054,7 +1056,7 @@ const tide: AppMeta = {
       "shotsTitle": "",
       "featuresTitle": "앱 소개",
       "ctaTitle": "공식 스토어에서 만나세요",
-      "ctaSub": "한국 스토어에서 받아요. 멀리 이동한 뒤에는 ‘내 위치로’ 버튼을 눌러 가까운 곳부터 확인하세요.",
+      "ctaSub": "한국 스토어에서 받아요. Android 앱에서는 이번 주 바닷길에 갈 날을 5건까지 저장할 수 있어요. 홈에 뜨는 가까운 3건을 누르면 열림 시각을 다시 볼 수 있어요.",
       "shots": [],
       "features": []
     },
@@ -1066,7 +1068,7 @@ const tide: AppMeta = {
       "shotsTitle": "",
       "featuresTitle": "アプリについて",
       "ctaTitle": "公式ストアで入手",
-      "ctaSub": "遠くまで移動したら、現在地を更新して近い順に見直せます。韓国のApp StoreとGoogle Playで配信中です。",
+      "ctaSub": "韓国のApp StoreとGoogle Playで配信中です。Androidアプリでは、今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに、近い日付から3件が並び、タップすると通行時間をもう一度確認できます。",
       "shots": [],
       "features": []
     },
@@ -1078,7 +1080,7 @@ const tide: AppMeta = {
       "shotsTitle": "",
       "featuresTitle": "About the app",
       "ctaTitle": "Find it on the official stores",
-      "ctaSub": "After a long trip, refresh your location to see nearby places first. Get Tidewalk from the App Store or Google Play in Korea.",
+      "ctaSub": "Get Tidewalk from the App Store or Google Play in Korea. On Android, save up to 5 sea road visits for the week ahead. Home lists your next 3, and tapping one shows its opening times again.",
       "shots": [],
       "features": []
     }
@@ -1638,8 +1640,8 @@ const gathering: AppMeta = {
   status: 'live',
   category: { ko: '라이프스타일 · 그림일기', ja: 'ライフスタイル · 絵日記', en: 'Lifestyle · Picture diary' },
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering' },
-  // Android only. 1.3.1: public/archive-hanpok-131-20261224.json; first production date: public/archive-gathering-android-100-20261120.json.
-  release: { android: { version: '1.3.1', updated: '2026-12-24', checkedAt: '2026-12-24' }, since: '2026-11-19', checkedAt: '2026-12-24' },
+  // Android only. 1.3.2: public/archive-hanpok-132-20261225.json; first production date: public/archive-gathering-android-100-20261120.json.
+  release: { android: { version: '1.3.2', updated: '2026-12-25', checkedAt: '2026-12-25' }, since: '2026-11-19', checkedAt: '2026-12-25' },
   heroShot: 'postcard-130',
   catalogPreview: false,
   content: {

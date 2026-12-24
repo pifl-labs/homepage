@@ -31,6 +31,9 @@ import dec23 from '../../public/archive-store-check-20261223.json' with {type:'j
 import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type:'json'};
 import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type:'json'};
 import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
+import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
+import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -935,7 +938,61 @@ const lateDec24Events = Object.entries(lateDec24.releases).map(([id,r]) => {
  };
 });
 
+// KanaSprout 1.1.2 on Google Play: sounds only. Picture books exist in the Korean and Japanese editions, so English leaves them out.
+const hello112Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hello112.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hello112.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('정답·오답 소리가 또렷해졌어요','正解・まちがいの音がはっきり聞こえます','Right-answer and wrong-answer sounds are easier to hear'),
+  summary:l(
+   '글자 발음보다 작아 잘 들리지 않던 정답·오답 소리를 또렷한 소리로 바꿨어요. 쓰기 연습에서 획을 맞게 그으면 톡 소리가 나고, 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요.',
+   '文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習では、一画ずつ正しくなぞるたびに軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。',
+   'The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easier to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello112.observedAt,url:'/archive-hello-android-112-20261224.json'},
+ };
+})();
+
+// Tidewalk 1.4.0 on Google Play: saved sea road visits. iOS 1.4.0 joins as its own record once the App Store serves it.
+const tide140Event = (() => {
+ const {app,observedAt,android:{KR:r}} = tide140;
+ return {
+  id:r.id,app,platform:'android',kind:'released',source:'play-console',version:r.version,build:r.build,
+  url:r.url,date:r.date,observedAt,region:'KR',storeUpdated:r.listingUpdated,
+  publication:{date:r.date,basis:r.dateBasis},
+  title:l('바닷길에 갈 날을 저장하고 홈에서 확인해요','海の道へ行く日を保存して、ホームで確認','Save the days you plan to visit a sea road'),
+  summary:l(
+   '바닷길 상세의 ‘이번 주’에서 갈 날을 5건까지 저장하면 가까운 3건의 장소와 날짜가 홈에 떠요. 누르면 열림 시각을 다시 볼 수 있어요. 알림 권한 안내가 닫히지 않고 설정 맨 아래를 가리던 문제도 고쳤어요.',
+   '詳細画面で今週行く日を5件まで保存すると、韓国の観測所を表示中のホームに、近い日付から3件の場所と日付が表示されます。タップすると通行時間をもう一度確認できます。通知の許可に関する案内が閉じず、設定画面の一番下を隠していた不具合も修正しました。',
+   'Bookmark days this week on a sea road’s page, up to 5 in all, and Home lists your next 3 visits. Tap one to see its open times again. The notification permission message no longer stays open over the bottom of Settings.',
+  ),
+  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-140-20261224.json'},
+ };
+})();
+
+// Fixes only: long text told instead of cut, a gathering's missing field, sideways and large type, screen readers.
+const gathering132Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hanpok132.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hanpok132.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('길게 써도 글이 잘리지 않아요','長く書いても文が切れなくなりました','What you write is no longer cut'),
+  summary:l(
+   '글자 수를 넘겨도 쓴 글이 그대로 남고, 몇 자까지 쓸 수 있는지 알려 줘요. 모임 한 폭을 만들다 빠진 칸이 있으면 바로 그 칸으로 데려가고, 가로 화면과 큰 글자에서 그림과 날짜가 더 잘 보여요. 화면 읽어주기로도 엽서와 모임을 더 편하게 쓸 수 있어요.',
+   '文字数を超えても書いた文はそのまま残り、何文字まで書けるかをお知らせします。集いの一幅で足りない欄があるとその欄へすぐ移動し、横向きや大きな文字でも絵と日付が見やすくなりました。画面読み上げでも、はがきと集いが使いやすくなりました。',
+   'Text longer than fits now stays as you wrote it, and the app tells you how much fits. When something is missing in a gathering scroll, you are taken straight to that field. Pictures and dates fit better on a phone held sideways and with larger text, and postcards and gatherings work better with a screen reader.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok132.observedAt,url:'/archive-hanpok-132-20261225.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ gathering132Event,
+ tide140Event,
+ hello112Event,
  ...lateDec24Events,
  ...dec24Events,
  ...bpEvents,
