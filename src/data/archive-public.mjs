@@ -943,11 +943,11 @@ const hello112Event = (() => {
   id,app,platform,version,kind:'released',source:'public-store',
   url:markets.KR.url,date,observedAt:hello112.observedAt,region:archivedMarkets(markets),
   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
-  title:l('정답·오답 소리가 또렷해졌어요','正解・まちがいの音がはっきり聞こえます','Right and wrong sounds are easier to hear'),
+  title:l('정답·오답 소리가 또렷해졌어요','正解・まちがいの音がはっきり聞こえます','Right-answer and wrong-answer sounds are easier to hear'),
   summary:l(
    '글자 발음보다 작아 잘 들리지 않던 정답·오답 소리를 또렷한 소리로 바꿨어요. 쓰기 연습에서 획을 맞게 그으면 톡 소리가 나고, 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요.',
-   '文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習で一画を正しくなぞると軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。',
-   'The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easy to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime.',
+   '文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習では、一画ずつ正しくなぞるたびに軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。',
+   'The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easier to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime.',
   ),
   contentEvidence:{id,kind:'store-release-notes',checkedAt:hello112.observedAt,url:'/archive-hello-android-112-20261224.json'},
  };
