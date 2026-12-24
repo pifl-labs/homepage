@@ -1,0 +1,56 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "8d6d81f7cfd50a8f6befaee6214c70761c1f1846dfe6fd4d47d61fcd86fe8295",
+    "afterSHA256": "6928eead28ad3c5c98c339ec21b9dc4d8fe644c038163fec8ec9eae662c87898",
+    "deltas": [
+      {
+        "old": "lede: '25분 집중하면 PiPi의 배가 바다를 건넙니다. 세션을 끝낼 때마다 보물이 쌓이고, 선장을 꾸미고, 새로운 섬이 열려요. 포모도로를 대항해로 바꾼 집중 타이머.'",
+        "new": "lede: '집중하는 동안 PiPi의 배가 바다를 건넙니다. 완주한 집중 시간이 25분 쌓일 때마다 보물을 얻고, 항해를 거듭할수록 배가 자라고 새로운 섬과 선장 꾸미기 아이템이 열려요. 포모도로를 대항해로 바꾼 집중 타이머.'"
+      },
+      {
+        "old": "label: '끝내면 보물',        desc: '세션을 완주할 때마다 보물을 하나씩 획득.'",
+        "new": "label: '집중이 쌓이면 보물', desc: '완주한 집중 시간이 25분 쌓일 때마다 보물을 하나씩 얻습니다.'"
+      },
+      {
+        "old": "{ icon: 'fa-gem',          title: '게임처럼 쌓이는 동기', desc: '보물·섬·업적이 매일의 집중에 보상을 줍니다.' }",
+        "new": "{ icon: 'fa-ship',         title: '항해할수록 자라는 배', desc: '완주하면 실리는 상자로 조각배를 전설의 기함까지 여섯 단계로 키워요. 보물과 훈장이 모이고 새 섬도 열려요. 쉬고 싶을 땐 물 위를 끌어 배를 몰아 보세요. 타이머는 그대로 흘러가요.' }"
+      },
+      {
+        "old": "lede: '25分集中すると、PiPiの船が海を渡ります。セッションを終えるたびに宝物が貯まり、船長を着せ替え、新しい島が開きます。ポモドーロを大航海に変えた集中タイマー。'",
+        "new": "lede: '集中している間、PiPiの船が海を渡ります。完走した集中時間が25分たまるごとに宝物が手に入り、航海を重ねるほど船が育って、新しい島や船長の衣装が増えていきます。ポモドーロを大航海に変えた集中タイマー。'"
+      },
+      {
+        "old": "label: '終えると宝物',         desc: 'セッションを完走するたびに宝物を一つ獲得。'",
+        "new": "label: '集中がたまると宝物',   desc: '完走した集中時間が25分たまるごとに宝物を一つ獲得。'"
+      },
+      {
+        "old": "{ icon: 'fa-gem',          title: 'ゲームのように続く動機', desc: '宝物・島・実績が毎日の集中にごほうびを。' }",
+        "new": "{ icon: 'fa-ship',         title: '航海するほど育つ船', desc: '完走すると積める木箱で、小舟が6段階を経て伝説の旗艦まで育ちます。宝物や勲章が集まり、新しい島も開きます。ひと息つきたいときは、水面をなぞって船を操縦。タイマーは止まりません。' }"
+      },
+      {
+        "old": "lede: \"Focus for 25 minutes and PiPi's ship crosses the sea. Every session you finish stacks treasure, dresses up the captain, and unlocks a new island. A focus timer that turns the Pomodoro into a grand voyage.\"",
+        "new": "lede: \"PiPi's ship crosses the sea while you focus. Every 25 minutes of completed focus earns a treasure, and as you finish more voyages your ship grows and new islands and captain outfits open up. A focus timer that turns the Pomodoro into a grand voyage.\""
+      },
+      {
+        "old": "label: 'Finish, earn treasure', desc: 'Earn a piece of treasure every session you complete.'",
+        "new": "label: 'Focus earns treasure',  desc: 'Earn a piece of treasure for every 25 minutes of completed focus.'"
+      },
+      {
+        "old": "{ icon: 'fa-gem',          title: 'Motivation that builds', desc: 'Treasure, islands and achievements reward daily focus.' }",
+        "new": "{ icon: 'fa-ship',         title: 'A ship that grows', desc: 'Crates from finished voyages grow your skiff through six stages into the Legendary Flagship. Treasure and medals add up, and new islands open. Need a breather? Drag on the water to steer. The timer keeps running.' }"
+      },
+      {
+        "old": "          \"desc\": \"해·달·별과 잔잔한 소리를 즐기고 수면 타이머를 설정해요. 예보·의료·상담 도구는 아니에요.\"\n        }\n      ]",
+        "new": "          \"desc\": \"해·달·별과 잔잔한 소리를 즐기고 수면 타이머를 설정해요. 예보·의료·상담 도구는 아니에요.\"\n        },\n        {\n          \"icon\": \"fa-plane\",\n          \"title\": \"비행기로 구름 위를\",\n          \"desc\": \"Android 1.2.0: 구름 비행에서 비행기 버튼을 누르면 구름 바로 위로 내려가요. 아래로 끌면 구름 속으로 들어가고, 덜컹거림에 맞춰 휴대폰이 떨려요. 진동은 설정에서 끌 수 있어요.\"\n        }\n      ]"
+      },
+      {
+        "old": "          \"desc\": \"太陽・月・星と静かな音を楽しみ、スリープタイマーを設定。予報・医療・相談のための道具ではありません。\"\n        }\n      ]",
+        "new": "          \"desc\": \"太陽・月・星と静かな音を楽しみ、スリープタイマーを設定。予報・医療・相談のための道具ではありません。\"\n        },\n        {\n          \"icon\": \"fa-plane\",\n          \"title\": \"飛行機で雲の上へ\",\n          \"desc\": \"Android 1.2.0：雲の上の飛行で飛行機ボタンを押すと、雲のすぐ上まで降ります。下へドラッグすると雲の中へ入り、揺れに合わせてスマホが振動します。振動は設定で切れます。\"\n        }\n      ]"
+      },
+      {
+        "old": "          \"desc\": \"Watch the sun, moon and stars with ambient sound and a sleep timer. Not a forecasting, medical or counseling tool.\"\n        }\n      ]",
+        "new": "          \"desc\": \"Watch the sun, moon and stars with ambient sound and a sleep timer. Not a forecasting, medical or counseling tool.\"\n        },\n        {\n          \"icon\": \"fa-plane\",\n          \"title\": \"Fly a small plane\",\n          \"desc\": \"On Android 1.2.0, tap the plane button in cloud flight to skim just above the cloud tops. Drag down to dive into a cloud, and your phone vibrates along with the jolts. You can turn the vibration off in Settings.\"\n        }\n      ]"
+      }
+    ]
+  }
+}

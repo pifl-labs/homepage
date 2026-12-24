@@ -18,7 +18,7 @@ test('Cabin Radio receipt pins the same official public iOS1.1.0 in three region
 for(const lang of ['ko','ja','en']){
  test(`${lang}: only the fourth sound card explains current iOS Cabin Radio`,()=>{
   const cards=focus.content[lang].features,expected=receipt.copy[lang];
-  assert.equal(cards.length,4);assert.equal(cards.map(f=>f.icon).join(','),'fa-ban,fa-wifi,fa-gem,fa-volume-high');
+  assert.equal(cards.length,4);assert.equal(cards.map(f=>f.icon).join(','),'fa-ban,fa-wifi,fa-ship,fa-volume-high');
   assert.equal(cards[3].title,expected.title);assert.equal(cards[3].desc,expected.desc);
   assert.ok(cards[3].desc.includes('iOS 1.1.0'));
   assert.doesNotMatch(cards[3].desc,/Android|1\.0\.16|guarantee|boost|proven|no ads|집중력 향상|효과 보장|集中力向上|広告なし/i);

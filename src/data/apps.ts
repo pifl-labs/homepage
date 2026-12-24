@@ -137,7 +137,7 @@ const focus: AppMeta = {
   content: {
     ko: {
       tagline: '집중은 한 번의 항해다',
-      lede: '25분 집중하면 PiPi의 배가 바다를 건넙니다. 세션을 끝낼 때마다 보물이 쌓이고, 선장을 꾸미고, 새로운 섬이 열려요. 포모도로를 대항해로 바꾼 집중 타이머.',
+      lede: '집중하는 동안 PiPi의 배가 바다를 건넙니다. 완주한 집중 시간이 25분 쌓일 때마다 보물을 얻고, 항해를 거듭할수록 배가 자라고 새로운 섬과 선장 꾸미기 아이템이 열려요. 포모도로를 대항해로 바꾼 집중 타이머.',
       metaDesc: '포모도로를 대항해로. 25분 집중하면 배가 바다를 건너고 보물이 쌓입니다. PiPi 선장 꾸미기와 항해 기록까지. iOS · Android 무료.',
       shotsTitle: '한 번의 세션, 한 번의 항해',
       featuresTitle: '왜 집중항해인가',
@@ -146,7 +146,7 @@ const focus: AppMeta = {
       shots: [
         { file: 'sail',        label: '출항하라',          desc: '25분 타이머로 한 번의 항해를 시작합니다.' },
         { file: 'voyage',      label: '집중하는 동안 항해', desc: '타이머가 도는 동안 배가 실제로 바다를 건넙니다.' },
-        { file: 'treasure',    label: '끝내면 보물',        desc: '세션을 완주할 때마다 보물을 하나씩 획득.' },
+        { file: 'treasure',    label: '집중이 쌓이면 보물', desc: '완주한 집중 시간이 25분 쌓일 때마다 보물을 하나씩 얻습니다.' },
         { file: 'collection',  label: '보물 도감',          desc: '동전·조개·보석·유물을 등급별로 수집합니다.' },
         { file: 'customize',   label: 'PiPi 선장 꾸미기',   desc: '해적 모자·안대·왕관을 항해로 잠금 해제.' },
         { file: 'progress',    label: '항해 기록',          desc: '주간 집중 추이와 섬 탐험으로 진척을 한눈에.' },
@@ -154,13 +154,13 @@ const focus: AppMeta = {
       features: [
         { icon: 'fa-ban',          title: '집중 중 광고 없음', desc: '집중을 깨는 광고는 항해 중 절대 띄우지 않습니다.' },
         { icon: 'fa-wifi',         title: '집중 기록 보관', desc: 'iOS: 계정 없이 시작해요. 집중 기록은 기기에 저장해요. 광고·구매에는 인터넷이 필요해요.' },
-        { icon: 'fa-gem',          title: '게임처럼 쌓이는 동기', desc: '보물·섬·업적이 매일의 집중에 보상을 줍니다.' },
+        { icon: 'fa-ship',         title: '항해할수록 자라는 배', desc: '완주하면 실리는 상자로 조각배를 전설의 기함까지 여섯 단계로 키워요. 보물과 훈장이 모이고 새 섬도 열려요. 쉬고 싶을 땐 물 위를 끌어 배를 몰아 보세요. 타이머는 그대로 흘러가요.' },
         { icon: 'fa-volume-high', title: '선실 라디오', desc: 'iOS 1.1.0: 로파이와 빗소리를 겹쳐요. 각각의 음량 조절과 항해 중 소리 변경도 가능해요.' },
       ],
     },
     ja: {
       tagline: '集中は、一度の航海。',
-      lede: '25分集中すると、PiPiの船が海を渡ります。セッションを終えるたびに宝物が貯まり、船長を着せ替え、新しい島が開きます。ポモドーロを大航海に変えた集中タイマー。',
+      lede: '集中している間、PiPiの船が海を渡ります。完走した集中時間が25分たまるごとに宝物が手に入り、航海を重ねるほど船が育って、新しい島や船長の衣装が増えていきます。ポモドーロを大航海に変えた集中タイマー。',
       metaDesc: 'ポモドーロを大航海に。25分の集中で船が海を渡り、宝物が貯まります。PiPi船長の着せ替えと航海の記録も。iOS · Android 無料。',
       shotsTitle: '一度のセッション、一度の航海',
       featuresTitle: '集中航海を選ぶ理由',
@@ -169,7 +169,7 @@ const focus: AppMeta = {
       shots: [
         { file: 'sail',        label: '出航せよ',            desc: '25分タイマーで一度の航海を始めます。' },
         { file: 'voyage',      label: '集中する間、航海',     desc: 'タイマーが回る間、船が実際に海を渡ります。' },
-        { file: 'treasure',    label: '終えると宝物',         desc: 'セッションを完走するたびに宝物を一つ獲得。' },
+        { file: 'treasure',    label: '集中がたまると宝物',   desc: '完走した集中時間が25分たまるごとに宝物を一つ獲得。' },
         { file: 'collection',  label: '宝物コレクション',     desc: 'コイン・貝殻・宝石・遺物をレア度別に収集。' },
         { file: 'customize',   label: 'PiPi船長を着せ替え',   desc: '海賊帽・眼帯・王冠を航海でアンロック。' },
         { file: 'progress',    label: '航海の記録',           desc: '週間の集中推移と島の探検で進捗をひと目で。' },
@@ -177,13 +177,13 @@ const focus: AppMeta = {
       features: [
         { icon: 'fa-ban',          title: '集中中は広告なし',   desc: '集中を妨げる広告は航海中に一切表示しません。' },
         { icon: 'fa-wifi',         title: '集中記録の保存',  desc: 'iOS：登録不要。集中記録は端末に保存。広告・購入には通信が必要です。' },
-        { icon: 'fa-gem',          title: 'ゲームのように続く動機', desc: '宝物・島・実績が毎日の集中にごほうびを。' },
+        { icon: 'fa-ship',         title: '航海するほど育つ船', desc: '完走すると積める木箱で、小舟が6段階を経て伝説の旗艦まで育ちます。宝物や勲章が集まり、新しい島も開きます。ひと息つきたいときは、水面をなぞって船を操縦。タイマーは止まりません。' },
         { icon: 'fa-volume-high', title: '船室ラジオ', desc: 'iOS 1.1.0：ローファイと雨音を重ねて再生。音量は別々に調整。航海中も音を選べます。' },
       ],
     },
     en: {
       tagline: 'Focus is a single voyage.',
-      lede: "Focus for 25 minutes and PiPi's ship crosses the sea. Every session you finish stacks treasure, dresses up the captain, and unlocks a new island. A focus timer that turns the Pomodoro into a grand voyage.",
+      lede: "PiPi's ship crosses the sea while you focus. Every 25 minutes of completed focus earns a treasure, and as you finish more voyages your ship grows and new islands and captain outfits open up. A focus timer that turns the Pomodoro into a grand voyage.",
       metaDesc: 'Turn the Pomodoro into a voyage. Focus 25 minutes, sail the sea, earn treasure and dress up Captain PiPi. Free on iOS & Android, no account needed.',
       shotsTitle: 'One session, one voyage',
       featuresTitle: 'Why Pomodoro at Sea',
@@ -192,7 +192,7 @@ const focus: AppMeta = {
       shots: [
         { file: 'sail',        label: 'Set sail',              desc: 'Start a voyage with a single 25-minute timer.' },
         { file: 'voyage',      label: 'Sail while you focus',  desc: 'Your ship actually crosses the sea as the timer runs.' },
-        { file: 'treasure',    label: 'Finish, earn treasure', desc: 'Earn a piece of treasure every session you complete.' },
+        { file: 'treasure',    label: 'Focus earns treasure',  desc: 'Earn a piece of treasure for every 25 minutes of completed focus.' },
         { file: 'collection',  label: 'Treasure collection',   desc: 'Collect coins, shells, gems and artifacts by rarity.' },
         { file: 'customize',   label: 'Dress up Captain PiPi', desc: 'Unlock pirate hats, eye patches and crowns by voyaging.' },
         { file: 'progress',    label: 'Voyage log',            desc: 'See weekly focus trends and island exploration at a glance.' },
@@ -200,7 +200,7 @@ const focus: AppMeta = {
       features: [
         { icon: 'fa-ban',          title: 'No ads while focusing', desc: 'We never interrupt a voyage with a focus-breaking ad.' },
         { icon: 'fa-wifi',         title: 'Local focus records', desc: 'iOS: no account needed. Focus records stay on-device. Ads and purchases need internet.' },
-        { icon: 'fa-gem',          title: 'Motivation that builds', desc: 'Treasure, islands and achievements reward daily focus.' },
+        { icon: 'fa-ship',         title: 'A ship that grows', desc: 'Crates from finished voyages grow your skiff through six stages into the Legendary Flagship. Treasure and medals add up, and new islands open. Need a breather? Drag on the water to steer. The timer keeps running.' },
         { icon: 'fa-volume-high', title: 'Cabin Radio', desc: "On iOS 1.1.0, layer lo-fi with rain, adjust each volume and switch sounds mid-voyage." },
       ],
     },
@@ -1487,6 +1487,11 @@ const sky: AppMeta = {
           "icon": "fa-moon",
           "title": "잠시 머무는 하늘",
           "desc": "해·달·별과 잔잔한 소리를 즐기고 수면 타이머를 설정해요. 예보·의료·상담 도구는 아니에요."
+        },
+        {
+          "icon": "fa-plane",
+          "title": "비행기로 구름 위를",
+          "desc": "Android 1.2.0: 구름 비행에서 비행기 버튼을 누르면 구름 바로 위로 내려가요. 아래로 끌면 구름 속으로 들어가고, 덜컹거림에 맞춰 휴대폰이 떨려요. 진동은 설정에서 끌 수 있어요."
         }
       ]
     },
@@ -1513,6 +1518,11 @@ const sky: AppMeta = {
           "icon": "fa-moon",
           "title": "空でひと息",
           "desc": "太陽・月・星と静かな音を楽しみ、スリープタイマーを設定。予報・医療・相談のための道具ではありません。"
+        },
+        {
+          "icon": "fa-plane",
+          "title": "飛行機で雲の上へ",
+          "desc": "Android 1.2.0：雲の上の飛行で飛行機ボタンを押すと、雲のすぐ上まで降ります。下へドラッグすると雲の中へ入り、揺れに合わせてスマホが振動します。振動は設定で切れます。"
         }
       ]
     },
@@ -1539,6 +1549,11 @@ const sky: AppMeta = {
           "icon": "fa-moon",
           "title": "A quiet place to pause",
           "desc": "Watch the sun, moon and stars with ambient sound and a sleep timer. Not a forecasting, medical or counseling tool."
+        },
+        {
+          "icon": "fa-plane",
+          "title": "Fly a small plane",
+          "desc": "On Android 1.2.0, tap the plane button in cloud flight to skim just above the cloud tops. Drag down to dive into a cloud, and your phone vibrates along with the jolts. You can turn the vibration off in Settings."
         }
       ]
     }
