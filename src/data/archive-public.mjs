@@ -30,6 +30,7 @@ import gathering100 from '../../public/archive-gathering-android-100-20261120.js
 import dec23 from '../../public/archive-store-check-20261223.json' with {type:'json'};
 import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type:'json'};
 import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type:'json'};
+import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -762,6 +763,23 @@ const haruDec23Events = Object.entries(haruDec23.releases).map(([id,r]) => ({
  contentEvidence:{id,kind:'store-release-notes',checkedAt:haruDec23.observedAt,url:'/archive-haru-releases-20261223.json'},
 }));
 
+// Fixes only: reminders after the phone was off, unread daily reminders, a too large file when importing.
+const gathering131Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hanpok131.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hanpok131.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('밀린 알림이 한꺼번에 오지 않아요','たまったお知らせが一度に届かなくなりました','Missed reminders no longer pile up'),
+  summary:l(
+   '휴대폰을 며칠 껐다 켜도 밀린 알림이 한꺼번에 오지 않아요. 안 누른 매일 알림은 다음 날 스스로 사라지고, 엽서가 도착했다는 알림은 남아요. 기록을 가져올 때 아주 큰 다른 파일을 잘못 골라도 앱이 닫히지 않고 알려 줘요.',
+   '電源を数日切っていても、たまったお知らせが一度に届かなくなりました。開かなかった毎日のお知らせは次の日に自動で消え、絵はがきが届いたお知らせは残ります。記録を読み込むときに大きな別のファイルを間違えて選んでも、アプリは閉じずに知らせてくれます。',
+   'Missed reminders no longer come all at once after your phone has been off for days. A daily reminder you leave alone clears itself the next day, and the one saying a postcard has arrived stays. Picking a very large file by mistake when importing no longer closes the app; it tells you instead.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok131.observedAt,url:'/archive-hanpok-131-20261224.json'},
+ };
+})();
+
 // Every style built its own way; weeks and postcards begun before keep their layout.
 const gathering130Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hanpok130.releases), date=markets.KR.listingUpdated;
@@ -834,6 +852,7 @@ const dreamEvents = [[dream110,'/archive-dream-android-110-20261224.json'],[drea
 });
 
 export const publicArchiveEvents = [
+ gathering131Event,
  gathering130Event,
  ...dreamEvents,
  ...storeDec23Events,

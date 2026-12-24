@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-24",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-24 at 11:43 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "gathering-scroll-android-131-20261224": {
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.3.1",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+          "name": "한 폭: 그림일기 엽서",
+          "version": "1.3.1",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "알림과 기록 옮기기를 다듬었어요.\n· 휴대폰을 며칠 껐다 켜도 밀린 알림이 한꺼번에 오지 않아요.\n· 안 누른 매일 알림은 다음 날 스스로 사라져요.\n· 기록을 가져올 때 큰 파일을 잘못 골라도 앱이 닫히지 않아요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=JP&hl=ja",
+          "name": "一幅 — 絵日記はがき",
+          "version": "1.3.1",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "お知らせと記録の引き継ぎを整えました。\n・電源を数日切っていても、たまったお知らせが一度に届かなくなりました。\n・開かなかった毎日のお知らせは、次の日に自動で消えます。\n・記録を読み込むとき、大きなファイルを間違えて選んでもアプリが閉じなくなりました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=US&hl=en",
+          "name": "Hanpok: Picture Diary Postcard",
+          "version": "1.3.1",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "Calmer reminders and a sturdier import.\n• Missed reminders no longer come all at once after your phone has been off.\n• A daily reminder you leave alone clears itself the next day.\n• Picking a very large file by mistake when importing no longer closes the app."
+        }
+      },
+      "notesSummary": "휴대폰을 며칠 껐다 켜도 밀린 알림이 한꺼번에 오지 않음. 안 누른 매일 알림은 다음 날 스스로 사라짐. 기록을 가져올 때 큰 파일을 잘못 골라도 앱이 닫히지 않음. 새 기능 없음."
+    }
+  }
+}

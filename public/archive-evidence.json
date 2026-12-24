@@ -37,6 +37,40 @@
       }
     },
     {
+      "id": "gathering-scroll-android-131-20261224",
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.3.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-24",
+      "title": {
+        "ko": "밀린 알림이 한꺼번에 오지 않아요",
+        "ja": "たまったお知らせが一度に届かなくなりました",
+        "en": "Missed reminders no longer pile up"
+      },
+      "summary": {
+        "ko": "휴대폰을 며칠 껐다 켜도 밀린 알림이 한꺼번에 오지 않아요. 안 누른 매일 알림은 다음 날 스스로 사라지고, 엽서가 도착했다는 알림은 남아요. 기록을 가져올 때 아주 큰 다른 파일을 잘못 골라도 앱이 닫히지 않고 알려 줘요.",
+        "ja": "電源を数日切っていても、たまったお知らせが一度に届かなくなりました。開かなかった毎日のお知らせは次の日に自動で消え、絵はがきが届いたお知らせは残ります。記録を読み込むときに大きな別のファイルを間違えて選んでも、アプリは閉じずに知らせてくれます。",
+        "en": "Missed reminders no longer come all at once after your phone has been off for days. A daily reminder you leave alone clears itself the next day, and the one saying a postcard has arrived stays. Picking a very large file by mistake when importing no longer closes the app; it tells you instead."
+      },
+      "contentEvidence": {
+        "id": "gathering-scroll-android-131-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-hanpok-131-20261224.json"
+      }
+    },
+    {
       "id": "pipi-dream-android-110-20261224",
       "app": "pipi-dream",
       "platform": "android",
