@@ -373,7 +373,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hello-android-112-20261224.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hello-android-112-20261224.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -694,9 +694,9 @@ test('KanaSprout 1.1.2 is a Google Play card only until the App Store serves it'
  assert.match(mine[0].summary.ko,/그림책/);assert.match(mine[0].summary.ja,/絵本/);assert.doesNotMatch(mine[0].summary.en,/book/i);
 });
 
-test('Hanpok has its five public releases, Android only, under the name each one was published with',()=>{
+test('Hanpok has its six public releases, Android only, under the name each one was published with',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='gathering-scroll');
- assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.2','2026-12-25'],['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
  // Only new weeks change, in 1.2.0 the quilt and in 1.3.0 every style; both records say earlier postcards stay as they were.
  for(const [lang,kept] of Object.entries({ko:/이미 만든 엽서는 그대로/,ja:/これまでの絵はがきはそのまま/,en:/postcards you already have stay as they are/})) for(const e of mine.filter(e=>['1.2.0','1.3.0'].includes(e.version))) assert.match(e.summary[lang],kept,lang+' '+e.version);
  assert.ok(liveApps.some(a=>a.slug==='gathering-scroll'&&!a.stores.ios));

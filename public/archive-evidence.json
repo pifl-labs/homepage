@@ -1,7 +1,41 @@
 {
-  "checkedAt": "2026-12-24",
+  "checkedAt": "2026-12-25",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "gathering-scroll-android-132-20261225",
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.3.2",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-25",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-25",
+      "title": {
+        "ko": "길게 써도 글이 잘리지 않아요",
+        "ja": "長く書いても文が切れなくなりました",
+        "en": "What you write is no longer cut"
+      },
+      "summary": {
+        "ko": "글자 수를 넘겨도 쓴 글이 그대로 남고, 몇 자까지 쓸 수 있는지 알려 줘요. 모임 한 폭을 만들다 빠진 칸이 있으면 바로 그 칸으로 데려가고, 가로 화면과 큰 글자에서 그림과 날짜가 더 잘 보여요. 화면 읽어주기로도 엽서와 모임을 더 편하게 쓸 수 있어요.",
+        "ja": "文字数を超えても書いた文はそのまま残り、何文字まで書けるかをお知らせします。集いの一幅で足りない欄があるとその欄へすぐ移動し、横向きや大きな文字でも絵と日付が見やすくなりました。画面読み上げでも、はがきと集いが使いやすくなりました。",
+        "en": "Text longer than fits now stays as you wrote it, and the app tells you how much fits. When something is missing in a gathering scroll, you are taken straight to that field. Pictures and dates fit better on a phone held sideways and with larger text, and postcards and gatherings work better with a screen reader."
+      },
+      "contentEvidence": {
+        "id": "gathering-scroll-android-132-20261225",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-25",
+        "url": "/archive-hanpok-132-20261225.json"
+      }
+    },
     {
       "id": "gathering-scroll-android-130-20261224",
       "app": "gathering-scroll",

@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-25",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-25 at 02:45 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "gathering-scroll-android-132-20261225": {
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.3.2",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+          "name": "한 폭: 그림일기 엽서",
+          "version": "1.3.2",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "releaseNotes": "쓰면서 걸리던 곳들을 고쳤어요.\n· 글자 수를 넘겨도 쓴 글이 잘리지 않고, 몇 자까지 쓸 수 있는지 알려 줘요.\n· 알림으로 연 앱이 꺼진 뒤 다시 열면, 지난 날의 칸이 아니라 홈에서 시작해요.\n· 모임 만들기에서 빠진 칸이 있으면 바로 그 칸으로 데려가요.\n· 가로 화면과 큰 글자에서 그림과 날짜가 더 잘 보여요.\n· 화면 읽어주기로 엽서와 모임을 더 편하게 쓸 수 있어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=JP&hl=ja",
+          "name": "一幅 — 絵日記はがき",
+          "version": "1.3.2",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "releaseNotes": "使っていて引っかかるところを直しました。\n・文字数を超えても書いた文は切れず、何文字まで書けるかをお知らせします。\n・お知らせから開いたアプリが終了したあと、開き直すと過去の日ではなくホームから始まります。\n・集いづくりで足りない欄があると、その欄へすぐ移動します。\n・横向きや大きな文字で、絵と日付が見やすくなりました。\n・画面読み上げで、はがきと集いが使いやすくなりました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=US&hl=en",
+          "name": "Hanpok: Picture Diary Postcard",
+          "version": "1.3.2",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "releaseNotes": "Fixes for the places where the app got in your way.\n• What you write is no longer cut when it runs long: the app tells you how much fits.\n• If your phone closed the app after you opened it from a reminder, it now starts on the home, not on that past day.\n• When something is missing in a gathering, you are taken straight to that field.\n• Pictures and dates fit better on a phone held sideways and with larger text.\n• Postcards and gatherings work better with a screen reader."
+        }
+      },
+      "notesSummary": "글자 수를 넘겨도 쓴 글이 잘리지 않고 몇 자까지인지 알림. 알림으로 연 앱이 꺼진 뒤 다시 열면 홈에서 시작. 모임 만들기에서 빠진 칸으로 바로 이동. 가로 화면·큰 글자·화면 읽어주기 개선. 새 기능 없음."
+    }
+  }
+}
