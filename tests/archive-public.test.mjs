@@ -373,7 +373,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hello-android-112-20261224.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -442,6 +442,14 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang]);
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-tide-android-140-20261224.json') {
+   const proof=JSON.parse(read('public/archive-tide-android-140-20261224.json')),r=proof.android.KR;
+   assert.deepEqual([e.app,e.platform,e.version,e.build,e.url],['pipi-tide','android',r.version,r.build,r.url]);
+   assert.equal(e.source,'play-console');assert.equal(e.region,'KR');
+   assert.equal(e.observedAt,proof.observedAt);assert.equal(e.storeUpdated,r.listingUpdated);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-tide-131-20261217.json') {
    const proof=JSON.parse(read('public/archive-tide-131-20261217.json'));
    assert.equal(e.app,'pipi-tide');
@@ -489,6 +497,18 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.region,r.platform==='ios'?'KR':undefined);
    assert.match(r.sourceRevision,/^[0-9a-f]{7,8}$/);
    for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-late-releases-20261224.json') {
+   const proof=JSON.parse(read('public'+e.contentEvidence.url));
+   const r=proof.releases[e.id];
+   assert.ok(r,e.id);
+   for(const key of ['app','platform','version']) assert.equal(e[key],r[key],e.id+'/'+key);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.publication.date,r.date);
+   assert.equal(e.publication.basis,r.basis);
+   assert.equal(e.publication.timestamp,r.timestamp);
+   assert.equal(e.url,(r.markets.KR??r.markets.US).url);
    continue;
   }
   if(!e.historyEvidenceId) {assert.equal(e.id,'pipi-tide-ios-observed-20261117');continue;}
@@ -667,9 +687,16 @@ test('Photo Outlines 1.4.0: one card for identical store notes, separate platfor
  for(const r of card.releases) assert.deepEqual(draw.release[r.platform],{version:'1.4.0',updated:r.publication.date,checkedAt:proof.observedAt});
  assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-draw-shared-1.3.1').releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-19'],['android','2026-12-18']]);
 });
-test('Hanpok has its five public releases, Android only, under the name each one was published with',()=>{
+test('KanaSprout 1.1.2 is a Google Play card only until the App Store serves it',()=>{
+ const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.2');
+ assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]),[['android','2026-12-24','KR · JP · US']]);
+ // Picture books exist in the Korean and Japanese editions only.
+ assert.match(mine[0].summary.ko,/그림책/);assert.match(mine[0].summary.ja,/絵本/);assert.doesNotMatch(mine[0].summary.en,/book/i);
+});
+
+test('Hanpok has its six public releases, Android only, under the name each one was published with',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='gathering-scroll');
- assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.2','2026-12-25'],['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
  // Only new weeks change, in 1.2.0 the quilt and in 1.3.0 every style; both records say earlier postcards stay as they were.
  for(const [lang,kept] of Object.entries({ko:/이미 만든 엽서는 그대로/,ja:/これまでの絵はがきはそのまま/,en:/postcards you already have stay as they are/})) for(const e of mine.filter(e=>['1.2.0','1.3.0'].includes(e.version))) assert.match(e.summary[lang],kept,lang+' '+e.version);
  assert.ok(liveApps.some(a=>a.slug==='gathering-scroll'&&!a.stores.ios));

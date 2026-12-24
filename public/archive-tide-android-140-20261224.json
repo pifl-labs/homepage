@@ -1,0 +1,34 @@
+{
+  "app": "pipi-tide",
+  "observedAt": "2026-12-24",
+  "scope": "Public Korean Google Play listing (the only market the app is offered in), read in Korean, Japanese and English on 2026-12-24 at 22:21 KST, matched to the production release in Play Console. Release notes are quoted as published in each language. The Korean App Store still served 1.3.1 at 22:18 KST.",
+  "android": {
+    "KR": {
+      "id": "pipi-tide-android-140-20261224",
+      "platform": "android",
+      "kind": "store-release-notes",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "packageId": "com.pifl.pipi.tide",
+      "name": "물시계 - 바닷길·갯벌 물때 타이머",
+      "version": "1.4.0",
+      "build": "19",
+      "checkedAt": "2026-12-24",
+      "date": "2026-12-24",
+      "dateBasis": "play-console-published",
+      "listingUpdated": "2026-12-24",
+      "releaseNotes": "1.4.0 새 기능\n- 바닷길에 갈 날을 저장해 보세요(최대 5건). 바닷길 상세의 '이번 주'에서 북마크를 누르면 홈 '다가오는 바닷길'에 가까운 3건의 장소와 날짜가 떠요\n- 홈에서 누르면 그 장소의 열림 시각을 다시 볼 수 있어요. 예보는 바뀔 수 있으니 가기 전에 한 번 더 확인해 주세요\n- 알림 권한 안내가 닫히지 않고 설정 맨 아래를 가리던 문제를 고쳤어요\n- 안정성 업데이트",
+      "translatedNotes": {
+        "ja": "1.4.0の新機能\n- 潮が引くと現れる道へ行く日を保存できます（最大5件）。詳細画面の「This week」で日付の横のブックマークを押すと、韓国の観測地点を表示中のホームに、近い日付から3件まで場所と日付が表示されます\n- ホームでその項目を押すと、その場所の時刻をもう一度確認できます。予報は変わることがあるため、出発前に再度ご確認ください\n- 通知の許可に関する案内が閉じず、設定画面の一番下を隠していた問題を修正しました\n- 安定性を改善しました",
+        "en": "What's new in 1.4.0\n- Save a day this week to visit a sea road (up to 5): tap the bookmark under \"This week\" on its page, and Home lists your next 3 visits under \"Upcoming sea road visits\"\n- Tap it on Home to see that sea road's open times again. Forecasts can change, so check once more before you go\n- Fixed the notification permission message that stayed open and covered the bottom of Settings\n- Stability updates"
+      },
+      "playConsole": {
+        "track": "production",
+        "status": "Available on Google Play",
+        "publishedKST": "2026-12-24 20:51",
+        "versionCodes": [
+          "19"
+        ]
+      }
+    }
+  }
+}
