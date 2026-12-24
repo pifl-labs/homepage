@@ -407,6 +407,40 @@
       }
     },
     {
+      "id": "pipi-tide-android-140-20261224",
+      "app": "pipi-tide",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.4.0",
+      "build": "19",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR",
+      "storeUpdated": "2026-12-24",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "바닷길에 갈 날을 저장하고 홈에서 확인해요",
+        "ja": "海の道へ行く日を保存して、ホームで確認",
+        "en": "Save the days you plan to visit a sea road"
+      },
+      "summary": {
+        "ko": "바닷길 상세의 ‘이번 주’에서 갈 날을 5건까지 저장하면 가까운 3건의 장소와 날짜가 홈에 떠요. 누르면 열림 시각을 다시 볼 수 있어요. 알림 권한 안내가 닫히지 않고 설정 맨 아래를 가리던 문제도 고쳤어요.",
+        "ja": "詳細画面で今週行く日を5件まで保存すると、韓国の観測所を表示中のホームに、近い日付から3件の場所と日付が表示されます。タップすると通行時間をもう一度確認できます。通知の許可に関する案内が閉じず、設定画面の一番下を隠していた不具合も修正しました。",
+        "en": "Bookmark days this week on a sea road’s page, up to 5 in all, and Home lists your next 3 visits. Tap one to see its open times again. The notification permission message no longer stays open over the bottom of Settings."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-android-140-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-tide-android-140-20261224.json"
+      }
+    },
+    {
       "id": "gathering-scroll-android-120-20261223",
       "app": "gathering-scroll",
       "platform": "android",

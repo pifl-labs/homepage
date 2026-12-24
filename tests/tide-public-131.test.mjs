@@ -16,7 +16,8 @@ const platformNames = ['android', 'ios'];
 test('Tidewalk 1.3.1: Korea listings and release dates come from independent records', () => {
   for (const os of platformNames) {
     assert.equal(app[os+'Storefront'], 'KR');
-    assert.deepEqual(app.release[os], {version:'1.3.1', updated:day, checkedAt:day});
+    // Android has moved on to 1.4.0 (tests/tide-public-140.test.mjs); the App Store still serves 1.3.1.
+    if (os === 'ios') assert.deepEqual(app.release[os], {version:'1.3.1', updated:day, checkedAt:day});
   }
   const proof = JSON.parse(read('public'+receipt));
   assert.equal(proof.app, app.slug);
