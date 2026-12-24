@@ -1068,7 +1068,7 @@ const tide: AppMeta = {
       "shotsTitle": "",
       "featuresTitle": "アプリについて",
       "ctaTitle": "公式ストアで入手",
-      "ctaSub": "韓国のApp StoreとGoogle Playで配信中です。Androidアプリでは、今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに近い日付から3件が並び、タップすると通行時間をもう一度確認できます。",
+      "ctaSub": "韓国のApp StoreとGoogle Playで配信中です。Androidアプリでは、今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに、近い日付から3件が並び、タップすると通行時間をもう一度確認できます。",
       "shots": [],
       "features": []
     },

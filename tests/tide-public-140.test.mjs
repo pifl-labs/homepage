@@ -11,6 +11,9 @@ const app = apps['pipi-tide'];
 const proof = JSON.parse(read('public/archive-tide-android-140-20261224.json'));
 const play = proof.android.KR;
 const langs = ['ko','ja','en'];
+const limits = {ko:[/5건까지/,/가까운 3건/], ja:[/5件まで/,/近い日付から3件/], en:[/up to 5 /,/next 3,/]};
+// The high-tide caution was merged after build 19.
+const notInThisBuild = /잠길|만조|満潮|high tide|submerge/i;
 const saveVisit = {ko:/갈 날[을도][^.]*저장/, ja:/行く日[をも][^。]*保存/, en:/\bsave\b/i};
 
 test('Tidewalk 1.4.0 is Android only until the Korean App Store serves it', () => {
@@ -31,16 +34,17 @@ test('Tidewalk 1.4.0 card states the published limits and only what that build c
   for (const lang of langs) {
     // Saved visits stop at 5 and Home shows 3, as published in each language.
     for (const limit of ['5','3']) assert.ok(notes[lang].includes(limit) && event.summary[lang].includes(limit), lang+' '+limit);
-    // The high-tide caution was merged after build 19.
-    assert.doesNotMatch(event.title[lang]+event.summary[lang], /잠길|만조|満潮|high tide|submerge/i);
+    assert.doesNotMatch(event.title[lang]+event.summary[lang], notInThisBuild);
   }
 });
 
 test('Introductions and home cards offer saved visits on Android only', () => {
   for (const lang of langs) {
+    for (const limit of limits[lang]) assert.match(app.content[lang].ctaSub, limit);
     for (const copy of [app.content[lang].ctaSub, catalogCopy[app.slug][lang]]) {
       const sentence = copy.split(/(?<=[.。])\s*/).find(s => saveVisit[lang].test(s));
       assert.ok(sentence, lang+': saved visits are described');
+      assert.doesNotMatch(copy, notInThisBuild);
       assert.match(sentence, /Android/);
       assert.doesNotMatch(sentence, /iOS|iPhone/);
     }

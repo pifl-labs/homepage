@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
     "beforeSHA256": "fa03f1a5b04757af4bf9a638d2f4881178c5198bc1b763b4d05a41db787b3f70",
-    "afterSHA256": "d348a78f6610f18eaf73cd2c86486ac22e45b0f77a731e27fc3f94a0cf610bf7",
+    "afterSHA256": "de53f91ad859f3b6f6e5df6608135f0e83b596b6cc9d2a8bb24710f990379051",
     "deltas": [
       {
         "old": "  // KR public App Store + Play production, 2026-12-17. See public/archive-tide-131-20261217.json.\n  release: {\n    ios: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },\n    android: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },",
@@ -13,7 +13,7 @@
       },
       {
         "old": "\"ctaSub\": \"遠くまで移動したら、現在地を更新して近い順に見直せます。韓国のApp StoreとGoogle Playで配信中です。\"",
-        "new": "\"ctaSub\": \"韓国のApp StoreとGoogle Playで配信中です。Androidアプリでは、今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに近い日付から3件が並び、タップすると通行時間をもう一度確認できます。\""
+        "new": "\"ctaSub\": \"韓国のApp StoreとGoogle Playで配信中です。Androidアプリでは、今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに、近い日付から3件が並び、タップすると通行時間をもう一度確認できます。\""
       },
       {
         "old": "\"ctaSub\": \"After a long trip, refresh your location to see nearby places first. Get Tidewalk from the App Store or Google Play in Korea.\"",
