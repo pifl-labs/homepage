@@ -71,6 +71,107 @@
       }
     },
     {
+      "id": "haru-android-147-20261224",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.4.7",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-24",
+      "title": {
+        "ko": "집 화면 절전과 계절이 바뀌어도 이어지는 음악",
+        "ja": "家の画面の省電力と途切れない音楽",
+        "en": "Lighter idle home screen and continuous music"
+      },
+      "summary": {
+        "ko": "집 화면을 가만히 두면 그리는 횟수를 줄이고, 한동안 조작하지 않으면 기기 설정대로 화면이 꺼져요. 집 음악은 계절이 바뀌어도 이어지고, 일정 카드를 끌 때 회색으로 남는 문제를 고쳤어요.",
+        "ja": "家の画面を操作しないときの描画を減らし、しばらくすると端末の設定どおりに画面が消えます。季節が変わっても家の音楽が続き、予定カードをドラッグすると灰色のままになる問題を修正しました。",
+        "en": "The idle home screen redraws less often and can sleep according to your device settings. Home music continues across seasons, and dragging a schedule card no longer leaves it greyed out."
+      },
+      "contentEvidence": {
+        "id": "haru-android-147-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
+      "id": "haru-android-150-20261224",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.5.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-24",
+      "title": {
+        "ko": "하루와 둘이 앉는 저녁 식탁",
+        "ja": "ハルとふたりの夕ごはん",
+        "en": "Evenings with Haru at the dinner table"
+      },
+      "summary": {
+        "ko": "이사 온 첫날부터 열일곱 살 가을까지 열세 번, 저녁 식탁에서 하루의 질문에 답해요. 답이 물건으로 남아 훗날 달라진 모습으로 돌아오고, 엔딩에서는 친구들이 보낸 편지를 펼쳐 볼 수 있어요.",
+        "ja": "引っ越し初日から17歳の秋まで、13回の夕ごはんでハルの質問に答えます。答えは品物になり、のちに姿を変えて戻ってきます。エンディングでは友達からの手紙を開いて読めます。",
+        "en": "Answer Haru’s questions over thirteen dinners from move-in day to autumn at age seventeen. Your choices become objects that return in new forms years later. Open letters from her friends in the ending."
+      },
+      "contentEvidence": {
+        "id": "haru-android-150-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
+      "id": "haru-ios-146-20261224",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.4.6",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707?uo=4",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-23T21:13:53Z"
+      },
+      "title": {
+        "ko": "번체 중국어와 첫해 이야기 그림",
+        "ja": "繁体字中国語と最初の一年のイラスト",
+        "en": "Traditional Chinese and first-year story art"
+      },
+      "summary": {
+        "ko": "번체 중국어로 플레이할 수 있어요. 여섯 살 첫해 이야기 그림은 별도 다운로드 없이 나오고, 큰 그림 묶음은 여섯 살 겨울에 처음 안내해요. 나들이와 여행 사진은 장면에서 나타나 사진첩으로 들어가요.",
+        "ja": "繁体字中国語で遊べるようになりました。6歳の最初の一年の挿絵は追加ダウンロードなしで表示され、大きな画像パックは6歳の冬に初めて案内します。お出かけや旅行の写真はその場で現れ、アルバムに入ります。",
+        "en": "Play in Traditional Chinese. First-year story art is available without an extra download; the first large art pack is offered in winter at age six. Outing and travel photos appear in the scene and fly into the album."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-146-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
       "id": "pipi-bp-android-113-20261224",
       "app": "pipi-bp",
       "platform": "android",
@@ -105,6 +206,39 @@
       }
     },
     {
+      "id": "pipi-bridge-ios-123-20261224",
+      "app": "pipi-bridge",
+      "platform": "ios",
+      "version": "1.2.3",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/korean-bridge-%EC%96%B4%EB%A6%B0%EC%9D%B4-%ED%95%9C%EA%B5%AD%EC%96%B4-%ED%95%9C%EA%B8%80-%EC%88%98%ED%95%99/id6801205183?uo=4",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T02:49:59Z"
+      },
+      "title": {
+        "ko": "오늘의 한국어와 한글 획순 개선",
+        "ja": "今日の韓国語とハングルの書き順改善",
+        "en": "Today’s Korean and corrected Hangul strokes"
+      },
+      "summary": {
+        "ko": "활동을 마치면 오늘 배운 표현을 최대 세 개까지 그림·뜻·소리로 복습해요. 수학·자연·감정 문제의 뜻을 도움말 언어로 볼 수 있고, 따라 쓰기 한글 20자 중 14자의 획순과 획수를 바로잡았어요.",
+        "ja": "活動のあと、その日に出会った表現を最大3つ、絵・意味・音声で振り返れます。算数・自然・気持ちの問題は補助言語で意味を確認でき、なぞり書きのハングル20字のうち14字の筆順と画数を修正しました。",
+        "en": "After an activity session, review up to three expressions with pictures, meanings and audio. Math, nature and feelings questions can show meanings in the help language. Stroke order and count were corrected for 14 of the 20 Hangul letters in tracing."
+      },
+      "contentEvidence": {
+        "id": "pipi-bridge-ios-123-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
       "id": "pipi-dream-android-110-20261224",
       "app": "pipi-dream",
       "platform": "android",
@@ -136,6 +270,106 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-24",
         "url": "/archive-dream-android-110-20261224.json"
+      }
+    },
+    {
+      "id": "pipi-legion-android-122-20261224",
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.2.2",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-first-observed",
+        "region": "KR"
+      },
+      "title": {
+        "ko": "꿀꺽왕 전투 연출과 작은 화면 수정",
+        "ja": "ラスボス戦の演出と小さい画面の修正",
+        "en": "A clearer final boss and small-screen fixes"
+      },
+      "summary": {
+        "ko": "꿀꺽왕의 욕심 물레와 소환 연출을 새로 그려 어떤 적이 나올지 보기 쉬워졌어요. 작은 휴대폰에서 특정 보물을 얻으면 전투가 사라지던 문제와 설명이 겹치거나 잘리던 문제를 고쳤어요.",
+        "ja": "ラスボスの糸車と召喚の演出を描き直し、どんな敵が出るか見やすくしました。小さい端末で特定の宝物を取ると戦闘画面が消える問題や、説明の重なり・見切れを修正しました。",
+        "en": "The final boss’s wheel and summons were redrawn to make the outcomes easier to follow. Battle screens no longer disappear after certain treasures on small phones, and overlapping or clipped descriptions were corrected."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-122-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
+      "id": "pipi-legion-android-123-20261224",
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.2.3",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-24",
+      "title": {
+        "ko": "정식판 3장에 눈 덮인 고개와 설인",
+        "ja": "第3章に雪のとうげと雪男が登場",
+        "en": "Snowy Pass and the yeti arrive in Chapter 3"
+      },
+      "summary": {
+        "ko": "정식판 3장부터 눈 덮인 고개가 나와요. 새 지도에서 눈뭉치 꼬마, 얼음투구 펭귄, 설인 복슬을 만나요. 성문을 간신히 지키면 피해량과 까닭을 알려 주고, 첫 모험의 두 번째 전투는 조금 쉬워졌어요.",
+        "ja": "製品版の第3章から雪のとうげに進みます。新しい地図で雪だまっこ、氷かぶとペンギン、雪男モフモフと出会えます。門をぎりぎり守ったときは被害と原因が表示され、初回の2戦目は少し易しくなりました。",
+        "en": "The full game heads to the Snowy Pass in Chapter 3, with a new map, Snowball Imps, Ice-Helm Penguins and Fluff the Yeti. Close wins show how the gate took damage. The first adventure’s second fight is a little easier."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-123-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
+      "id": "pipi-sky-ios-120-20261224",
+      "app": "pipi-sky",
+      "platform": "ios",
+      "version": "1.2.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159?uo=4",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T08:57:40Z"
+      },
+      "title": {
+        "ko": "비행기를 타고 오늘의 구름 위로",
+        "ja": "飛行機で今日の雲の上へ",
+        "en": "Fly a small plane over today’s clouds"
+      },
+      "summary": {
+        "ko": "비행기로 구름 바로 위를 날면 그림자가 구름 위를 따라와요. 아래로 끌면 구름 속으로 들어가고, 덜컹거릴 때 휴대폰이 떨려요. 진동은 설정에서 끌 수 있어요.",
+        "ja": "飛行機で雲のすぐ上を飛ぶと、影が雲の上をついてきます。下へドラッグして雲の中へ入ると、揺れに合わせて端末が振動します。振動は設定で切れます。",
+        "en": "Skim the cloud tops in a small plane and watch its shadow below. Drag down to dive into a cloud and feel the turbulence through vibration, which can be turned off in Settings."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-ios-120-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
       }
     },
     {
@@ -429,6 +663,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-24",
         "url": "/archive-bp-android-releases-20261224.json"
+      }
+    },
+    {
+      "id": "pipi-draw-android-141-20261224",
+      "app": "pipi-draw",
+      "platform": "android",
+      "version": "1.4.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&gl=KR&hl=ko",
+      "date": "2026-12-23",
+      "observedAt": "2026-12-24",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-23",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-23",
+      "title": {
+        "ko": "작은 문제를 고쳤어요",
+        "ja": "細かな不具合を修正",
+        "en": "Minor fixes"
+      },
+      "summary": {
+        "ko": "Google Play에 안내된 소규모 유지보수 업데이트예요. 같은 스토어 안내에 나오는 그림체 바꾸기는 1.4.0에 추가된 기능이에요.",
+        "ja": "Google Playで案内された小規模なメンテナンス更新です。掲載されている画風の変更機能は1.4.0で追加されたものです。",
+        "en": "This is the minor maintenance update described on Google Play. The style-changing feature mentioned in the notes was introduced in 1.4.0."
+      },
+      "contentEvidence": {
+        "id": "pipi-draw-android-141-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
       }
     },
     {
@@ -886,6 +1154,38 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-22",
         "url": "/archive-draw-140-20261222.json"
+      }
+    },
+    {
+      "id": "pipi-sky-ios-114-20261224",
+      "app": "pipi-sky",
+      "platform": "ios",
+      "version": "1.1.4",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/us/app/skylayer-clouds-to-space/id6797726159",
+      "date": "2026-12-22",
+      "observedAt": "2026-12-24",
+      "region": "US",
+      "publication": {
+        "date": "2026-12-22",
+        "basis": "ios-store-date"
+      },
+      "title": {
+        "ko": "기기가 뜨거울 때 구름 비행 부담 완화",
+        "ja": "端末が熱いときの雲上飛行の負荷を軽減",
+        "en": "Lighter cloud rendering when the device runs hot"
+      },
+      "summary": {
+        "ko": "구름 비행 중 기기가 아주 뜨거워지면 구름의 세부 표현을 조금 줄여 부담을 낮춰요. 평상시 비행 그래픽은 그대로예요.",
+        "ja": "雲の上を飛ぶときに端末が非常に熱くなると、雲の描写を少し簡略化して負荷を抑えます。通常時の表示は変わりません。",
+        "en": "When the device gets very hot in cloud flight, clouds are drawn in slightly less detail to reduce the load. Normal flight visuals are unchanged."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-ios-114-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
       }
     },
     {

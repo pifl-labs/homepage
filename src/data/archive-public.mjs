@@ -42,6 +42,8 @@ import dream110 from '../../public/archive-dream-android-110-20261224.json' with
 import dec24 from '../../public/archive-store-check-20261224.json' with {type:'json'};
 import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
 
+import lateDec24 from '../../public/archive-late-releases-20261224.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -919,7 +921,22 @@ const dec24Events = Object.entries(dec24.android).map(([app,{markets}]) => {
  };
 });
 
+const lateDec24Events = Object.entries(lateDec24.releases).map(([id,r]) => {
+ const region=Object.keys(r.markets).join(' · ');
+ const url=(r.markets.KR??r.markets.US).url;
+ return {
+  id,app:r.app,platform:r.platform,version:r.version,kind:'released',source:'public-store',
+  url,date:r.date,observedAt:lateDec24.observedAt,region,
+  publication:{date:r.date,basis:r.basis,...(r.timestamp&&{timestamp:r.timestamp}),
+   ...(r.platform==='android'&&{region:'KR'})},
+  ...(r.storeUpdated&&{storeUpdated:r.storeUpdated}),
+  title:r.title,summary:r.summary,
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:lateDec24.observedAt,url:'/archive-late-releases-20261224.json'},
+ };
+});
+
 export const publicArchiveEvents = [
+ ...lateDec24Events,
  ...dec24Events,
  ...bpEvents,
  gathering131Event,
