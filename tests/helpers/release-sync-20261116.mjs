@@ -76,9 +76,12 @@ const dreamPlay=dream110Store.releases['pipi-dream-android-110-20261224'].market
 /** 2026-12-22: Photo Outlines 1.4.0 (72) is public on both stores in KR/JP/US with identical notes; draw block only. */
 export const draw140=JSON.parse(readFileSync(new URL('../../public/archive-draw-140-20261222.json',import.meta.url),'utf8'));
 const draw140Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-140-source-deltas-20261222.json',import.meta.url),'utf8'));
+/** 2026-12-24: BP Diary 1.1.1-1.1.3, Play production release history plus the public listing; bp block only. */
+export const bpDec24Store=JSON.parse(readFileSync(new URL('../../public/archive-bp-android-releases-20261224.json',import.meta.url),'utf8'));
+const bp113Deltas=JSON.parse(readFileSync(new URL('../../docs/release/bp-113-source-deltas-20261224.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
-const newestPlay={'pipi-draw':draw140.android,'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
-export const laterLayers=[gathering131Deltas,gathering130Deltas,dream110Deltas,haruStoreDeltas1224,haruStoreDeltas1223,gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+const newestPlay={'pipi-bp':bpDec24Store.releases['pipi-bp-android-113-20261224'],'pipi-draw':draw140.android,'pipi-tide':tideStore.android.KR,dialogos:dialogos114Android};
+export const laterLayers=[bp113Deltas,gathering131Deltas,gathering130Deltas,dream110Deltas,haruStoreDeltas1224,haruStoreDeltas1223,gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));

@@ -39,6 +39,8 @@ import storeDec23 from '../../public/archive-store-releases-20261223.json' with 
 import dream101 from '../../public/archive-dream-android-101-20261223.json' with {type:'json'};
 import dream110 from '../../public/archive-dream-android-110-20261224.json' with {type:'json'};
 
+import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
+
 const l = (ko, ja, en) => ({ko, ja, en});
 
 // Older public versions without a saved contentEvidence object. Each entry was
@@ -851,7 +853,43 @@ const dreamEvents = [[dream110,'/archive-dream-android-110-20261224.json'],[drea
  };
 });
 
+// BP Diary 1.1.1-1.1.3, dated by the Play Console production release history. The app never measures blood pressure.
+const bpCopy = {
+ 'pipi-bp-android-111-20261224': {
+  title:l('서머타임 시각과 PDF 오류 수정','サマータイムの時刻とPDFの不具合を修正','Fixes for daylight saving time and PDF reports'),
+  summary:l(
+   '서머타임을 쓰는 지역에서 시간이 바뀐 뒤 평균·그래프·위젯과 알림 시각이 하루나 한 시간 어긋나던 문제를 고쳤어요. 줄바꿈이 많은 메모가 있어도 PDF를 만들 수 있어요. 입력란에 들어간 메모가 너무 길다며 저장되지 않던 경우도 고쳤어요.',
+   'サマータイムのある地域で、時刻の切り替え後に平均・グラフ・ウィジェット・リマインダーの時刻が1日または1時間ずれる問題を修正しました。改行の多いメモがあってもPDFを作成できます。入力欄に入ったメモが長すぎるとして保存できないことがある問題も直しました。',
+   'Averages, charts, the widget and reminder times no longer shift by a day or an hour after a daylight saving change. Notes with many line breaks no longer block the PDF. Notes that fit the field are no longer refused as too long.',
+  ),
+ },
+ 'pipi-bp-android-112-20261224': {
+  title:l('헬스 커넥트 연결','ヘルスコネクトと連携','Connect with Health Connect'),
+  summary:l(
+   '설정에서 켜면 내 기록만 헬스 커넥트에 저장하고, 가족 기록은 보내지 않아요. 혈압계 앱이 헬스 커넥트에 넣은 혈압도 내 기록과 함께 볼 수 있는데, EU·EEA와 영국, 스위스에서는 제공하지 않아요. 결제 도중 앱이 꺼져도 Pro 구매가 더 확실하게 반영돼요.',
+   '設定でオンにすると、自分の記録だけをヘルスコネクトに保存し、家族の記録は送りません。血圧計のアプリがヘルスコネクトに保存した血圧も自分の記録と一緒に表示できますが、EU・EEA、英国、スイスでは利用できません。決済中にアプリが閉じても、Proの購入がより確実に反映されます。',
+   'Turn it on in Settings to save your own readings to Health Connect; family members’ readings are never sent. Blood pressure that your monitor’s app saved there can also appear next to your readings, except in the EU/EEA, the UK and Switzerland. Pro purchases are confirmed more reliably, even if the app closes during payment.',
+  ),
+ },
+ 'pipi-bp-android-113-20261224': {
+  title:l('헬스 커넥트 기록과 맥박 입력 수정','ヘルスコネクトの記録と脈拍入力を修正','Fixes for Health Connect records and pulse entry'),
+  summary:l(
+   '앱을 다시 설치해도 헬스 커넥트에 저장해 둔 예전 기록이 새 기록으로 바뀌지 않아요. 맥박 칸은 빈칸으로 시작해서 지난 맥박이 실수로 저장되지 않아요. 기록을 저장하지 못하면 알려 주고, 입력한 내용은 그대로 남겨 둬요.',
+   'アプリを再インストールしても、ヘルスコネクトに保存した以前の記録が新しい記録に置き換わらなくなりました。脈拍の欄は空欄から始まるため、前回の脈拍を誤って保存することがなくなりました。記録を保存できなかったときはお知らせし、入力した内容はそのまま残ります。',
+   'Reinstalling the app no longer replaces readings you saved in Health Connect earlier. The pulse field starts empty, so an old pulse isn’t saved by mistake. If a reading can’t be saved, the app tells you and keeps what you entered.',
+  ),
+ },
+};
+const bpEvents = Object.entries(bpDec24.releases).map(([id,r]) => ({
+ id,app:r.app,platform:r.platform,version:r.version,kind:'released',source:'play-console',
+ url:r.url,date:r.date,build:r.build,observedAt:bpDec24.observedAt,region:Object.keys(r.publicListing.versions).join(' · '),
+ ...(r.listingUpdated && {storeUpdated:r.listingUpdated}),publication:{date:r.date,basis:'play-console-published'},
+ ...bpCopy[id],
+ contentEvidence:{id,kind:'store-release-notes',checkedAt:bpDec24.observedAt,url:'/archive-bp-android-releases-20261224.json'},
+}));
+
 export const publicArchiveEvents = [
+ ...bpEvents,
  gathering131Event,
  gathering130Event,
  ...dreamEvents,

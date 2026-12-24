@@ -48,7 +48,9 @@ const hanpok131 = hanpokStore.releases['gathering-scroll-android-131-20261224'].
 // 2026-12-24: Yesternight 1.1.0, public listing read in KR/JP/US.
 const dreamStore = exactPlayReceipt('archive-dream-android-110-20261224.json');
 const dream110 = dreamStore.releases['pipi-dream-android-110-20261224'].markets.KR;
-const newestPlay = {'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok131,date:hanpok131.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+// 2026-12-24: BP Diary 1.1.3 (7), Play production release history plus the public listing in KR/JP/US.
+const bp113 = exactPlayReceipt('archive-bp-android-releases-20261224.json').releases['pipi-bp-android-113-20261224'];
+const newestPlay = {'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok131,date:hanpok131.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tideStore.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : recent.android[slug]?{...recent.android[slug].markets.KR,updated:recent.android[slug].markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
