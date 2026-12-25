@@ -36,6 +36,11 @@ test('submission images are made from the files the 1.1.5 listing carries; the r
   assert.equal(media.previewIndex, 0);
   assert.deepEqual(media.shots.map(s => s.src), listing);
   assert.deepEqual(media.shots.map(s => s.source), receipt.listingMedia.shotSources);
+  assert.deepEqual(media.shots.map(s => s.label), [
+    { ko: '대화할 철학자 선택', ja: '対話する哲学者を選ぶ', en: 'Choose a philosopher' },
+    { ko: '원전과 함께 읽기', ja: '原典とともに読む', en: 'Read with original sources' },
+    { ko: '향연, 한 철학자의 답을 다른 철학자가 이어받다', ja: '饗宴、一人が答え、もう一人が受けて語る', en: 'Symposium: one answers, the other takes it up' },
+  ]);
   assert.deepEqual(Object.keys(receipt.derived), listing);
   const rule = json('docs/release/dialogos-111-listing-media-20261119.json').derived['/assets/apps/dialogos/submission/20261119-3.webp'];
   for (const [i, src] of listing.entries()) {
