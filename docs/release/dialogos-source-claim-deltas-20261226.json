@@ -1,0 +1,36 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "9dc8e4aa74ed5fcdaf0f8e6b20bbe4c90168a7346cdbbdc3d2bdea05f4f9375b",
+    "afterSHA256": "ab25e5bf5de283d4c8de28567f08cd714afd28eff088fc30c7329e8f18eda233",
+    "deltas": [
+      {
+        "old": "desc: '모든 답변에 퍼블릭 도메인 원전 출처가 함께 붙습니다.'",
+        "new": "desc: '원전을 인용한 답에는 퍼블릭 도메인 출처가 함께 붙습니다.'"
+      },
+      {
+        "old": "desc: '명언 붙여넣기가 아니라, 답변마다 퍼블릭 도메인 출처를 표기.'",
+        "new": "desc: '명언 붙여넣기가 아니라, 원전을 인용할 때마다 퍼블릭 도메인 출처를 표기.'"
+      },
+      {
+        "old": "desc: 'すべての返答にパブリックドメイン原典の出典が添えられます。'",
+        "new": "desc: '原典を引用した答えには、パブリックドメインの出典が添えられます。'"
+      },
+      {
+        "old": "desc: '名言の貼り付けではなく、返答ごとにパブリックドメインの出典を表示。'",
+        "new": "desc: '名言の貼り付けではなく、原典を引用するたびにパブリックドメインの出典を表示。'"
+      },
+      {
+        "old": "Every reply is grounded in public-domain sources, with citations. No ads, no account.'",
+        "new": "Answers draw on public-domain sources, and each passage quoted is cited. No ads, no account.'"
+      },
+      {
+        "old": "desc: 'Every reply carries a public-domain source citation.'",
+        "new": "desc: 'A reply that quotes a passage shows its public-domain source.'"
+      },
+      {
+        "old": "desc: 'Not quote-wallpaper — every reply shows its public-domain source.'",
+        "new": "desc: 'Not quote-wallpaper — each passage quoted shows its public-domain source.'"
+      }
+    ]
+  }
+}
