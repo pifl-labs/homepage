@@ -296,6 +296,26 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-dialogos-115-20261226.json') {
+   // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
+   const proof=JSON.parse(read('public/archive-dialogos-115-20261226.json')),{ios,android}=proof;
+   assert.equal(e.observedAt,proof.observedAt);assert.equal(e.version,'1.1.5');
+   for(const [C,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    assert.deepEqual([ios[C].version,ios[C].releaseTimestamp,ios[C].bundleId],['1.1.5',ios.KR.releaseTimestamp,'com.pifl.pipi.thus']);
+    assert.equal(ios[C].releaseNotes.trim(),android.releaseNotes[lang]);
+    assert.equal(android.publicListing.markets[C].version,android.version);
+   }
+   if(e.platform==='ios') {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[ios.KR.id,'dialogos','public-store',undefined,ios.KR.storeUrl,'KR · JP · US']);
+    assert.equal(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(ios.KR.releaseTimestamp)),ios.KR.dateKST);
+    assert.deepEqual(e.publication,{date:ios.KR.dateKST,basis:'ios-released-kst',timestamp:ios.KR.releaseTimestamp});
+   } else {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[android.id,'dialogos','play-console','25',android.url,'KR · JP · US']);
+    assert.equal(android.playConsole.publishedKST.slice(0,10),android.date);
+    assert.deepEqual(e.publication,{date:android.date,basis:'play-console-published'});
+   }
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-dialogos-android-114-20261215.json') {
    // Play Console production receipt (published 2026-12-11 08:01 KST); the Dec 13 listing date stays as storeUpdated.
    const proof=JSON.parse(read('public/archive-dialogos-android-114-20261215.json'));
