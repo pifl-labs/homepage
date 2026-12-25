@@ -219,7 +219,7 @@ test('the landing shows the eight store screens in store order, in its own langu
 test('the landing tells the 1.4.0 facts the same way in all three languages', { skip }, () => {
   const facts = {
     ko: [/앞줄이 버티고, 뒷줄이 함께 공격해요/, /궁수와 마법사가 줄지어 서서 한꺼번에 공격해요/, /우리 줄 한가운데로 뛰어들어 내리쳐요/, /저마다 소리가 있어요/, /이기면 다음 규칙과 병사를 미리/, /적은 웨이브마다 다르게 오고/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
-    en: [/The front holds, the back attacks together/, /archers and mages stand in ranks and attack together/, /leap into your line and slam down/, /have sounds of their own/, /see the next rule and soldier/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
+    en: [/The front holds, the back row strikes as one/, /archers and mages stand in ranks and attack together/, /leap into your line and slam down/, /have sounds of their own/, /see the next rule and soldier/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
     ja: [/前列が守り、後列がいっせいに攻撃/, /弓兵と魔法使いが列を組んでいっせいに攻撃します/, /前列のまん中に飛びこんで打ちおろします/, /それぞれの音があります/, /次のルールと兵士が見られます/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
   };
   for (const prefix of LOCALES) {

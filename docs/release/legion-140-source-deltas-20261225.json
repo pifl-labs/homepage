@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
     "beforeSHA256": "fa186196c1be7e574283120c057e85c6116e99a40d2c06a59d4ccf4f0c81b3f3",
-    "afterSHA256": "0430b5becc26feef0a9a9901e6d57572a80fa3086268a253940f4e041a10baf2",
+    "afterSHA256": "a17b459336ceaa6f402a6e6d290571e078776cf359a13d1e92e57ec5e887edc1",
     "deltas": [
       {
         "old": "// 근거 = 공개 Google Play 페이지(한·일·미, public/archive-legion-android-130-20261225.json)의 소개 글과 휴대폰 스크린샷. 게임 언어는 한국어·영어·일본어(1.0.8부터).",
@@ -137,7 +137,7 @@
       },
       {
         "old": "        { icon: 'fa-shield-halved', title: 'A front line that holds', desc: 'Your front squads march out, stand side by side and stay face to face with the foes until the fight is over. Every wave comes in its own way: rats may rush one side, crabs may advance as a wall. Watch how they line up and you can tell what is coming.' },",
-        "new": "        { icon: 'fa-shield-halved', title: 'The front holds, the back attacks together', desc: 'Your front squads march out, stand side by side and stay face to face with the foes until the fight is over. Behind them, archers and mages stand in ranks and attack together. Bosses raise their arms or claws, leap into your line and slam down. Boss blows and squad attacks have sounds of their own.' },"
+        "new": "        { icon: 'fa-shield-halved', title: 'The front holds, the back row strikes as one', desc: 'Your front squads march out, stand side by side and stay face to face with the foes until the fight is over. Behind them, archers and mages stand in ranks and attack together. Bosses raise their arms or claws, leap into your line and slam down. Boss blows and squad attacks have sounds of their own.' },"
       },
       {
         "old": "        { icon: 'fa-table-cells-large', title: 'Four wheels, a new run each time', desc: 'A run is 12 waves in 3 acts. Rewards, treasures and the Wheel Power you choose after the Act 2 boss change how each one plays. The Wooden Wheel is free; the Twin, Drum and Jumble Wheels come with the Full Version.' },",
