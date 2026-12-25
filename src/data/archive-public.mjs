@@ -1014,9 +1014,9 @@ const gathering133Event = (() => {
   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
   title:l('보내지 않아도 쓴 편지가 남아요','送らなくても、書いた手紙が残ります','Your letter stays, even if you don’t send it'),
   summary:l(
-   '공유할 앱만 고르고 보내지 않아도 쓴 편지가 그대로 남아요. 여행을 가도 알림이 그곳 시각에 맞춰 오고, 비웠다가 다시 쓴 주의 엽서도 제때 도착해요. 엽서를 많이 모아도 엽서함이 가볍게 열리고, 모임 한 폭에서 고른 사람이 바로 표시돼요.',
-   '共有するアプリを選んで送らなかったときも、書いた手紙がそのまま残ります。旅先でもお知らせがその土地の時刻に届き、消して書き直した週のはがきもきちんと届きます。はがきがたくさんたまっても絵はがき箱が軽く開き、集いの一幅で選んだ人がすぐに示されます。',
-   'Pick an app to share with and change your mind: the letter you wrote is still there. When you travel, reminders come at the local time, and a week you emptied and wrote again now arrives as a postcard too. Your Postcards open quickly, however many you keep, and the person you pick in a gathering scroll is marked at once.',
+   '공유할 앱만 고르고 보내지 않아도 쓴 편지가 그대로 남아요. 업데이트하고 앱을 한 번 열면, 여행을 가도 알림이 그곳 시각에 맞춰 와요. 비웠다가 다시 쓴 주의 엽서도 제때 도착하고, 엽서를 많이 모아도 엽서함이 가볍게 열려요. 모임 한 폭에서 고른 사람도 바로 표시돼요.',
+   '共有するアプリを選んで送らなかったときも、書いた手紙がそのまま残ります。更新後に一度アプリを開くと、旅先でもお知らせがその土地の時刻に届きます。消して書き直した週のはがきもきちんと届き、はがきがたくさんたまっても絵はがき箱が軽く開きます。集いの一幅で選んだ人もすぐに示されます。',
+   'Pick an app to share with and change your mind: the letter you wrote is still there. Open the app once after updating, and reminders come at the local time when you travel. A week you emptied and wrote again now arrives as a postcard too. Your Postcards open quickly, however many you keep, and the person you pick in a gathering scroll is marked at once.',
   ),
   contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok133.observedAt,url:'/archive-hanpok-133-20261225.json'},
  };

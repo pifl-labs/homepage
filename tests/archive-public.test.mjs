@@ -707,6 +707,17 @@ test('Hanpok has its seven public releases, Android only, under the name each on
  // Only new weeks change, in 1.2.0 the quilt and in 1.3.0 every style; both records say earlier postcards stay as they were.
  for(const [lang,kept] of Object.entries({ko:/이미 만든 엽서는 그대로/,ja:/これまでの絵はがきはそのまま/,en:/postcards you already have stay as they are/})) for(const e of mine.filter(e=>['1.2.0','1.3.0'].includes(e.version))) assert.match(e.summary[lang],kept,lang+' '+e.version);
  assert.ok(liveApps.some(a=>a.slug==='gathering-scroll'&&!a.stores.ios));
+ // Each receipt since 1.1.0 is three listings, each read in its own country and language, all of the same day.
+ for(const e of mine.filter(e=>e.version!=='1.0.0')) {
+  const {markets}=JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id];
+  assert.deepEqual(Object.keys(markets).sort(),['JP','KR','US'],e.id);
+  for(const [region,hl,script] of [['KR','ko',/[가-힣]/],['JP','ja',/[ぁ-んァ-ヶ]/],['US','en',/[a-z]{3}/i]]) {
+   const m=markets[region], url=new URL(m.url);
+   assert.deepEqual([url.searchParams.get('id'),url.searchParams.get('gl'),url.searchParams.get('hl')],['com.pifl.pipi.gathering',region,hl],e.id);
+   assert.deepEqual([m.version,m.listingUpdated],[e.version,e.publication.date],`${e.id} ${region}`);
+   assert.match(m.releaseNotes,script,`${e.id} ${region}`);
+  }
+ }
  const names={ko:['한 폭: 그림일기 엽서','모임 한 폭'],ja:['一幅 — 絵日記はがき','集いの一幅'],en:['Hanpok: Picture Diary Postcard','Gathering Scroll']};
  for(const [lang,[name,former]] of Object.entries(names)) {
   assert.ok(mine.at(-1).summary[lang].includes(former),lang+' first release keeps its old name');
