@@ -511,7 +511,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    const r=proof.releases[e.id];
    assert.ok(r,e.id);
    for(const key of ['app','platform','version']) assert.equal(e[key],r[key],e.id+'/'+key);
-   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.observedAt,r.observedAt??proof.observedAt);
    assert.equal(e.publication.date,r.date);
    assert.equal(e.publication.basis,r.basis);
    assert.equal(e.publication.timestamp,r.timestamp);

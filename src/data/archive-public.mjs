@@ -932,12 +932,14 @@ const lateDec24Events = Object.entries(lateDec24.releases).map(([id,r]) => {
  const url=(r.markets.KR??r.markets.US).url;
  return {
   id,app:r.app,platform:r.platform,version:r.version,kind:'released',source:'public-store',
-  url,date:r.date,observedAt:lateDec24.observedAt,region,
+  url,date:r.date,observedAt:r.observedAt??lateDec24.observedAt,region,
+  ...(r.build&&{build:r.build}),
   publication:{date:r.date,basis:r.basis,...(r.timestamp&&{timestamp:r.timestamp}),
-   ...(r.platform==='android'&&{region:'KR'})},
+   ...(r.platform==='android'&&{region:'KR'}),...(r.dateSource&&{referenceUrl:r.dateSource})},
   ...(r.storeUpdated&&{storeUpdated:r.storeUpdated}),
   title:r.title,summary:r.summary,
-  contentEvidence:{id,kind:'store-release-notes',checkedAt:lateDec24.observedAt,url:'/archive-late-releases-20261224.json'},
+  contentEvidence:{id,kind:r.notesKind??'store-release-notes',checkedAt:r.observedAt??lateDec24.observedAt,
+   url:'/archive-late-releases-20261224.json',...(r.notesSource&&{referenceUrl:r.notesSource})},
  };
 });
 

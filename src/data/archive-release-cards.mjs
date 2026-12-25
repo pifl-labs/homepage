@@ -5,6 +5,9 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // The shared dinner-table scope is confirmed in Apple notes and Haru's versioned release.
+ ['haru-android-150-20261224','haru-ios-150-20261224'],
+
  // Tidewalk 1.4.0: the same Korean notes on both stores, from one build of the app.
  ['pipi-tide-android-140-20261224','pipi-tide-ios-140-20261225'],
  // Matching small-plane mode in Google Play and App Store notes; keep both dates.
@@ -39,6 +42,40 @@ const sharedReleasePairs = [
  ['pipi-draw-android-128-20261201','pipi-draw-ios-128-20261202'],
 ];
 
+// Use numeric segments (1.10.0 > 1.9.0), not the text of the event ID.
+function descendingSegments(a, b) {
+ const left = a.split('.').map(Number), right = b.split('.').map(Number);
+ for (let i=0; i<Math.max(left.length,right.length); i++) {
+  const order=(right[i] ?? 0)-(left[i] ?? 0);
+  if (order) return order;
+ }
+ return 0;
+}
+
+function datedReleaseTime(card) {
+ // A paired card only uses a timestamp from the day used to sort that card.
+ return Math.max(0,...card.releases.filter(r=>r.publication.date===card.sortDate)
+  .map(r=>Date.parse(r.publication.timestamp)).filter(Number.isFinite));
+}
+
+function compareReleaseCards(a,b) {
+ return b.sortDate.localeCompare(a.sortDate) || a.app.localeCompare(b.app) ||
+  descendingSegments(a.version,b.version) ||
+  datedReleaseTime(b)-datedReleaseTime(a) ||
+  a.releases.map(r=>r.platform).join(' ').localeCompare(b.releases.map(r=>r.platform).join(' ')) ||
+  descendingSegments(a.releases[0]?.build ?? '0',b.releases[0]?.build ?? '0') ||
+  a.id.localeCompare(b.id);
+}
+
+export function orderReleaseCards(cards, platform='all') {
+ return cards.flatMap(card=>{
+  const releases = platform==='all' ? card.releases : card.releases.filter(r=>r.platform===platform);
+  if (!releases.length) return [];
+  const sortDate = releases.map(r=>r.publication.date).sort().at(-1);
+  return [{...card, releases, sortDate}];
+ }).sort(compareReleaseCards);
+}
+
 export function buildReleaseCards(events, pairs = sharedReleasePairs) {
  const byId = new Map(events.filter(e=>e.publication).map(e=>[e.id,e]));
  const consumed = new Set();
@@ -58,7 +95,7 @@ export function buildReleaseCards(events, pairs = sharedReleasePairs) {
   add(`${ios.app}-shared-${ios.version}`,android,[ios,android]);
  }
  for(const e of byId.values()) if(!consumed.has(e.id)) add(e.id,e,[e]);
- return cards.sort((a,b)=>b.sortDate.localeCompare(a.sortDate)||a.id.localeCompare(b.id));
+ return orderReleaseCards(cards);
 }
 
 export const archiveReleaseCards = buildReleaseCards(publicArchiveEvents);
