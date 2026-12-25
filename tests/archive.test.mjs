@@ -31,7 +31,7 @@ test('archive browser logic is external under the production self-only script po
  assert.deepEqual(headers.match(/script-src ([^;]+);/)[1].trim().split(/\s+/),["'self'",'https://static.cloudflareinsights.com/beacon.min.js','https://static.cloudflareinsights.com/beacon.min.js/']);
  for(const lang of ['ko','ja','en']){
   const html=readFileSync(`dist/${lang}/archive/index.html`,'utf8');
-  assert.match(html,/<script[^>]+src="\/archive-client\.js\?v=6"/);
+  assert.match(html,/<script[^>]+src="\/archive-client\.js\?v=7"/);
   const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.filter(([,attrs,body])=>!attrs.includes('application/ld+json')&&body.trim()).length,0,'executable inline JS would be blocked by deployed CSP');
  }

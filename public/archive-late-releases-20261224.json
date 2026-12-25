@@ -136,7 +136,7 @@
       "platform": "android",
       "version": "1.4.7",
       "date": "2026-12-24",
-      "basis": "play-updated",
+      "basis": "play-first-observed",
       "markets": {
         "KR": {
           "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
@@ -165,14 +165,23 @@
         "en": "The idle home screen redraws less often and can sleep according to your device settings. Home music continues across seasons, and dragging a schedule card no longer leaves it greyed out."
       },
       "storeUpdated": "2026-12-24",
-      "receipt": "docs/release/haru-store-20261224.json"
+      "receipt": "docs/release/haru-store-20261224.json",
+      "build": "66",
+      "timestamp": "2026-12-24T02:36+09:00",
+      "dateSource": "https://github.com/pifl-labs/haru/pull/211",
+      "notesKind": "version-release-document",
+      "notesSource": "https://github.com/pifl-labs/haru/pull/209",
+      "storeObservedWindowKST": {
+        "lastSeenPrevious": "2026-12-24 02:26",
+        "firstSeenThisVersion": "2026-12-24 02:36"
+      }
     },
     "haru-android-150-20261224": {
       "app": "haru",
       "platform": "android",
       "version": "1.5.0",
       "date": "2026-12-24",
-      "basis": "play-updated",
+      "basis": "play-first-observed",
       "markets": {
         "KR": {
           "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
@@ -200,7 +209,16 @@
         "ja": "引っ越し初日から17歳の秋まで、13回の夕ごはんでハルの質問に答えます。答えは品物になり、のちに姿を変えて戻ってきます。エンディングでは友達からの手紙を開いて読めます。",
         "en": "Answer Haru’s questions over thirteen dinners from move-in day to autumn at age seventeen. Your choices become objects that return in new forms years later. Open letters from her friends in the ending."
       },
-      "storeUpdated": "2026-12-24"
+      "storeUpdated": "2026-12-24",
+      "build": "67",
+      "timestamp": "2026-12-24T16:58+09:00",
+      "dateSource": "https://github.com/pifl-labs/haru/pull/216",
+      "notesKind": "version-release-document",
+      "notesSource": "https://github.com/pifl-labs/haru/pull/213",
+      "storeObservedWindowKST": {
+        "lastSeenPrevious": "2026-12-24 16:48",
+        "firstSeenThisVersion": "2026-12-24 16:58"
+      }
     },
     "pipi-draw-android-141-20261224": {
       "app": "pipi-draw",
@@ -295,6 +313,47 @@
         "en": "The full game heads to the Snowy Pass in Chapter 3, with a new map, Snowball Imps, Ice-Helm Penguins and Fluff the Yeti. Close wins show how the gate took damage. The first adventure’s second fight is a little easier."
       },
       "storeUpdated": "2026-12-24"
+    },
+    "haru-ios-150-20261224": {
+      "app": "haru",
+      "version": "1.5.0",
+      "date": "2026-12-24",
+      "title": {
+        "ko": "하루와 둘이 앉는 저녁 식탁",
+        "ja": "ハルとふたりの夕ごはん",
+        "en": "Evenings with Haru at the dinner table"
+      },
+      "summary": {
+        "ko": "이사 온 첫날부터 열일곱 살 가을까지 열세 번, 저녁 식탁에서 하루의 질문에 답해요. 답이 물건으로 남아 훗날 달라진 모습으로 돌아오고, 엔딩에서는 친구들이 보낸 편지를 펼쳐 볼 수 있어요.",
+        "ja": "引っ越し初日から17歳の秋まで、13回の夕ごはんでハルの質問に答えます。答えは品物になり、のちに姿を変えて戻ってきます。エンディングでは友達からの手紙を開いて読めます。",
+        "en": "Answer Haru’s questions over thirteen dinners from move-in day to autumn at age seventeen. Your choices become objects that return in new forms years later. Open letters from her friends in the ending."
+      },
+      "platform": "ios",
+      "basis": "ios-released-kst",
+      "build": "67",
+      "timestamp": "2026-12-24T11:16:48Z",
+      "observedAt": "2026-12-25",
+      "dateSource": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+          "version": "1.5.0",
+          "releaseTimestamp": "2026-12-24T11:16:48Z",
+          "releaseNotes": "하루와 둘이 앉는 「저녁 식탁」이 생겼어요.\n\n이사 온 첫날 밤부터 열일곱 살 가을까지 열세 번, 하루가 엉뚱한 것을 물어봐요. 정답은 없어요. 고른 답은 식탁 위의 물건이 되고, 시간이 지나면 하루가 자기 식으로 바꿔서 다시 가져와요.\n\n여섯 살 밤에 둘이 끊은 표가 어떻게 돌아오는지는 엔딩에서 확인해 보세요.\n\n엔딩에서는 민우, 서아, 준이 보낸 편지도 읽을 수 있어요. 함께한 저녁은 기록의 추억에 모여요.\n\n집 음악은 계절이 바뀌어도 듣던 자리부터 이어져요. 화면을 오래 그대로 두면 기기 설정에 맞춰 꺼지고, 배터리도 덜 써요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%AB%E3%81%AE%E5%AD%A3%E7%AF%80-%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E8%82%B2%E6%88%90%E3%82%B2%E3%83%BC%E3%83%A0/id6832961707",
+          "version": "1.5.0",
+          "releaseTimestamp": "2026-12-24T11:16:48Z",
+          "releaseNotes": "ハルとふたりで囲む「夕ごはんの食卓」が加わりました。\n\n引っ越してきた最初の夜から17歳の秋まで13回、ハルがちょっと変わったことを聞いてきます。正解はありません。選んだ答えは食卓の上の小さなものになり、時がたつと、ハルが自分らしく形を変えて持ってきてくれます。\n\n6歳の夜にふたりで作ったきっぷが、どんなふうに戻ってくるのか。エンディングで確かめてください。\n\nエンディングでは、ミヌ、ソア、ジュンからの手紙も読めます。いっしょに過ごした夜は「思い出」に残ります。\n\nおうちの音楽は、季節が変わっても聞いていたところから続きます。しばらく触らずにいると端末の設定に合わせて画面が消え、電池の減りもおさえます。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/haru-seasons-cozy-life-sim/id6832961707",
+          "version": "1.5.0",
+          "releaseTimestamp": "2026-12-24T11:16:48Z",
+          "releaseNotes": "New: At the Dinner Table, evenings with just you and Haru.\n\nThirteen times, from the first night in your new home to autumn at age seventeen, Haru asks you something wonderfully odd. There are no right answers. What you say turns into a little object on the table, and later Haru brings it back in her own way.\n\nThe ticket you two make on that first night has a journey of its own. See how it returns at the ending.\n\nThe ending now includes letters from Minwoo, Seoa and Jun, and Memories keeps every evening you've shared.\n\nHome music now picks up where it left off when the season changes. If you leave the screen alone for a while, it turns off according to your device settings, and the game uses less battery."
+        }
+      }
     }
   }
 }

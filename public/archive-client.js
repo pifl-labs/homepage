@@ -7,15 +7,31 @@ if(root){
  const buttons=[...root.querySelectorAll('[data-app-toggle]')];
  const order=buttons.map(b=>b.dataset.appToggle);
  const events=[...root.querySelectorAll('[data-event]')];
+ const yearGroups=[...root.querySelectorAll('[data-year-group]')];
+ const yearLists=new Map(yearGroups.map(g=>[g.dataset.yearGroup,g.querySelector('ol')]));
+ let orderedPlatform='all';
+ function orderForPlatform(platform){
+  if(platform===orderedPlatform)return;
+  orderedPlatform=platform;
+  const rankKey=platform+'Rank', yearKey=platform+'Year';
+  for(const row of events)row.dataset.year=row.dataset[yearKey]??row.dataset.allYear;
+  for(const row of events.filter(r=>r.dataset[rankKey]!==undefined)
+   .sort((a,b)=>Number(a.dataset[rankKey])-Number(b.dataset[rankKey]))){
+   yearLists.get(row.dataset.year)?.append(row);
+  }
+ }
+
  let selected=new Set();
  const filters=()=>Object.fromEntries(keys.map(key=>[key,controls[key].value]));
  function render(){
   const params=new URLSearchParams(location.search);
   selected=readApps(params,order);
   for(const key of keys){const value=params.get(key)||'all';controls[key].value=[...controls[key].options].some(o=>o.value===value)?value:'all';}
+  const current=filters();
+  orderForPlatform(current.platform);
   let count=0;
-  for(const row of events){row.hidden=!matchesRecord(row.dataset,selected,filters());if(!row.hidden)count++;}
-  for(const group of root.querySelectorAll('[data-year-group]'))group.hidden=![...group.querySelectorAll('[data-event]')].some(e=>!e.hidden);
+  for(const row of events){row.hidden=!matchesRecord(row.dataset,selected,current);if(!row.hidden)count++;}
+  for(const group of yearGroups)group.hidden=![...group.querySelectorAll('[data-event]')].some(e=>!e.hidden);
   root.querySelector('[data-empty]').hidden=count!==0;
   root.querySelector('[data-result-count]').textContent=`${count} ${root.dataset.countLabel}`;
   for(const button of buttons)button.setAttribute('aria-pressed',String(selected.has(button.dataset.appToggle)));

@@ -216,10 +216,13 @@
       "date": "2026-12-24",
       "observedAt": "2026-12-24",
       "region": "KR · JP · US",
+      "build": "66",
       "publication": {
         "date": "2026-12-24",
-        "basis": "play-updated",
-        "region": "KR"
+        "basis": "play-first-observed",
+        "timestamp": "2026-12-24T02:36+09:00",
+        "region": "KR",
+        "referenceUrl": "https://github.com/pifl-labs/haru/pull/211"
       },
       "storeUpdated": "2026-12-24",
       "title": {
@@ -234,9 +237,10 @@
       },
       "contentEvidence": {
         "id": "haru-android-147-20261224",
-        "kind": "store-release-notes",
+        "kind": "version-release-document",
         "checkedAt": "2026-12-24",
-        "url": "/archive-late-releases-20261224.json"
+        "url": "/archive-late-releases-20261224.json",
+        "referenceUrl": "https://github.com/pifl-labs/haru/pull/209"
       }
     },
     {
@@ -250,10 +254,13 @@
       "date": "2026-12-24",
       "observedAt": "2026-12-24",
       "region": "KR · JP · US",
+      "build": "67",
       "publication": {
         "date": "2026-12-24",
-        "basis": "play-updated",
-        "region": "KR"
+        "basis": "play-first-observed",
+        "timestamp": "2026-12-24T16:58+09:00",
+        "region": "KR",
+        "referenceUrl": "https://github.com/pifl-labs/haru/pull/216"
       },
       "storeUpdated": "2026-12-24",
       "title": {
@@ -268,9 +275,10 @@
       },
       "contentEvidence": {
         "id": "haru-android-150-20261224",
-        "kind": "store-release-notes",
+        "kind": "version-release-document",
         "checkedAt": "2026-12-24",
-        "url": "/archive-late-releases-20261224.json"
+        "url": "/archive-late-releases-20261224.json",
+        "referenceUrl": "https://github.com/pifl-labs/haru/pull/213"
       }
     },
     {
@@ -303,6 +311,41 @@
         "id": "haru-ios-146-20261224",
         "kind": "store-release-notes",
         "checkedAt": "2026-12-24",
+        "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
+      "id": "haru-ios-150-20261224",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.5.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-25",
+      "region": "KR · JP · US",
+      "build": "67",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T11:16:48Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "하루와 둘이 앉는 저녁 식탁",
+        "ja": "ハルとふたりの夕ごはん",
+        "en": "Evenings with Haru at the dinner table"
+      },
+      "summary": {
+        "ko": "이사 온 첫날부터 열일곱 살 가을까지 열세 번, 저녁 식탁에서 하루의 질문에 답해요. 답이 물건으로 남아 훗날 달라진 모습으로 돌아오고, 엔딩에서는 친구들이 보낸 편지를 펼쳐 볼 수 있어요.",
+        "ja": "引っ越し初日から17歳の秋まで、13回の夕ごはんでハルの質問に答えます。答えは品物になり、のちに姿を変えて戻ってきます。エンディングでは友達からの手紙を開いて読めます。",
+        "en": "Answer Haru’s questions over thirteen dinners from move-in day to autumn at age seventeen. Your choices become objects that return in new forms years later. Open letters from her friends in the ending."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-150-20261224",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-25",
         "url": "/archive-late-releases-20261224.json"
       }
     },

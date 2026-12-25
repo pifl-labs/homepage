@@ -5,7 +5,7 @@ import {publicArchiveEvidence,publicArchiveEvents} from '../src/data/archive-pub
 import {archiveReleaseCards} from '../src/data/archive-release-cards.mjs';
 import proof from '../public/archive-late-releases-20261224.json' with {type:'json'};
 
-test('December 24 audit adds nine distinct public platform versions without guesswork', () => {
+test('December 24 audit tracks ten distinct public platform versions without guesswork', () => {
  const expected=[
   ['pipi-bridge','ios','1.2.3','2026-12-24'],
   ['pipi-sky','ios','1.1.4','2026-12-22'],
@@ -13,6 +13,7 @@ test('December 24 audit adds nine distinct public platform versions without gues
   ['haru','ios','1.4.6','2026-12-24'],
   ['haru','android','1.4.7','2026-12-24'],
   ['haru','android','1.5.0','2026-12-24'],
+  ['haru','ios','1.5.0','2026-12-24'],
   ['pipi-draw','android','1.4.1','2026-12-23'],
   ['pipi-legion','android','1.2.2','2026-12-24'],
   ['pipi-legion','android','1.2.3','2026-12-24'],
@@ -31,7 +32,7 @@ test('December 24 audit adds nine distinct public platform versions without gues
   assert.equal(row.contentEvidence.url,'/archive-late-releases-20261224.json');
   assert.deepEqual(Object.keys(row.title).sort(),['en','ja','ko']);
   assert.ok(Object.values(row.summary).every(s=>s.trim()));
-  assert.equal(row.build,undefined);
+  assert.equal(row.build,source.build);
  }
  assert.deepEqual(JSON.parse(readFileSync('public/archive-evidence.json','utf8')),publicArchiveEvidence);
 });
@@ -41,7 +42,6 @@ test('Skylayer’s matching plane release is paired without erasing either store
  assert.deepEqual(card.releases.map(r=>[r.platform,r.publication.date]),[
   ['ios','2026-12-24'],['android','2026-12-23'],
  ]);
- assert.ok(!publicArchiveEvents.some(r=>(r.app==='haru'&&r.platform==='ios'&&r.version==='1.5.0')||
-   (r.app==='pipi-hello'&&r.platform==='ios'&&r.version==='1.1.2')||
+ assert.ok(!publicArchiveEvents.some(r=>(r.app==='pipi-hello'&&r.platform==='ios'&&r.version==='1.1.2')||
    (r.app==='pipi-legion'&&r.platform==='ios'&&['1.2.0','1.2.3'].includes(r.version))));
 });
