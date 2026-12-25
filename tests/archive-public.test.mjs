@@ -442,6 +442,13 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang]);
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-tide-ios-140-20261225.json') {
+   const proof=JSON.parse(read('public/archive-tide-ios-140-20261225.json')),r=proof.ios.KR;
+   assert.deepEqual([e.app,e.platform,e.version,e.url,e.build],['pipi-tide','ios',r.version,r.storeUrl,undefined]);
+   assert.equal(e.source,'public-store');assert.equal(e.region,'KR');assert.equal(e.observedAt,proof.observedAt);
+   assert.deepEqual(e.publication,{date:r.dateKST,basis:'ios-released-kst',timestamp:r.releaseTimestamp});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-tide-android-140-20261224.json') {
    const proof=JSON.parse(read('public/archive-tide-android-140-20261224.json')),r=proof.android.KR;
    assert.deepEqual([e.app,e.platform,e.version,e.build,e.url],['pipi-tide','android',r.version,r.build,r.url]);

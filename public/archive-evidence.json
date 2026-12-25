@@ -71,6 +71,39 @@
       }
     },
     {
+      "id": "pipi-tide-ios-140-20261225",
+      "app": "pipi-tide",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.4.0",
+      "url": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-25",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T22:29:08Z"
+      },
+      "title": {
+        "ko": "바닷길에 갈 날을 저장하고 홈에서 확인해요",
+        "ja": "海の道へ行く日を保存して、ホームで確認",
+        "en": "Save the days you plan to visit a sea road"
+      },
+      "summary": {
+        "ko": "바닷길 상세의 ‘이번 주’에서 갈 날을 5건까지 저장하면 가까운 3건의 장소와 날짜가 홈에 떠요. 누르면 열림 시각을 다시 볼 수 있어요. 알림 권한 안내가 닫히지 않고 설정 맨 아래를 가리던 문제도 고쳤어요.",
+        "ja": "詳細画面で今週行く日を5件まで保存すると、韓国の観測所を表示中のホームに、近い日付から3件の場所と日付が表示されます。タップすると通行時間をもう一度確認できます。通知の許可に関する案内が閉じず、設定画面の一番下を隠していた不具合も修正しました。",
+        "en": "Bookmark days this week on a sea road’s page, up to 5 in all, and Home lists your next 3 visits. Tap one to see its open times again. The notification permission message no longer stays open over the bottom of Settings."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-ios-140-20261225",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-25",
+        "url": "/archive-tide-ios-140-20261225.json"
+      }
+    },
+    {
       "id": "gathering-scroll-android-130-20261224",
       "app": "gathering-scroll",
       "platform": "android",

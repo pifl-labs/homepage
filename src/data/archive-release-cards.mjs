@@ -5,6 +5,8 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // Tidewalk 1.4.0: the same Korean notes on both stores, from one build of the app.
+ ['pipi-tide-android-140-20261224','pipi-tide-ios-140-20261225'],
  // Matching small-plane mode in Google Play and App Store notes; keep both dates.
  ['pipi-sky-android-120-20261224','pipi-sky-ios-120-20261224'],
  ['pipi-draw-android-140-20261222','pipi-draw-ios-140-20261222'],

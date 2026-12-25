@@ -35,6 +35,7 @@ import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
+import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -956,21 +957,31 @@ const hello112Event = (() => {
  };
 })();
 
-// Tidewalk 1.4.0 on Google Play: saved sea road visits. iOS 1.4.0 joins as its own record once the App Store serves it.
-const tide140Event = (() => {
- const {app,observedAt,android:{KR:r}} = tide140;
- return {
-  id:r.id,app,platform:'android',kind:'released',source:'play-console',version:r.version,build:r.build,
-  url:r.url,date:r.date,observedAt,region:'KR',storeUpdated:r.listingUpdated,
-  publication:{date:r.date,basis:r.dateBasis},
+// Tidewalk 1.4.0: saved sea road visits. Both stores published the same notes; each record keeps its own date and source.
+const tide140Events = (() => {
+ const android = tide140.android.KR, ios = tide140ios.ios.KR;
+ const copy = {
   title:l('바닷길에 갈 날을 저장하고 홈에서 확인해요','海の道へ行く日を保存して、ホームで確認','Save the days you plan to visit a sea road'),
   summary:l(
    '바닷길 상세의 ‘이번 주’에서 갈 날을 5건까지 저장하면 가까운 3건의 장소와 날짜가 홈에 떠요. 누르면 열림 시각을 다시 볼 수 있어요. 알림 권한 안내가 닫히지 않고 설정 맨 아래를 가리던 문제도 고쳤어요.',
    '詳細画面で今週行く日を5件まで保存すると、韓国の観測所を表示中のホームに、近い日付から3件の場所と日付が表示されます。タップすると通行時間をもう一度確認できます。通知の許可に関する案内が閉じず、設定画面の一番下を隠していた不具合も修正しました。',
    'Bookmark days this week on a sea road’s page, up to 5 in all, and Home lists your next 3 visits. Tap one to see its open times again. The notification permission message no longer stays open over the bottom of Settings.',
   ),
-  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-140-20261224.json'},
  };
+ return [
+  {
+   id:android.id,app:tide140.app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt:tide140.observedAt,region:'KR',storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:'store-release-notes',checkedAt:tide140.observedAt,url:'/archive-tide-android-140-20261224.json'},
+  },
+  {
+   id:ios.id,app:tide140ios.app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt:tide140ios.observedAt,region:'KR',
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:tide140ios.observedAt,url:'/archive-tide-ios-140-20261225.json'},
+  },
+ ];
 })();
 
 // Fixes only: long text told instead of cut, a gathering's missing field, sideways and large type, screen readers.
@@ -1009,7 +1020,7 @@ const legion130Event = (() => {
 export const publicArchiveEvents = [
  legion130Event,
  gathering132Event,
- tide140Event,
+ ...tide140Events,
  hello112Event,
  ...lateDec24Events,
  ...dec24Events,
