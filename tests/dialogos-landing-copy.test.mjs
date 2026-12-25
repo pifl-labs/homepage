@@ -66,3 +66,14 @@ for (const lang of ['ko', 'ja', 'en']) {
     assert.doesNotMatch(html, /네 철학자의 관점|4人の哲学者の視点|with four philosophers/);
   });
 }
+
+// Some replies come without a passage (pipi_thus #123: a passage that does not fit the worry is left out), so the page
+// says a source is shown when a passage is quoted. It must not promise one on every reply.
+const everyReply = { ko: /답변마다|모든 답(?:변|에)|답마다/, ja: /返答ごと|すべての(?:返答|答え)|答えごと/, en: /every (?:reply|answer)|each (?:reply|answer)|all (?:replies|answers)/i };
+const whenQuoted = { ko: '원전을 인용할 때마다 퍼블릭 도메인 출처를 표기', ja: '原典を引用するたびにパブリックドメインの出典を表示', en: 'each passage quoted shows its public-domain source' };
+for (const lang of ['ko', 'ja', 'en']) test(`Dialogos ${lang} landing promises a source for quoted passages, not for every reply`, () => {
+  assert.doesNotMatch(JSON.stringify(apps.dialogos.content[lang]), everyReply[lang]);
+  const html = read(`dist/${lang}/apps/dialogos/index.html`);
+  assert.ok(html.includes(whenQuoted[lang]), lang);
+  assert.doesNotMatch(html.match(/<meta name="description" content="([^"]*)"/)[1], everyReply[lang]);
+});
