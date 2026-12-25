@@ -195,17 +195,45 @@ test('the landing says nothing about an iPhone version', { skip }, () => {
 });
 
 test('the landing shows the eight store screens in store order, in its own language, and shares the first one', { skip }, () => {
-  const order = ['battle', 'map', 'pillar', 'summon', 'snow', 'shop', 'loot', 'ending'];
+  const order = ['wheat', 'ending', 'pillar', 'battle', 'loot', 'snow', 'map', 'shop'];
   for (const prefix of LOCALES) {
     const html = read(prefix, '');
     const shots = [...html.matchAll(/<img class="app-shot-img" src="([^"]+)" alt="([^"]+)"/g)];
-    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-121.webp`), prefix);
+    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-130.webp`), prefix);
     for (const [, src, alt] of shots) {
       assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
       assert.ok(alt.startsWith(`${nameFor(prefix)} — `) && alt.length > nameFor(prefix).length + 3, `${prefix} ${src}: described`);
     }
-    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/battle-121\\.webp"`));
+    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/wheat-130\\.webp"`));
   }
+});
+
+// 1.3.0: 앞줄이 전선을 지키고, 물레는 네 가지이고, 눈 덮인 고개는 정식판 3장부터 나온다. 세 언어가 같은 사실을 말해야 한다.
+test('the landing tells the 1.3.0 facts the same way in all three languages', { skip }, () => {
+  const facts = {
+    ko: [/앞줄이 나가 전선을 지켜요/, /적은 웨이브마다 다르게 와요/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
+    en: [/A front line that holds/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
+    ja: [/前列が前線を守る/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
+  };
+  for (const prefix of LOCALES) {
+    const body = text(main(read(prefix, '')));
+    for (const fact of facts[prefix]) assert.match(body, fact, prefix);
+    assert.doesNotMatch(body, /6~8장|Chapters 6–8|第6〜8章/, `${prefix}: the yeti starts at Chapter 3`);
+    assert.equal([...read(prefix, '').matchAll(/<article\b[^>]*class="app-feature\b/g)].length, 6, prefix);
+  }
+});
+
+test('the archive has one card for Android 1.3.0, dated by the public listing, and none for iOS', async () => {
+  const { publicArchiveEvents } = await import('../src/data/archive-public.mjs');
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
+  const { markets } = releases['pipi-legion-android-130-20261225'];
+  const cards = publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.version === '1.3.0');
+  assert.equal(cards.length, 1);
+  assert.deepEqual([cards[0].platform, cards[0].date, cards[0].region, cards[0].observedAt], ['android', markets.KR.listingUpdated, 'KR · JP · US', observedAt]);
+  assert.deepEqual(Object.values(markets).map(m => [m.version, m.httpStatus, m.releaseNotes.length > 0]), [['1.3.0', 200, true], ['1.3.0', 200, true], ['1.3.0', 200, true]]);
+  const copy = JSON.stringify([cards[0].title, cards[0].summary]).toLowerCase();
+  assert.deepEqual(BANNED.filter(w => copy.includes(w.toLowerCase())), []);
+  assert.equal(publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.platform === 'ios').length, 0);
 });
 
 test('the landing title and description say what the game is and that a browser demo exists', { skip }, () => {
@@ -237,11 +265,12 @@ test('the Japanese intro never breaks a line inside ばあちゃん', { skip }, 
 });
 
 test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
-  const { android, observedAt } = JSON.parse(readFileSync(new URL('../docs/release/legion-store-20261224.json', import.meta.url), 'utf8'));
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
+  const android = releases['pipi-legion-android-130-20261225'].markets;
   const { apps } = await import('../src/data/apps.ts');
   assert.deepEqual(Object.keys(android), ['KR', 'JP', 'US']);
   for (const row of Object.values(android)) {
-    assert.equal(new URL(row.storeUrl).searchParams.get('id'), 'com.pifl.pipi.legion');
+    assert.equal(new URL(row.url).searchParams.get('id'), 'com.pifl.pipi.legion');
     assert.deepEqual(apps['pipi-legion'].release.android, { version: row.version, updated: row.listingUpdated, checkedAt: observedAt });
   }
   for (const prefix of LOCALES) {

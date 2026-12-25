@@ -15,11 +15,11 @@ for (const lang of ['ko', 'ja', 'en']) {
   });
 }
 
-test('the note states no install, what the demo holds, the browser it needs and that progress stays behind', () => {
+test('the note states no install, what the demo holds, the browser it needs, that it is older than the app and that progress stays behind', () => {
   const texts = {
-    ko: ['설치 없는 체험판', '1~2장, 오늘의 판, 도전', '진행은 앱으로 옮겨지지 않아요', '최신 브라우저가 필요해요'],
-    ja: ['インストール不要のお試し版', '第1〜2章、今日のラン、チャレンジ', '進行はアプリに引き継がれません', '新しいブラウザが必要です'],
-    en: ['Nothing to install', 'Chapters 1–2, Today’s Game and the Challenge', 'progress does not move to the app', 'You need a recent browser'],
+    ko: ['설치 없는 체험판', '1~2장, 오늘의 판, 도전', '앱보다 이전 버전', '진행은 앱으로 옮겨지지 않아요', '최신 브라우저가 필요해요'],
+    ja: ['インストール不要のお試し版', '第1〜2章、今日のラン、チャレンジ', 'アプリより前の版', '進行はアプリに引き継がれません', '新しいブラウザが必要です'],
+    en: ['Nothing to install', 'Chapters 1–2, Today’s Game and the Challenge', 'an earlier version than the app', 'progress does not move to the app', 'You need a recent browser'],
   };
   for (const [lang, facts] of Object.entries(texts)) {
     const { note } = legionWebTrialFor({ slug: 'pipi-legion', status: 'live', lang });
