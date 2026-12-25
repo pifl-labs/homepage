@@ -1,0 +1,35 @@
+/* Spinfantry landing only. Browser demo: right under the store badge, as a button. */
+.app-page [data-web-trial="legion"] {
+  box-sizing: border-box;
+  width: min(100%, 65ch);
+  max-width: 100%;
+  margin-top: .9rem;
+}
+.app-page [data-web-trial="legion"] a {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 44px;
+  justify-content: center;
+}
+.app-page [data-web-trial="legion"] a:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 4px;
+}
+.app-page [data-web-trial="legion"] p {
+  margin: .7em 0 0;
+}
+/* Break Japanese lines between phrases where the browser can; others keep the site rule. */
+.app-page:lang(ja) :is(p, h3, .app-shot-label, .app-shot-desc) {
+  word-break: auto-phrase;
+}
+@media (max-width: 600px) {
+  .app-page [data-web-trial="legion"] a { width: 100%; }
+}
+/* The store's phone images are 9:16; the shared frame is taller and would leave bars above and below them. */
+.app-page .app-shots-scroll .app-shot-img {
+  aspect-ratio: 9 / 16;
+}
+/* Six cards: three by two on wide screens. */
+@media (min-width: 960px) {
+  .app-page .app-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

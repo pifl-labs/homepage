@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
-    "beforeSHA256": "ea54de05772880df9f664d155f32132eda6cbdb1ba05a25078dffa6c9712dbd5",
-    "afterSHA256": "bc2f9048c291e1c1a661ca7ba7f46ff1c2b368cf24231364b0c2fe05a5a90374",
+    "beforeSHA256": "e410fdb0e14d54e3c53fc418d87184490e189f666b49d2339ec16a7d216968a6",
+    "afterSHA256": "2f952274a3c423157c679eeeab8e7d01554d35b1853b73feb1a2f23d36106bca",
     "deltas": [
       {
         "old": "  // KR public App Store + Play production, 2026-12-17. See public/archive-tide-131-20261217.json.\n  // Android 1.4.0: public/archive-tide-android-140-20261224.json. iOS 1.4.0 is not public yet, so saved visits are described as Android only.\n  release: {\n    ios: { version: '1.3.1', updated: '2026-12-17', checkedAt: '2026-12-17' },\n",

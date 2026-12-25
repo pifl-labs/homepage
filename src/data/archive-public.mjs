@@ -32,6 +32,7 @@ import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type
 import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type:'json'};
 import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
 import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
+import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
@@ -1000,7 +1001,24 @@ const gathering132Event = (() => {
  };
 })();
 
+const legion130Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(legion130.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:legion130.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('앞줄이 나가 전선을 지켜요','前列が前線に出て城門を守る','The front line marches out and holds'),
+  summary:l(
+   '앞줄 부대가 전선까지 걸어 나가 나란히 서고, 싸움이 끝날 때까지 적과 맞붙어요. 적은 웨이브마다 다르게 쳐들어오고, 기다리는 모양을 보면 어떻게 올지 알 수 있어요. 물레 고르기 화면도 새로 그려서 네 물레와 시작 병사를 견줄 수 있어요. 오늘의 판과 주간 도전 기록은 새로 시작해요.',
+   '前列の部隊が前線まで歩いて出て横一列にならび、戦いが終わるまで敵と向き合います。敵の攻め方はウェーブごとに変わり、待っている形を見ればどう来るかがわかります。「糸車を選ぶ」画面も描き直し、4つの糸車と開始時の兵士を見くらべられます。「今日のラン」と週間チャレンジの記録は新しく始まります。',
+   'Front squads now march out, stand side by side and stay face to face with the foes until the fight is over. Every wave comes in its own way, and how the foes line up tells you what is coming. The Choose a Wheel screen was redrawn to compare all four wheels and the soldiers they start with. Today’s Game and the Weekly Challenge start new records.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:legion130.observedAt,url:'/archive-legion-android-130-20261225.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ legion130Event,
  gathering132Event,
  ...tide140Events,
  hello112Event,

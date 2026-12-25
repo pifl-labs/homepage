@@ -52,6 +52,9 @@ const hanpok132 = hanpokStore.releases['gathering-scroll-android-132-20261225'].
 // 2026-12-24: Yesternight 1.1.0, public listing read in KR/JP/US.
 const dreamStore = exactPlayReceipt('archive-dream-android-110-20261224.json');
 const dream110 = dreamStore.releases['pipi-dream-android-110-20261224'].markets.KR;
+// 2026-12-25: Spinfantry (pipi-legion) 1.3.0, public listing read in KR/JP/US.
+const legionStore = exactPlayReceipt('archive-legion-android-130-20261225.json');
+const legion130 = legionStore.releases['pipi-legion-android-130-20261225'].markets.KR;
 // 2026-12-24: BP Diary 1.1.3 (7), Play production release history plus the public listing in KR/JP/US.
 const bp113 = exactPlayReceipt('archive-bp-android-releases-20261224.json').releases['pipi-bp-android-113-20261224'];
 // 2026-12-24: KanaSprout Android 1.1.2, public listing read in KR/JP/US.
@@ -59,7 +62,7 @@ const helloStore = exactPlayReceipt('archive-hello-android-112-20261224.json');
 const hello112 = helloStore.releases['pipi-hello-android-112-20261224'].markets.KR;
 // 2026-12-24: Tidewalk Android 1.4.0 (19), Play production release plus the public KR listing.
 const tide140 = exactPlayReceipt('archive-tide-android-140-20261224.json');
-const newestPlay = {'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok132,date:hanpok132.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide140.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok132,date:hanpok132.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide140.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
@@ -248,7 +251,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
     const row = fleetRows.find((r) => r.includes(`href="/${lang}/apps/pipi-sky/"`));
     assert.ok(row && row.includes('data-fleet-platform="ios"') && row.includes('data-fleet-platform="android"'), `${lang}/pipi-sky: both stores on the home card`);
   }
-  for (const slug of ['kkachi', 'pipi-bp', 'pipi-dream', 'pipi-spend', 'gathering-scroll']) {
+  for (const slug of ['kkachi', 'pipi-bp', 'pipi-dream', 'pipi-spend', 'gathering-scroll', 'pipi-legion']) {
     const page = read(lang, `apps/${slug}`);
     assert.ok(!Object.hasOwn(appSchema(page), 'softwareVersion'), `${lang}/${slug}: no shared softwareVersion`);
     assert.ok(!Object.hasOwn(homeItems.find((a) => a.url.endsWith(`/${slug}/`)), 'softwareVersion'), `${lang}/${slug}: home schema has no shared version`);
