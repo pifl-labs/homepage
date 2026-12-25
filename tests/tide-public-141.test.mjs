@@ -13,9 +13,13 @@ const langs = ['ko','ja','en'];
 const day = '2026-12-25';
 // The caution can miss a flood: whoever describes it must also say so and point to official guidance.
 const caution = {ko:/조금 못 미치는 날/, ja:/わずかに届かない日/, en:/stops just short of flooding/};
-const canMiss = {ko:/표시가 없는 날[^.]*잠길 수 있으니/, ja:/表示がない日[^。]*水没することがあります/, en:/without a caution|can flood without/};
+const canMiss = {ko:/표시가 없는 날(?:에|이나 장소에서)도 잠길 수 있으니/, ja:/表示がない日(?:や場所)?でも水没することがあります/, en:/Roads without a caution can flood too|A road can flood without a caution/};
+// The app shows no caution for sea roads whose times it does not calculate, so the introduction covers places as well as days.
+const canMissPlace = {ko:/날이나 장소에서도/, ja:/日や場所でも/, en:/Roads without a caution can flood too/};
 const officialFirst = {ko:/공식 통제와 현장 안내를 먼저/, ja:/公式の規制と現地の案内を優先/, en:/official closures and local guidance first/};
-const promise = /안전하|안심|보장|반드시|안전に|安心|必ず|guarantee|\bsafe(?:ly)?\b|never|always/i;
+// Neither a promise of safety nor a push notification: the caution is only shown on the sea road screens.
+const promise = /안전|안심|보장|반드시|막아|예방|방지|푸시|알림|安全|安心|必ず|防[ぎぐげ止]|プッシュ|通知|guarantee|\bsafe(?:ly|ty)?\b|\bnever\b|\balways\b|prevent|protect|\bpush\b|notif|\balerts?\b/i;
+const saveVisit = {ko:/갈 날[을도][^.]*저장/, ja:/行く日[をも][^。]*保存/, en:/\bsave\b/i};
 
 test('Tidewalk 1.4.1 is Android only until the Korean App Store serves it', () => {
   assert.deepEqual(app.release.android, {version:'1.4.1', updated:day, checkedAt:day});
@@ -48,14 +52,18 @@ test('Introductions: saved visits for both platforms, the caution for Android wi
     assert.match(tide.title, /Android/);
     assert.match(tide.desc, /Android/);
     assert.doesNotMatch(tide.title+tide.desc, /iOS|iPhone/);
-    for (const part of [caution, canMiss, officialFirst]) assert.match(tide.desc, part[lang]);
+    for (const part of [caution, canMiss, canMissPlace, officialFirst]) assert.match(tide.desc, part[lang]);
     assert.doesNotMatch(tide.title+tide.desc, promise);
     // Nowhere else, so the caution never appears without its limits.
-    assert.doesNotMatch(ctaSub+lede+metaDesc+catalogCopy[app.slug][lang], /만조|満潮|high.tide/i);
+    const home = catalogCopy[app.slug][lang];
+    assert.doesNotMatch(ctaSub+lede+metaDesc+home, /만조|잠길|満潮|水没|high.tide|flood/i);
+    const saved = home.split(/(?<=[.。])\s*/).find(s => saveVisit[lang].test(s));
+    assert.ok(saved, lang+': the home card describes saved visits');
+    assert.doesNotMatch(saved, /Android|iOS|iPhone/);
     const page = read('dist/'+lang+'/apps/pipi-tide/index.html');
     assert.match(page, /iOS v1\.4\.0 · Android v1\.4\.1/);
     assert.doesNotMatch(page, /"softwareVersion"/);
-    for (const {title, desc} of features) assert.ok(page.includes(title) && page.includes(desc));
-    assert.ok(read('dist/'+lang+'/index.html').includes(catalogCopy[app.slug][lang]));
+    for (const text of [ctaSub, ...features.flatMap(f => [f.title, f.desc])]) assert.ok(page.includes(text), text);
+    assert.ok(read('dist/'+lang+'/index.html').includes(home));
   }
 });
