@@ -13,7 +13,7 @@ const receipt = '/archive-tide-131-20261217.json';
 const current = row => row.app === app.slug && row.version === '1.3.1';
 const platformNames = ['android', 'ios'];
 
-// Both stores have moved on to 1.4.0; tests/tide-public-140.test.mjs checks the current version.
+// Both stores have moved on; tests/tide-public-141.test.mjs checks the current versions.
 test('Tidewalk 1.3.1: Korea listings and release dates come from independent records', () => {
   for (const os of platformNames) {
     assert.equal(app[os+'Storefront'], 'KR');
