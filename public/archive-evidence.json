@@ -1,7 +1,40 @@
 {
-  "checkedAt": "2026-12-25",
+  "checkedAt": "2026-12-26",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "dialogos-ios-115-20261226",
+      "app": "dialogos",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.1.5",
+      "url": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T21:09:10Z"
+      },
+      "title": {
+        "ko": "보내면 키보드가 내려가 답이 바로 보여요",
+        "ja": "送るとキーボードが閉じ、答えがすぐ見えます",
+        "en": "The keyboard closes so you can read the reply"
+      },
+      "summary": {
+        "ko": "메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같고, 입력창을 한 번 누르면 답을 기다리는 동안 다음 말을 적을 수 있어요. 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제도 고쳤어요.",
+        "ja": "メッセージを送るか▶を押すと画面のキーボードが閉じ、哲学者の答えやその下の問いが隠れません。1対1でも饗宴でも同じで、入力欄を一度押せば、答えを待つあいだに次の言葉を書けます。文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題も直しました。",
+        "en": "Send a message or tap ▶ and the on-screen keyboard goes away, so it no longer covers the philosopher’s answer or the question below it, in one-to-one chats and in the Symposium. Tap the message box once to write your next thought while the reply comes. With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column."
+      },
+      "contentEvidence": {
+        "id": "dialogos-ios-115-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-dialogos-115-20261226.json"
+      }
+    },
     {
       "id": "gathering-scroll-android-132-20261225",
       "app": "gathering-scroll",
@@ -169,6 +202,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-25",
         "url": "/archive-tide-ios-140-20261225.json"
+      }
+    },
+    {
+      "id": "dialogos-android-115-20261226",
+      "app": "dialogos",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.1.5",
+      "build": "25",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-24",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "보내면 키보드가 내려가 답이 바로 보여요",
+        "ja": "送るとキーボードが閉じ、答えがすぐ見えます",
+        "en": "The keyboard closes so you can read the reply"
+      },
+      "summary": {
+        "ko": "메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같고, 입력창을 한 번 누르면 답을 기다리는 동안 다음 말을 적을 수 있어요. 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제도 고쳤어요.",
+        "ja": "メッセージを送るか▶を押すと画面のキーボードが閉じ、哲学者の答えやその下の問いが隠れません。1対1でも饗宴でも同じで、入力欄を一度押せば、答えを待つあいだに次の言葉を書けます。文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題も直しました。",
+        "en": "Send a message or tap ▶ and the on-screen keyboard goes away, so it no longer covers the philosopher’s answer or the question below it, in one-to-one chats and in the Symposium. Tap the message box once to write your next thought while the reply comes. With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column."
+      },
+      "contentEvidence": {
+        "id": "dialogos-android-115-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-dialogos-115-20261226.json"
       }
     },
     {

@@ -601,8 +601,8 @@ const dialogos: AppMeta = {
   category: { ko: '라이프스타일 · 철학', ja: 'ライフスタイル · 哲学', en: 'Lifestyle · Philosophy' },
   stores: { ios: 'https://apps.apple.com/app/id6780508628', android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.thus' },
   release: {
-    ios: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-12' },
-    android: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-15' },
+    ios: { version: '1.1.5', updated: '2026-12-25', checkedAt: '2026-12-26' },
+    android: { version: '1.1.5', updated: '2026-12-24', checkedAt: '2026-12-26' },
     checkedAt: '2026-11-02',
   },
   heroShot: 'home-20261116',

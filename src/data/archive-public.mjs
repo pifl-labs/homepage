@@ -19,6 +19,7 @@ import legion105 from '../../public/archive-spinfantry-android-105-20261213.json
 
 import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' with {type:'json'};
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
+import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
 
 import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
 import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
@@ -1055,7 +1056,36 @@ const legion130Event = (() => {
  };
 })();
 
+// Dialogos 1.1.5: the keyboard closes on send. Both stores published the same notes; each record keeps its own date and source.
+const dialogos115Events = (() => {
+ const {app,observedAt,ios:markets,android} = dialogos115, ios = checkMarkets(markets);
+ const region = archivedMarkets(markets), url = '/archive-dialogos-115-20261226.json';
+ const copy = {
+  title:l('보내면 키보드가 내려가 답이 바로 보여요','送るとキーボードが閉じ、答えがすぐ見えます','The keyboard closes so you can read the reply'),
+  summary:l(
+   '메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같고, 입력창을 한 번 누르면 답을 기다리는 동안 다음 말을 적을 수 있어요. 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제도 고쳤어요.',
+   'メッセージを送るか▶を押すと画面のキーボードが閉じ、哲学者の答えやその下の問いが隠れません。1対1でも饗宴でも同じで、入力欄を一度押せば、答えを待つあいだに次の言葉を書けます。文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題も直しました。',
+   'Send a message or tap ▶ and the on-screen keyboard goes away, so it no longer covers the philosopher’s answer or the question below it, in one-to-one chats and in the Symposium. Tap the message box once to write your next thought while the reply comes. With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column.',
+  ),
+ };
+ return [
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region,
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url},
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.date,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+  },
+ ];
+})();
+
 export const publicArchiveEvents = [
+ ...dialogos115Events,
  legion130Event,
  gathering133Event,
  gathering132Event,

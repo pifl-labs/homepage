@@ -34,7 +34,9 @@ const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-che
 const draw140=JSON.parse(readFileSync(new URL('../public/archive-draw-140-20261222.json',import.meta.url),'utf8'));
 // 2026-12-24: Focus and Skylayer on both stores, public listings read in KR/JP/US.
 const dec24Store=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261224.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide140ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+// 2026-12-26: Dialogos 1.1.5 (25) on both stores (Apple Lookup in KR/JP/US, Play production release).
+const dialogos115=JSON.parse(readFileSync(new URL('../public/archive-dialogos-115-20261226.json',import.meta.url),'utf8'));
+const recentIOS=slug=>slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide140ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -45,7 +47,6 @@ const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-2026
 // 2026-12-11: Photo Outlines Android 1.3.0 (65) supersedes its Dec 1 receipt.
 const playReceipts = {...dec1Android,'pipi-draw':exactPlayReceipt('archive-draw-android-130-20261211.json')};
 for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
-// 2026-12-15: Dialogos Android 1.1.4 (24) — a Play production receipt newer than the Dec 9 store check.
 // 2026-12-25: Hanpok (gathering-scroll) 1.3.3, public listing read in KR/JP/US.
 const hanpokStore = exactPlayReceipt('archive-hanpok-133-20261225.json');
 const hanpok133 = hanpokStore.releases['gathering-scroll-android-133-20261225'].markets.KR;
@@ -62,7 +63,7 @@ const helloStore = exactPlayReceipt('archive-hello-android-112-20261224.json');
 const hello112 = helloStore.releases['pipi-hello-android-112-20261224'].markets.KR;
 // 2026-12-25: Tidewalk Android 1.4.1 (20), Play production release plus the public KR listing.
 const tide141 = exactPlayReceipt('archive-tide-android-141-20261225.json');
-const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide141.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide141.android.KR,dialogos:dialogos115.android};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');

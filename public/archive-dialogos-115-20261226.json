@@ -1,0 +1,90 @@
+{
+  "app": "dialogos",
+  "observedAt": "2026-12-26",
+  "scope": "Dialogos 1.1.5 on both stores, read on 2026-12-26 (KST). iOS: Apple Lookup for KR, JP and US. Android: the Play Console production release and the public listings in KR, JP and US. Both stores carry the same notes in each language.",
+  "ios": {
+    "KR": {
+      "id": "dialogos-ios-115-20261226",
+      "appId": 6780508628,
+      "bundleId": "com.pifl.pipi.thus",
+      "name": "Dialogos: 철학자와의 대화",
+      "version": "1.1.5",
+      "releaseTimestamp": "2026-12-24T21:09:10Z",
+      "dateKST": "2026-12-25",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6780508628&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628",
+      "releaseNotes": "· 답이 더 잘 보여요. 메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가서, 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같아요.\n· 답을 기다리는 동안 다음 말을 적고 싶으면 입력창을 한 번 누르면 돼요.\n· 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제를 고쳤어요."
+    },
+    "JP": {
+      "id": "dialogos-ios-115-20261226",
+      "appId": 6780508628,
+      "bundleId": "com.pifl.pipi.thus",
+      "name": "Dialogos: 賢者との対話",
+      "version": "1.1.5",
+      "releaseTimestamp": "2026-12-24T21:09:10Z",
+      "dateKST": "2026-12-25",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6780508628&country=jp",
+      "storeUrl": "https://apps.apple.com/jp/app/dialogos-%E8%B3%A2%E8%80%85%E3%81%A8%E3%81%AE%E5%AF%BE%E8%A9%B1/id6780508628",
+      "releaseNotes": "・答えが読みやすくなりました。メッセージを送るか▶を押すと画面のキーボードが閉じるので、哲学者の答えや、その下の問いが隠れません。1対1でも饗宴でも同じです。\n・答えを待つあいだに次の言葉を書きたいときは、入力欄を一度押してください。\n・文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題を直しました。"
+    },
+    "US": {
+      "id": "dialogos-ios-115-20261226",
+      "appId": 6780508628,
+      "bundleId": "com.pifl.pipi.thus",
+      "name": "Dialogos: Stoic Dialogues",
+      "version": "1.1.5",
+      "releaseTimestamp": "2026-12-24T21:09:10Z",
+      "dateKST": "2026-12-25",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6780508628&country=us",
+      "storeUrl": "https://apps.apple.com/us/app/dialogos-stoic-dialogues/id6780508628",
+      "releaseNotes": "• Replies are easier to read. When you send a message or tap ▶, the on-screen keyboard now goes away, so it no longer covers the philosopher's answer or the question below it. This works in one-to-one chats and in the Symposium.\n• To write your next thought while the reply comes, tap the message box once.\n• With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column."
+    }
+  },
+  "android": {
+    "id": "dialogos-android-115-20261226",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-26",
+    "platform": "android",
+    "version": "1.1.5",
+    "build": "25",
+    "date": "2026-12-24",
+    "dateBasis": "play-console-published",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+    "playConsole": {
+      "track": "production",
+      "status": "Available on Google Play",
+      "publishedKST": "2026-12-24 20:47",
+      "versionCodes": [
+        "25"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "· 답이 더 잘 보여요. 메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가서, 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같아요.\n· 답을 기다리는 동안 다음 말을 적고 싶으면 입력창을 한 번 누르면 돼요.\n· 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제를 고쳤어요.",
+      "ja": "・答えが読みやすくなりました。メッセージを送るか▶を押すと画面のキーボードが閉じるので、哲学者の答えや、その下の問いが隠れません。1対1でも饗宴でも同じです。\n・答えを待つあいだに次の言葉を書きたいときは、入力欄を一度押してください。\n・文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題を直しました。",
+      "en": "• Replies are easier to read. When you send a message or tap ▶, the on-screen keyboard now goes away, so it no longer covers the philosopher's answer or the question below it. This works in one-to-one chats and in the Symposium.\n• To write your next thought while the reply comes, tap the message box once.\n• With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column."
+    },
+    "publicListing": {
+      "observedAt": "2026-12-25T15:49:03Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+          "version": "1.1.5",
+          "updated": "2026. 12. 24.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ja&gl=JP",
+          "version": "1.1.5",
+          "updated": "2026/12/24",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=en&gl=US",
+          "version": "1.1.5",
+          "updated": "Dec 24, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  }
+}

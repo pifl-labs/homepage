@@ -1,0 +1,105 @@
+{
+  "observedAt": "2026-12-26",
+  "slug": "dialogos",
+  "appStoreConnectRead": true,
+  "note": "Dialogos 1.1.5 (25) is public on the App Store (KR, JP, US) and on Google Play. App Store Connect was read with the read-only API: version 1.1.5 is READY_FOR_DISTRIBUTION with build 25, and its en-US iPhone 6.9\" listing carries the four images of the committed pipi-thus set 20261211 (each sourceFileChecksum equals the file's md5). They replace the 1.1.1 images and show the message box with ▶ Keep listening. The set was captured on 2026-12-11 from 1.1.4; the 1.1.5 changes (the keyboard closes on send, the Pro card at large text) do not appear in these screens.",
+  "source": "https://appstoreconnect.apple.com/apps/6780508628/distribution/ios/version/deliverable",
+  "pipiThusCommit": "3cb93ab9fd8e6e1c9ba4b8d0390656cc58654ee5",
+  "publicLookup": {
+    "url": "https://itunes.apple.com/lookup?id=6780508628&country={kr,us,jp}",
+    "checkedAt": "2026-12-26",
+    "observedAt": "2026-12-25T15:49:02Z",
+    "results": {
+      "KR": {
+        "trackId": 6780508628,
+        "version": "1.1.5",
+        "currentVersionReleaseDate": "2026-12-24T21:09:10Z"
+      },
+      "JP": {
+        "trackId": 6780508628,
+        "version": "1.1.5",
+        "currentVersionReleaseDate": "2026-12-24T21:09:10Z"
+      },
+      "US": {
+        "trackId": 6780508628,
+        "version": "1.1.5",
+        "currentVersionReleaseDate": "2026-12-24T21:09:10Z"
+      }
+    }
+  },
+  "listingMedia": {
+    "version": "1.1.5",
+    "build": "25",
+    "state": "READY_FOR_DISTRIBUTION",
+    "language": "en-US",
+    "displayType": "APP_IPHONE_67",
+    "shotSources": [
+      "https://is1-ssl.mzstatic.com/image/thumb/98bJJCtt71waukFL55vOkg/331x720bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/iKJrNGRZBIrxpkV2aiGjVg/331x720bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/6LNLvmw1hzd7IQCh0-ru7A/331x720bb.png"
+    ],
+    "screenshots": [
+      {
+        "fileName": "iphone_0_home.png",
+        "sourceFileChecksum": "16b6f1b80c73eb059546cbdac984c7be",
+        "sameFileAs": "store_assets/screenshots/20261211/ios/en/01_home.png",
+        "assetToken": "98bJJCtt71waukFL55vOkg"
+      },
+      {
+        "fileName": "iphone_1_chat_marcus.png",
+        "sourceFileChecksum": "5553af163737825d093b3dbff8bec386",
+        "sameFileAs": "store_assets/screenshots/20261211/ios/en/02_chat_marcus.png",
+        "assetToken": "iKJrNGRZBIrxpkV2aiGjVg"
+      },
+      {
+        "fileName": "iphone_2_symposium.png",
+        "sourceFileChecksum": "476f86ef68855f3e659d1ed12a8f7943",
+        "sameFileAs": "store_assets/screenshots/20261211/ios/en/03_symposium.png",
+        "assetToken": "6LNLvmw1hzd7IQCh0-ru7A"
+      },
+      {
+        "fileName": "iphone_3_mentor_sheet.png",
+        "sourceFileChecksum": "1a87e044de0a1df868e27b1f7e87b7a4",
+        "sameFileAs": "store_assets/screenshots/20261211/ios/en/04_mentor_sheet.png",
+        "assetToken": "D3o4nrPjHDtaLko1inj2IQ"
+      }
+    ],
+    "shotSourceNote": "App Store Connect asset URLs of the 1.1.5 en-US iPhone 6.9\" listing (first three), from imageAsset.templateUrl at 331x720 PNG."
+  },
+  "derived": {
+    "/assets/apps/dialogos/submission/20261224-1.webp": {
+      "from": "store_assets/screenshots/20261211/ios/en/01_home.png",
+      "size": [
+        331,
+        719
+      ],
+      "method": "cwebp -q 85 -m 6 -crop 0 1 1320 2867 -resize 331 719",
+      "sha256": "02d07392b40a3a471d703f31cd188f75d310a327b2f5efa8bbaedea9a9237894"
+    },
+    "/assets/apps/dialogos/submission/20261224-2.webp": {
+      "from": "store_assets/screenshots/20261211/ios/en/02_chat_marcus.png",
+      "size": [
+        331,
+        719
+      ],
+      "method": "cwebp -q 85 -m 6 -crop 0 1 1320 2867 -resize 331 719",
+      "sha256": "bd4d6a8c323aa6d34d43fc55bf1aa429095c6b7693fb0ba78a8cf4d034541906"
+    },
+    "/assets/apps/dialogos/submission/20261224-3.webp": {
+      "from": "store_assets/screenshots/20261211/ios/en/03_symposium.png",
+      "size": [
+        331,
+        719
+      ],
+      "method": "cwebp -q 85 -m 6 -crop 0 1 1320 2867 -resize 331 719",
+      "sha256": "b26b59c5249185a4934194b1536277ac6fd31e584dc292feee2475e9d8401dd4"
+    }
+  },
+  "retired": {
+    "/assets/apps/dialogos/submission/20261116-2.webp": "0676042c4be3db9bff2f8b7b3d7b290b28262d92052e195814268158cd2aa1ce",
+    "/assets/apps/dialogos/submission/20261119-3.webp": "ad56136d9118cc717b4c553bf863ba089ee5c3fae9b25808df3b185bd3eba360"
+  },
+  "keptForArchive": {
+    "/assets/apps/dialogos/submission/20261116-1.webp": "The archive keeps this dated 2026-11-16 image (src/data/archive.mjs)."
+  }
+}
