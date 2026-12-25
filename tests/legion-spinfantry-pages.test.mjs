@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 // pipi-legion 슬러그는 2026-11-19부터 「물레 군단 / Spinfantry」(번들 com.pifl.pipi.legion)를 가리킨다.
 // 폐기된 해전 게임 '피피 군단전기 / PiPi Legion Chronicle'의 흔적이 남으면 스토어가 링크하는 방침이
@@ -204,21 +204,23 @@ test('the landing shows the eight store screens in store order, in its own langu
   for (const prefix of LOCALES) {
     const html = read(prefix, '');
     const shots = [...html.matchAll(/<img class="app-shot-img" src="([^"]+)" alt="([^"]+)"/g)];
-    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-130.webp`), prefix);
+    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-140.webp`), prefix);
+    assert.deepEqual(readdirSync(new URL(`../public/assets/apps/pipi-legion/${prefix}/`, import.meta.url)).sort(), order.map(f => `${f}-140.webp`).sort(), `${prefix}: no picture of an older version is left`);
     for (const [, src, alt] of shots) {
       assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
       assert.ok(alt.startsWith(`${nameFor(prefix)} — `) && alt.length > nameFor(prefix).length + 3, `${prefix} ${src}: described`);
     }
-    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/wheat-130\\.webp"`));
+    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/wheat-140\\.webp"`));
   }
 });
 
-// 1.3.0: 앞줄이 전선을 지키고, 물레는 네 가지이고, 눈 덮인 고개는 정식판 3장부터 나온다. 세 언어가 같은 사실을 말해야 한다.
-test('the landing tells the 1.3.0 facts the same way in all three languages', { skip }, () => {
+// 1.4.0: 대장이 앞줄 한가운데로 뛰어들고, 뒷줄은 줄지어 함께 공격하고, 둘 다 소리가 있다. 물레는 네 가지이고, 눈 덮인 고개는 정식판 3장부터 나온다.
+// 세 언어가 같은 사실을 말해야 한다.
+test('the landing tells the 1.4.0 facts the same way in all three languages', { skip }, () => {
   const facts = {
-    ko: [/앞줄이 나가 전선을 지켜요/, /적은 웨이브마다 다르게 와요/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
-    en: [/A front line that holds/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
-    ja: [/前列が前線を守る/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
+    ko: [/앞줄이 버티고, 뒷줄이 함께 공격해요/, /궁수와 마법사가 줄지어 서서 한꺼번에 공격해요/, /우리 줄 한가운데로 뛰어들어 내리쳐요/, /저마다 소리가 있어요/, /이기면 다음 규칙과 병사를 미리/, /적은 웨이브마다 다르게 오고/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
+    en: [/The front holds, the back row strikes as one/, /archers and mages stand in ranks and attack together/, /leap into your line and slam down/, /have sounds of their own/, /see the next rule and soldier/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
+    ja: [/前列が守り、後列がいっせいに攻撃/, /弓兵と魔法使いが列を組んでいっせいに攻撃します/, /前列のまん中に飛びこんで打ちおろします/, /それぞれの音があります/, /次のルールと兵士が見られます/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
   };
   for (const prefix of LOCALES) {
     const body = text(main(read(prefix, '')));
@@ -231,11 +233,11 @@ test('the landing tells the 1.3.0 facts the same way in all three languages', { 
 // 지원 페이지는 지금 앱의 버튼 이름을 쓴다. 1.0 의 주머니 버튼은 「물레 보기」, 위협 1은 「2장」, 유물은 「보물」이 됐다.
 test('the support page describes the current app, not version 1.0', { skip }, () => {
   assert.match(text(main(read('ko', 'support'))), /물레 보기/);
-  assert.match(text(read('ko', 'support')), /물레 군단 1\.3 기준/);
+  assert.match(text(read('ko', 'support')), /물레 군단 1\.4 기준/);
   assert.doesNotMatch(text(read('ko', 'support')), /1\.0 기준|주머니|위협|유물|룬 바퀴/);
   for (const prefix of ['en', 'ja', '']) {
     const html = text(read(prefix, 'support'));
-    assert.match(html, /For Spinfantry 1\.3/, prefix);
+    assert.match(html, /For Spinfantry 1\.4/, prefix);
     assert.match(html, /Wheel view/, prefix);
     assert.doesNotMatch(html, /For Spinfantry 1\.0|\bbag\b|Threat|relic|rune wheels/i, prefix);
   }
@@ -248,16 +250,20 @@ test('the home page no longer announces the retired game as coming', { skip }, (
   }
 });
 
-test('the archive has one card for Android 1.3.0, dated by the public listing, and none for iOS', async () => {
+test('the archive has one card each for Android 1.4.0 and 1.3.0, dated by the public listing, the newer one first, and none for iOS', async () => {
   const { publicArchiveEvents } = await import('../src/data/archive-public.mjs');
-  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
-  const { markets } = releases['pipi-legion-android-130-20261225'];
-  const cards = publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.version === '1.3.0');
-  assert.equal(cards.length, 1);
-  assert.deepEqual([cards[0].platform, cards[0].date, cards[0].region, cards[0].observedAt], ['android', markets.KR.listingUpdated, 'KR · JP · US', observedAt]);
-  assert.deepEqual(Object.values(markets).map(m => [m.version, m.httpStatus, m.releaseNotes.length > 0]), [['1.3.0', 200, true], ['1.3.0', 200, true], ['1.3.0', 200, true]]);
-  const copy = JSON.stringify([cards[0].title, cards[0].summary]).toLowerCase();
-  assert.deepEqual(BANNED.filter(w => copy.includes(w.toLowerCase())), []);
+  const { archiveReleaseCards } = await import('../src/data/archive-release-cards.mjs');
+  for (const [version, id] of [['1.4.0', '140-20261225'], ['1.3.0', '130-20261225']]) {
+    const { releases, observedAt } = JSON.parse(readFileSync(new URL(`../public/archive-legion-android-${id}.json`, import.meta.url), 'utf8'));
+    const { markets } = releases[`pipi-legion-android-${id}`];
+    const cards = publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.version === version);
+    assert.equal(cards.length, 1, version);
+    assert.deepEqual([cards[0].platform, cards[0].date, cards[0].region, cards[0].observedAt], ['android', markets.KR.listingUpdated, 'KR · JP · US', observedAt]);
+    assert.deepEqual(Object.values(markets).map(m => [m.version, m.httpStatus, m.releaseNotes.length > 0]), [[version, 200, true], [version, 200, true], [version, 200, true]]);
+    const copy = JSON.stringify([cards[0].title, cards[0].summary]).toLowerCase();
+    assert.deepEqual(BANNED.filter(w => copy.includes(w.toLowerCase())), [], version);
+  }
+  assert.deepEqual(archiveReleaseCards.filter(c => c.app === 'pipi-legion').slice(0, 2).map(c => c.version), ['1.4.0', '1.3.0']);
   assert.equal(publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.platform === 'ios').length, 0);
 });
 
@@ -290,8 +296,8 @@ test('the Japanese intro never breaks a line inside ばあちゃん', { skip }, 
 });
 
 test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
-  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
-  const android = releases['pipi-legion-android-130-20261225'].markets;
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-140-20261225.json', import.meta.url), 'utf8'));
+  const android = releases['pipi-legion-android-140-20261225'].markets;
   const { apps } = await import('../src/data/apps.ts');
   assert.deepEqual(Object.keys(android), ['KR', 'JP', 'US']);
   for (const row of Object.values(android)) {
