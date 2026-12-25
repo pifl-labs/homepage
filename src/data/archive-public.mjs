@@ -32,6 +32,7 @@ import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type
 import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type:'json'};
 import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
 import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
+import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
@@ -1004,6 +1005,23 @@ const tide141Event = (() => {
  };
 })();
 
+// Fixes only: a letter kept when nothing was sent, reminders at the local time, a rewritten week arrives.
+const gathering133Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hanpok133.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hanpok133.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('보내지 않아도 쓴 편지가 남아요','送らなくても、書いた手紙が残ります','Your letter stays, even if you don’t send it'),
+  summary:l(
+   '공유할 앱만 고르고 보내지 않아도 쓴 편지가 그대로 남아요. 업데이트하고 앱을 한 번 열면, 여행을 가도 알림이 그곳 시각에 맞춰 와요. 비웠다가 다시 쓴 주의 엽서도 제때 도착하고, 엽서를 많이 모아도 엽서함이 가볍게 열려요. 모임 한 폭에서 고른 사람도 바로 표시돼요.',
+   '共有するアプリを選んで送らなかったときも、書いた手紙がそのまま残ります。更新後に一度アプリを開くと、旅先でもお知らせがその土地の時刻に届きます。消して書き直した週のはがきもきちんと届き、はがきがたくさんたまっても絵はがき箱が軽く開きます。集いの一幅で選んだ人もすぐに示されます。',
+   'Pick an app to share with and change your mind: the letter you wrote is still there. Open the app once after updating, and reminders come at the local time when you travel. A week you emptied and wrote again now arrives as a postcard too. Your Postcards open quickly, however many you keep, and the person you pick in a gathering scroll is marked at once.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok133.observedAt,url:'/archive-hanpok-133-20261225.json'},
+ };
+})();
+
 // Fixes only: long text told instead of cut, a gathering's missing field, sideways and large type, screen readers.
 const gathering132Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hanpok132.releases), date=markets.KR.listingUpdated;
@@ -1039,6 +1057,7 @@ const legion130Event = (() => {
 
 export const publicArchiveEvents = [
  legion130Event,
+ gathering133Event,
  gathering132Event,
  tide141Event,
  ...tide140Events,
