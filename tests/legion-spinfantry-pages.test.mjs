@@ -177,6 +177,134 @@ test('the landing promotes the Android release only', { skip }, () => {
   }
 });
 
+// 1.0.8 부터 게임에 일본어가 있다. 앱 소개와 지원 페이지는 세 언어를 말하고, 한국어·영어뿐이라는 옛 문장은 남지 않는다.
+test('the landing and support pages name all three game languages', { skip }, () => {
+  assert.match(text(main(read('ko', ''))), /한국어·영어·일본어를 지원/);
+  assert.match(text(main(read('en', ''))), /In English, Korean and Japanese/);
+  assert.match(text(main(read('ja', ''))), /日本語・英語・韓国語に対応/);
+  assert.match(text(main(read('ja', 'support'))), /日本語・英語・韓国語で遊べます/);
+  for (const page of ['', 'support']) {
+    const html = read('ja', page);
+    assert.doesNotMatch(`${head(html)}\n${text(main(html))}`, /韓国語と英語|韓国語・英語対応|日本語表示はありません/, page || 'landing');
+  }
+});
+
+// 휴대폰 폭에서 일본어 제목이 「城門を / 守る」로 갈라지지 않게 한 덩어리로 둔다.
+test('the Japanese title keeps 城門を守る in one piece', { skip }, () => {
+  assert.match(read('ja', '').match(/<h1[\s\S]*?<\/h1>/)[0], /<span class="ja-reading-unit"[^>]*>城門を守る<\/span>/);
+});
+
+// iPhone 판은 아직 공개되지 않았다. 앱 소개는 날짜도 예고도 하지 않는다.
+test('the landing says nothing about an iPhone version', { skip }, () => {
+  for (const prefix of LOCALES) assert.doesNotMatch(`${head(read(prefix, ''))}\n${text(main(read(prefix, '')))}`, /iPhone|iPad|iOS|App Store|아이폰|アイフォン/i, prefix);
+});
+
+test('the landing shows the eight store screens in store order, in its own language, and shares the first one', { skip }, () => {
+  const order = ['wheat', 'ending', 'pillar', 'battle', 'loot', 'snow', 'map', 'shop'];
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    const shots = [...html.matchAll(/<img class="app-shot-img" src="([^"]+)" alt="([^"]+)"/g)];
+    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-130.webp`), prefix);
+    for (const [, src, alt] of shots) {
+      assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+      assert.ok(alt.startsWith(`${nameFor(prefix)} — `) && alt.length > nameFor(prefix).length + 3, `${prefix} ${src}: described`);
+    }
+    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/wheat-130\\.webp"`));
+  }
+});
+
+// 1.3.0: 앞줄이 전선을 지키고, 물레는 네 가지이고, 눈 덮인 고개는 정식판 3장부터 나온다. 세 언어가 같은 사실을 말해야 한다.
+test('the landing tells the 1.3.0 facts the same way in all three languages', { skip }, () => {
+  const facts = {
+    ko: [/앞줄이 나가 전선을 지켜요/, /적은 웨이브마다 다르게 와요/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
+    en: [/A front line that holds/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
+    ja: [/前列が前線を守る/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
+  };
+  for (const prefix of LOCALES) {
+    const body = text(main(read(prefix, '')));
+    for (const fact of facts[prefix]) assert.match(body, fact, prefix);
+    assert.doesNotMatch(body, /6~8장|Chapters 6–8|第6〜8章/, `${prefix}: the yeti starts at Chapter 3`);
+    assert.equal([...read(prefix, '').matchAll(/<article\b[^>]*class="app-feature\b/g)].length, 6, prefix);
+  }
+});
+
+// 지원 페이지는 지금 앱의 버튼 이름을 쓴다. 1.0 의 주머니 버튼은 「물레 보기」, 위협 1은 「2장」, 유물은 「보물」이 됐다.
+test('the support page describes the current app, not version 1.0', { skip }, () => {
+  assert.match(text(main(read('ko', 'support'))), /물레 보기/);
+  assert.match(text(read('ko', 'support')), /물레 군단 1\.3 기준/);
+  assert.doesNotMatch(text(read('ko', 'support')), /1\.0 기준|주머니|위협|유물|룬 바퀴/);
+  for (const prefix of ['en', 'ja', '']) {
+    const html = text(read(prefix, 'support'));
+    assert.match(html, /For Spinfantry 1\.3/, prefix);
+    assert.match(html, /Wheel view/, prefix);
+    assert.doesNotMatch(html, /For Spinfantry 1\.0|\bbag\b|Threat|relic|rune wheels/i, prefix);
+  }
+});
+
+test('the home page no longer announces the retired game as coming', { skip }, () => {
+  for (const prefix of LOCALES) {
+    const html = readFileSync(new URL(`../dist/${prefix}/index.html`, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /군단전기|Legion Chronicle|軍団戦記/, prefix);
+  }
+});
+
+test('the archive has one card for Android 1.3.0, dated by the public listing, and none for iOS', async () => {
+  const { publicArchiveEvents } = await import('../src/data/archive-public.mjs');
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
+  const { markets } = releases['pipi-legion-android-130-20261225'];
+  const cards = publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.version === '1.3.0');
+  assert.equal(cards.length, 1);
+  assert.deepEqual([cards[0].platform, cards[0].date, cards[0].region, cards[0].observedAt], ['android', markets.KR.listingUpdated, 'KR · JP · US', observedAt]);
+  assert.deepEqual(Object.values(markets).map(m => [m.version, m.httpStatus, m.releaseNotes.length > 0]), [['1.3.0', 200, true], ['1.3.0', 200, true], ['1.3.0', 200, true]]);
+  const copy = JSON.stringify([cards[0].title, cards[0].summary]).toLowerCase();
+  assert.deepEqual(BANNED.filter(w => copy.includes(w.toLowerCase())), []);
+  assert.equal(publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.platform === 'ios').length, 0);
+});
+
+test('the landing title and description say what the game is and that a browser demo exists', { skip }, () => {
+  const words = { ko: [/물레/, /로그라이크 디펜스 게임/, /브라우저/], en: [/wheel/, /roguelike defense game/, /in your browser/], ja: [/糸車/, /ローグライクディフェンス/, /ブラウザ/] };
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    for (const word of words[prefix]) assert.match(head(html), word, prefix);
+    assert.match(html.match(/<title>([^<]*)<\/title>/)[1], words[prefix][1], `${prefix}: title`);
+  }
+});
+
+// 홈 카드는 분류(apps.ts)와 소개 문장(app-catalog.ts)이 따로 있다. 둘이 다른 장르나 옛 이름을 말하지 않게 한다.
+test('the home card uses one genre and the same word for the wheel as the landing', { skip }, () => {
+  const words = { ko: [/로그라이크 디펜스/, /물레를 돌려/], en: [/Roguelike defense/, /wheel/], ja: [/ローグライクディフェンス/, /糸車を回して/] };
+  for (const prefix of LOCALES) {
+    const html = readFileSync(new URL(`../dist/${prefix}/index.html`, import.meta.url), 'utf8');
+    const cards = [...html.matchAll(/<article\b[^>]*class="fleet-card"[\s\S]*?<\/article>/g)].map(m => m[0]).filter(c => c.includes(`href="/${prefix}/apps/pipi-legion/"`));
+    assert.equal(cards.length, 1, prefix);
+    const card = text(cards[0]);
+    for (const word of words[prefix]) assert.match(card, word, prefix);
+    assert.doesNotMatch(card, /로그라이트|roguelite|ローグライト|룬 물레|ルーンの輪/i, prefix);
+    assert.deepEqual(BANNED.filter(w => card.toLowerCase().includes(w.toLowerCase())), [], prefix);
+  }
+});
+
+test('the Japanese intro never breaks a line inside ばあちゃん', { skip }, () => {
+  const lede = read('ja', '').match(/<p class="app-hero-lede"[^>]*>([\s\S]*?)<\/p>/)[1];
+  assert.match(lede, /ボクスン<span class="ja-reading-unit"[^>]*>ばあちゃん<\/span>と一緒に/);
+});
+
+test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
+  const android = releases['pipi-legion-android-130-20261225'].markets;
+  const { apps } = await import('../src/data/apps.ts');
+  assert.deepEqual(Object.keys(android), ['KR', 'JP', 'US']);
+  for (const row of Object.values(android)) {
+    assert.equal(new URL(row.url).searchParams.get('id'), 'com.pifl.pipi.legion');
+    assert.deepEqual(apps['pipi-legion'].release.android, { version: row.version, updated: row.listingUpdated, checkedAt: observedAt });
+  }
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    assert.ok(html.includes(`Android v${android.KR.version}`), prefix);
+    assert.ok(html.includes(`"dateModified":"${android.KR.listingUpdated}"`), prefix);
+  }
+});
+
 test('legion policy URLs are no longer redirected to the Korean page', () => {
   const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
   assert.doesNotMatch(redirects, /pipi-legion/);
