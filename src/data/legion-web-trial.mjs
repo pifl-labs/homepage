@@ -11,7 +11,7 @@ const copy = {
   },
   en: {
     label: 'Play the free browser demo',
-    note: 'Nothing to install. It has Chapters 1–2, Today’s Game and the Challenge. It is an earlier version than the app, so parts of it differ, and progress does not move to the app. You need a recent browser.',
+    note: 'Nothing to install. The demo has Chapters 1–2, Today’s Game and the Challenge. It is an earlier version than the app, so parts of it differ, and progress does not move to the app. You need a recent browser.',
   },
 };
 
