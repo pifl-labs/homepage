@@ -191,7 +191,7 @@ test('the landing and support pages name all three game languages', { skip }, ()
 
 // 휴대폰 폭에서 일본어 제목이 「城門を / 守る」로 갈라지지 않게 한 덩어리로 둔다.
 test('the Japanese title keeps 城門を守る in one piece', { skip }, () => {
-  assert.match(read('ja', '').match(/<h1[\s\S]*?<\/h1>/)[0], /<span class="ja-reading-unit">城門を守る<\/span>/);
+  assert.match(read('ja', '').match(/<h1[\s\S]*?<\/h1>/)[0], /<span class="ja-reading-unit"[^>]*>城門を守る<\/span>/);
 });
 
 // iPhone 판은 아직 공개되지 않았다. 앱 소개는 날짜도 예고도 하지 않는다.
