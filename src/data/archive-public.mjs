@@ -34,6 +34,7 @@ import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type
 import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
 import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
+import legion140 from '../../public/archive-legion-android-140-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
@@ -1039,6 +1040,23 @@ const gathering132Event = (() => {
  };
 })();
 
+// Bosses leap into the front line, archers and mages attack in ranks, both with their own sounds; two fixes.
+const legion140Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(legion140.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:legion140.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('대장이 줄 한가운데로 뛰어들어요','ボスが前列のまん中に飛びこむ','Bosses leap into your line'),
+  summary:l(
+   '대장이 팔이나 집게를 번쩍 들었다가 우리 줄 한가운데로 뛰어들어 내리쳐요. 궁수와 마법사는 넓게 줄지어 서서 한꺼번에 공격하고, 도적은 적에게 뛰어들어 베고 돌아와요. 대장의 한 방과 부대의 일제 공격에 저마다 소리가 생겼어요. 2장부터는 엔딩에서 할멈이 다음 길 이야기를 들려주고, 오늘의 판을 이기면 다음 규칙과 병사를 볼 수 있어요. 이어 할 때 적이 겹쳐 보이던 문제와, 저장됐는데도 저장하지 못했다고 나오던 문제를 고쳤어요.',
+   'ボスが腕やハサミをふり上げ、前列のまん中に飛びこんで打ちおろします。弓兵と魔法使いは横に広がってならび、いっせいに攻撃します。盗賊は敵に飛びかかって斬り、戻ってきます。ボスの一撃と部隊のいっせい攻撃に、それぞれの音がつきました。第2章からはエンディングでばあちゃんが次の道の話をし、「今日のラン」に勝つと次のルールと兵士が見られます。再開したとき敵が重なって見える問題と、保存できているのに「保存できなかった」と出る問題を直しました。',
+   'Bosses raise their arms or claws, leap into your line and slam down. Archers and mages spread out in wide ranks and attack together, while rogues leap at a foe, strike and come back. Boss blows and squad attacks have sounds of their own. From Chapter 2 on, Granny hints at the road ahead in the ending, and winning Today’s Game shows the next rule and soldier. Fixed: foes piling up when you resume a battle, and a false “not saved” note.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:legion140.observedAt,url:'/archive-legion-android-140-20261225.json'},
+ };
+})();
+
 const legion130Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(legion130.releases), date=markets.KR.listingUpdated;
  return {
@@ -1056,6 +1074,7 @@ const legion130Event = (() => {
 })();
 
 export const publicArchiveEvents = [
+ legion140Event,
  legion130Event,
  gathering133Event,
  gathering132Event,
