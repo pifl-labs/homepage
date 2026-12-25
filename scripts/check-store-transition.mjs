@@ -25,6 +25,8 @@ const sky100 = JSON.parse(readFileSync(new URL('../public/archive-sky-ios-100-20
 const haru100 = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json',import.meta.url),'utf8'));
 // 2026-12-17: Haru iOS 1.1.1 and its public Google Play listing (same-morning receipt).
 const tideStore = JSON.parse(readFileSync(new URL('../public/archive-tide-131-20261217.json',import.meta.url),'utf8'));
+// 2026-12-25: Tidewalk iOS 1.4.0 (Apple Lookup, KR).
+const tide140ios = JSON.parse(readFileSync(new URL('../public/archive-tide-ios-140-20261225.json',import.meta.url),'utf8'));
 const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261224.json',import.meta.url),'utf8'));
 const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json',import.meta.url),'utf8'));
 const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
@@ -32,7 +34,7 @@ const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-che
 const draw140=JSON.parse(readFileSync(new URL('../public/archive-draw-140-20261222.json',import.meta.url),'utf8'));
 // 2026-12-24: Focus and Skylayer on both stores, public listings read in KR/JP/US.
 const dec24Store=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261224.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tideStore.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+const recentIOS=slug=>slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide140ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -55,7 +57,7 @@ const bp113 = exactPlayReceipt('archive-bp-android-releases-20261224.json').rele
 // 2026-12-24: KanaSprout Android 1.1.2, public listing read in KR/JP/US.
 const helloStore = exactPlayReceipt('archive-hello-android-112-20261224.json');
 const hello112 = helloStore.releases['pipi-hello-android-112-20261224'].markets.KR;
-// 2026-12-24: Tidewalk Android 1.4.0 (19), Play production release plus the public KR listing. iOS stays on the Dec 17 receipt.
+// 2026-12-24: Tidewalk Android 1.4.0 (19), Play production release plus the public KR listing.
 const tide140 = exactPlayReceipt('archive-tide-android-140-20261224.json');
 const newestPlay = {'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok132,date:hanpok132.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide140.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
@@ -75,7 +77,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, tide140ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {

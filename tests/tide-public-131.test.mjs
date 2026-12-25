@@ -13,11 +13,10 @@ const receipt = '/archive-tide-131-20261217.json';
 const current = row => row.app === app.slug && row.version === '1.3.1';
 const platformNames = ['android', 'ios'];
 
+// Both stores have moved on to 1.4.0; tests/tide-public-140.test.mjs checks the current version.
 test('Tidewalk 1.3.1: Korea listings and release dates come from independent records', () => {
   for (const os of platformNames) {
     assert.equal(app[os+'Storefront'], 'KR');
-    // Android has moved on to 1.4.0 (tests/tide-public-140.test.mjs); the App Store still serves 1.3.1.
-    if (os === 'ios') assert.deepEqual(app.release[os], {version:'1.3.1', updated:day, checkedAt:day});
   }
   const proof = JSON.parse(read('public'+receipt));
   assert.equal(proof.app, app.slug);
@@ -81,7 +80,6 @@ test('All three introductions: countdown limits, KR storefront, field guidance a
     const page = read('dist/'+lang+'/apps/pipi-tide/index.html');
     assert.ok(page.includes('app-cta-sub,.store-badge-sm,.app-media-note'));
     assert.ok(!read('dist/'+lang+'/apps/pipi-focus/index.html').includes('app-cta-sub,.store-badge-sm,.app-media-note'));
-    assert.match(page, /v1\.3\.1/);
     assert.match(page, /iOS 1\.2\.0 \(16\)/);
     assert.doesNotMatch(page, /Android 앱의 기능 안내|Android版の機能案内|This describes the Android app/);
   }

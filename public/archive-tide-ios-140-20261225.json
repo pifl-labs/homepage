@@ -1,0 +1,20 @@
+{
+  "app": "pipi-tide",
+  "observedAt": "2026-12-25",
+  "scope": "Apple Lookup for the Korean App Store, read on 2026-12-25 at 08:59 KST. The JP and US lookups returned no result. The release notes are the same text as Google Play's Korean notes for 1.4.0, kept in archive-tide-android-140-20261224.json.",
+  "ios": {
+    "KR": {
+      "id": "pipi-tide-ios-140-20261225",
+      "appId": 6820126418,
+      "bundleId": "com.pifl.pipi.tide",
+      "name": "물시계 - 바닷길·갯벌 물때 타이머",
+      "version": "1.4.0",
+      "releaseTimestamp": "2026-12-24T22:29:08Z",
+      "dateKST": "2026-12-25",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6820126418&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "releaseNotes": "1.4.0 새 기능\n- 바닷길에 갈 날을 저장해 보세요(최대 5건). 바닷길 상세의 '이번 주'에서 북마크를 누르면 홈 '다가오는 바닷길'에 가까운 3건의 장소와 날짜가 떠요\n- 홈에서 누르면 그 장소의 열림 시각을 다시 볼 수 있어요. 예보는 바뀔 수 있으니 가기 전에 한 번 더 확인해 주세요\n- 알림 권한 안내가 닫히지 않고 설정 맨 아래를 가리던 문제를 고쳤어요\n- 안정성 업데이트",
+      "developerWebsite": "https://pifl-labs.com/ko/apps/pipi-tide/"
+    }
+  }
+}
