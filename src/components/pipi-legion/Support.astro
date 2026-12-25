@@ -4,8 +4,7 @@ import type { Lang } from '../../i18n/ui';
 
 interface Props { lang?: Lang; homeHref?: string }
 // 물레 군단 / Spinfantry 지원 페이지. 2026-11-19 폐기된 해전 게임 '피피 군단전기'의 지원 페이지를 대체한다.
-// 근거: code/games/pipi_legion/game/ios/fastlane/metadata/{ko,en-US}/description.txt,
-// docs/slot/impl/store/review-notes.md(30초 안내·확률 위치·스핀 출처·구매 복원), 버튼·설정 이름은 lib/l10n/app_{ko,en}.arb.
+// 근거: 게임 저장소의 스토어 글(ko-KR·en-US)과 1.3.0 화면. 버튼·설정 이름은 lib/l10n/app_{ko,en}.arb 의 말을 그대로 쓴다.
 // 게임은 한국어·영어·일본어를 지원한다(일본어는 1.0.8부터). 이 페이지는 ko = 한국어, en·무prefix = 영어, ja = 일본어 안내 + 영어 본문.
 // 2026-12-07 대표 결정으로 출시판은 정식판(1회 구매)을 켠다 — 구매 복원 안내를 조건 없이 쓴다.
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
@@ -61,8 +60,8 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
       <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {chrome.back}</a>
       <p class="legion-kicker">{chrome.kicker}</p>
       <h1><i class="fas fa-life-ring" aria-hidden="true"></i> <span class="text-gradient">{chrome.title}</span></h1>
-      {lang === 'ko' && <p class="legal-date">물레 군단 1.0 기준</p>}
-      {lang !== 'ko' && <p class="legal-date" lang="en">For Spinfantry 1.0</p>}
+      {lang === 'ko' && <p class="legal-date">물레 군단 1.3 기준</p>}
+      {lang !== 'ko' && <p class="legal-date" lang="en">For Spinfantry 1.3</p>}
     </div>
   </section>
 
@@ -74,13 +73,13 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <h2>이렇게 시작해요</h2>
         <ol>
           <li><strong>오프닝:</strong> 화면을 누르면 넘어가요. 첫 판 웨이브 1은 <strong>연습</strong>으로 표시되고, 손을 대지 않아도 30초쯤 스스로 진행돼요.</li>
-          <li><strong>돌려!:</strong> 아래 큰 버튼을 누르면 룬 바퀴 4개가 하나씩 멈춰요. 같은 병사 얼굴이 위아래나 옆으로 3칸 이상 붙으면 그 병사가 달려 나와요. 3칸이면 1명, 4칸이면 2명, 5~6칸이면 대성공으로 4명, 7칸 이상이면 금빛 영웅이 와요.</li>
-          <li><strong>전투!:</strong> 소환 스핀을 다 쓰면 버튼이 <strong>전투!</strong>로 바뀌어요. 싸움은 군단이 알아서 해요.</li>
+          <li><strong>돌려!:</strong> 아래 큰 버튼을 누르면 물레의 기둥 4개가 돌다가 하나씩 멈춰요. 같은 병사 얼굴이 위아래나 옆으로 3칸 이상 붙으면 그 병사가 달려 나와요. 3칸이면 1명, 4칸이면 2명, 5~6칸이면 대성공으로 4명, 7칸 이상이면 금빛 영웅이 와요.</li>
+          <li><strong>전투!:</strong> 소환 스핀을 다 쓰면 버튼이 <strong>전투!</strong>로 바뀌어요. 검사와 방패병 같은 앞줄은 전선까지 나가 나란히 서고, 궁수와 마법사 같은 뒷줄은 뒤에서 도와요. 싸움은 군단이 알아서 해요.</li>
           <li><strong>증원!:</strong> 북이 둥 울리고 버튼이 빛나면 눌러 지원군을 불러요. 기다리면 저절로 나가요.</li>
-          <li><strong>기둥 밀기:</strong> 금빛으로 빛나는 기둥을 누르면 그 줄이 한 칸 내려가요. 다음 칸은 물레 위에 미리 보이니, 밀기 전에 결과를 알 수 있어요.</li>
-          <li><strong>주머니 채우기:</strong> 웨이브를 깨면 전리품 3장 중 1장을 골라요. 2웨이브마다 <strong>할멈의 장터</strong>가 열리고, 고르기 어려우면 <strong>할멈 추천</strong> 배지를 따라가도 돼요.</li>
+          <li><strong>기둥 밀기:</strong> 밀어서 얻는 것이 있는 기둥은 금빛으로 빛나요. 누르거나 아래로 쓸면 그 줄이 한 칸 내려와요. 다음 칸은 물레 위에 미리 보이고, 밀 때와 그대로 둘 때 무엇을 얻는지도 그림과 숫자로 먼저 보여 줘요.</li>
+          <li><strong>물레 채우기:</strong> 웨이브를 깨면 전리품 3장 중 1장을 골라요. 고른 칸은 물레에 들어가요. 2웨이브마다 <strong>할멈의 장터</strong>가 열리고, 고르기 어려우면 <strong>할멈 추천</strong> 배지를 따라가도 돼요.</li>
         </ol>
-        <p>한 판은 3막 12웨이브, 1배속으로 10분 안팎이에요. 연습 웨이브가 끝나면 <strong>오토</strong>와 <strong>2x</strong> 버튼이 나와요.</p>
+        <p>한 판은 3막 12웨이브, 10분 안팎이에요. 위쪽 <strong>일시정지</strong> 버튼을 누르면 <strong>오토</strong>를 켜고 <strong>속도</strong>(1x·2x)를 바꿀 수 있어요. 연습 웨이브가 끝나면 물레 옆에 생기는 <strong>?</strong> 버튼에서 놀이 방법을 볼 수 있어요.</p>
       </article>
 
       <article class="legal-card support-card" lang="ko">
@@ -88,25 +87,25 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <h2>궁금한 점</h2>
 
         <h3>확률은 어디서 보나요?</h3>
-        <p>전투 화면 오른쪽 위 <strong>주머니</strong> 버튼을 누르면 병사마다 칸당 확률, 이번 스핀에 붙은 보정, 다음 스핀 예측(소환·대성공·전설), 전설까지 남은 최대 스핀 수가 나와요. 장터 카드에는 바뀌는 확률이 먼저 보이고, <strong>진열 확률</strong>에서 장터에 나오는 물건의 확률을 볼 수 있어요. <strong>설정 &gt; 정보</strong>에도 확률이 정해지는 방식이 적혀 있어요.</p>
+        <p>물레 옆 <strong>물레 보기</strong> 버튼(작은 네모 네 개)을 누르면 병사마다 칸당 확률, 이번 스핀에 붙은 보정, 다음 스핀 예측(소환·대성공·전설), 전설까지 남은 최대 스핀 수가 나와요. 장터에서는 병사 카드를 한 번 누르면 소환 확률이 어떻게 바뀌는지 사기 전에 보이고, <strong>진열 확률</strong>에서 장터에 나오는 물건의 확률을 볼 수 있어요. <strong>설정 &gt; 정보</strong>에도 확률이 정해지는 방식이 적혀 있어요.</p>
 
         <h3>첫 판 결과는 정해져 있나요?</h3>
-        <p>첫 판 웨이브 1의 연습 스핀 4번만 정해진 결과예요. 그 뒤는 모두 실제 확률이고, 결과는 누르는 순간 정해져 저장돼요. 빈손이면 다음 스핀에 행운 별 1칸이 얹히고, 두 번 연속 빈손이면 다음 스핀은 꼭 소환돼요.</p>
+        <p>첫 판 웨이브 1의 연습 스핀 4번만 정해진 결과예요. 그 뒤에 새 기능을 처음 만날 때는 연습 보정이 한 칸만 미리 놓아 주고, 오늘의 판과 도전에는 이 보정이 없어요. 나머지 칸은 모두 실제 확률이고, 결과는 누르는 순간 정해져 저장돼요. 빈손이면 다음 스핀에 행운 별 1칸이 들어가고, 두 번 연속 빈손이면 다음 스핀은 무리가 나올 때까지 다시 돌려요.</p>
 
         <h3>스핀이나 별가루를 살 수 있나요?</h3>
         <p>아니요. 스핀은 플레이로만 생겨요(웨이브마다 3번, 대장 웨이브 4번, 북과 증원 스핀). 별가루도 웨이브를 깨고 대장을 물리치는 등 플레이로만 얻어요. 둘 다 팔지 않고, 스핀 결과는 병사와 전투 효과뿐이에요.</p>
 
         <h3>조작이 바쁘거나 화면 움직임이 불편해요.</h3>
-        <p><strong>설정</strong>에서 기본 속도, <strong>물레 빠르게</strong>(2x 이상), <strong>모션 줄이기</strong>, <strong>글자 크기</strong>, <strong>시각 신호 강하게</strong>, <strong>쉬운 손</strong>(8초 뒤 할멈이 대신 돌려요)을 켤 수 있어요. 효과음·음악·진동도 따로 조절해요. 45분 넘게 이어서 하면 할멈이 쉬어 가자고 해요.</p>
+        <p><strong>설정</strong>에서 기본 속도, <strong>물레 빠르게</strong>(기본 속도가 2x일 때), <strong>모션 줄이기</strong>, <strong>글자 크기</strong>, <strong>시각 신호 강하게</strong>, <strong>쉬운 손</strong>(8초 뒤 할멈이 대신 돌려요)을 켤 수 있어요. 효과음·음악·진동도 따로 조절해요. 45분 넘게 이어서 하면 할멈이 쉬어 가자고 해요.</p>
 
         <h3>지면 어떻게 되나요?</h3>
-        <p>처음부터 다시 시작하지만, 모은 훈장은 남아요. <strong>해금</strong> 화면에서 훈장으로 민병, 열쇠·폭탄 룬, 유물 묶음, 꾸미기를 열 수 있어요. 엔딩을 보면 적이 더 단단해지는 <strong>위협 1</strong>이 열려요.</p>
+        <p>그 장을 처음부터 다시 시작하지만, 모은 훈장은 남아요. <strong>장 지도</strong>의 <strong>훈련소</strong>에서 훈장으로 병사와 성문, 기술을 키우면 다음 일반 판에도 이어져요. <strong>해금</strong> 화면에서는 민병, 열쇠·폭탄 룬, 보물 묶음, 꾸미기를 열 수 있어요. 1장을 깨면 황금 밀밭이 나오는 무료 <strong>2장</strong>이 열리고, 정식판에서는 3~11장이 차례로 열려요.</p>
 
         <h3>기록을 다른 기기로 옮길 수 있나요?</h3>
-        <p>계정이나 자체 동기화 기능은 없어요. 기록은 기기 안에만 저장되고, 앱을 지우면 기기 백업으로 복원하는 경우가 아니면 다시 찾을 수 없어요.</p>
+        <p>계정이나 자체 동기화 기능은 없어요. 기록은 기기 안에만 저장되고, 앱을 지우면 기기 백업으로 복원하는 경우가 아니면 다시 찾을 수 없어요. 브라우저 체험판의 진행도 앱으로 옮겨지지 않아요.</p>
 
         <h3>정식판 구매를 복원하려면요?</h3>
-        <p>정식판(1회 구매)은 <strong>설정 &gt; 구매 복원</strong>이나 정식판 화면에서 복원해요. 가족 구매 승인 기능을 쓰면 승인될 때까지 '보호자 승인을 기다리고 있어요'가 보여요. 정식판이 없어도 엔딩까지 즐길 수 있고, 무작위로 나오는 상품은 팔지 않아요.</p>
+        <p>정식판(1회 구매)은 <strong>설정 &gt; 구매 복원</strong>이나 정식판 화면에서 복원해요. 구매와 복원에는 인터넷 연결이 필요해요. 결제나 가족 구매 승인이 끝나지 않았으면 '결제를 기다리고 있어요'나 '보호자 승인을 기다리고 있어요'가 보여요. 정식판이 없어도 엔딩까지 즐길 수 있고, 무작위로 나오는 상품은 팔지 않아요.</p>
       </article>
 
       <article class="legal-card support-card contact-card" lang="ko">
@@ -116,7 +115,7 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <ul>
           <li>기기 모델과 운영체제 버전</li>
           <li>앱 버전(<strong>설정 &gt; 정보</strong>에 나와요)</li>
-          <li>몇 막 몇 웨이브였는지, 어떤 물레와 위협 단계였는지</li>
+          <li>몇 장 몇 막 몇 웨이브였는지, 어떤 물레였는지</li>
           <li>문제를 다시 만든 순서</li>
           <li>가능하면 개인정보를 가린 화면 캡처</li>
         </ul>
@@ -142,13 +141,13 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <h2>Getting started</h2>
         <ol>
           <li><strong>Opening:</strong> tap to move on. Wave 1 of your first game is marked <strong>Practice</strong>, and with no input it plays itself in about 30 seconds.</li>
-          <li><strong>Spin!:</strong> tap the big button at the bottom and the 4 rune wheels stop one by one. When 3 or more matching soldier faces touch, up and down or side by side, that soldier marches out. 3 faces = 1 soldier, 4 = 2, 5–6 = a Big Summon of 4, and 7 or more brings a golden hero.</li>
-          <li><strong>Fight!:</strong> when your summon spins are used up, the button becomes <strong>Fight!</strong> and your army fights on its own.</li>
+          <li><strong>Spin!:</strong> tap the big button at the bottom and the wheel's 4 pillars spin, then stop one by one. When 3 or more matching soldier faces touch, up and down or side by side, that soldier marches out. 3 faces = 1 soldier, 4 = 2, 5–6 = a Big Summon of 4, and 7 or more brings a golden hero.</li>
+          <li><strong>Fight!:</strong> when your summon spins are used up, the button becomes <strong>Fight!</strong> and your army fights on its own. Front squads such as swordsmen and shieldbearers march out and stand side by side; archers, mages and others at the back help from behind.</li>
           <li><strong>Reinforce!:</strong> when the drum booms and the button glows, tap it to call extra help. If you wait, it fires by itself.</li>
-          <li><strong>Shift a pillar:</strong> tap a pillar that glows gold to move that column down one cell. The next cell is always visible above the wheel, so you know the result before you tap.</li>
-          <li><strong>Build your bag:</strong> after each wave, pick 1 of 3 rewards. Every 2 waves <strong>Granny's Market</strong> opens; if you are not sure, follow the <strong>Granny's Pick</strong> badge.</li>
+          <li><strong>Shift a pillar:</strong> a pillar glows gold when shifting it gains you something. Tap it or swipe down to move that column down one cell. The next cell is always visible above the wheel, and pictures and numbers show what you get if you shift and if you keep it.</li>
+          <li><strong>Fill your wheel:</strong> after each wave, pick 1 of 3 rewards. The cell you pick joins the wheel. Every 2 waves <strong>Granny's Market</strong> opens; if you are not sure, follow the <strong>Her Pick</strong> badge from Granny.</li>
         </ol>
-        <p>A game is 3 acts and 12 waves, about 10 minutes at 1x. <strong>Auto</strong> and <strong>2x</strong> appear after the practice wave.</p>
+        <p>A run is 3 acts and 12 waves, about 10 minutes. Tap the <strong>Pause</strong> button at the top to turn on <strong>Auto</strong> or change the <strong>Speed</strong> (1x or 2x). After the practice wave, a <strong>?</strong> button beside the wheel opens <strong>How to play</strong>.</p>
       </article>
 
       <article class="legal-card support-card" lang="en">
@@ -156,25 +155,25 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <h2>Questions</h2>
 
         <h3>Where are the odds shown?</h3>
-        <p>Tap the <strong>bag</strong> button at the top right of the battle screen to see each soldier's chance per cell, any assist on this spin, a forecast for the next spin (summon, Big Summon, Legend) and the most spins left until a legend. Every market card shows how your odds change before you buy, and <strong>Display odds</strong> lists the chance of each kind of item the market stocks. <strong>Settings &gt; About</strong> explains how odds work.</p>
+        <p>Tap the <strong>Wheel view</strong> button (four small squares) beside the wheel to see each soldier's chance per cell, any assist on this spin, a forecast for the next spin (summon, Big Summon, Legend) and the most spins left until a legend. In the market, tap a soldier card once to see how your summon odds would change before you buy, and <strong>Display odds</strong> lists the chance of each kind of item the market stocks. <strong>Settings &gt; About</strong> explains how odds work.</p>
 
         <h3>Are the first results fixed?</h3>
-        <p>Only the 4 practice spins in wave 1 of your first game are scripted. Every spin after that uses real odds, and results are decided and saved the moment you tap. After an empty spin, a lucky star sits in the next spin, and after two empty spins in a row the next spin always summons.</p>
+        <p>Only the 4 practice spins in wave 1 of your first run are scripted. Later, when you meet a new feature, a practice assist may place just one cell; Today's Game and Challenge have none. All other cells use real odds, and results are decided and saved the moment you tap. After an empty spin, a lucky star sits in the next spin, and after two empty spins in a row the next spin redraws until a group forms.</p>
 
         <h3>Can I buy spins or stardust?</h3>
         <p>No. Spins come only from play (3 per wave, 4 on boss waves, plus drum and reinforce spins). Stardust is earned only by playing, for example by clearing waves and defeating bosses. Neither is ever sold, and a spin only ever produces soldiers and battle effects.</p>
 
         <h3>It is too busy, or the motion is uncomfortable.</h3>
-        <p>In <strong>Settings</strong> you can set Default Speed and turn on <strong>Quick Spin</strong> (2x and up), <strong>Reduce Motion</strong>, <strong>Text Size</strong>, <strong>Strong Visual Signals</strong> and <strong>Easy Hand</strong> (Granny spins after 8 seconds). Sound effects, music and vibration have their own controls. After 45 minutes in a row, Granny suggests a short break.</p>
+        <p>In <strong>Settings</strong> you can set Default Speed and turn on <strong>Quick Spin</strong> (when Default Speed is 2x), <strong>Reduce Motion</strong>, <strong>Text Size</strong>, <strong>Strong Visual Signals</strong> and <strong>Easy Hand</strong> (Granny spins after 8 seconds). Sound effects, music and vibration have their own controls. After 45 minutes in a row, Granny suggests a short break.</p>
 
         <h3>What happens when I lose?</h3>
-        <p>You start a new game, but your medals stay. On the <strong>Unlocks</strong> screen, medals open Militia, key and bomb runes, relic packs and decorations. Reach the ending and <strong>Threat 1</strong> opens, with tougher monsters.</p>
+        <p>You start the chapter again, but your medals stay. At the <strong>Training Camp</strong> on the <strong>Chapter Map</strong>, medals train your soldiers, gate and skills, and that carries over to your next Campaign runs. On the <strong>Unlocks</strong> screen, medals open Militia, key and bomb runes, more treasures and cosmetics. Clear Chapter 1 and free <strong>Chapter 2</strong> opens, with its golden wheat field. In the Full Version, Chapters 3–11 open in order.</p>
 
         <h3>Can I move my progress to another device?</h3>
-        <p>There is no account or sync. Progress is saved only on your device, and once the app is deleted it can be recovered only from a device backup.</p>
+        <p>There is no account or sync. Progress is saved only on your device, and once the app is deleted it can be recovered only from a device backup. Progress in the browser demo does not move to the app either.</p>
 
         <h3>How do I restore the Full Version?</h3>
-        <p>To restore the one-time Full Version purchase, use <strong>Settings &gt; Restore Purchase</strong> or the Full Version screen. With family purchase approval, "Waiting for approval" shows until the purchase is approved. The game plays through to the ending without it, and nothing random is ever sold.</p>
+        <p>To restore the one-time Full Version purchase, use <strong>Settings &gt; Restore Purchase</strong> or the Full Version screen. Buying and restoring need an internet connection. While a payment or a family approval is still open, you see "Payment pending" or "Waiting for approval". The game plays through to the ending without it, and nothing random is ever sold.</p>
       </article>
 
       <article class="legal-card support-card contact-card" lang="en">
@@ -184,7 +183,7 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <ul>
           <li>Device model and operating system version</li>
           <li>App version (shown in <strong>Settings &gt; About</strong>)</li>
-          <li>The act and wave, and which wheel and Threat level you were playing</li>
+          <li>The chapter, act and wave, and which wheel you were playing</li>
           <li>The steps that reproduce the problem</li>
           <li>A screenshot with any personal information hidden, if you can</li>
         </ul>

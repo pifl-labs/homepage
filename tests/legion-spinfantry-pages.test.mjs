@@ -223,6 +223,26 @@ test('the landing tells the 1.3.0 facts the same way in all three languages', { 
   }
 });
 
+// 지원 페이지는 지금 앱의 버튼 이름을 쓴다. 1.0 의 주머니 버튼은 「물레 보기」, 위협 1은 「2장」, 유물은 「보물」이 됐다.
+test('the support page describes the current app, not version 1.0', { skip }, () => {
+  assert.match(text(main(read('ko', 'support'))), /물레 보기/);
+  assert.match(text(read('ko', 'support')), /물레 군단 1\.3 기준/);
+  assert.doesNotMatch(text(read('ko', 'support')), /1\.0 기준|주머니|위협|유물|룬 바퀴/);
+  for (const prefix of ['en', 'ja', '']) {
+    const html = text(read(prefix, 'support'));
+    assert.match(html, /For Spinfantry 1\.3/, prefix);
+    assert.match(html, /Wheel view/, prefix);
+    assert.doesNotMatch(html, /For Spinfantry 1\.0|\bbag\b|Threat|relic|rune wheels/i, prefix);
+  }
+});
+
+test('the home page no longer announces the retired game as coming', { skip }, () => {
+  for (const prefix of LOCALES) {
+    const html = readFileSync(new URL(`../dist/${prefix}/index.html`, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /군단전기|Legion Chronicle|軍団戦記/, prefix);
+  }
+});
+
 test('the archive has one card for Android 1.3.0, dated by the public listing, and none for iOS', async () => {
   const { publicArchiveEvents } = await import('../src/data/archive-public.mjs');
   const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
