@@ -1075,10 +1075,11 @@ const tide: AppMeta = {
     "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
-  // 1.4.0 on both Korean stores: public/archive-tide-ios-140-20261225.json, public/archive-tide-android-140-20261224.json.
+  // iOS 1.4.0: public/archive-tide-ios-140-20261225.json. Android 1.4.1: public/archive-tide-android-141-20261225.json.
+  // The high-tide caution is described as Android only until the App Store serves 1.4.1. Keep its limits in the same card.
   release: {
     ios: { version: '1.4.0', updated: '2026-12-25', checkedAt: '2026-12-25' },
-    android: { version: '1.4.0', updated: '2026-12-24', checkedAt: '2026-12-24' },
+    android: { version: '1.4.1', updated: '2026-12-25', checkedAt: '2026-12-25' },
     checkedAt: '2026-11-02',
   },
   "content": {
@@ -1090,9 +1091,12 @@ const tide: AppMeta = {
       "shotsTitle": "",
       "featuresTitle": "앱 소개",
       "ctaTitle": "공식 스토어에서 만나세요",
-      "ctaSub": "한국 스토어에서 받아요. 이번 주 바닷길에 갈 날을 5건까지 저장할 수 있어요. 홈에 뜨는 가까운 3건을 누르면 열림 시각을 다시 볼 수 있어요.",
+      "ctaSub": "한국 App Store와 Google Play에서 받을 수 있어요.",
       "shots": [],
-      "features": []
+      "features": [
+        { "icon": "fa-calendar-check", "title": "바닷길에 갈 날 저장", "desc": "이번 주 바닷길에 갈 날을 5건까지 저장할 수 있어요. 홈에 뜨는 가까운 3건을 누르면 열림 시각을 다시 볼 수 있어요." },
+        { "icon": "fa-triangle-exclamation", "title": "만조 주의 표시 (Android)", "desc": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 Android 앱에 시각과 함께 주의가 떠요. 표시가 없는 날이나 장소에서도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요." }
+      ]
     },
     "ja": {
       "tagline": "天気 · 潮汐",
@@ -1102,9 +1106,12 @@ const tide: AppMeta = {
       "shotsTitle": "",
       "featuresTitle": "アプリについて",
       "ctaTitle": "公式ストアで入手",
-      "ctaSub": "韓国のApp StoreとGoogle Playで配信中です。今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに、近い日付から3件が並び、タップすると通行時間をもう一度確認できます。",
+      "ctaSub": "韓国のApp StoreとGoogle Playで配信中です。",
       "shots": [],
-      "features": []
+      "features": [
+        { "icon": "fa-calendar-check", "title": "海の道へ行く日を保存", "desc": "今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに、近い日付から3件が並び、タップすると通行時間をもう一度確認できます。" },
+        { "icon": "fa-triangle-exclamation", "title": "満潮の注意表示（Android）", "desc": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、Androidアプリに時刻とともに注意が表示されます。表示がない日や場所でも水没することがあります。公式の規制と現地の案内を優先してください。" }
+      ]
     },
     "en": {
       "tagline": "Weather · Tides",
@@ -1114,9 +1121,12 @@ const tide: AppMeta = {
       "shotsTitle": "",
       "featuresTitle": "About the app",
       "ctaTitle": "Find it on the official stores",
-      "ctaSub": "Get Tidewalk from the App Store or Google Play in Korea. Save up to 5 sea road visits for the week ahead. Home lists your next 3, and tapping one shows its opening times again.",
+      "ctaSub": "Get Tidewalk from the App Store or Google Play in Korea.",
       "shots": [],
-      "features": []
+      "features": [
+        { "icon": "fa-calendar-check", "title": "Save your sea road visits", "desc": "Save up to 5 sea road visits for the week ahead. Home lists your next 3, and tapping one shows its opening times again." },
+        { "icon": "fa-triangle-exclamation", "title": "High-tide caution (Android)", "desc": "When the forecast high tide stops just short of flooding a sea road, the Android app shows a caution with the time. Roads without a caution can flood too, so follow official closures and local guidance first." }
+      ]
     }
   },
   "privacyPath": "/en/apps/pipi-tide/privacy/",

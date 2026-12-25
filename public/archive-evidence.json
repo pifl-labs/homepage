@@ -71,6 +71,40 @@
       }
     },
     {
+      "id": "pipi-tide-android-141-20261225",
+      "app": "pipi-tide",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.4.1",
+      "build": "20",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-25",
+      "region": "KR",
+      "storeUpdated": "2026-12-25",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "바닷길이 잠길 높이에 가까운 만조에 주의를 띄워요",
+        "ja": "満潮が水没する高さに近い日に注意を表示",
+        "en": "A caution when high tide comes close to flooding a sea road"
+      },
+      "summary": {
+        "ko": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 시각과 함께 주의가 떠요. 그런 날과 겨우 잠기는 날에는 ‘건너가기 시작’의 나올 시각을 만조 전으로 앞당기고, 나올 시각이 다른 날이면 날짜도 보여 줘요. 표시가 없는 날에도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요.",
+        "ja": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、時刻とともに注意を表示します。そのような日と、わずかに水没する日は、戻る目安を満潮の前に早めます。戻る目安が別の日の場合は日付も表示します。表示がない日でも水没することがあります。公式の規制と現地の案内を優先してください。",
+        "en": "When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time. On those days, and when the tide only just covers the road, your head-back time moves before that tide. Head-back times on another day now show the day. A road can flood without a caution, so follow official closures and local guidance first."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-android-141-20261225",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-25",
+        "url": "/archive-tide-android-141-20261225.json"
+      }
+    },
+    {
       "id": "pipi-tide-ios-140-20261225",
       "app": "pipi-tide",
       "platform": "ios",

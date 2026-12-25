@@ -36,6 +36,7 @@ import legion130 from '../../public/archive-legion-android-130-20261225.json' wi
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
+import tide141 from '../../public/archive-tide-android-141-20261225.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -984,6 +985,23 @@ const tide140Events = (() => {
  ];
 })();
 
+// Tidewalk 1.4.1 on Google Play: the high-tide caution. It can miss a flood, so the published limits stay in the summary.
+const tide141Event = (() => {
+ const {app,observedAt,android:{KR:r}} = tide141;
+ return {
+  id:r.id,app,platform:'android',kind:'released',source:'play-console',version:r.version,build:r.build,
+  url:r.url,date:r.date,observedAt,region:'KR',storeUpdated:r.listingUpdated,
+  publication:{date:r.date,basis:r.dateBasis},
+  title:l('바닷길이 잠길 높이에 가까운 만조에 주의를 띄워요','満潮が水没する高さに近い日に注意を表示','A caution when high tide comes close to flooding a sea road'),
+  summary:l(
+   '예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 시각과 함께 주의가 떠요. 그런 날과 겨우 잠기는 날에는 ‘건너가기 시작’의 나올 시각을 만조 전으로 앞당기고, 나올 시각이 다른 날이면 날짜도 보여 줘요. 표시가 없는 날에도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요.',
+   '予報の満潮が、海の道が水没する高さにわずかに届かない日は、時刻とともに注意を表示します。そのような日と、わずかに水没する日は、戻る目安を満潮の前に早めます。戻る目安が別の日の場合は日付も表示します。表示がない日でも水没することがあります。公式の規制と現地の案内を優先してください。',
+   'When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time. On those days, and when the tide only just covers the road, your head-back time moves before that tide. Head-back times on another day now show the day. A road can flood without a caution, so follow official closures and local guidance first.',
+  ),
+  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-141-20261225.json'},
+ };
+})();
+
 // Fixes only: long text told instead of cut, a gathering's missing field, sideways and large type, screen readers.
 const gathering132Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hanpok132.releases), date=markets.KR.listingUpdated;
@@ -1020,6 +1038,7 @@ const legion130Event = (() => {
 export const publicArchiveEvents = [
  legion130Event,
  gathering132Event,
+ tide141Event,
  ...tide140Events,
  hello112Event,
  ...lateDec24Events,
