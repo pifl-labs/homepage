@@ -1159,7 +1159,7 @@ const bridge123Event = (() => {
 })();
 
 // Photo Outlines 1.4.2 on Google Play. Android 1.4.1 (2026-12-23) is in archive-late-releases-20261224.json.
-// The App Store still serves 1.4.0 (1.4.1 is in review), so this record is Android only.
+// The App Store still serves 1.4.0, so this record is Android only.
 const draw142Event = (() => {
  const {app,observedAt,android} = draw142;
  return {
@@ -1170,7 +1170,7 @@ const draw142Event = (() => {
   summary:l(
    '변환권 지급 완료·결제 승인 대기·오류 안내가 구매 창 안에 바로 보여요. 결제 승인을 기다리는 중이면 승인되는 대로 자동으로 받을 수 있다고 알려 줘요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인해 광고와 AI 기능을 맞춰요.',
    '変換チケットの受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します。承認を待っているときは、承認されしだい自動で受け取れることをお伝えします。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、広告とAI機能を調整します。',
-   'Conversion pack confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features.',
+   'When you buy a conversion pack, confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features.',
   ),
   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-draw-android-142-20261226.json'},
  };

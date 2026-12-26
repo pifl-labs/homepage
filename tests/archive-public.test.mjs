@@ -779,7 +779,13 @@ test('Photo Outlines Android 1.4.2: an Android-only card while the App Store ser
  // The earlier Android 1.4.1 record keeps its own date and source.
  assert.deepEqual(versions('pipi-draw','android','1.4.1').map(e=>[e.publication.date,e.contentEvidence.url]),[['2026-12-23','/archive-late-releases-20261224.json']]);
  for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) assert.equal(android.publicListing.markets[country].releaseNotesLanguage,lang);
- const {summary}=publicArchiveEvents.find(e=>e.id===android.id);
+ const {title,summary}=publicArchiveEvents.find(e=>e.id===android.id);
+ // The listing's own update day matches the receipt in every market.
+ for(const c of ['KR','JP']) assert.equal(android.publicListing.markets[c].updated.match(/\d+/g).join('-'),android.listingUpdated);
+ assert.equal(android.publicListing.markets.US.updated,'Dec 26, 2026');
+ assert.deepEqual(title,{ko:'변환권 구매 결과를 구매 창에서 바로 알려 줘요',ja:'変換チケットの購入結果を購入画面でお知らせ',en:'Purchase results inside the purchase sheet'});
+ // Restore Purchases is an iOS-only change, and the age check applies in some regions only.
+ for(const lang of ['ko','ja','en']) assert.doesNotMatch(summary[lang],/복원|復元|[Rr]estore|iOS|모든 지역|すべての地域|all regions|every/);
  for(const [lang,terms] of Object.entries({
   ko:['지급 완료','승인 대기','오류 안내','구매 창 안에 바로','승인되는 대로 자동으로','일부 지역','법에 따라','기기 안에서 확인해'],
   ja:['受け取り完了','承認待ち','エラーのお知らせ','購入画面の中に','承認されしだい自動で','一部の地域','法律にもとづいて','端末の中で確認し'],
