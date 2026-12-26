@@ -44,6 +44,7 @@ import tide140 from '../../public/archive-tide-android-140-20261224.json' with {
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
 import tide141 from '../../public/archive-tide-android-141-20261225.json' with {type:'json'};
 import tide141ios from '../../public/archive-tide-ios-141-20261226.json' with {type:'json'};
+import tide142 from '../../public/archive-tide-android-142-20261226.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -1006,6 +1007,24 @@ const tide140Events = (() => {
  ];
 })();
 
+// Tidewalk 1.4.2 on Google Play. The late-reopening note shows only while a barely covering high tide keeps the road closed.
+// The age check turns ads off in protected cases; it never tailors them, so the copy must not say it adjusts ads.
+const tide142Event = (() => {
+ const {app,observedAt,android:{KR:r}} = tide142;
+ return {
+  id:r.id,app,platform:'android',kind:'released',source:'play-console',version:r.version,build:r.build,
+  url:r.url,date:r.date,observedAt,region:'KR',storeUpdated:r.listingUpdated,
+  publication:{date:r.date,basis:r.dateBasis},
+  title:l('겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요','わずかに水没した道は、遅く開く場合があると表示','A note that a barely covered road may reopen late'),
+  summary:l(
+   '겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요.',
+   'わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示しません。その他の地域では変わりません。',
+   'While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. In some regions, as the law requires, the app checks the age range your app store provides, on your device, and shows no ads if you are under 18 or your age range is unavailable. Nothing changes elsewhere.',
+  ),
+  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-142-20261226.json'},
+ };
+})();
+
 // Tidewalk 1.4.1: the high-tide caution. It can miss a flood, so the published limits stay in the summary.
 // Both stores published the same notes; each record keeps its own date and source.
 const tide141Events = (() => {
@@ -1184,6 +1203,7 @@ export const publicArchiveEvents = [
  legion130Event,
  gathering133Event,
  gathering132Event,
+ tide142Event,
  ...tide141Events,
  ...tide140Events,
  ...hello112Events,

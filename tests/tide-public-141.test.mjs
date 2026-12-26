@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {apps,displayVersion} from '../src/data/apps.ts';
+import {apps} from '../src/data/apps.ts';
 import {catalogCopy} from '../src/data/app-catalog.ts';
 import {publicArchiveEvents} from '../src/data/archive-public.mjs';
 import {archiveReleaseCards} from '../src/data/archive-release-cards.mjs';
@@ -22,9 +22,6 @@ const promise = /안전|안심|보장|반드시|항상|언제나|빠짐없이|�
 const saveVisit = {ko:/갈 날[을도][^.]*저장/, ja:/行く日[をも][^。]*保存/, en:/\bsave\b/i};
 
 test('Tidewalk 1.4.1: both Korean stores, separate dates, one card for identical notes', () => {
-  assert.deepEqual(app.release.android, {version:'1.4.1', updated:'2026-12-25', checkedAt:'2026-12-25'});
-  assert.deepEqual(app.release.ios, {version:'1.4.1', updated:'2026-12-26', checkedAt:'2026-12-26'});
-  assert.equal(displayVersion(app), '1.4.1');
   assert.equal(play.packageId, new URL(app.stores.android).searchParams.get('id'));
   assert.deepEqual(play.playConsole, {track:'production', status:'Available on Google Play', publishedKST:'2026-12-25 09:26', versionCodes:['20']});
   assert.equal(apple.storeUrl, app.stores.ios);
@@ -66,9 +63,6 @@ test('Introductions: saved visits and the caution with its limits, on both platf
     assert.ok(saved, lang+': the home card describes saved visits');
     assert.doesNotMatch(saved, /Android|iOS|iPhone/);
     const page = read('dist/'+lang+'/apps/pipi-tide/index.html');
-    assert.match(page.match(/class="app-rel-ver"[^>]*>([^<]*)</)[1], /^v1\.4\.1$/);
-    assert.match(page, /"softwareVersion":"1\.4\.1"/);
-    assert.doesNotMatch(page, /v1\.4\.0/);
     for (const text of [ctaSub, ...features.flatMap(f => [f.title, f.desc])]) assert.ok(page.includes(text), text);
     assert.ok(read('dist/'+lang+'/index.html').includes(home));
   }

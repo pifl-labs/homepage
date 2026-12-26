@@ -1,0 +1,34 @@
+{
+  "app": "pipi-tide",
+  "observedAt": "2026-12-26",
+  "scope": "Public Korean Google Play listing, read in Korean, Japanese and English on 2026-12-26 at 16:45 KST, matched to the production release in Play Console. Release notes are quoted as published in each language. The Korean App Store still served 1.4.1 at the same time.",
+  "android": {
+    "KR": {
+      "id": "pipi-tide-android-142-20261226",
+      "platform": "android",
+      "kind": "store-release-notes",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "packageId": "com.pifl.pipi.tide",
+      "name": "물시계 - 바닷길·갯벌 물때 타이머",
+      "version": "1.4.2",
+      "build": "21",
+      "checkedAt": "2026-12-26",
+      "date": "2026-12-26",
+      "dateBasis": "play-console-published",
+      "listingUpdated": "2026-12-26",
+      "releaseNotes": "1.4.2 개선\n- 겨우 잠기는 만조로 바닷길이 닫혀 있는 동안에는 '예보보다 늦게 열릴 수 있어요'라고 알려 드려요\n- 하루 전체 시각을 계산하지 않는 바닷길에는 공식 지수 시각만 보여 드린다고 안내해요\n- 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요",
+      "translatedNotes": {
+        "ja": "1.4.2の改善\n- 韓国の潮が引くと現れる道が、わずかに水没する満潮で閉じている間、予報より遅く開く場合があることをお知らせします\n- 一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることをお知らせします\n- 法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示しません。その他の地域では変わりません",
+        "en": "What's new in 1.4.2\n- While a sea road is closed by a high tide that only just covers it, the app now says \"It may reopen later than forecast\"\n- Sea roads without calculated full-day times now say they show official index times only\n- In some regions, as the law requires, the app checks the age range your app store provides, on your device, and shows no ads if you are under 18 or your age range is unavailable. Nothing changes elsewhere"
+      },
+      "playConsole": {
+        "track": "production",
+        "status": "Available on Google Play",
+        "publishedKST": "2026-12-26 16:44",
+        "versionCodes": [
+          "21"
+        ]
+      }
+    }
+  }
+}

@@ -37,6 +37,40 @@
       }
     },
     {
+      "id": "pipi-tide-android-142-20261226",
+      "app": "pipi-tide",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.4.2",
+      "build": "21",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-26",
+      "region": "KR",
+      "storeUpdated": "2026-12-26",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요",
+        "ja": "わずかに水没した道は、遅く開く場合があると表示",
+        "en": "A note that a barely covered road may reopen late"
+      },
+      "summary": {
+        "ko": "겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요.",
+        "ja": "わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示しません。その他の地域では変わりません。",
+        "en": "While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. In some regions, as the law requires, the app checks the age range your app store provides, on your device, and shows no ads if you are under 18 or your age range is unavailable. Nothing changes elsewhere."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-android-142-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-tide-android-142-20261226.json"
+      }
+    },
+    {
       "id": "pipi-tide-ios-141-20261226",
       "app": "pipi-tide",
       "platform": "ios",
