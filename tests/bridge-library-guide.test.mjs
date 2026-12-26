@@ -9,11 +9,11 @@ const policy = read('src/components/pipi-bridge/PrivacyPolicy.astro');
 const topics = JSON.parse(read('src/data/bridge-library-cards.json'));
 
 const POLICY = {
-  ko: ['시행일: 2026년 11월 18일 · 버전 1.4', '<h3>3. 이용 목적과 보관</h3>', '<h3>4. 제3자 제공과 국외 이전</h3>', '<strong>도서관·교실 공용 활동:</strong> 어른이 공용 활동을 시작하면'],
-  en: ['Effective: November 18, 2026 · Version 1.4', '<h3>3. Purpose and retention</h3>', '<h3>4. Sharing and international transfer</h3>', '<strong>Library and classroom sessions:</strong> when a grown-up starts a shared session'],
-  ja: ['施行日: 2026年11月18日 · バージョン 1.4', '<h3>3. 利用目的と保有期間</h3>', '<h3>4. 第三者提供と国外移転</h3>', '<strong>図書館・教室の共有セッション：</strong>大人が共有セッションを始めると'],
-  zh: ['生效日期：2026年11月18日 · 版本 1.4', '<h3>3. 用途与保留</h3>', '<h3>4. 共享与跨境传输</h3>', '<strong>图书馆与课堂共用活动：</strong>成人开始共用活动后'],
-  vi: ['Hiệu lực: 18 tháng 11, 2026 · Phiên bản 1.4', '<h3>3. Mục đích và thời gian lưu</h3>', '<h3>4. Chia sẻ và chuyển dữ liệu quốc tế</h3>', '<strong>Lượt dùng chung ở thư viện và lớp học:</strong> khi người lớn bắt đầu'],
+  ko: ['시행일: 2026년 12월 26일 · 버전 1.5', '<h3>3. 이용 목적과 보관</h3>', '<h3>4. 제3자 제공과 국외 이전</h3>', '<strong>도서관·교실 공용 활동:</strong> 어른이 공용 활동을 시작하면'],
+  en: ['Effective: December 26, 2026 · Version 1.5', '<h3>3. Purpose and retention</h3>', '<h3>4. Sharing and international transfer</h3>', '<strong>Library and classroom sessions:</strong> when a grown-up starts a shared session'],
+  ja: ['施行日: 2026年12月26日 · バージョン 1.5', '<h3>3. 利用目的と保有期間</h3>', '<h3>4. 第三者提供と国外移転</h3>', '<strong>図書館・教室の共有セッション：</strong>大人が共有セッションを始めると'],
+  zh: ['生效日期：2026年12月26日 · 版本 1.5', '<h3>3. 用途与保留</h3>', '<h3>4. 共享与跨境传输</h3>', '<strong>图书馆与课堂共用活动：</strong>成人开始共用活动后'],
+  vi: ['Hiệu lực: 26 tháng 12, 2026 · Phiên bản 1.5', '<h3>3. Mục đích và thời gian lưu</h3>', '<h3>4. Chia sẻ và chuyển dữ liệu quốc tế</h3>', '<strong>Lượt dùng chung ở thư viện và lớp học:</strong> khi người lớn bắt đầu'],
 };
 
 // A shared session copies only the grown-up language and sound setting (library_session.dart).
@@ -26,7 +26,7 @@ const SETTINGS = {
 };
 
 for (const [lang, [date, section3, section4, paragraph]] of Object.entries(POLICY)) {
-  test(`${lang} policy: version 1.4 keeps the shared-session paragraph inside section 3`, () => {
+  test(`${lang} policy: version 1.5 keeps the shared-session paragraph inside section 3`, () => {
     assert.equal(policy.split(date).length - 1, 1, date);
     assert.equal(policy.split(paragraph).length - 1, 1, paragraph);
     const at = policy.indexOf(paragraph);
@@ -40,7 +40,7 @@ for (const [lang, [date, section3, section4, paragraph]] of Object.entries(POLIC
 // setLibraryDevice(null) removes the key; resetProgress leaves it (library_device_test.dart).
 // The quoted setting name is the app's deviceMode string of 1.2.2 (app d495661, library_strings.dart).
 // 1.2.2 renamed it only in en and vi (app #87); ko/ja/zh kept theirs (ja added only invisible line-break
-// hints). A rename changes no data handling, so the policy keeps version 1.4 and its effective date,
+// hints). A rename changes no data handling, so the rename alone left the policy at version 1.4 and its effective date,
 // as the app rename to Korean Bridge did (18b0470).
 const DEVICE = {
   ko: ['<li><strong>도서관·교실 시작 설정(기기 안에만 저장):</strong> 어른이 ‘앱을 열면 이 활동으로 시작’을 켜면', '도서관·교실 시작 설정은 앱을 고른 주제로 여는 데만 사용하며 어른이 이 설정을 끄면 지워집니다.'],
@@ -58,7 +58,7 @@ const HEADINGS = {
 };
 
 for (const [lang, [item, retention]] of Object.entries(DEVICE)) {
-  test(`${lang} policy 1.4: the device start setting is listed in section 1 and its retention in section 3`, () => {
+  test(`${lang} policy: the device start setting is listed in section 1 and its retention in section 3`, () => {
     const [s1, s2] = HEADINGS[lang];
     const [, section3, section4] = POLICY[lang];
     assert.equal(policy.split(item).length - 1, 1, item);
@@ -116,21 +116,73 @@ const STORED = {
 const section = (lang, from, to) => policy.slice(policy.indexOf(from), policy.indexOf(to));
 
 for (const [lang, { erases, keeps, deletion, old }] of Object.entries(RESET)) {
-  test(`${lang} policy 1.4: section 3 says reset erases learning records only, keeps settings, deletion erases all`, () => {
+  test(`${lang} policy: section 3 says reset erases learning records only, keeps settings, deletion erases all`, () => {
     const [, section3, section4] = POLICY[lang];
     const s3 = section(lang, section3, section4);
     for (const sentence of [erases, keeps, deletion]) assert.equal(s3.split(sentence).length - 1, 1, sentence);
     assert.doesNotMatch(policy, old);
   });
-  test(`${lang} policy 1.4: section 1 lists the stored settings and records`, () => {
+  test(`${lang} policy: section 1 lists the stored settings and records`, () => {
     const [s1, s2] = HEADINGS[lang];
     const s1Text = section(lang, s1, s2);
     for (const item of STORED[lang]) assert.ok(s1Text.includes(item), item);
   });
 }
 
-test('no policy version 1.3 label remains', () => {
-  assert.doesNotMatch(policy, /버전 1\.3|Version 1\.3|バージョン 1\.3|版本 1\.3|Phiên bản 1\.3/);
+// 1.5 (2026-12-26): app 1.2.4 checks the age range that the app store provides where the law requires it.
+// The age range itself is not stored; the category, the pending guardian approval and the next check time are,
+// on the device only. "Reset progress" keeps them and deleting the app removes them.
+const AGE = {
+  ko: {
+    label: '<li><strong>스토어가 제공하는 연령대 확인(버전 1.2.4부터):</strong>',
+    says: ['그 밖의 지역에서는 요청하지 않습니다.', '받은 연령대는 저장하지 않습니다.', '연령 구분(18세 이상 성인, 13~17세, 13세 미만, 확인 안 됨), 보호자 승인 대기 여부, 다음 확인 시각만 기기 안에 저장하며 기기 밖으로 보내지 않습니다.', '공유하지 않아도 앱을 똑같이 이용할 수 있습니다.'],
+    retention: '이 정보는 ‘진도 초기화’로는 지워지지 않으며, 앱을 삭제하면 지워집니다.</p>',
+    email: '<li><strong>보호자가 이메일로 문의할 때:</strong>',
+  },
+  en: {
+    label: '<li><strong>Age range from the app store (from version 1.2.4):</strong>',
+    says: ['Elsewhere, the app does not request it.', 'The app does not store the age range it receives.', "It keeps only the age category it follows (adult 18 or older, 13 to 17, under 13, or not confirmed), whether a guardian's approval is pending, and the time of the next check. These are stored only in app storage and are not sent off the device.", 'The app can be used in the same way without sharing it.'],
+    retention: '“Reset progress” does not erase them; deleting the app does.</p>',
+    email: '<li><strong>If a grown-up emails support:</strong>',
+  },
+  ja: {
+    label: '<li><strong>アプリストアが提供する年齢層の確認（一部の地域のみ）：</strong>バージョン1.2.4以降、',
+    says: ['それ以外の地域では年齢層を要求しません。', '受け取った年齢層は保存せず、', '区分（18歳以上、13〜17歳、13歳未満、未確認）、保護者の承認待ちかどうか、次に確認する日時だけを端末内に保存し、端末の外へ送信しません。', '共有しなくても本アプリは同じように利用できます。'],
+    retention: 'これらは「進み具合をリセット」では消去されず、本アプリを削除すると消去されます。</p>',
+    email: '<li><strong>保護者からメールでお問い合わせいただく場合：</strong>',
+  },
+  zh: {
+    label: '<li><strong>应用商店提供的年龄段（自 1.2.4 版本起，仅限法律有要求的部分地区）：</strong>',
+    says: ['其他地区不会请求。', '但不保存该年龄段', '年龄类别（18岁及以上、13至17岁、未满13岁或未确认）、是否正在等待监护人同意，以及下次查看的时间。这些信息不会发送到设备之外。', '即使不共享，也可以照常使用应用的全部功能。'],
+    retention: '家长区域的“重置进度”不会清除这些信息，删除应用后即被清除。</p>',
+    email: '<li><strong>家长主动发送支持邮件时：</strong>',
+  },
+  vi: {
+    label: '<li><strong>Khoảng tuổi do cửa hàng ứng dụng cung cấp (từ phiên bản 1.2.4):</strong>',
+    says: ['Ở những nơi khác, ứng dụng không yêu cầu thông tin này.', 'Ứng dụng không lưu khoảng tuổi nhận được.', 'nhóm tuổi mà ứng dụng áp dụng (từ 18 tuổi trở lên, từ 13 đến 17 tuổi, dưới 13 tuổi hoặc chưa xác nhận), việc có đang chờ người giám hộ chấp thuận hay không và thời điểm kiểm tra tiếp theo. Ứng dụng không gửi các thông tin này đi bất kỳ đâu.', 'nếu không chia sẻ, vẫn dùng được ứng dụng như bình thường.'],
+    retention: 'Nút “Đặt lại tiến độ” không xóa các thông tin này; chúng bị xóa khi xóa ứng dụng.</p>',
+    email: '<li><strong>Khi phụ huynh tự gửi email hỗ trợ:</strong>',
+  },
+};
+
+for (const [lang, { label, says, retention, email }] of Object.entries(AGE)) {
+  test(`${lang} policy 1.5: the store age range is listed in section 1 and its retention in section 3`, () => {
+    const [s1, s2] = HEADINGS[lang];
+    const [, section3, section4, sharedSession] = POLICY[lang];
+    const s1Text = section(lang, s1, s2);
+    assert.equal(s1Text.split(label).length - 1, 1, label);
+    assert.ok(s1Text.indexOf(DEVICE[lang][0]) < s1Text.indexOf(label) && s1Text.indexOf(label) < s1Text.indexOf(email), `${lang} item follows the start setting`);
+    const item = s1Text.slice(s1Text.indexOf(label), s1Text.indexOf(email));
+    for (const sentence of says) assert.ok(item.includes(sentence), sentence);
+    const s3 = section(lang, section3, section4);
+    assert.equal(s3.split(retention).length - 1, 1, retention);
+    assert.ok(s3.indexOf(RESET[lang].deletion) < s3.indexOf(retention) && s3.indexOf(retention) < s3.indexOf(sharedSession), `${lang} retention sits between the storage and shared-session paragraphs`);
+  });
+}
+
+test('no policy version 1.3 or 1.4 label and no 1.4 date remain', () => {
+  assert.doesNotMatch(policy, /(?:버전|Version|バージョン|版本|Phiên bản) 1\.[34]/);
+  assert.doesNotMatch(policy, /11월 18일|November 18, 2026|11月18日|18 tháng 11/);
 });
 
 test('policy no longer says a shared session reads nothing from the device', () => {
