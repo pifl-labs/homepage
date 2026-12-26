@@ -693,9 +693,9 @@ const draw: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 프로덕션 게시일. See public/archive-draw-140-20261222.json.
+    // iOS는 공개 시각의 한국 날짜(public/archive-draw-140-20261222.json), Android는 Google Play 프로덕션 게시일(public/archive-draw-android-142-20261226.json).
     ios: { version: '1.4.0', updated: '2026-12-22', checkedAt: '2026-12-22' },
-    android: { version: '1.4.0', updated: '2026-12-21', checkedAt: '2026-12-22' },
+    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
   },

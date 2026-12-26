@@ -80,7 +80,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(versions('pipi-draw','android','1.2.6').length,0);
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
    assert.equal(draw.release.ios.version,'1.4.0');
-   assert.equal(draw.release.android.version,'1.4.0');
+   assert.equal(draw.release.android.version,'1.4.2');
    for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
     assert.equal(e.summary[lang],proof.markets[country].releaseNotes);
     assert.equal(proof.markets[country].version,e.version);
@@ -101,7 +101,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(versions('pipi-draw','ios','1.2.6').length,1);
    assert.equal(versions('pipi-draw','android','1.2.5').length,1);
    // Later releases replaced 1.2.8 as the current Android version; this record keeps its own date.
-   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.version,'1.4.0');
+   assert.equal(liveApps.find(a=>a.slug==='pipi-draw').release.android.version,'1.4.2');
    continue;
   }
   if(e.id==='pipi-draw-android-130-20261211') {
@@ -127,9 +127,9 @@ test('audit evidence preserves exact dates and version-specific changes without 
    // Both stores document that the 1.3.0 comic update is public.
    assert.equal(versions('pipi-draw','ios','1.3.0').length,1);
    assert.equal(versions('pipi-draw','android','1.3.0').length,1);
-   // 1.4.0 is the current release on both stores; this record keeps its own version and dates.
+   // Later releases replaced 1.3.0 on both stores; this record keeps its own version and dates.
    const draw=liveApps.find(a=>a.slug==='pipi-draw');
-   assert.equal(draw.release.android.version,'1.4.0');
+   assert.equal(draw.release.android.version,'1.4.2');
    assert.equal(draw.release.ios.version,'1.4.0');
    assert.deepEqual(archiveReleaseCards.find(c=>c.releases.some(r=>r.id===e.id)).releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-12'],['android','2026-12-11']]);
    continue;
@@ -491,6 +491,15 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-draw-android-142-20261226.json') {
+   const proof=JSON.parse(read('public/archive-draw-android-142-20261226.json')), r=proof.android;
+   assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-draw','android','1.4.2','74','play-console']);
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.equal(e.region,'KR · JP · US');
+   assert.equal(e.storeUpdated,r.listingUpdated);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-gathering-android-100-20261120.json') {
    const proof=JSON.parse(read('public'+e.contentEvidence.url)), kr=proof.publicListing.markets.KR;
    assert.deepEqual([e.app,e.platform,e.version,e.build],['gathering-scroll','android','1.0.0','5']);
@@ -752,9 +761,34 @@ test('Photo Outlines 1.4.0: one card for identical store notes, separate platfor
   // Restyling starts from AI pages only; ready-made pages and other drawings are not included.
   assert.doesNotMatch(card.title[lang]+card.summary[lang],/모든 그림|도안|すべての絵|ぬりえ図案|any (?:drawing|picture)|every/i);
  }
- const draw=liveApps.find(a=>a.slug==='pipi-draw');
- for(const r of card.releases) assert.deepEqual(draw.release[r.platform],{version:'1.4.0',updated:r.publication.date,checkedAt:proof.observedAt});
+ // Android moved on to 1.4.2 on Dec 26; the App Store still serves this version.
+ const draw=liveApps.find(a=>a.slug==='pipi-draw'), store=card.releases.find(r=>r.platform==='ios');
+ assert.deepEqual(draw.release.ios,{version:'1.4.0',updated:store.publication.date,checkedAt:proof.observedAt});
  assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-draw-shared-1.3.1').releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-19'],['android','2026-12-18']]);
+});
+test('Photo Outlines Android 1.4.2: an Android-only card while the App Store serves 1.4.0',()=>{
+ const {observedAt,android}=JSON.parse(read('public/archive-draw-android-142-20261226.json'));
+ assert.deepEqual([android.version,android.build,...android.playConsole.versionCodes],['1.4.2','74','74']);
+ assert.deepEqual([android.playConsole.track,android.playConsole.status],['production','completed']);
+ assert.equal(new URL(android.url).searchParams.get('id'),'com.pifl.pipi.draw');
+ for(const m of Object.values(android.publicListing.markets)) { assert.equal(m.version,'1.4.2'); assert.equal(new URL(m.url).searchParams.get('id'),'com.pifl.pipi.draw'); }
+ assert.ok(new Date(android.publicListing.observedAt)>new Date(android.playConsole.publishedKST.replace(' ','T')+':00+09:00'),'seen in public after it was published');
+ const card=archiveReleaseCards.find(c=>c.releases.some(x=>x.id===android.id));
+ assert.deepEqual(card.releases.map(x=>[x.platform,x.publication.date]),[['android','2026-12-26']]);
+ assert.equal(versions('pipi-draw','ios','1.4.2').length,0);
+ // The earlier Android 1.4.1 record keeps its own date and source.
+ assert.deepEqual(versions('pipi-draw','android','1.4.1').map(e=>[e.publication.date,e.contentEvidence.url]),[['2026-12-23','/archive-late-releases-20261224.json']]);
+ for(const [country,lang] of [['KR','ko'],['JP','ja'],['US','en']]) assert.equal(android.publicListing.markets[country].releaseNotesLanguage,lang);
+ const {summary}=publicArchiveEvents.find(e=>e.id===android.id);
+ for(const [lang,terms] of Object.entries({
+  ko:['지급 완료','승인 대기','오류 안내','구매 창 안에 바로','승인되는 대로 자동으로','일부 지역','법에 따라','기기 안에서 확인해'],
+  ja:['受け取り完了','承認待ち','エラーのお知らせ','購入画面の中に','承認されしだい自動で','一部の地域','法律にもとづいて','端末の中で確認し'],
+  en:['onfirmations, pending approvals and errors','inside the purchase sheet','waiting for approval','arrives automatically once it’s approved','n some regions','as the law requires','on your device'],
+ })) for(const term of terms) {
+  assert.ok(summary[lang].includes(term),lang+' card '+term);
+  assert.ok(android.releaseNotes[lang].replace(/'/g,'’').includes(term),lang+' notes '+term);
+ }
+ assert.deepEqual(liveApps.find(a=>a.slug==='pipi-draw').release.android,{version:'1.4.2',updated:android.date,checkedAt:observedAt});
 });
 test('KanaSprout 1.1.2: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.2');
