@@ -12,7 +12,8 @@ const sharedReleasePairs = [
  // The shared dinner-table scope is confirmed in Apple notes and Haru's versioned release.
  ['haru-android-150-20261224','haru-ios-150-20261224'],
 
- // Tidewalk 1.4.0: the same Korean notes on both stores, from one build of the app.
+ // Tidewalk 1.4.1 and 1.4.0: the same Korean notes on both stores, from one build of the app each.
+ ['pipi-tide-android-141-20261225','pipi-tide-ios-141-20261226'],
  ['pipi-tide-android-140-20261224','pipi-tide-ios-140-20261225'],
  // Matching small-plane mode in Google Play and App Store notes; keep both dates.
  ['pipi-sky-android-120-20261224','pipi-sky-ios-120-20261224'],
