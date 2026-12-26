@@ -14,7 +14,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
         <div class="container">
             <a href="/en/apps/dialogos/" class="legal-back"><i class="fas fa-arrow-left"></i> Back to Dialogos</a>
             <h1 class="log-policy-heading"><i class="fas fa-shield-alt" aria-hidden="true"></i> <span class="text-gradient"><span class="log-policy-name">Dialogos</span> <span class="log-policy-type">Privacy Policy</span></span></h1>
-            <p class="legal-date">Effective date: November 19, 2026 <span class="legal-revised">First effective: June 14, 2026 · Provider: PiFl Labs</span></p>
+            <p class="legal-date">Effective date: December 26, 2026 <span class="legal-revised">First effective: June 14, 2026 · Provider: PiFl Labs</span></p>
         </div>
     </section>
 
@@ -34,6 +34,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Provider comparison</strong>: compare and improve the replies of the two AI providers we compared until November 13, 2026 — their quality, safety, speed, and cost, and whether conversations go on, people come back, and choose Pro — using the pseudonymous statistics in section 2 recorded until then</li>
                     <li><strong>Symposium usage</strong>: see how the Symposium is used, through its usage totals in section 2 (day totals not tied to anyone)</li>
                     <li><strong>Crisis-support country</strong>: suggest which country's crisis-support contacts to show first</li>
+                    <li><strong>Age-based limits</strong>: limit features on your device according to the age range from your app store (section 2)</li>
                 </ul>
                 <p>We do not sell or rent any data, and we do not use it for advertising.</p>
 
@@ -157,6 +158,13 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <h3>On-device settings</h3>
                 <p>Your language, theme, onboarding state, daily counters, your purchase status (whether you are on Pro, and how many deep conversations are left), and the version and date of your AI conversation consent are stored locally on your device only.</p>
 
+                <h3>Age range from your app store</h3>
+                <ul>
+                    <li>From app versions released on or after December 26, 2026, in some regions where the law requires it, the app checks the age range that Google Play or the App Store provides.</li>
+                    <li>We use it only on your device, to limit features. It is not sent to our server or to our AI provider.</li>
+                    <li>We do not store the value the store gives. Only the category the app follows (adult, 13 to 17, under 13, or not confirmed) and the time of the next check stay on your device. They are removed when you delete the app, but your device's own backup (such as iCloud or Google backup) may include them, as with other app data.</li>
+                </ul>
+
                 <h3>Conversation history on your device</h3>
                 <ul>
                     <li>So that you can come back to them, your conversations with the mentors (your messages and their replies) are kept on your device only, up to the most recent 200 messages with each mentor, and with each pair of philosophers in the Symposium.</li>
@@ -241,8 +249,10 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p><strong>The app does not show ads, and shows no App Tracking Transparency prompt because it does not track you.</strong></p>
 
                 <h2>7. App Permissions</h2>
-                <p>Only when you choose to save a reflection card to Photos does iOS ask for permission to add to your photo library (add-only). The app never reads your photos or sends them to us. Dialogos does not ask for any other permission that needs your approval (such as camera, microphone, location, contacts, notifications, or tracking).</p>
-                <p>The app only uses the network connection to reach our server and each store's payment system for purchases.</p>
+                <p>Only when you choose to save a reflection card to Photos does iOS ask for permission to add to your photo library (add-only). The app never reads your photos or sends them to us.</p>
+                <p>From app versions released on or after December 26, 2026, in some regions where the law requires it, the store may ask whether to share your age range with the app. You can use the app without sharing it.</p>
+                <p>Dialogos does not ask for any other permission that needs your approval (such as camera, microphone, location, contacts, notifications, or tracking).</p>
+                <p>The app only uses the network connection to reach our server, each store's payment system for purchases, and the age-range check described above.</p>
 
                 <h2>8. Data Destruction</h2>
                 <p>When personal information is no longer needed — its retention period has ended or its purpose has been achieved — we destroy it without delay.</p>
@@ -293,6 +303,14 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li>the app shows crisis-support contacts for your region when a message suggests a crisis</li>
                     <li>you can report any reply (section 2)</li>
                 </ul>
+                <p>If the age range from the store shows that a user is under 13, the app does the following (app versions released on or after December 26, 2026):</p>
+                <ul>
+                    <li>it does not send what they write to AI; conversations with the mentors and the Symposium are not available</li>
+                    <li>it does not accept reports of replies, so the reply and message a report contains do not reach our server</li>
+                    <li>it does not show the purchase screen and, even if there is an earlier purchase, does not send the store receipt or the anonymous device identifier to our server to check it</li>
+                    <li>today's line, the sources and crisis-support contacts stay available</li>
+                </ul>
+                <p>From the same versions, before anyone talks with the mentors, the app asks every user to confirm that they are an adult, or that a parent or guardian has read the AI conversation consent with them and agreed.</p>
 
                 <h2>12. International Data Transfers</h2>
                 <p>To provide the app, we transfer information outside your country (entrusting its processing or storage) as follows.</p>
@@ -385,6 +403,12 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
                 <h2>15. Changes to this Policy</h2>
                 <p>We may update this policy; we will revise the effective date above and, for material changes, surface a notice in the app.</p>
+                <p><strong>Revised December 26, 2026</strong></p>
+                <ul>
+                    <li>How the app checks the age range from your app store, and what stays on your device, was added (section 2).</li>
+                    <li>What the app does when a user is confirmed to be under 13, and the confirmation by a parent or guardian, were added (section 11).</li>
+                    <li>The age-range check was added to the purposes (section 1) and App Permissions (section 7).</li>
+                </ul>
                 <p><strong>Revised November 19, 2026</strong></p>
                 <ul>
                     <li>A per-device counter of the free Symposium rounds played was added (free rounds are now counted apart from deep answers).</li>
