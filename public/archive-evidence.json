@@ -104,6 +104,40 @@
       }
     },
     {
+      "id": "pipi-bridge-android-123-20261225",
+      "app": "pipi-bridge",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.2.3",
+      "build": "32",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-23",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "하루 끝 ‘오늘의 한국어’와 질문의 뜻",
+        "ja": "一日の終わりの「今日の韓国語」と問題文の意味",
+        "en": "Today’s Korean and question meanings"
+      },
+      "summary": {
+        "ko": "오늘 활동을 마치면 그날 만난 한국어를 세 개까지 그림·소리와 함께 다시 보고, 하나를 집에서 써 봐요. 한국어로 묻는 수학·자연·감정 문제의 뜻을 도움말 언어로 볼 수 있어요. 한글 따라 쓰기 20자 중 14자의 획순을 바로잡았어요.",
+        "ja": "今日の活動を終えると、その日に出てきた韓国語を3つまで絵と音声で振り返り、1つをおうちで使ってみます。韓国語で出る算数・自然・気持ちの問題の意味を、案内の言語で読めます。ハングルのなぞり書き20文字のうち14文字の書き順を修正しました。",
+        "en": "After the day’s activities, see up to three of its Korean phrases again with pictures and sound, and use one at home. Math, nature and feelings questions show their meaning in the help language. Stroke order corrected for 14 of the 20 Hangul letters to trace."
+      },
+      "contentEvidence": {
+        "id": "pipi-bridge-android-123-20261225",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-bridge-123-20261226.json"
+      }
+    },
+    {
       "id": "pipi-legion-android-130-20261225",
       "app": "pipi-legion",
       "platform": "android",

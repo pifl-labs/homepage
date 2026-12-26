@@ -883,8 +883,8 @@ const bridge: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.2.2', updated: '2026-11-23', checkedAt: '2026-12-09' },
-    android: { version: '1.2.2', updated: '2026-12-02', checkedAt: '2026-12-09' },
+    ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },
+    android: { version: '1.2.3', updated: '2026-12-25', checkedAt: '2026-12-26' },
     // 양 스토어 중 실제 최초 공개일은 확인되지 않아 since를 표시하지 않는다.
     checkedAt: '2026-11-02',
   },
@@ -899,8 +899,8 @@ const bridge: AppMeta = {
       ctaSub: '무료로 시작하세요.',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: '하루 10분 루틴',      desc: '활동 10개, 다섯 번째 활동 뒤 짧은 쉼, 그리고 간격 복습 — 아이 호흡에 맞춰 진행합니다.' },
-        { icon: 'fa-language',     title: '부모 안내 5개 언어',   desc: '한국어·영어·일본어·중국어 간체·베트남어로 부모 화면을 제공합니다.' },
+        { icon: 'fa-clock',        title: '하루 10분 루틴',      desc: '활동 10개, 다섯 번째 활동 뒤 짧은 쉼, 그리고 간격 복습 — 아이 호흡에 맞춰 진행합니다. 활동을 마치면 ‘오늘의 한국어’에서 그날 만난 표현을 세 개까지 그림과 소리로 다시 봅니다.' },
+        { icon: 'fa-language',     title: '부모 안내 5개 언어',   desc: '한국어·영어·일본어·중국어 간체·베트남어로 부모 화면을 제공합니다. 한국어로 묻는 수학·자연·감정 문제의 뜻은 한국어를 뺀 네 언어로 볼 수 있습니다.' },
         { icon: 'fa-volume-high',  title: '한국어 음성',          desc: '300개 학습 목표의 한국어 음성을 앱에 담아, 인터넷 없이도 발음을 들려줍니다.' },
         { icon: 'fa-shield-heart', title: '광고·계정·결제 없음',  desc: '아이 화면에 광고가 없고, 진도는 기기 안에만 저장됩니다.' },
       ],
@@ -915,8 +915,8 @@ const bridge: AppMeta = {
       ctaSub: '無料でダウンロード。',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: 'アクティビティ10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。' },
-        { icon: 'fa-language',     title: '保護者案内は5言語',     desc: '韓国語・英語・日本語・簡体中国語・ベトナム語で保護者画面を用意しています。' },
+        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: 'アクティビティ10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。活動を終えると「今日の韓国語」で、その日に出てきた表現を3つまで絵と音声で振り返れます。' },
+        { icon: 'fa-language',     title: '保護者案内は5言語',     desc: '韓国語・英語・日本語・簡体中国語・ベトナム語で保護者画面を用意しています。韓国語で出る算数・自然・気持ちの問題の意味は、日本語など韓国語以外の4言語で読めます。' },
         { icon: 'fa-volume-high',  title: '韓国語の音声',          desc: '300の学習目標すべての韓国語音声をアプリに収録。ネットがなくても発音を聞けます。' },
         { icon: 'fa-shield-heart', title: '広告・アカウント・課金なし', desc: '子どもの画面に広告はなく、進捗は端末内にのみ保存されます。' },
       ],
@@ -931,8 +931,8 @@ const bridge: AppMeta = {
       ctaSub: 'Free to download.',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a short break after the fifth, and spaced review — paced to a small child.' },
-        { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese.' },
+        { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a short break after the fifth, and spaced review — paced to a small child. At the end, Today’s Korean brings back up to three of the day’s phrases with pictures and sound.' },
+        { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese. Math, nature and feelings questions are asked in Korean and show their meaning in the other four languages.' },
         { icon: 'fa-volume-high',  title: 'Korean audio',         desc: 'Korean audio for all 300 learning goals ships inside the app, so pronunciation works offline.' },
         { icon: 'fa-shield-heart', title: 'No ads, account or purchases', desc: 'Nothing is sold to the child, and progress stays on the device.' },
       ],

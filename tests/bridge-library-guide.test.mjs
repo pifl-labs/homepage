@@ -297,7 +297,8 @@ test('built cards: notes describe 1.1.2 practice and Skip tracing by version (li
   for (const html of [cards, cardsPrint]) {
     assert.ok(html.includes('In version 1.1.2 and later, practice is chosen again on every visit'));
     assert.ok(html.includes('<span class="bl-ui">Skip tracing</span> button lets a child move on without tracing'));
-    assert.ok(html.includes('Topic content is the same from version 1.1.0 through 1.2.2'));
+    assert.ok(plain(html).includes('Topic content follows version 1.2.3 or later'));
+    assert.ok(plain(html).includes('From version 1.1.0 through 1.2.2 the topics, items and tags are the same, but 24 grown-up tips and 17 off-screen missions'));
     assert.doesNotMatch(html, /Korean Bridge 1\.1\.0 curriculum/);
   }
 });
