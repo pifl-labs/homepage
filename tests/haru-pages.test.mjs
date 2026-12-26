@@ -165,9 +165,9 @@ test('privacy pages carry the verified facts in every locale', { skip }, () => {
 test('privacy pages explain the store age range check in every locale', { skip }, () => {
   // 앱 1.5.1(haru release/1.5.1): 기기에 남는 것은 구분·보호자 승인 상태·다음 확인 시각뿐, 보호 대상이면 플레이 기록을 모으지도 보내지도 않는다.
   const facts = {
-    ko: ['앱 1.5.1 버전부터', '성인, 13~17세, 13세 미만, 확인되지 않음', '스토어가 준 값은 저장하지 않고', "'플레이 기록 보내기' 설정과 관계없이", '게임의 모든 기능을 그대로 이용할 수 있습니다', '지역이 바뀌어도 그대로 따릅니다', '회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다', '연령대 확인(제2조)뿐입니다', "'옆에 탈게'", '<strong>2026년 12월 26일 개정</strong>'],
-    en: ['from app version 1.5.1', 'adult, 13 to 17, under 13, or not confirmed', "The App does not keep the store's original answer", 'whatever the Send Play Data setting is', 'Every feature of the game stays available', 'even if you move to another region', "we never receive a user's age or age range through the App", 'the store age range check (Section 2)', "“I'll ride beside you”", '<strong>Revised December 26, 2026</strong>'],
-    ja: ['アプリのバージョン1.5.1から', '成人、13〜17歳、13歳未満、未確認', 'ストアから受け取った値は保存せず', '「プレイ記録の送信」の設定にかかわらず', 'ゲームのすべての機能をそのまま利用できます', '別の地域に移っても従います', '利用者の年齢や年齢層を受け取ることはありません', '年齢層の確認（第2条）だけです', '「となりに乗るよ」', '<strong>2026年12月26日改定</strong>'],
+    ko: ['앱 1.5.1 버전부터', '성인, 13~17세, 13세 미만, 확인되지 않음', '스토어가 준 값은 저장하지 않고', "'플레이 기록 보내기' 설정과 관계없이", '게임의 모든 기능을 그대로 이용할 수 있습니다', '지역이 바뀌어도 그대로, 위의 경우보다 먼저 따릅니다', '그런 지역인지 스토어에서 확인할 수 없는 경우에는', '회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다', '연령대 확인(제2조)뿐입니다', "'옆에 탈게'", '<strong>2026년 12월 26일 개정</strong>'],
+    en: ['from app version 1.5.1', 'adult, 13 to 17, under 13, or not confirmed', "The App does not keep the store's original answer", 'whatever the Send Play Data setting is', 'Every feature of the game stays available', 'even if you move to another region', 'or when the store cannot tell the App whether the user is in one of these regions', "we never receive a user's age or age range through the App", 'the store age range check (Section 2)', "“I'll ride beside you”", '<strong>Revised December 26, 2026</strong>'],
+    ja: ['アプリのバージョン1.5.1から', '成人、13〜17歳、13歳未満、未確認', 'ストアから受け取った値は保存せず', '「プレイ記録の送信」の設定にかかわらず', 'ゲームのすべての機能をそのまま利用できます', '別の地域に移っても従います', 'その他の地域や、該当する地域かどうかをストアから確認できない場合は', '利用者の年齢や年齢層を受け取ることはありません', '年齢層の確認（第2条）だけです', '「となりに乗るよ」', '<strong>2026年12月26日改定</strong>'],
   };
   for (const locale of LOCALES) {
     const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");

@@ -169,10 +169,10 @@ const chrome = {
         <p><strong>끄는 방법</strong>: 앱의 <strong>기록 → 설정 → 개인정보</strong>에서 <strong>'플레이 기록 보내기'</strong>를 끄면, 기기에 모아 두고 아직 보내지 않은 기록을 지우고 그 뒤로는 기록을 모으거나 보내지 않습니다. 무작위 설치 번호는 기기에 남지만 보내지 않습니다.</p>
         <p><strong>스토어 연령대 확인</strong>(앱 1.5.1 버전부터): 앱은 이용자의 연령대를 확인하도록 법이 요구하는 지역(예: 미국 일부 주)인지를 스토어에 묻습니다. 그런 지역이면 스토어가 연령대를 앱에 알려 줄지 묻는 창을 띄울 수 있습니다. 앱은 이 확인을 연령 관련 법을 지키는 데만 쓰며, 확인이 끝나기 전에는 플레이 기록을 보내지 않습니다. 확인 결과가 어떻든 게임의 모든 기능을 그대로 이용할 수 있습니다.</p>
         <ul>
-          <li><strong>스토어가 18세 미만이라고 알려 주거나 연령대를 확인할 수 없는 경우</strong>(알려 주지 않기로 한 경우 포함): '플레이 기록 보내기' 설정과 관계없이 플레이 기록을 모으거나 보내지 않고, 기기에 모아 둔 기록도 지웁니다.</li>
-          <li><strong>스토어가 18세 이상이라고 알려 준 경우</strong>: 플레이 기록을 설정에 따라 보냅니다.</li>
+          <li><strong>법이 요구하는 지역에서, 스토어가 18세 미만이라고 알려 주거나 연령대를 확인할 수 없는 경우</strong>(알려 주지 않기로 한 경우 포함): '플레이 기록 보내기' 설정과 관계없이 플레이 기록을 모으거나 보내지 않고, 기기에 모아 둔 기록도 지웁니다.</li>
+          <li><strong>법이 요구하는 지역에서, 스토어가 18세 이상이라고 알려 준 경우</strong>: 플레이 기록을 설정에 따라 보냅니다.</li>
           <li><strong>법이 요구하는 지역이 아니거나, 그런 지역인지 스토어에서 확인할 수 없는 경우</strong>(오래된 운영체제, 인터넷 연결 없음 등): 창이 뜨지 않으며, 플레이 기록을 설정에 따라 보냅니다.</li>
-          <li><strong>전에 확인한 결과가 기기에 남아 있는 경우</strong>: 위의 경우보다 그 결과를 먼저 따릅니다. 스토어가 알려 준 연령대로 정한 결과는 다음 확인 시각까지(최대 1년) 지역이 바뀌어도 그대로 따릅니다. 다시 확인할 때 새 답을 받지 못하거나 지역을 확인할 수 없으면 전에 확인한 결과를 계속 따릅니다.</li>
+          <li><strong>전에 확인한 결과가 기기에 남아 있는 경우</strong>: 스토어가 알려 준 연령대로 정한 결과는 다음 확인 시각까지(최대 1년) 지역이 바뀌어도 그대로, 위의 경우보다 먼저 따릅니다. 그 뒤에 새 답을 받지 못하거나 그런 지역인지 확인할 수 없으면 그 결과를 계속 따릅니다. 확인 시각이 지난 결과나 '확인되지 않음'으로 남은 결과는, 법이 요구하는 지역이 아니라고 스토어가 알려 주면 지우고 그때부터 플레이 기록을 설정에 따라 보냅니다.</li>
         </ul>
         <p>보호자 승인 상태는 보호자가 앱의 중요한 변경을 승인했는지를 스토어가 알려 주는 값이며, 앱은 스토어에 다시 확인할 때를 정하는 데만 씁니다.</p>
 
@@ -259,7 +259,7 @@ const chrome = {
         <p>'새 꿈 묶음' 등 앱 내 구매의 결제는 Apple(App Store) 또는 Google(Google Play)이 처리하며, 회사는 결제 정보를 받지 않습니다. 앱을 내려받고 결제하는 과정의 정보는 <a href="https://www.apple.com/kr/legal/privacy/" target="_blank" rel="noopener">Apple의 개인정보 처리방침</a> 또는 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">Google 개인정보처리방침</a>에 따라 처리됩니다. 산 것을 다시 설치한 앱이나 다른 기기에서 되찾으려면 앱의 <strong>기록 → 설정 → 구매</strong>에서 <strong>'구매 복원'</strong>을 누르세요.</p>
 
         <h2>제8조 (아동의 개인정보 보호)</h2>
-        <p>회사는 앱을 통해 개인을 알아볼 수 있는 정보를 받지 않으므로 만 14세 미만 아동의 개인정보도 수집하지 않습니다. 이용자의 연령대를 확인하도록 법이 요구하는 지역(예: 미국 일부 주)에서는, 스토어가 18세 미만이라고 앱에 알려 주거나 연령대를 확인할 수 없으면 플레이 기록을 모으거나 보내지 않습니다. 연령대는 기기 안에서만 쓰며, 회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다(제2조). 그 밖의 지역에서는 '플레이 기록 보내기' 설정(기본값 켬)에 따라 익명 플레이 기록을 보냅니다. 어느 지역에서나 기록 → 설정 → 개인정보 → '플레이 기록 보내기'에서 끌 수 있습니다. 다만 만 14세 미만 아동이 이메일로 문의하는 경우에는 법정대리인의 동의가 필요할 수 있습니다. 보호자는 <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>로 문의하실 수 있습니다.</p>
+        <p>회사는 앱을 통해 개인을 알아볼 수 있는 정보를 받지 않으므로 만 14세 미만 아동의 개인정보도 수집하지 않습니다. 이용자의 연령대를 확인하도록 법이 요구하는 지역(예: 미국 일부 주)에서는, 스토어가 18세 미만이라고 앱에 알려 주거나 연령대를 확인할 수 없으면 플레이 기록을 모으거나 보내지 않습니다. 연령대는 기기 안에서만 쓰며, 회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다(제2조). 그 밖의 지역이거나 그런 지역인지 스토어에서 확인할 수 없는 경우에는 '플레이 기록 보내기' 설정(기본값 켬)에 따라 익명 플레이 기록을 보냅니다(전에 확인한 결과가 기기에 남아 있는 경우는 제2조 참고). 어느 지역에서나 기록 → 설정 → 개인정보 → '플레이 기록 보내기'에서 끌 수 있습니다. 다만 만 14세 미만 아동이 이메일로 문의하는 경우에는 법정대리인의 동의가 필요할 수 있습니다. 보호자는 <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>로 문의하실 수 있습니다.</p>
 
         <h2>제9조 (개인정보의 파기절차 및 방법)</h2>
         <ul>
@@ -396,10 +396,10 @@ const chrome = {
         <p><strong>How to turn it off</strong>: In the App, go to <strong>Records → Settings → Privacy</strong> and turn off <strong>Send Play Data</strong> (Korean version: <span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>). The App then deletes the records waiting on your device that have not been sent yet, and stops collecting and sending records. The random install number stays on your device but is not sent.</p>
         <p><strong>Store age range check</strong> (from app version 1.5.1): The App asks the store whether you are in a region where the law requires apps to check users' age range (such as some U.S. states). If you are, the store may ask whether to share your age range with the App. The App uses this check only to comply with age-related laws, and does not send play records until the check is finished. Every feature of the game stays available, whatever the result.</p>
         <ul>
-          <li><strong>If the store says you are under 18, or your age range cannot be confirmed</strong> (including when you choose not to share it): The App does not collect or send play records, whatever the Send Play Data setting is, and deletes any records waiting on your device.</li>
-          <li><strong>If the store says you are 18 or older</strong>: Play records are sent according to your setting.</li>
+          <li><strong>If you are in one of these regions, and the store says you are under 18 or your age range cannot be confirmed</strong> (including when you choose not to share it): The App does not collect or send play records, whatever the Send Play Data setting is, and deletes any records waiting on your device.</li>
+          <li><strong>If you are in one of these regions, and the store says you are 18 or older</strong>: Play records are sent according to your setting.</li>
           <li><strong>If you are not in one of these regions, or the store cannot tell the App whether you are</strong> (for example, on an older operating system or without an internet connection): You are not asked anything, and play records are sent according to your setting.</li>
-          <li><strong>If the result of an earlier check is still on your device</strong>: The App follows that result first, ahead of the cases above. A result based on an age range from the store is followed until the time of the next check (up to 1 year), even if you move to another region. If a later check gets no new answer, or the store cannot tell which region you are in, the App keeps following the earlier result.</li>
+          <li><strong>If the result of an earlier check is still on your device</strong>: A result based on an age range from the store is followed ahead of the cases above until the time of the next check (up to 1 year), even if you move to another region. If a later check gets no new answer, or the store cannot tell whether you are in one of these regions, the App keeps following the earlier result. If the time of the next check has passed, or the result is “not confirmed”, the App deletes the result once the store says you are not in one of these regions, and from then on play records are sent according to your setting.</li>
         </ul>
         <p>The approval status is what the store reports about whether a parent or guardian has approved a significant change to the App. The App uses it only to decide when to check with the store again.</p>
 
@@ -486,7 +486,7 @@ const chrome = {
         <p>Payments for in-app purchases such as the New Dreams Bundle are handled by Apple (App Store) or Google (Google Play), and we do not receive payment information. Information involved in downloading the App and paying is handled under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a> or <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google's Privacy Policy</a>. To recover a purchase after reinstalling the App or on another device, go to <strong>Records → Settings → Purchases</strong> in the App and tap <strong>Restore Purchases</strong> (Korean version: <span lang="ko">기록 → 설정 → 구매 → 구매 복원</span>).</p>
 
         <h2>8. Children's Privacy</h2>
-        <p>Because we do not receive any information through the App that can identify an individual, we do not collect personal data from children under 14 either. In regions where the law requires apps to check users' age range (such as some U.S. states), the App does not collect or send play records if the store says the user is under 18 or the age range cannot be confirmed. The age range is used only on the device, and we never receive a user's age or age range through the App (Section 2). In other regions, anonymous play records are sent according to the Send Play Data setting, which is on by default. In any region, they can be turned off in Records → Settings → Privacy → Send Play Data (Korean version: <span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>). If a child under 14 contacts us by email, however, the consent of a legal guardian may be required. Parents and guardians may contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
+        <p>Because we do not receive any information through the App that can identify an individual, we do not collect personal data from children under 14 either. In regions where the law requires apps to check users' age range (such as some U.S. states), the App does not collect or send play records if the store says the user is under 18 or the age range cannot be confirmed. The age range is used only on the device, and we never receive a user's age or age range through the App (Section 2). In other regions, or when the store cannot tell the App whether the user is in one of these regions, anonymous play records are sent according to the Send Play Data setting, which is on by default (see Section 2 for when the result of an earlier check is still on the device). In any region, they can be turned off in Records → Settings → Privacy → Send Play Data (Korean version: <span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>). If a child under 14 contacts us by email, however, the consent of a legal guardian may be required. Parents and guardians may contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
 
         <h2>9. Data Destruction</h2>
         <ul>
@@ -612,7 +612,7 @@ const chrome = {
           <li><strong>新しい物語の開始</strong>（run2）: 新しい物語を始めたとき — この端末で何回目の物語か</li>
           <li><strong>追加の絵のダウンロード結果</strong>（pack）: ダウンロード · あとで · 失敗（短い原因コード） · すべて受け取り済み</li>
           <li><strong>最初の動画</strong>（intro）: この端末で「となりに乗るよ」を押すまで、新しい物語の最初の画面の前に流れる短い動画 — 再生開始 · 何番目の場面でスキップしたか · 最後まで見た（再生中にアプリを閉じると、次回また流れて再び送ります）</li>
-          <li><strong>最初の物語の段階</strong>（first_flow）: この端末での最初の物語で、最初の日の夕食の食卓でハルの質問に答えたとき、ホーム画面 · 予定を立てる · 季節の再生 · 物語の画面に初めて着いたとき、予定の枠を初めて1つ埋めたとき、3枠すべてを初めて埋めたとき（段階ごとに1回） — 段階の名前（選んだ答えは送りません）</li>
+          <li><strong>最初の物語の段階</strong>（first_flow）: この端末での最初の物語で、最初の日の夕食の食卓でハルの質問に答えたとき、ホーム画面 · 予定を組む · 季節の再生 · 物語の画面に初めて着いたとき、予定の枠を初めて1つ埋めたとき、3枠すべてを初めて埋めたとき（段階ごとに1回） — 段階の名前（選んだ答えは送りません）</li>
           <li><strong>手紙の通知</strong>（letter）: ハルの手紙を通知で受け取るかをたずねる画面が出たとき、その画面で答えたとき、端末で通知が許可された、または許可されなかったとき、手紙の通知をタップしてアプリを開いたとき — そのうちのどれに当たるかと、受け取るかどうかの答え（手紙の内容と、通知が届く予定の時刻は送りません）</li>
           <li><strong>購入画面</strong>（pay_view）: 購入ボタンが表示されたとき — 商品名</li>
           <li><strong>購入未完了</strong>（pay_cancel）: 決済がキャンセル・保留・エラーで完了しなかったとき — 商品名とその理由</li>
@@ -623,10 +623,10 @@ const chrome = {
         <p><strong>オフにする方法</strong>: アプリの<strong>記録 → 設定 → プライバシー</strong>で<strong>「プレイ記録の送信」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>）をオフにすると、端末にたまっていてまだ送っていない記録を削除し、それ以降は記録を集めることも送ることもしません。ランダムなインストール番号は端末に残りますが、送信はしません。</p>
         <p><strong>ストアによる年齢層の確認</strong>（アプリのバージョン1.5.1から）: 本アプリは、利用者の年齢層の確認が法律で求められる地域（米国の一部の州など）に当たるかどうかをストアに問い合わせます。該当する地域では、年齢層を本アプリに共有するかをストアがたずねる画面が表示されることがあります。この確認は年齢に関する法律を守るためだけに使い、確認が終わるまでプレイ記録は送りません。確認の結果にかかわらず、ゲームのすべての機能をそのまま利用できます。</p>
         <ul>
-          <li><strong>ストアが18歳未満と知らせた場合や、年齢層を確認できない場合</strong>（共有しないことを選んだ場合を含みます）: 「プレイ記録の送信」の設定にかかわらず、プレイ記録を集めることも送ることもせず、端末にたまっていた記録も削除します。</li>
-          <li><strong>ストアが18歳以上と知らせた場合</strong>: プレイ記録は設定に従って送ります。</li>
+          <li><strong>該当する地域で、ストアが18歳未満と知らせた場合や、年齢層を確認できない場合</strong>（共有しないことを選んだ場合を含みます）: 「プレイ記録の送信」の設定にかかわらず、プレイ記録を集めることも送ることもせず、端末にたまっていた記録も削除します。</li>
+          <li><strong>該当する地域で、ストアが18歳以上と知らせた場合</strong>: プレイ記録は設定に従って送ります。</li>
           <li><strong>該当する地域ではない場合や、該当する地域かどうかをストアから確認できない場合</strong>（OSが古いとき、インターネットに接続していないときなど）: この画面は表示されず、プレイ記録は設定に従って送ります。</li>
-          <li><strong>以前に確認した結果が端末に残っている場合</strong>: 上記の場合よりも、その結果を優先します。ストアが知らせた年齢層に基づく結果には、次に確認する時刻まで（最長1年）、別の地域に移っても従います。再び確認したときに新しい回答を得られない場合や、地域を確認できない場合は、以前の結果に引き続き従います。</li>
+          <li><strong>以前に確認した結果が端末に残っている場合</strong>: ストアが知らせた年齢層に基づく結果には、上記の場合よりも優先して、次に確認する時刻まで（最長1年）、別の地域に移っても従います。その後、新しい回答を得られない場合や、該当する地域かどうかを確認できない場合は、以前の結果に引き続き従います。確認の時刻を過ぎた結果や「未確認」の結果は、該当する地域ではないとストアが知らせた時点で削除し、それ以降のプレイ記録は設定に従って送ります。</li>
         </ul>
         <p>保護者の承認状況とは、アプリの重要な変更を保護者が承認したかどうかをストアが知らせるもので、本アプリはストアに再び確認する時期を決めるためだけに使います。</p>
 
@@ -713,7 +713,7 @@ const chrome = {
         <p>「新しい夢セット」などアプリ内課金の決済はApple（App Store）またはGoogle（Google Play）が処理し、当社は決済情報を受け取りません。本アプリのダウンロードと決済に関する情報は、<a href="https://www.apple.com/jp/legal/privacy/" target="_blank" rel="noopener">Appleのプライバシーポリシー</a>または<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>に従って取り扱われます。再インストールしたアプリや別の端末で購入を取り戻すには、アプリの<strong>記録 → 設定 → 購入</strong>で<strong>「購入を復元」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 구매 → 구매 복원</span>）を押してください。</p>
 
         <h2>第8条 (子どものプライバシー)</h2>
-        <p>当社は本アプリを通じて個人を特定できる情報を受け取らないため、満14歳未満のお子様の個人情報も収集しません。利用者の年齢層の確認が法律で求められる地域（米国の一部の州など）では、ストアが18歳未満と知らせた場合や年齢層を確認できない場合、プレイ記録を集めることも送ることもしません。年齢層は端末内でのみ使い、当社が本アプリを通じて利用者の年齢や年齢層を受け取ることはありません（第2条）。その他の地域では、「プレイ記録の送信」の設定（初期設定はオン）に従って匿名のプレイ記録を送ります。どの地域でも、匿名のプレイ記録は、記録 → 設定 → プライバシー →「プレイ記録の送信」（韓国語版：<span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>）でオフにできます。ただし、満14歳未満のお子様がメールでお問い合わせをする場合は、法定代理人の同意が必要になることがあります。保護者の方は <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までお問い合わせください。</p>
+        <p>当社は本アプリを通じて個人を特定できる情報を受け取らないため、満14歳未満のお子様の個人情報も収集しません。利用者の年齢層の確認が法律で求められる地域（米国の一部の州など）では、ストアが18歳未満と知らせた場合や年齢層を確認できない場合、プレイ記録を集めることも送ることもしません。年齢層は端末内でのみ使い、当社が本アプリを通じて利用者の年齢や年齢層を受け取ることはありません（第2条）。その他の地域や、該当する地域かどうかをストアから確認できない場合は、「プレイ記録の送信」の設定（初期設定はオン）に従って匿名のプレイ記録を送ります（以前に確認した結果が端末に残っている場合は第2条をご覧ください）。どの地域でも、匿名のプレイ記録は、記録 → 設定 → プライバシー →「プレイ記録の送信」（韓国語版：<span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>）でオフにできます。ただし、満14歳未満のお子様がメールでお問い合わせをする場合は、法定代理人の同意が必要になることがあります。保護者の方は <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までお問い合わせください。</p>
 
         <h2>第9条 (個人情報の破棄手続および方法)</h2>
         <ul>
