@@ -35,7 +35,7 @@
     "korean": "안녕",
     "meaning": "hello",
     "tip": "“안녕” means hello. Point to the picture and say it together twice.",
-    "mission": "Find something related to “hello” and say “안녕” in Korean."
+    "mission": "Wave to someone in your family and say “안녕” (hello)."
    },
    {
     "korean": "물",
@@ -2775,32 +2775,32 @@
    {
     "korean": "기뻐요",
     "meaning": "I'm happy.",
-    "tip": "Ask your child for one real experience about happy face.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to happy face. Do not touch any unfamiliar object."
+    "tip": "Share one moment that made you happy today, then ask your child. It is fine if they just smile instead of answering.",
+    "mission": "Turn off the screen, make happy faces in a mirror with a grown-up and say “기뻐요”."
    },
    {
     "korean": "슬퍼요",
     "meaning": "I'm sad.",
-    "tip": "Ask your child for one real experience about sad face.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to sad face. Do not touch any unfamiliar object."
+    "tip": "Let your child know that feeling sad is okay, then choose together what helps when they feel sad, such as a hug or talking.",
+    "mission": "Turn off the screen. If a toy or a picture-book character looks sad, say “슬퍼요” and pat it gently together."
    },
    {
     "korean": "화가 나요",
     "meaning": "I'm angry.",
-    "tip": "Ask your child for one real experience about angry face.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to angry face. Do not touch any unfamiliar object."
+    "tip": "Talk about how anger feels in the body, like a hot face or tight fists, and practice saying it in words instead of hitting.",
+    "mission": "Turn off the screen, squeeze your fists tight, then open them slowly while saying “화가 나요”."
    },
    {
     "korean": "무서워요",
     "meaning": "I'm scared.",
-    "tip": "Ask your child for one real experience about scared face.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to scared face. Do not touch any unfamiliar object."
+    "tip": "Tell your child they can say “무서워요” to a grown-up when they feel scared, and listen as they tell you one thing that scares them.",
+    "mission": "Turn off the screen. Hold a grown-up's hand and say “무서워요”, then the grown-up answers “괜찮아” (it is okay)."
    },
    {
     "korean": "숨을 천천히 쉬어요",
     "meaning": "Breathe slowly.",
-    "tip": "Ask your child for one real experience about slow breathing.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to slow breathing. Do not touch any unfamiliar object."
+    "tip": "Breathe in through the nose for a count of four and out through the mouth for four, three times together.",
+    "mission": "Turn off the screen, lie on your back with a soft toy on your tummy, and watch it rise and fall as you breathe slowly together."
    }
   ]
  },
@@ -2844,26 +2844,26 @@
    {
     "korean": "이를 닦아요",
     "meaning": "Brush your teeth.",
-    "tip": "Ask your child for one real experience about brush teeth.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to brush teeth. Do not touch any unfamiliar object."
+    "tip": "Name a bedtime routine, such as bath, brushing teeth and a story, and let your child say whether brushing comes first, second or third.",
+    "mission": "Turn off the screen, move a finger in front of your mouth like a toothbrush, and say “이를 닦아요”. Keep the finger out of your mouth."
    },
    {
     "korean": "횡단보도에서 기다려요",
     "meaning": "Wait at the crosswalk.",
-    "tip": "Ask your child for one real experience about wait and look.",
+    "tip": "On your fingers, count three things to do before crossing the street: hold a grown-up's hand, stop and wait, and look both ways.",
     "mission": "Turn off the screen and, with a grown-up, point to a crosswalk in a picture book indoors. Do not go near a road for this activity."
    },
    {
     "korean": "뜨거워요",
     "meaning": "It's hot.",
-    "tip": "Ask your child for one real experience about hot bowl.",
+    "tip": "Teach your child not to touch hot things but to say “뜨거워요” and call a grown-up instead.",
     "mission": "Turn off the screen and find a steaming bowl in a picture book. Do not touch hot water or dishes; tell a grown-up if you see one."
    },
    {
     "korean": "봄",
     "meaning": "spring",
-    "tip": "Ask your child for one real experience about spring.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to spring. Do not touch any unfamiliar object."
+    "tip": "Name things you can see or feel in spring, like flowers, sprouts and warm breezes, then talk about which season it is now.",
+    "mission": "Turn off the screen, hold your fingers together like a bud, then open them wide like a flower and say “봄”."
    }
   ]
  },
@@ -2901,32 +2901,32 @@
    {
     "korean": "비가 와요",
     "meaning": "It's raining.",
-    "tip": "Ask your child for one real experience about rain.",
+    "tip": "Think together of what you need on a rainy day, such as an umbrella or boots, and tap your fingers to copy the sound of rain.",
     "mission": "Turn off the screen and, with a grown-up, look for rain from safely indoors or in a picture book. Do not go outside or watch a lightning storm for this activity."
    },
    {
     "korean": "식물이 자라요",
     "meaning": "A plant grows.",
-    "tip": "Ask your child for one real experience about sprout.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to sprout. Do not touch any unfamiliar object."
+    "tip": "Ask your child to count on their fingers what a plant needs to grow: water, sunlight and air.",
+    "mission": "Turn off the screen, curl up small like a sprout, then rise slowly while saying “식물이 자라요”."
    },
    {
     "korean": "동물은 숨을 쉬어요",
     "meaning": "Animals breathe.",
-    "tip": "Ask your child for one real experience about puppy.",
-    "mission": "Turn off the screen and, with a grown-up, point to a puppy in an animal picture book. Do not touch or follow an unfamiliar animal."
+    "tip": "Name animals your child knows, such as a puppy, a cat and a bird, and explain that they all breathe. A rock does not breathe.",
+    "mission": "Turn off the screen and breathe slowly with a hand on your tummy. If you have a pet, stand back a little with a grown-up and watch its tummy rise and fall. Do not touch or follow an unfamiliar animal."
    },
    {
     "korean": "물에 떠요",
     "meaning": "It floats on water.",
-    "tip": "Ask your child for one real experience about leaf.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to leaf. Do not touch any unfamiliar object."
+    "tip": "Compare with your hands: point up for a leaf, which floats on the water, and down for a stone, which sinks even when it is small.",
+    "mission": "Turn off the screen and, with a grown-up, put a leaf and a metal spoon into a bowl of water to see which one floats. Play with water only when a grown-up is with you."
    },
    {
     "korean": "그림자를 찾아요",
     "meaning": "Find the shadow.",
-    "tip": "Ask your child for one real experience about shadow.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to shadow. Do not touch any unfamiliar object."
+    "tip": "Explain that a shadow appears where something blocks the light, then find the shadow of a chair or a cup in the room together and point to it.",
+    "mission": "Turn off the screen and make hand-shadow animals with a grown-up using a flashlight or window light. Do not shine light into anyone's eyes or look directly at the sun."
    }
   ]
  },
@@ -2963,32 +2963,32 @@
    {
     "korean": "빨강과 노랑",
     "meaning": "Red and yellow.",
-    "tip": "Ask your child for one real experience about orange.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to orange. Do not touch any unfamiliar object."
+    "tip": "Say together that red and yellow make orange, then point to something orange at home.",
+    "mission": "Turn off the screen and, with a grown-up, color with a red crayon and then a yellow crayon over the same spot on paper to make orange."
    },
    {
     "korean": "빠르게, 느리게",
     "meaning": "Quickly and slowly.",
-    "tip": "Ask your child for one real experience about snail.",
+    "tip": "Name one fast animal and one slow animal, then clap quickly and then slowly.",
     "mission": "Turn off the screen and, with a grown-up, find a snail in a picture book and pretend to move slowly. Do not touch real snails or wildlife."
    },
    {
     "korean": "큰 소리, 작은 소리",
     "meaning": "Loud and quiet sounds.",
-    "tip": "Ask your child for one real experience about quiet voice.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to quiet voice. Do not touch any unfamiliar object."
+    "tip": "Talk together about where a loud voice is fine, like a playground, and where we use a quiet voice, like a library or near someone who is sleeping.",
+    "mission": "Turn off the screen. When a grown-up raises a hand high, say “안녕하세요” loudly; when the hand goes low, say it quietly."
    },
    {
     "korean": "친구의 말을 들어요",
     "meaning": "Listen to your friend.",
-    "tip": "Ask your child for one real experience about look and listen.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to look and listen. Do not touch any unfamiliar object."
+    "tip": "Practice together: when a friend is talking, look at them and wait until they finish before you speak.",
+    "mission": "Turn off the screen, listen to a short story from a grown-up all the way to the end, then repeat one word you heard."
    },
    {
     "korean": "다름을 존중해요",
     "meaning": "Respect differences.",
-    "tip": "Ask your child for one real experience about be kind and include them.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to be kind and include them. Do not touch any unfamiliar object."
+    "tip": "Talk about how even family members like different foods or colors, and that we can still play together when we are different.",
+    "mission": "Turn off the screen. You and a grown-up each say one thing you like, then together play a game that the other person likes."
    }
   ]
  },
@@ -3024,31 +3024,31 @@
    {
     "korean": "물이 얼어요",
     "meaning": "Water freezes.",
-    "tip": "Ask your child for one real experience about water freezing into ice.",
+    "tip": "Explain that water becomes ice when it gets very cold and turns back into water when it warms up; squeeze a fist for ice and open it for melting.",
     "mission": "Turn off the screen and, with a grown-up, find ice in a picture book. Do not open a freezer alone, hold ice for a long time or taste it for this activity."
    },
    {
     "korean": "바람이 불어요",
     "meaning": "The wind is blowing.",
-    "tip": "Ask your child for one real experience about a leaf moving in the wind.",
-    "mission": "Turn off the screen and, with a grown-up, point to a picture related to a leaf moving in the wind. Do not touch any unfamiliar object."
+    "tip": "Blow gently on a tissue or a piece of paper and watch it move; explain that we cannot see wind but it makes things move.",
+    "mission": "Turn off the screen, hold your arms out like branches, and sway gently when a grown-up says “바람이 불어요”."
    },
    {
     "korean": "구름에서 비가 와요",
     "meaning": "Rain comes from clouds.",
-    "tip": "Ask your child for one real experience about a cloud carrying rain.",
+    "tip": "Explain that tiny water drops in a cloud join into bigger drops and fall as rain; move your hands from high to low as you say it.",
     "mission": "Turn off the screen and, with a grown-up, find a rain cloud in a picture book indoors. During a storm, stay away from windows and do not go outside."
    },
    {
     "korean": "뜨거운 그릇에서 김이 올라와요",
     "meaning": "Steam rises from the hot bowl.",
-    "tip": "Ask your child for one real experience about a steaming hot bowl.",
+    "tip": "Explain that steam rises from hot water, and agree that when your child sees steam, they step back from the bowl and call a grown-up.",
     "mission": "Turn off the screen and find a steaming bowl in a picture book. Do not touch hot water or dishes; tell a grown-up if you see one."
    },
    {
     "korean": "햇빛이 비춰요",
     "meaning": "The sun is shining.",
-    "tip": "Ask your child for one real experience about bright sunlight.",
+    "tip": "Point to a sunny spot and a shady spot and talk about which is brighter and warmer. Never look straight at the sun.",
     "mission": "Turn off the screen and, with a grown-up, point to the sun in a picture book indoors. Never look directly at the real sun."
    }
   ]

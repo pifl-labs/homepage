@@ -39,7 +39,9 @@ const dialogos115=JSON.parse(readFileSync(new URL('../public/archive-dialogos-11
 // 2026-12-26: Hangul Voyage 1.5.2 (40) on both stores (Apple Lookup in KR/JP/US, Play production release), its store names and listing images.
 const voyage152=JSON.parse(readFileSync(new URL('../public/archive-voyage-152-20261226.json',import.meta.url),'utf8'));
 const voyageListing=JSON.parse(readFileSync(new URL('../docs/release/voyage-152-listing-media-20261226.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide141ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+// 2026-12-26: Korean Bridge 1.2.3 (32) on both stores (Apple Lookup in KR/JP/US, Play production release).
+const bridge123=JSON.parse(readFileSync(new URL('../public/archive-bridge-123-20261226.json',import.meta.url),'utf8'));
+const recentIOS=slug=>slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide141ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -66,7 +68,7 @@ const helloStore = exactPlayReceipt('archive-hello-android-112-20261224.json');
 const hello112 = helloStore.releases['pipi-hello-android-112-20261224'].markets.KR;
 // 2026-12-25: Tidewalk Android 1.4.1 (20), Play production release plus the public KR listing.
 const tide141 = exactPlayReceipt('archive-tide-android-141-20261225.json');
-const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide141.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage152.android};
+const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide141.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage152.android,'pipi-bridge':bridge123.android};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
@@ -151,7 +153,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
   const bridgeFleetRow = home.match(/<article\b[^>]*class="fleet-card"[^>]*>(?:(?!<\/article>).)*Korean Bridge(?:(?!<\/article>).)*<\/article>/s)?.[0];
   assert.ok(bridgeFleetRow, `${lang}: Bridge maintenance row`);
   assert.ok(bridgeFleetRow.includes(`v${iosVersion('pipi-bridge')}`), `${lang}: verified version is visible`);
-  assert.match(bridgeFleetRow, /data-fleet-platform="ios".*datetime="2026-11-23".*data-fleet-platform="android".*datetime="2026-12-07"/s, `${lang}: each store keeps its own date`);
+  assert.match(bridgeFleetRow, new RegExp(`data-fleet-platform="ios".*datetime="${iosDay('pipi-bridge')}".*data-fleet-platform="android".*datetime="${playDay('pipi-bridge')}"`, 's'), `${lang}: each store keeps its own date`);
   const focusItem = homeItems.find(a => a.url.endsWith('/pipi-focus/'));
   for (const item of [detailSchema, focusItem]) {
     assert.equal(item.name, name);

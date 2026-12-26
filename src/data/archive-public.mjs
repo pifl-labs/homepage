@@ -21,6 +21,7 @@ import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' w
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
 import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
 import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
+import bridge123 from '../../public/archive-bridge-123-20261226.json' with {type:'json'};
 
 import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
 import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
@@ -1125,7 +1126,26 @@ const voyage152Events = (() => {
  ];
 })();
 
+// Korean Bridge 1.2.3 on Google Play. The iOS record (2026-12-24) is in archive-late-releases-20261224.json and stays as it is;
+// the two share one card. Play Console gives the release day; the listing's own update day is two days earlier.
+const bridge123Event = (() => {
+ const {app,observedAt,android} = bridge123;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('하루 끝 ‘오늘의 한국어’와 질문의 뜻','一日の終わりの「今日の韓国語」と問題文の意味','Today’s Korean and question meanings'),
+  summary:l(
+   '오늘 활동을 마치면 그날 만난 한국어를 세 개까지 그림·소리와 함께 다시 보고, 하나를 집에서 써 봐요. 한국어로 묻는 수학·자연·감정 문제의 뜻을 도움말 언어로 볼 수 있어요. 한글 따라 쓰기 20자 중 14자의 획순을 바로잡았어요.',
+   '今日の活動を終えると、その日に出てきた韓国語を3つまで絵と音声で振り返り、1つをおうちで使ってみます。韓国語で出る算数・自然・気持ちの問題の意味を、案内の言語で読めます。ハングルのなぞり書き20文字のうち14文字の書き順を修正しました。',
+   'After the day’s activities, see up to three of its Korean phrases again with pictures and sound, and use one at home. Math, nature and feelings questions show their meaning in the help language. Stroke order corrected for 14 of the 20 Hangul letters to trace.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-bridge-123-20261226.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ bridge123Event,
  ...voyage152Events,
  ...dialogos115Events,
  legion130Event,
