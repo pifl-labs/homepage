@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-26",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-26 at 17:28 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language. The App Store still served 1.1.2 at the same time.",
+  "releases": {
+    "pipi-hello-android-113-20261226": {
+      "app": "pipi-hello",
+      "platform": "android",
+      "version": "1.1.3",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=KR&hl=ko",
+          "name": "말놀이 새싹: 어린이 일본어",
+          "version": "1.1.3",
+          "listingUpdated": "2026-12-26",
+          "source": "play-public-listing",
+          "releaseNotes": "일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 지금과 똑같아요. 확인한 결과를 앱이 다른 곳으로 보내지 않아요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=JP&hl=ja",
+          "name": "ハングルの芽：子どもの韓国語",
+          "version": "1.1.3",
+          "listingUpdated": "2026-12-26",
+          "source": "play-public-listing",
+          "releaseNotes": "一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面はこれまでと変わりません。確認した結果をアプリが外部に送ることはありません。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=US&hl=en",
+          "name": "KanaSprout: Japanese for Kids",
+          "version": "1.1.3",
+          "listingUpdated": "2026-12-26",
+          "source": "play-public-listing",
+          "releaseNotes": "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere."
+        }
+      },
+      "notesSummary": "법이 요구하는 지역에서만 스토어를 통해 연령대를 확인. 그때 기기에 연령대 공유 안내가 뜰 수 있음. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 밖으로 보내지 않음. 새 화면 없음."
+    }
+  }
+}

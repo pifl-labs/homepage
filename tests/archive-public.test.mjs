@@ -435,7 +435,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-legion-android-130-20261225.json','/archive-hello-android-112-20261224.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-legion-android-130-20261225.json','/archive-hello-android-112-20261224.json','/archive-hello-android-113-20261226.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -795,6 +795,12 @@ test('Photo Outlines Android 1.4.2: an Android-only card while the App Store ser
   assert.ok(android.releaseNotes[lang].replace(/'/g,'’').includes(term),lang+' notes '+term);
  }
  assert.deepEqual(liveApps.find(a=>a.slug==='pipi-draw').release.android,{version:'1.4.2',updated:android.date,checkedAt:observedAt});
+});
+test('KanaSprout 1.1.3 is a Google Play card only until the App Store serves it',()=>{
+ const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.3');
+ assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]),[['android','2026-12-26','KR · JP · US']]);
+ // The check runs only where the law requires it, and it changes nothing in the app.
+ assert.match(mine[0].summary.ko,/해당하는 지역에서만.*그대로/);assert.match(mine[0].summary.ja,/対象の地域だけ.*変わらず/);assert.match(mine[0].summary.en,/only in those regions.*stay the same/);
 });
 test('KanaSprout 1.1.2: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.2');

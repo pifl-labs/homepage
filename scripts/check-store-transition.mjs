@@ -66,13 +66,13 @@ const legion130 = legionStore.releases['pipi-legion-android-130-20261225'].marke
 // 2026-12-24: BP Diary 1.1.3 (7), Play production release history plus the public listing in KR/JP/US.
 const bp113 = exactPlayReceipt('archive-bp-android-releases-20261224.json').releases['pipi-bp-android-113-20261224'];
 // 2026-12-24: KanaSprout Android 1.1.2, public listing read in KR/JP/US.
-const helloStore = exactPlayReceipt('archive-hello-android-112-20261224.json');
-const hello112 = helloStore.releases['pipi-hello-android-112-20261224'].markets.KR;
+const helloStore = exactPlayReceipt('archive-hello-android-113-20261226.json');
+const hello113 = helloStore.releases['pipi-hello-android-113-20261226'].markets.KR;
 // 2026-12-26: Tidewalk Android 1.4.2 (21), Play production release plus the public KR listing.
 const tide142 = exactPlayReceipt('archive-tide-android-142-20261226.json');
 // 2026-12-26: Photo Outlines Android 1.4.2 (74), Play production release plus the public listing in KR/JP/US.
 const draw142 = exactPlayReceipt('archive-draw-android-142-20261226.json');
-const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage152.android,'pipi-bridge':bridge123.android};
+const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello113,date:hello113.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage152.android,'pipi-bridge':bridge123.android};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
@@ -90,7 +90,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, hello112ios.observedAt, tide141ios.observedAt, hello112ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, hello112ios.observedAt, tide141ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {
