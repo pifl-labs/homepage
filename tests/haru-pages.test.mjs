@@ -136,8 +136,8 @@ test('Haru pages use the 1.2.0 names and drop Korean-only, Korean-storefront, ol
 
 test('privacy pages carry the verified facts in every locale', { skip }, () => {
   const retention = { ko: '<strong>2년</strong>', en: '<strong>2 years</strong>', ja: '<strong>2年</strong>' };
-  // 시행일 2026-12-26: 스토어 연령대 확인(앱 1.5.1)을 더한 날(처음 시행 2026-11-25 와 12-18 개정도 제15조에 남긴다).
-  const effective = { ko: '시행일: 2026년 12월 26일', en: 'Effective Date: December 26, 2026', ja: '施行日: 2026年12月26日' };
+  // 시행일 2026-12-27: 앱의 실제 동작과 다시 대조해 고친 날(처음 시행 2026-11-25 와 12-18·12-26 개정도 제15조에 남긴다).
+  const effective = { ko: '시행일: 2026년 12월 27일', en: 'Effective Date: December 27, 2026', ja: '施行日: 2026年12月27日' };
   const revised = { ko: '2026년 12월 18일 개정', en: 'Revised December 18, 2026', ja: '2026年12月18日改定' };
   const firstEffective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
   // 끄는 곳·복원 버튼은 그 언어판 화면 글자로 먼저 적는다(한국어판 글자는 아래 공통 검사가 본다).
@@ -165,9 +165,23 @@ test('privacy pages carry the verified facts in every locale', { skip }, () => {
 test('privacy pages explain the store age range check in every locale', { skip }, () => {
   // 앱 1.5.1(haru release/1.5.1): 기기에 남는 것은 구분·보호자 승인 상태·다음 확인 시각뿐, 보호 대상이면 플레이 기록을 모으지도 보내지도 않는다.
   const facts = {
-    ko: ['앱 1.5.1 버전부터', '성인, 13~17세, 13세 미만, 확인되지 않음', '스토어가 준 값은 저장하지 않고', "'플레이 기록 보내기' 설정과 관계없이", '게임의 모든 기능을 그대로 이용할 수 있습니다', '지역이 바뀌어도 그대로, 위의 경우보다 먼저 따릅니다', '그런 지역인지 스토어에서 확인할 수 없는 경우에는', '회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다', '연령대 확인(제2조)뿐입니다', "'옆에 탈게'", '<strong>2026년 12월 26일 개정</strong>'],
-    en: ['from app version 1.5.1', 'adult, 13 to 17, under 13, or not confirmed', "The App does not keep the store's original answer", 'whatever the Send Play Data setting is', 'Every feature of the game stays available', 'even if you move to another region', 'or when the store cannot tell the App whether the user is in one of these regions', "we never receive a user's age or age range through the App", 'the store age range check (Section 2)', "“I'll ride beside you”", '<strong>Revised December 26, 2026</strong>'],
-    ja: ['アプリのバージョン1.5.1から', '成人、13〜17歳、13歳未満、未確認', 'ストアから受け取った値は保存せず', '「プレイ記録の送信」の設定にかかわらず', 'ゲームのすべての機能をそのまま利用できます', '別の地域に移っても従います', 'その他の地域や、該当する地域かどうかをストアから確認できない場合は', '利用者の年齢や年齢層を受け取ることはありません', '年齢層の確認（第2条）だけです', '「となりに乗るよ」', '<strong>2026年12月26日改定</strong>'],
+    ko: ['앱 1.5.1 버전부터', '성인, 13~17세, 13세 미만, 확인되지 않음', '스토어가 준 값은 저장하지 않고', "'플레이 기록 보내기' 설정과 관계없이", '게임의 모든 기능을 그대로 이용할 수 있습니다', '지역이 바뀌어도 그대로, 위의 경우보다 먼저 따릅니다', '그런 지역인지 스토어에서 확인할 수 없는 경우에는', '회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다', '스토어 연령대 확인, 스토어 평점 창(제2조)뿐입니다', "'옆에 탈게'", '<strong>2026년 12월 26일 개정</strong>'],
+    en: ['from app version 1.5.1', 'adult, 13 to 17, under 13, or not confirmed', "The App does not keep the store's original answer", 'whatever the Send Play Data setting is', 'Every feature of the game stays available', 'even if you move to another region', 'or when the store cannot tell the App whether the user is in one of these regions', "we never receive a user's age or age range through the App", 'the store age range check and the store rating prompt (Section 2)', "“I'll ride beside you”", '<strong>Revised December 26, 2026</strong>'],
+    ja: ['アプリのバージョン1.5.1から', '成人、13〜17歳、13歳未満、未確認', 'ストアから受け取った値は保存せず', '「プレイ記録の送信」の設定にかかわらず', 'ゲームのすべての機能をそのまま利用できます', '別の地域に移っても従います', 'その他の地域や、該当する地域かどうかをストアから確認できない場合は', '利用者の年齢や年齢層を受け取ることはありません', '年齢層の確認・ストアの評価画面（第2条）だけです', '「となりに乗るよ」', '<strong>2026年12月26日改定</strong>'],
+  };
+  for (const locale of LOCALES) {
+    const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");
+    for (const fact of facts[locale]) assert.ok(body.includes(fact), `${locale}: ${fact}`);
+  }
+});
+
+test('privacy pages say what stays on the device, when records stop and when copies go, in every locale', { skip }, () => {
+  // haru release/1.5.1 과 다시 대조(2026-12-27): 평점 창(review.gd)·안내 기록·팩 답의 묶음(pack_asks.gd tag)·4xx 는 바로 버림(analytics_queue.gd verdict)·
+  // 다시 켤 때 꺼 둔 동안의 한 건(analytics.gd observe — 앱이 고쳐지면 이 줄도 함께 고친다)·통계용 사본(tools/analytics/snapshot.py).
+  const facts = {
+    ko: ['스토어 평점 창', '평점 창을 요청한 적이 있는지', '마지막 묶음만 물었을 때는 어느 묶음이었는지 포함', '저장한 파일은 회사로 전송되지 않음', '두 때가 겹치면 한 번만', '다시 보내지 않고 바로 버립니다', '끄는 순간 이미 보내고 있던 기록은 전송될 수 있고', '통계가 끝나면 삭제하며, 늦어도 같은 2년 안에', '신속하고 공정한 절차에 따라', '<strong>2026년 12월 27일 개정</strong>'],
+    en: ['Store rating prompt', 'whether the App has requested the rating prompt', 'only the last pack was offered, the answer includes which one', 'the saved files are never sent to us', 'only once if both apply at the same time', 'discarded right away and not sent again', 'Records already being sent at the moment you turn it off may still be delivered', 'deleted once the statistics are done, and in any case within the same 2 years', 'through prompt and fair procedures', '<strong>Revised December 27, 2026</strong>'],
+    ja: ['ストアの評価画面', '評価画面を依頼したことがあるかどうか', '最後のパックだけをたずねた場合は、どちらだったかを含みます', '保存したファイルは当社に送信されません', '2つの時期が重なった場合は1回だけ', '送り直さずすぐに破棄します', 'オフにした時点ですでに送信中だった記録は届くことがあります', '統計が終わりしだい、遅くとも同じ2年以内に削除します', '迅速かつ公正な手続により', '<strong>2026年12月27日改定</strong>'],
   };
   for (const locale of LOCALES) {
     const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");
