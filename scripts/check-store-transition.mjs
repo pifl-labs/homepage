@@ -39,7 +39,9 @@ const dialogos115=JSON.parse(readFileSync(new URL('../public/archive-dialogos-11
 // 2026-12-26: Hangul Voyage 1.5.2 (40) on both stores (Apple Lookup in KR/JP/US, Play production release), its store names and listing images.
 const voyage152=JSON.parse(readFileSync(new URL('../public/archive-voyage-152-20261226.json',import.meta.url),'utf8'));
 const voyageListing=JSON.parse(readFileSync(new URL('../docs/release/voyage-152-listing-media-20261226.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide140ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+// 2026-12-26: KanaSprout iOS 1.1.2 (Apple Lookup, KR/JP/US).
+const hello112ios=JSON.parse(readFileSync(new URL('../public/archive-hello-ios-112-20261226.json',import.meta.url),'utf8'));
+const recentIOS=slug=>slug==='pipi-hello'?hello112ios.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide140ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -84,7 +86,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, tide140ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, tide140ios.observedAt, hello112ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {

@@ -42,6 +42,5 @@ test('Skylayer’s matching plane release is paired without erasing either store
  assert.deepEqual(card.releases.map(r=>[r.platform,r.publication.date]),[
   ['ios','2026-12-24'],['android','2026-12-23'],
  ]);
- assert.ok(!publicArchiveEvents.some(r=>(r.app==='pipi-hello'&&r.platform==='ios'&&r.version==='1.1.2')||
-   (r.app==='pipi-legion'&&r.platform==='ios'&&['1.2.0','1.2.3'].includes(r.version))));
+ assert.ok(!publicArchiveEvents.some(r=>(r.app==='pipi-legion'&&r.platform==='ios'&&['1.2.0','1.2.3'].includes(r.version))));
 });

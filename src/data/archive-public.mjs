@@ -37,6 +37,7 @@ import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type
 import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import hello112ios from '../../public/archive-hello-ios-112-20261226.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
 import tide141 from '../../public/archive-tide-android-141-20261225.json' with {type:'json'};
@@ -946,21 +947,33 @@ const lateDec24Events = Object.entries(lateDec24.releases).map(([id,r]) => {
  };
 });
 
-// KanaSprout 1.1.2 on Google Play: sounds only. Picture books exist in the Korean and Japanese editions, so English leaves them out.
-const hello112Event = (() => {
+// KanaSprout 1.1.2: sounds only. Both stores published the same notes; each record keeps its own date and source.
+// Picture books exist in the Korean and Japanese editions, so English leaves them out.
+const hello112Events = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hello112.releases), date=markets.KR.listingUpdated;
- return {
-  id,app,platform,version,kind:'released',source:'public-store',
-  url:markets.KR.url,date,observedAt:hello112.observedAt,region:archivedMarkets(markets),
-  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+ const ios=checkMarkets(hello112ios.ios);
+ const copy = {
   title:l('정답·오답 소리가 또렷해졌어요','正解・まちがいの音がはっきり聞こえます','Right-answer and wrong-answer sounds are easier to hear'),
   summary:l(
    '글자 발음보다 작아 잘 들리지 않던 정답·오답 소리를 또렷한 소리로 바꿨어요. 쓰기 연습에서 획을 맞게 그으면 톡 소리가 나고, 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요.',
    '文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習では、一画ずつ正しくなぞるたびに軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。',
    'The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easier to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime.',
   ),
-  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello112.observedAt,url:'/archive-hello-android-112-20261224.json'},
  };
+ return [
+  {
+   id,app,platform,version,kind:'released',source:'public-store',
+   url:markets.KR.url,date,observedAt:hello112.observedAt,region:archivedMarkets(markets),
+   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,...copy,
+   contentEvidence:{id,kind:'store-release-notes',checkedAt:hello112.observedAt,url:'/archive-hello-android-112-20261224.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+   url:ios.storeUrl,date:ios.dateKST,observedAt:hello112ios.observedAt,region:archivedMarkets(hello112ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:hello112ios.observedAt,url:'/archive-hello-ios-112-20261226.json'},
+  },
+ ];
 })();
 
 // Tidewalk 1.4.0: saved sea road visits. Both stores published the same notes; each record keeps its own date and source.
@@ -1121,7 +1134,7 @@ export const publicArchiveEvents = [
  gathering132Event,
  tide141Event,
  ...tide140Events,
- hello112Event,
+ ...hello112Events,
  ...lateDec24Events,
  ...dec24Events,
  ...bpEvents,

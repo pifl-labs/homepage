@@ -9,6 +9,8 @@ const sharedReleasePairs = [
  ['pipi-word-voyage-android-152-20261226','pipi-word-voyage-ios-152-20261226'],
  // Dialogos 1.1.5: the same notes in all three languages on both stores, from one build of the app.
  ['dialogos-android-115-20261226','dialogos-ios-115-20261226'],
+ // KanaSprout 1.1.2: the same notes on both stores in all three languages.
+ ['pipi-hello-android-112-20261224','pipi-hello-ios-112-20261226'],
  // The shared dinner-table scope is confirmed in Apple notes and Haru's versioned release.
  ['haru-android-150-20261224','haru-ios-150-20261224'],
 
