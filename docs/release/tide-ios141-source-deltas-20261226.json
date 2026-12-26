@@ -1,0 +1,36 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "3c2ec179a351302923fcedcae0ec9223e1d1aedd58af6693e74727de42e41af0",
+    "afterSHA256": "b5c1f845206ff8f2fc52738f39e6aedb4fa967daf01786a05b87da65827c4542",
+    "deltas": [
+      {
+        "old": "  // iOS 1.4.0: public/archive-tide-ios-140-20261225.json. Android 1.4.1: public/archive-tide-android-141-20261225.json.\n  // The high-tide caution is described as Android only until the App Store serves 1.4.1. Keep its limits in the same card.\n  release: {\n    ios: { version: '1.4.0', updated: '2026-12-25', checkedAt: '2026-12-25' },\n",
+        "new": "  // 1.4.1 on both Korean stores: public/archive-tide-ios-141-20261226.json, public/archive-tide-android-141-20261225.json.\n  // The high-tide caution can miss a flood. Keep its limits in the same card.\n  release: {\n    ios: { version: '1.4.1', updated: '2026-12-26', checkedAt: '2026-12-26' },\n"
+      },
+      {
+        "old": "\"title\": \"만조 주의 표시 (Android)\"",
+        "new": "\"title\": \"만조 주의 표시\""
+      },
+      {
+        "old": "조금 못 미치는 날에는 Android 앱의 바닷길 화면에 시각과",
+        "new": "조금 못 미치는 날에는 앱의 바닷길 화면에 시각과"
+      },
+      {
+        "old": "\"title\": \"満潮の注意表示（Android）\"",
+        "new": "\"title\": \"満潮の注意表示\""
+      },
+      {
+        "old": "わずかに届かない日は、Androidアプリの海の道の画面に、",
+        "new": "わずかに届かない日は、アプリの海の道の画面に、"
+      },
+      {
+        "old": "\"title\": \"High-tide caution (Android)\"",
+        "new": "\"title\": \"High-tide caution\""
+      },
+      {
+        "old": "flooding a sea road, the Android app shows a caution with the time on its",
+        "new": "flooding a sea road, the app shows a caution with the time on its"
+      }
+    ]
+  }
+}
