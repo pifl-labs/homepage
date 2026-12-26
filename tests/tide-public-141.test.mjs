@@ -18,7 +18,7 @@ const canMiss = {ko:/표시가 없는 날(?:에|이나 장소에서)도 잠길 �
 const canMissPlace = {ko:/날이나 장소에서도/, ja:/日や場所でも/, en:/Roads without a caution can flood too/};
 const officialFirst = {ko:/공식 통제와 현장 안내를 먼저/, ja:/公式の規制と現地の案内を優先/, en:/official closures and local guidance first/};
 // Neither a promise of safety nor a push notification: the caution is only shown on the sea road screens.
-const promise = /안전|안심|보장|반드시|막아|예방|방지|푸시|알림|安全|安心|必ず|防[ぎぐげ止]|プッシュ|通知|guarantee|\bsafe(?:ly|ty)?\b|\bnever\b|\balways\b|prevent|protect|\bpush\b|notif|\balerts?\b/i;
+const promise = /안전|안심|보장|반드시|항상|언제나|빠짐없이|모두|막아|예방|방지|푸시|알림|安全|安心|必ず|常に|すべて|防[ぎぐげ止]|プッシュ|通知|guarantee|\bsafe(?:ly|ty)?\b|\bnever\b|\balways\b|prevent|protect|\bpush\b|notif|\balerts?\b/i;
 const saveVisit = {ko:/갈 날[을도][^.]*저장/, ja:/行く日[をも][^。]*保存/, en:/\bsave\b/i};
 
 test('Tidewalk 1.4.1: both Korean stores, separate dates, one card for identical notes', () => {
@@ -44,6 +44,7 @@ test('Tidewalk 1.4.1 card says when the caution shows, that it can miss, and wha
   for (const event of events) for (const lang of langs) {
     for (const part of [caution, canMiss, officialFirst]) assert.match(event.summary[lang], part[lang]);
     assert.doesNotMatch(event.title[lang]+event.summary[lang], promise);
+    assert.doesNotMatch(event.title[lang]+event.summary[lang], /Android|iOS|iPhone/, 'one card describes both platforms');
   }
 });
 
