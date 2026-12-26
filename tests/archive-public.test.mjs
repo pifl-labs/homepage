@@ -329,6 +329,15 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-hello-ios-112-20261226.json') {
+   // Apple Lookup in KR, JP and US; the notes match the Google Play listing (checked in the KanaSprout 1.1.2 test).
+   const proof=JSON.parse(read('public/archive-hello-ios-112-20261226.json')),{KR}=proof.ios;
+   assert.deepEqual([e.id,e.app,e.platform,e.source,e.build,e.url,e.region,e.observedAt],[KR.id,'pipi-hello','ios','public-store',undefined,KR.storeUrl,'KR · JP · US',proof.observedAt]);
+   for(const m of Object.values(proof.ios)) assert.deepEqual([m.version,m.releaseTimestamp,m.bundleId],['1.1.2',KR.releaseTimestamp,'com.pifl.pipi.hello']);
+   assert.equal(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(KR.releaseTimestamp)),KR.dateKST);
+   assert.deepEqual(e.publication,{date:KR.dateKST,basis:'ios-released-kst',timestamp:KR.releaseTimestamp});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-dialogos-115-20261226.json') {
    // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
    const proof=JSON.parse(read('public/archive-dialogos-115-20261226.json')),{ios,android}=proof;
@@ -747,11 +756,16 @@ test('Photo Outlines 1.4.0: one card for identical store notes, separate platfor
  for(const r of card.releases) assert.deepEqual(draw.release[r.platform],{version:'1.4.0',updated:r.publication.date,checkedAt:proof.observedAt});
  assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-draw-shared-1.3.1').releases.map(r=>[r.platform,r.publication.date]),[['ios','2026-12-19'],['android','2026-12-18']]);
 });
-test('KanaSprout 1.1.2 is a Google Play card only until the App Store serves it',()=>{
+test('KanaSprout 1.1.2: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.2');
- assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]),[['android','2026-12-24','KR · JP · US']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]).sort(),[['android','2026-12-24','KR · JP · US'],['ios','2026-12-24','KR · JP · US']]);
+ const play=JSON.parse(read('public/archive-hello-android-112-20261224.json')).releases['pipi-hello-android-112-20261224'].markets, apple=JSON.parse(read('public/archive-hello-ios-112-20261226.json')).ios;
+ for(const c of ['KR','JP','US']) assert.equal(apple[c].releaseNotes,play[c].releaseNotes,c+': the shared card rests on identical notes');
+ const ios=mine.find(e=>e.platform==='ios');
+ assert.deepEqual(ios.publication,{date:'2026-12-24',basis:'ios-released-kst',timestamp:apple.KR.releaseTimestamp});
+ assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-hello-shared-1.1.2').releases.map(r=>r.platform),['ios','android']);
  // Picture books exist in the Korean and Japanese editions only.
- assert.match(mine[0].summary.ko,/그림책/);assert.match(mine[0].summary.ja,/絵本/);assert.doesNotMatch(mine[0].summary.en,/book/i);
+ assert.match(ios.summary.ko,/그림책/);assert.match(ios.summary.ja,/絵本/);assert.doesNotMatch(ios.summary.en,/book/i);
 });
 
 test('Hanpok has its seven public releases, Android only, under the name each one was published with',()=>{

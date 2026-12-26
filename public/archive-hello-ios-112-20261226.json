@@ -1,0 +1,38 @@
+{
+  "app": "pipi-hello",
+  "observedAt": "2026-12-26",
+  "scope": "KanaSprout 1.1.2 on the App Store, read from Apple Lookup for KR, JP and US on 2026-12-26 (KST). The notes are the same as the Google Play notes in each language. Lookup does not show a build number.",
+  "ios": {
+    "KR": {
+      "id": "pipi-hello-ios-112-20261226",
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "말놀이 새싹: 어린이 일본어",
+      "version": "1.1.2",
+      "releaseTimestamp": "2026-12-24T13:01:19Z",
+      "dateKST": "2026-12-24",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%A7%90%EB%86%80%EC%9D%B4-%EC%83%88%EC%8B%B9-%EC%96%B4%EB%A6%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%96%B4/id6777299814",
+      "releaseNotes": "정답과 오답 소리가 또렷해졌어요. 지금까지는 글자 발음보다 많이 작아서 잘 들리지 않았어요. 쓰기 연습에서는 획을 맞게 그을 때마다 가볍게 톡 소리가 나고, 글자를 다 쓰면 완성 소리에 이어 글자 발음이 나와요. 섬 도전으로 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요. 한 라운드를 마칠 때 나는 소리도 새로 바꿨어요."
+    },
+    "JP": {
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "ハングルの芽：子どもの韓国語",
+      "version": "1.1.2",
+      "releaseTimestamp": "2026-12-24T13:01:19Z",
+      "dateKST": "2026-12-24",
+      "storeUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E3%81%AE%E8%8A%BD-%E5%AD%90%E3%81%A9%E3%82%82%E3%81%AE%E9%9F%93%E5%9B%BD%E8%AA%9E/id6777299814",
+      "releaseNotes": "正解とまちがいの音が、はっきり聞こえるようになりました。これまでは文字の発音よりずっと小さく、聞き取りにくい音でした。書く練習では、一画ずつ正しくなぞるたびに軽い音が鳴り、文字を書き終えると、完成の音に続いて発音が流れます。島のちょうせんで新しい島がひらいたときと、絵本を最後まで読んだときには、それぞれ専用のお祝いの音が鳴ります。ラウンドを終えたときの音も新しくなりました。端末の文字を大きくしていても、画面下のメニューの文字がアイコンの真下にそろいます。"
+    },
+    "US": {
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "KanaSprout: Japanese for Kids",
+      "version": "1.1.2",
+      "releaseTimestamp": "2026-12-24T13:01:19Z",
+      "dateKST": "2026-12-24",
+      "storeUrl": "https://apps.apple.com/us/app/kanasprout-japanese-for-kids/id6777299814",
+      "releaseNotes": "The right-answer and wrong-answer sounds are now easier to hear. Until now they were much quieter than the spoken letters. In writing practice, each correct stroke plays a light tap, and finishing a letter plays a short chime, then the letter's pronunciation. An island challenge that opens a new island now ends with its own chime, and the end-of-round sound is new."
+    }
+  }
+}
