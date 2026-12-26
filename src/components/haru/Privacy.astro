@@ -121,7 +121,7 @@ const chrome = {
             <tr>
               <td>게임 진행</td>
               <td>진행 중인 이야기와 그 기록, 엔딩 앨범, 앱 설정(소리, 진동, 플레이 기록 보내기), 편지 알림을 받을지에 대한 답, 추가 그림을 받기로 한 선택, 이미 본 안내와 평점 창을 요청한 적이 있는지, 구매 여부</td>
-              <td>기기 안의 앱 저장 공간에만 저장. 회사로 전송되지 않으며 회사는 볼 수 없음</td>
+              <td>기기 안의 앱 저장 공간에만 저장하며, 저장한 파일은 회사로 전송되지 않음. 다만 끝난 계절, 엔딩 종류, 편지 알림과 추가 그림에 대한 답처럼 아래 '익명 플레이 기록'에 적은 항목은 플레이 기록으로 따로 보냄</td>
             </tr>
             <tr>
               <td>익명 플레이 기록</td>
@@ -146,7 +146,7 @@ const chrome = {
             <tr>
               <td>스토어 평점 창</td>
               <td>앱이 받거나 보내는 정보 없음. 별점과 리뷰는 이용자가 스토어에 직접 남김</td>
-              <td>주인공이 일곱 살이 된 봄과 엔딩을 본 뒤에 각각 한 번, 앱이 App Store 또는 Google Play에 평점 창을 띄워 달라고 요청. 창을 띄울지는 스토어가 정하며, 창이 떴는지와 별점을 남겼는지는 앱에 알려 주지 않음</td>
+              <td>주인공이 일곱 살이 된 뒤와 엔딩을 본 뒤에 집 화면에서 각각 한 번까지(두 때가 겹치면 한 번만), 앱이 App Store 또는 Google Play에 평점 창을 띄워 달라고 요청. 창을 띄울지는 스토어가 정하며, 창이 떴는지와 별점을 남겼는지는 앱에 알려 주지 않음</td>
             </tr>
             <tr>
               <td>이메일 문의</td>
@@ -163,7 +163,7 @@ const chrome = {
           <li><strong>계절 진행</strong>(season): 한 계절이 끝날 때 — 끝난 계절과 그때 게임 주인공 '하루'의 나이(이용자의 나이가 아님)</li>
           <li><strong>엔딩</strong>(ending): 엔딩을 볼 때 — 엔딩 종류</li>
           <li><strong>새 이야기 시작</strong>(run2): 새 이야기를 시작할 때 — 이 기기에서 몇 번째 이야기인지</li>
-          <li><strong>추가 그림 받기 결과</strong>(pack): 받기 · 나중에(두 답에는 어느 그림 묶음을 물었는지 포함) · 실패(짧은 원인 코드) · 모두 받음(이야기 뒷부분에서 따로 묻는 마지막 묶음은 빼고)</li>
+          <li><strong>추가 그림 받기 결과</strong>(pack): 받기 · 나중에(나머지 묶음이나 마지막 묶음만 물었을 때는 어느 묶음이었는지 포함) · 실패(짧은 원인 코드) · 모두 받음(이야기 뒷부분에서 따로 묻는 마지막 묶음은 빼고)</li>
           <li><strong>첫 실행 영상</strong>(intro): 이 기기에서 '옆에 탈게'를 누르기 전까지 새 이야기의 첫 화면 앞에 나오는 짧은 영상 — 시작 · 몇 번째 장면에서 건너뛰었는지 · 끝까지 봄(보다가 앱을 끄면 다음에 다시 나오고 다시 보냅니다)</li>
           <li><strong>첫 이야기 단계</strong>(first_flow): 이 기기의 첫 이야기에서, 첫날 저녁 식탁에서 게임 주인공 '하루'가 묻는 말에 답했을 때, 집 화면 · 일정 짜기 · 계절 재생 · 이야기 화면에 처음 닿았을 때, 일정 한 칸을 처음 채웠을 때, 세 칸을 처음 모두 채웠을 때(단계마다 한 번) — 단계 이름(고른 답은 보내지 않음)</li>
           <li><strong>편지 알림</strong>(letter): '하루'의 편지를 알림으로 받을지 묻는 창이 나왔을 때, 그 창에서 답했을 때, 기기에서 알림이 허용되거나 허용되지 않았을 때, 편지 알림을 눌러 앱을 열었을 때 — 그 가운데 무엇인지와 받을지에 대한 답(편지 내용과 알림 예정 시각은 보내지 않음)</li>
@@ -354,7 +354,7 @@ const chrome = {
             <tr>
               <td>Game progress</td>
               <td>Your current story and its records, the Ending Album, app settings (sound, vibration, sending play records), your answer about letter notifications, your choice to download additional artwork, which guides you have already seen and whether the App has requested the rating prompt, and purchase status</td>
-              <td>Stored only in the App's storage on your device. Never sent to us, and we cannot see it</td>
+              <td>Stored only in the App's storage on your device, and the saved files are never sent to us. The items listed under “Anonymous play records” below, such as finished seasons, which ending you reached and your answers about letter notifications and additional artwork, are sent separately as play records</td>
             </tr>
             <tr>
               <td>Anonymous play records</td>
@@ -379,7 +379,7 @@ const chrome = {
             <tr>
               <td>Store rating prompt</td>
               <td>The App neither receives nor sends any information. You give ratings and reviews directly to the store</td>
-              <td>Once in the spring Haru, the main character, turns seven and once after you see an ending, the App asks the App Store or Google Play to show its rating prompt. The store decides whether to show it, and does not tell the App whether it appeared or whether you left a rating</td>
+              <td>On the home screen, at most once after Haru, the main character, turns seven and at most once after you see an ending (only once if both apply at the same time), the App asks the App Store or Google Play to show its rating prompt. The store decides whether to show it, and does not tell the App whether it appeared or whether you left a rating</td>
             </tr>
             <tr>
               <td>Email inquiries</td>
@@ -396,7 +396,7 @@ const chrome = {
           <li><strong>Season progress</strong> (season): when a season ends — which season ended and the age of Haru, the game's main character, at the time (not your age)</li>
           <li><strong>Ending</strong> (ending): when you reach an ending — which ending</li>
           <li><strong>New story</strong> (run2): when you start a new story — which story number this is on the device</li>
-          <li><strong>Artwork download result</strong> (pack): Get Art · Later (both answers include which artwork pack was offered) · failed (a short reason code) · all downloaded (not counting the last pack, which is offered separately later in the story)</li>
+          <li><strong>Artwork download result</strong> (pack): Get Art · Later (if only the remaining pack or only the last pack was offered, the answer includes which one) · failed (a short reason code) · all downloaded (not counting the last pack, which is offered separately later in the story)</li>
           <li><strong>First-launch video</strong> (intro): the short video shown before the first screen of a new story until you tap “I'll ride beside you” on this device — started · which scene it was skipped at · watched to the end (if you close the App while it plays, it is shown and sent again next time)</li>
           <li><strong>First-story steps</strong> (first_flow): in the first story on this device, when you answer Haru's question at the dinner table on the first evening, when you first reach the home screen · Schedule · season playback · the story screen, when you first fill one slot of the schedule, and when you first have all three slots filled (once per step) — the step name (the answer you chose is not sent)</li>
           <li><strong>Letter notification</strong> (letter): when the App asks whether you would like Haru's letters as notifications, when you answer, when notifications are allowed or not allowed on your device, and when you open the App by tapping a letter notification — which of these happened, including whether you answered yes or no (the letter's text and the time the notification is scheduled for are not sent)</li>
@@ -587,7 +587,7 @@ const chrome = {
             <tr>
               <td>ゲームの進行状況</td>
               <td>進行中の物語とその記録、エンディングアルバム、アプリの設定（音、振動、プレイ記録の送信）、手紙の通知を受け取るかどうかの答え、追加の絵をダウンロードするという選択、すでに見た案内と評価画面を依頼したことがあるかどうか、購入状況</td>
-              <td>端末内のアプリの保存領域にのみ保存。当社には送信されず、当社が見ることはできません</td>
+              <td>端末内のアプリの保存領域にのみ保存し、保存したファイルは当社に送信されません。ただし、終わった季節、エンディングの種類、手紙の通知や追加の絵についての答えなど、下の「匿名のプレイ記録」に記載した項目は、プレイ記録として別に送ります</td>
             </tr>
             <tr>
               <td>匿名のプレイ記録</td>
@@ -612,7 +612,7 @@ const chrome = {
             <tr>
               <td>ストアの評価画面</td>
               <td>本アプリが受け取る情報も送る情報もありません。評価とレビューはお客様がストアに直接残します</td>
-              <td>主人公が7歳になった春と、エンディングを見たあとにそれぞれ1回、本アプリがApp StoreまたはGoogle Playに評価画面の表示を依頼します。表示するかどうかはストアが決め、表示されたかどうかや評価を残したかどうかは本アプリに知らされません</td>
+              <td>主人公が7歳になったあとと、エンディングを見たあとに、ホーム画面でそれぞれ1回まで（2つの時期が重なった場合は1回だけ）、本アプリがApp StoreまたはGoogle Playに評価画面の表示を依頼します。表示するかどうかはストアが決め、表示されたかどうかや評価を残したかどうかは本アプリに知らされません</td>
             </tr>
             <tr>
               <td>メールでのお問い合わせ</td>
@@ -629,7 +629,7 @@ const chrome = {
           <li><strong>季節の進行</strong>（season）: 季節が終わったとき — 終わった季節と、そのときのゲームの主人公「ハル」の年齢（利用者の年齢ではありません）</li>
           <li><strong>エンディング</strong>（ending）: エンディングを迎えたとき — エンディングの種類</li>
           <li><strong>新しい物語の開始</strong>（run2）: 新しい物語を始めたとき — この端末で何回目の物語か</li>
-          <li><strong>追加の絵のダウンロード結果</strong>（pack）: ダウンロード · あとで（どちらの答えにも、どの絵のパックをたずねたかを含みます） · 失敗（短い原因コード） · すべて受け取り済み（物語の後半で別にたずねる最後のパックは除きます）</li>
+          <li><strong>追加の絵のダウンロード結果</strong>（pack）: ダウンロード · あとで（残りのパックまたは最後のパックだけをたずねた場合は、どちらだったかを含みます） · 失敗（短い原因コード） · すべて受け取り済み（物語の後半で別にたずねる最後のパックは除きます）</li>
           <li><strong>最初の動画</strong>（intro）: この端末で「となりに乗るよ」を押すまで、新しい物語の最初の画面の前に流れる短い動画 — 再生開始 · 何番目の場面でスキップしたか · 最後まで見た（再生中にアプリを閉じると、次回また流れて再び送ります）</li>
           <li><strong>最初の物語の段階</strong>（first_flow）: この端末での最初の物語で、最初の日の夕食の食卓でハルの質問に答えたとき、ホーム画面 · 予定を組む · 季節の再生 · 物語の画面に初めて着いたとき、予定の枠を初めて1つ埋めたとき、3枠すべてを初めて埋めたとき（段階ごとに1回） — 段階の名前（選んだ答えは送りません）</li>
           <li><strong>手紙の通知</strong>（letter）: ハルの手紙を通知で受け取るかをたずねる画面が出たとき、その画面で答えたとき、端末で通知が許可された、または許可されなかったとき、手紙の通知をタップしてアプリを開いたとき — そのうちのどれに当たるかと、受け取るかどうかの答え（手紙の内容と、通知が届く予定の時刻は送りません）</li>
@@ -768,7 +768,7 @@ const chrome = {
         <p>アプリの使い方に関するお問い合わせは、<a href="/ja/apps/haru/">サポートページ</a>または <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a> までお送りください。</p>
 
         <h2>第13条 (韓国外の利用者)</h2>
-        <p>欧州経済領域（EEA）の利用者は一般データ保護規則（GDPR）に基づき、日本の利用者は個人情報保護法（APPI）に基づき、開示・訂正・削除・処理の制限（利用停止）など、それぞれの法律が定める権利を有します。行使する場合は <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までご連絡ください。</p>
+        <p>欧州経済領域（EEA）の利用者は一般データ保護規則（GDPR）に基づき、日本の利用者は個人情報保護法（APPI）に基づき、開示・訂正・削除・処理の制限など、それぞれの法律が定める権利を有します。行使する場合は <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までご連絡ください。</p>
 
         <h2>第14条 (権利侵害の救済方法)</h2>
         <p>個人情報の侵害について救済を受けるため、次の韓国の機関に紛争解決や相談を申し立てることができます。</p>

@@ -179,9 +179,9 @@ test('privacy pages say what stays on the device, when records stop and when cop
   // haru release/1.5.1 과 다시 대조(2026-12-27): 평점 창(review.gd)·안내 기록·팩 답의 묶음(pack_asks.gd tag)·4xx 는 바로 버림(analytics_queue.gd verdict)·
   // 다시 켤 때 꺼 둔 동안의 한 건(analytics.gd observe — 앱이 고쳐지면 이 줄도 함께 고친다)·통계용 사본(tools/analytics/snapshot.py).
   const facts = {
-    ko: ['스토어 평점 창', '평점 창을 요청한 적이 있는지', '어느 그림 묶음을 물었는지 포함', '다시 보내지 않고 바로 버립니다', '끄는 순간 이미 보내고 있던 기록은 전송될 수 있고', '통계가 끝나면 삭제하며, 늦어도 같은 2년 안에', '신속하고 공정한 절차에 따라', '<strong>2026년 12월 27일 개정</strong>'],
-    en: ['Store rating prompt', 'whether the App has requested the rating prompt', 'both answers include which artwork pack was offered', 'discarded right away and not sent again', 'Records already being sent at the moment you turn it off may still be delivered', 'deleted once the statistics are done, and in any case within the same 2 years', 'through prompt and fair procedures', '<strong>Revised December 27, 2026</strong>'],
-    ja: ['ストアの評価画面', '評価画面を依頼したことがあるかどうか', 'どの絵のパックをたずねたかを含みます', '送り直さずすぐに破棄します', 'オフにした時点ですでに送信中だった記録は届くことがあります', '統計が終わりしだい、遅くとも同じ2年以内に削除します', '迅速かつ公正な手続により', '<strong>2026年12月27日改定</strong>'],
+    ko: ['스토어 평점 창', '평점 창을 요청한 적이 있는지', '마지막 묶음만 물었을 때는 어느 묶음이었는지 포함', '저장한 파일은 회사로 전송되지 않음', '두 때가 겹치면 한 번만', '다시 보내지 않고 바로 버립니다', '끄는 순간 이미 보내고 있던 기록은 전송될 수 있고', '통계가 끝나면 삭제하며, 늦어도 같은 2년 안에', '신속하고 공정한 절차에 따라', '<strong>2026년 12월 27일 개정</strong>'],
+    en: ['Store rating prompt', 'whether the App has requested the rating prompt', 'only the last pack was offered, the answer includes which one', 'the saved files are never sent to us', 'only once if both apply at the same time', 'discarded right away and not sent again', 'Records already being sent at the moment you turn it off may still be delivered', 'deleted once the statistics are done, and in any case within the same 2 years', 'through prompt and fair procedures', '<strong>Revised December 27, 2026</strong>'],
+    ja: ['ストアの評価画面', '評価画面を依頼したことがあるかどうか', '最後のパックだけをたずねた場合は、どちらだったかを含みます', '保存したファイルは当社に送信されません', '2つの時期が重なった場合は1回だけ', '送り直さずすぐに破棄します', 'オフにした時点ですでに送信中だった記録は届くことがあります', '統計が終わりしだい、遅くとも同じ2年以内に削除します', '迅速かつ公正な手続により', '<strong>2026年12月27日改定</strong>'],
   };
   for (const locale of LOCALES) {
     const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");
