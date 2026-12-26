@@ -5,6 +5,8 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // Hangul Voyage 1.5.2: the same notes in all three languages on both stores, from one build of the app.
+ ['pipi-word-voyage-android-152-20261226','pipi-word-voyage-ios-152-20261226'],
  // Dialogos 1.1.5: the same notes in all three languages on both stores, from one build of the app.
  ['dialogos-android-115-20261226','dialogos-ios-115-20261226'],
  // The shared dinner-table scope is confirmed in Apple notes and Haru's versioned release.

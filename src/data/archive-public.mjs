@@ -20,6 +20,7 @@ import legion105 from '../../public/archive-spinfantry-android-105-20261213.json
 import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' with {type:'json'};
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
 import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
+import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
 
 import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
 import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
@@ -1084,7 +1085,36 @@ const dialogos115Events = (() => {
  ];
 })();
 
+// Hangul Voyage 1.5.2: unreadable saved data is no longer overwritten. Both stores published the same notes; each record keeps its own date and source.
+const voyage152Events = (() => {
+ const {app,observedAt,ios:markets,android} = voyage152, ios = checkMarkets(markets);
+ const region = archivedMarkets(markets), url = '/archive-voyage-152-20261226.json';
+ const copy = {
+  title:l('불러오지 못한 기록도 지우지 않고 지켜요','読み込めなかった記録も、消さずに残します','Saved progress is kept even when it can’t load'),
+  summary:l(
+   '기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록·코인·항해일지·연속 기록이 지워지지 않고, 이어서 놀 수 있어요. 코인을 드리지 못했으면 결과 화면에서 알려 드려요. 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수도 바로 바뀌어요.',
+   '端末に保存した記録を読み込めないことがあっても、島の記録・コイン・ことば日誌・連続記録が消えず、続けて遊べます。コインをお渡しできなかったときは結果画面でお知らせします。パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。',
+   'If your device can’t load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten, and you can keep playing. The results screen tells you if coins couldn’t be added. Your remaining ad hints for the day now update at midnight, even while a puzzle is open.',
+  ),
+ };
+ return [
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region,
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url},
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.date,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+  },
+ ];
+})();
+
 export const publicArchiveEvents = [
+ ...voyage152Events,
  ...dialogos115Events,
  legion130Event,
  gathering133Event,

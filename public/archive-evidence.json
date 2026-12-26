@@ -205,6 +205,39 @@
       }
     },
     {
+      "id": "pipi-word-voyage-ios-152-20261226",
+      "app": "pipi-word-voyage",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.5.2",
+      "url": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T21:57:56Z"
+      },
+      "title": {
+        "ko": "불러오지 못한 기록도 지우지 않고 지켜요",
+        "ja": "読み込めなかった記録も、消さずに残します",
+        "en": "Saved progress is kept even when it can’t load"
+      },
+      "summary": {
+        "ko": "기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록·코인·항해일지·연속 기록이 지워지지 않고, 이어서 놀 수 있어요. 코인을 드리지 못했으면 결과 화면에서 알려 드려요. 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수도 바로 바뀌어요.",
+        "ja": "端末に保存した記録を読み込めないことがあっても、島の記録・コイン・ことば日誌・連続記録が消えず、続けて遊べます。コインをお渡しできなかったときは結果画面でお知らせします。パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。",
+        "en": "If your device can’t load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten, and you can keep playing. The results screen tells you if coins couldn’t be added. Your remaining ad hints for the day now update at midnight, even while a puzzle is open."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-ios-152-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-voyage-152-20261226.json"
+      }
+    },
+    {
       "id": "dialogos-android-115-20261226",
       "app": "dialogos",
       "platform": "android",
@@ -717,6 +750,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-24",
         "url": "/archive-tide-android-140-20261224.json"
+      }
+    },
+    {
+      "id": "pipi-word-voyage-android-152-20261226",
+      "app": "pipi-word-voyage",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.5.2",
+      "build": "40",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-24",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "불러오지 못한 기록도 지우지 않고 지켜요",
+        "ja": "読み込めなかった記録も、消さずに残します",
+        "en": "Saved progress is kept even when it can’t load"
+      },
+      "summary": {
+        "ko": "기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록·코인·항해일지·연속 기록이 지워지지 않고, 이어서 놀 수 있어요. 코인을 드리지 못했으면 결과 화면에서 알려 드려요. 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수도 바로 바뀌어요.",
+        "ja": "端末に保存した記録を読み込めないことがあっても、島の記録・コイン・ことば日誌・連続記録が消えず、続けて遊べます。コインをお渡しできなかったときは結果画面でお知らせします。パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。",
+        "en": "If your device can’t load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten, and you can keep playing. The results screen tells you if coins couldn’t be added. Your remaining ad hints for the day now update at midnight, even while a puzzle is open."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-android-152-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-voyage-152-20261226.json"
       }
     },
     {

@@ -63,6 +63,13 @@ archiveNames['pipi-sky'] = {
 };
 archiveMedia['pipi-sky'].upcoming = false;
 
+// 2026-12-26: both stores list Hangul Voyage under these names (public/archive-voyage-152-20261226.json).
+archiveNames['pipi-word-voyage'] = {
+  ko: [...archiveNames['pipi-word-voyage'].ko, '낱말항해: 한글 단어 퍼즐·초성 퀴즈'],
+  ja: [...archiveNames['pipi-word-voyage'].ja, 'ハングル航海：韓国語の単語パズル・ゲーム'],
+  en: [...archiveNames['pipi-word-voyage'].en, 'Hangul Voyage—Korean Word Game'],
+};
+
 archiveNames['pipi-words'].ko.push('단어루틴: JLPT 일본어 단어장');
 
 // 2026-11-19: the pipi-legion slug now names 물레 군단 / Spinfantry (bundle com.pifl.pipi.legion).
