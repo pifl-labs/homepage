@@ -10,8 +10,8 @@ interface Props { lang?: Lang; homeHref?: string }
 // - 진행·앨범·설정·구매 여부는 user://(haru_v4.save·haru_album.save·haru_settings.cfg·haru_purchase.cfg)에만 저장.
 //   앱이 네트워크를 쓰는 곳은 팩 받기(app/pack_fetch.gd)·플레이 기록(app/analytics_http.gd)·스토어 결제(iap_apple/google)뿐.
 // - 팩: https://packs.pifl-labs.com(Cloudflare R2), 받기 전에 묻는다(app/pack_prompt.gd), 캐시 폴더에 둔다(app/pack_loader.gd).
-// - 플레이 기록: app/analytics.gd·analytics_queue.gd NAMES(이벤트 9종 open·season·ending·run2·pack·intro·first_flow·pay_view·
-//   pay_cancel — pay_done 은 2026-12-06 부터 보내지 않음, open 은 Android 자동 시험 기기면 testlab, 큐 상한 200,
+// - 플레이 기록: app/analytics.gd·analytics_queue.gd NAMES(이벤트 10종 open·season·ending·run2·pack·intro·first_flow·letter·
+//   pay_view·pay_cancel — pay_done 은 2026-12-06 부터 보내지 않음, open 은 Android 자동 시험 기기면 testlab, 큐 상한 200,
 //   보내는 때), tools/analytics/worker(src/index.js validate·schema.sql 열 = IP·User-Agent 열 없음, observability 꺼짐).
 //   IP 는 src/limits.js 가 Workers Rate Limiting 의 열쇠(IPv4 그대로·IPv6 /64, 60초 300이벤트)로만 쓴다.
 //   끄기: 기록 → 설정 → 개인정보 → '플레이 기록 보내기'(app/tab_settings.gd, 기본 켬, 끄면 큐 삭제·설치 번호는 기기에 남음).
@@ -29,6 +29,10 @@ interface Props { lang?: Lang; homeHref?: string }
 // - 2026-12-18 시행: 이벤트 목록을 앱 NAMES 와 맞춤(1.1.0 부터 보내던 intro·first_flow 추가, pay_done 삭제, 보내는 때 보충).
 //   처음 시행 2026-11-25 는 제15조에 남긴다.
 //   한국어 판(ko) 본문은 2026-12-18 이벤트 목록 정정(위) 말고는 그대로다.
+// - 2026-12-26 시행(haru release/1.5.1 f9532be3 확인): 스토어 연령대 확인(앱 1.5.1부터)을 제1·2·3·8조에 더함.
+//   규칙 = 설계서 §13.12, core/age_judge.gd·age_record.gd(기기에 남는 것 {mode, recheckAt, changeLocked, changeId}, 지금 changeId 는 늘 비어 있음),
+//   app/analytics_age.gd(보호면 큐를 지우고 적지도 보내지도 않음, 설정 스위치보다 우선). 의무 지역인지 모르면 보통처럼 보낸다.
+//   같은 날 이벤트 목록도 맞춤: letter(1.2.4부터, app/letter.gd ask·yes·no·granted·denied·open), first_flow 단계 evening·pick·full.
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 const localName = { ko: '', en: 'Haru Seasons', ja: 'ハルの季節' }[lang];
 
@@ -48,21 +52,21 @@ const chrome = {
     docDesc: '회원가입·광고·추적이 없는 육성 시뮬레이션 게임 하루의 계절의 개인정보처리방침입니다. 진행은 기기에만 저장하고, 설정에서 끌 수 있는 익명 플레이 기록만 회사 서버로 보냅니다.',
     back: '홈으로 돌아가기',
     titleTail: '개인정보처리방침',
-    date: '시행일: 2026년 12월 18일',
+    date: '시행일: 2026년 12월 26일',
   },
   en: {
     docTitle: 'Haru Seasons Privacy Policy - PiFl Labs',
     docDesc: 'Privacy policy for Haru Seasons, a life-sim game with no sign-up, ads or tracking. Progress stays on your device; only anonymous play records, which you can turn off, are sent to our server.',
     back: 'Back to Home',
     titleTail: 'Privacy Policy',
-    date: 'Effective Date: December 18, 2026',
+    date: 'Effective Date: December 26, 2026',
   },
   ja: {
     docTitle: 'ハルの季節 プライバシーポリシー - PiFl Labs',
     docDesc: '会員登録・広告・トラッキングのない育成シミュレーションゲーム「ハルの季節」のプライバシーポリシーです。進行状況は端末にだけ保存し、設定でオフにできる匿名のプレイ記録だけを当社サーバーに送ります。',
     back: 'ホームに戻る',
     titleTail: 'プライバシーポリシー',
-    date: '施行日: 2026年12月18日',
+    date: '施行日: 2026年12月26日',
   },
 }[lang];
 ---
@@ -88,7 +92,7 @@ const chrome = {
       <div class="legal-card">
         <p>주식회사 피플랩스(PiFl Labs Co., Ltd., 이하 "회사")는 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 이와 관련한 고충을 신속하고 원활하게 처리할 수 있도록 하기 위하여, 육성 시뮬레이션 게임 <strong>하루의 계절</strong>(이하 "앱")에 대한 개인정보 처리방침을 다음과 같이 수립·공개합니다. 본 방침은 회사 웹사이트의 <a href="/ko/privacy/">통합 개인정보처리방침</a>에 우선하여 본 앱에 적용됩니다.</p>
 
-        <p>앱은 <strong>회원가입·로그인이 없고</strong>, 이름·이메일·연락처·위치·기기의 사진·광고 식별자(광고 ID)를 수집하지 않습니다. 광고와 추적도 없습니다. <strong>게임 진행은 기기 안에만 저장되며 서버와 동기화하지 않습니다.</strong> 앱이 인터넷을 쓰는 경우는 추가 리소스 팩 내려받기, 설정에서 끌 수 있는 익명 플레이 기록 보내기, App Store·Google Play를 통한 앱 내 구매뿐입니다.</p>
+        <p>앱은 <strong>회원가입·로그인이 없고</strong>, 이름·이메일·연락처·위치·기기의 사진·광고 식별자(광고 ID)를 수집하지 않습니다. 광고와 추적도 없습니다. <strong>게임 진행은 기기 안에만 저장되며 서버와 동기화하지 않습니다.</strong> 앱이 인터넷을 쓰는 경우는 추가 리소스 팩 내려받기, 설정에서 끌 수 있는 익명 플레이 기록 보내기, App Store·Google Play를 통한 앱 내 구매와 스토어 연령대 확인(제2조)뿐입니다.</p>
 
         <h2>제1조 (개인정보의 처리 목적)</h2>
         <ul>
@@ -96,6 +100,7 @@ const chrome = {
           <li><strong>추가 리소스 팩 제공</strong>: 이용자가 받기로 고른 경우, 게임 그림이 담긴 추가 리소스 팩을 내려받게 합니다.</li>
           <li><strong>게임 개선</strong>: 익명 플레이 기록으로 이용자들이 어디까지 플레이하는지, 그림 받기와 결제 과정이 제대로 되는지 파악해 게임을 고칩니다.</li>
           <li><strong>앱 내 구매 제공</strong>: '새 꿈 묶음' 구매와 구매 복원 결과를 확인해 숨은 꿈을 엽니다. 결제는 Apple·Google이 처리합니다(제7조).</li>
+          <li><strong>연령 관련 법 준수</strong>(앱 1.5.1 버전부터): 이용자의 연령대를 확인하도록 법이 요구하는 지역(예: 미국 일부 주)에서만, App Store 또는 Google Play가 알려 주는 연령대를 앱이 기기 안에서 확인하고, 그 결과에 따라 익명 플레이 기록을 보낼지 정합니다. 연령대와 확인 결과는 회사로 전송되지 않습니다(제2조).</li>
           <li><strong>고객 문의 응대</strong>: 이용자가 이메일로 보낸 문의의 접수, 답변 및 처리 결과 통보</li>
         </ul>
 
@@ -119,7 +124,7 @@ const chrome = {
             <tr>
               <td>익명 플레이 기록</td>
               <td>첫 실행 때 기기에서 만든 무작위 설치 번호(광고 ID나 기기 고유 번호가 아님), 앱 버전·빌드 번호, 운영체제 종류(iOS·Android), 아래 게임 이벤트와 이벤트마다의 기기 시각·순번·이야기 회차, 서버가 받은 시각</td>
-              <td>설정이 켜져 있으면(기본값 켬) 회사 서버(Cloudflare Workers·D1)로 암호화된 연결(HTTPS)을 통해 전송. 이름·연락처·광고 ID·위치는 보내지 않음</td>
+              <td>설정이 켜져 있으면(기본값 켬) 회사 서버(Cloudflare Workers·D1)로 암호화된 연결(HTTPS)을 통해 전송. 이름·연락처·광고 ID·위치는 보내지 않음. 연령대 확인 결과에 따라 보내지 않는 경우는 이 표 아래의 '스토어 연령대 확인' 문단 참고</td>
             </tr>
             <tr>
               <td>추가 리소스 팩 내려받기</td>
@@ -132,6 +137,11 @@ const chrome = {
               <td>결제는 Apple(App Store) 또는 Google(Google Play)이 처리. 회사는 결제 정보를 받지 않으며, 앱은 스토어가 알려 준 구매 결과만 기기에 저장</td>
             </tr>
             <tr>
+              <td>스토어 연령대 확인(앱 1.5.1 버전부터)</td>
+              <td>법이 요구하는 지역(예: 미국 일부 주)에서만, 스토어가 알려 주는 연령대와 앱의 중요한 변경에 대한 보호자 승인 상태. 기기에는 확인 결과인 구분(성인, 13~17세, 13세 미만, 확인되지 않음), 보호자 승인을 기다리거나 거절된 상태인지, 다음 확인 시각만 남음</td>
+              <td>App Store 또는 Google Play가 앱에 알려 줌. 스토어가 준 값은 저장하지 않고, 확인 결과만 기기 안의 앱 저장 공간에 저장. 둘 다 회사 서버나 제3자에게 보내지 않음</td>
+            </tr>
+            <tr>
               <td>이메일 문의</td>
               <td>이메일 주소, 이름(선택), 문의 내용</td>
               <td>이용자가 회사의 지원·개인정보 문의 메일로 직접 보내는 경우에 한해 수집</td>
@@ -140,26 +150,36 @@ const chrome = {
         </table>
         </ScrollableLegalTable>
 
-        <p>익명 플레이 기록으로 보내는 게임 이벤트는 다음 9가지뿐입니다.</p>
+        <p>익명 플레이 기록으로 보내는 게임 이벤트는 다음 10가지뿐입니다.</p>
         <ul>
           <li><strong>실행</strong>(open): 앱을 켤 때 — Android 자동 시험 기기(Google Play의 출시 전 점검 기기)에서 켜졌을 때만 그 표시(testlab)</li>
-          <li><strong>계절 진행</strong>(season): 한 계절이 끝날 때 — 끝난 계절과 그때 하루의 나이</li>
+          <li><strong>계절 진행</strong>(season): 한 계절이 끝날 때 — 끝난 계절과 그때 게임 주인공 '하루'의 나이(이용자의 나이가 아님)</li>
           <li><strong>엔딩</strong>(ending): 엔딩을 볼 때 — 엔딩 종류</li>
           <li><strong>새 이야기 시작</strong>(run2): 새 이야기를 시작할 때 — 이 기기에서 몇 번째 이야기인지</li>
           <li><strong>추가 그림 받기 결과</strong>(pack): 받기 · 나중에 · 실패(짧은 원인 코드) · 모두 받음</li>
-          <li><strong>첫 실행 영상</strong>(intro): 이 기기에서 '시작하기'를 누르기 전까지 새 이야기의 첫 화면 앞에 나오는 짧은 영상 — 시작 · 몇 번째 장면에서 건너뛰었는지 · 끝까지 봄(보다가 앱을 끄면 다음에 다시 나오고 다시 보냅니다)</li>
-          <li><strong>첫 이야기 단계</strong>(first_flow): 이 기기의 첫 이야기에서 집 화면 · 일정 짜기 · 계절 재생 · 이야기 화면에 처음 닿았을 때(단계마다 한 번) — 단계 이름</li>
+          <li><strong>첫 실행 영상</strong>(intro): 이 기기에서 '옆에 탈게'를 누르기 전까지 새 이야기의 첫 화면 앞에 나오는 짧은 영상 — 시작 · 몇 번째 장면에서 건너뛰었는지 · 끝까지 봄(보다가 앱을 끄면 다음에 다시 나오고 다시 보냅니다)</li>
+          <li><strong>첫 이야기 단계</strong>(first_flow): 이 기기의 첫 이야기에서, 첫날 저녁 식탁에서 게임 주인공 '하루'가 묻는 말에 답했을 때, 집 화면 · 일정 짜기 · 계절 재생 · 이야기 화면에 처음 닿았을 때, 일정 한 칸을 처음 채웠을 때, 세 칸을 처음 모두 채웠을 때(단계마다 한 번) — 단계 이름(고른 답은 보내지 않음)</li>
+          <li><strong>편지 알림</strong>(letter): '하루'의 편지를 알림으로 받을지 묻는 창이 나왔을 때, 그 창에서 답했을 때, 기기에서 알림이 허용되거나 허용되지 않았을 때, 편지 알림을 눌러 앱을 열었을 때 — 그 가운데 무엇인지와 받을지에 대한 답(편지 내용과 알림 예정 시각은 보내지 않음)</li>
           <li><strong>결제 화면</strong>(pay_view): 구매 버튼이 보였을 때 — 상품 이름</li>
           <li><strong>결제 미완료</strong>(pay_cancel): 결제가 취소·대기·오류로 끝나지 않았을 때 — 상품 이름과 그 까닭</li>
         </ul>
         <p>구매 완료는 보내지 않습니다(판매 수는 App Store·Google Play 판매 보고서로 봅니다).</p>
-        <p>플레이 기록은 앱을 켤 때, 계절이 끝날 때, 앱이 뒤로 가거나 닫힐 때 보내고, 추가 그림 받기 결과·첫 실행 영상·첫 이야기 단계는 적은 직후에 보냅니다. 보내지 못한 기록은 기기에 최대 200개까지 모아 두었다가 다음에 다시 보내며, 같은 기록을 다섯 번 거듭 보내지 못하면 보내지 않고 버립니다.</p>
+        <p>플레이 기록은 앱을 켤 때, 계절이 끝날 때, 앱이 뒤로 가거나 닫힐 때 보내고, 추가 그림 받기 결과·첫 실행 영상·첫 이야기 단계·편지 알림은 적은 직후에 보냅니다. 보내지 못한 기록은 기기에 최대 200개까지 모아 두었다가 다음에 다시 보내며, 같은 기록을 다섯 번 거듭 보내지 못하면 보내지 않고 버립니다.</p>
         <p><strong>IP 주소</strong>: 플레이 기록을 받는 회사 서버는 IP 주소와 User-Agent(앱·기기 정보 문자열)를 저장하지 않습니다. 다만 한 곳에서 기록을 지나치게 많이 보내는 것을 막기 위해, 기록을 받는 순간 보낸 쪽의 IP 주소(IPv6는 앞 64비트 단위)를 열쇠로 삼아 1분 동안 받은 이벤트 수를 Cloudflare의 요청 수 제한 기능으로 셉니다. 이 값은 회사의 데이터베이스나 로그에 기록하지 않습니다. 요청을 전달하는 Cloudflare는 통상의 접속 기록(IP 주소 등)을 처리할 수 있습니다.</p>
         <p><strong>끄는 방법</strong>: 앱의 <strong>기록 → 설정 → 개인정보</strong>에서 <strong>'플레이 기록 보내기'</strong>를 끄면, 기기에 모아 두고 아직 보내지 않은 기록을 지우고 그 뒤로는 기록을 모으거나 보내지 않습니다. 무작위 설치 번호는 기기에 남지만 보내지 않습니다.</p>
+        <p><strong>스토어 연령대 확인</strong>(앱 1.5.1 버전부터): 앱은 이용자의 연령대를 확인하도록 법이 요구하는 지역(예: 미국 일부 주)인지를 스토어에 묻습니다. 그런 지역이면 스토어가 연령대를 앱에 알려 줄지 묻는 창을 띄울 수 있습니다. 앱은 이 확인을 연령 관련 법을 지키는 데만 쓰며, 확인이 끝나기 전에는 플레이 기록을 보내지 않습니다. 확인 결과가 어떻든 게임의 모든 기능을 그대로 이용할 수 있습니다.</p>
+        <ul>
+          <li><strong>스토어가 18세 미만이라고 알려 주거나 연령대를 확인할 수 없는 경우</strong>(알려 주지 않기로 한 경우 포함): '플레이 기록 보내기' 설정과 관계없이 플레이 기록을 모으거나 보내지 않고, 기기에 모아 둔 기록도 지웁니다.</li>
+          <li><strong>스토어가 18세 이상이라고 알려 준 경우</strong>: 플레이 기록을 설정에 따라 보냅니다.</li>
+          <li><strong>법이 요구하는 지역이 아니거나, 그런 지역인지 스토어에서 확인할 수 없는 경우</strong>(오래된 운영체제, 인터넷 연결 없음 등): 창이 뜨지 않으며, 플레이 기록을 설정에 따라 보냅니다.</li>
+          <li><strong>전에 확인한 결과가 기기에 남아 있는 경우</strong>: 위의 경우보다 그 결과를 먼저 따릅니다. 스토어가 알려 준 연령대로 정한 결과는 다음 확인 시각까지(최대 1년) 지역이 바뀌어도 그대로 따릅니다. 다시 확인할 때 새 답을 받지 못하거나 지역을 확인할 수 없으면 전에 확인한 결과를 계속 따릅니다.</li>
+        </ul>
+        <p>보호자 승인 상태는 보호자가 앱의 중요한 변경을 승인했는지를 스토어가 알려 주는 값이며, 앱은 스토어에 다시 확인할 때를 정하는 데만 씁니다.</p>
 
         <h2>제3조 (개인정보의 처리 및 보유기간)</h2>
         <ul>
           <li><strong>게임 진행(기기 내)</strong>: 이용자가 앱을 삭제할 때까지 기기에 보관되며, 앱을 삭제하면 함께 삭제됩니다. 회사 서버에는 사본이 없습니다.</li>
+          <li><strong>스토어 연령대 확인 결과(기기 내)</strong>: 앱을 삭제하면 함께 삭제됩니다. 다른 앱 데이터처럼 기기 자체의 백업(iCloud 등)에는 포함될 수 있습니다. 회사 서버에는 사본이 없습니다.</li>
           <li><strong>익명 플레이 기록</strong>: 회사 서버가 받은 날로부터 <strong>2년</strong> 동안 보관한 뒤 삭제합니다.</li>
           <li><strong>추가 리소스 팩 내려받기의 접속 기록</strong>: 회사는 이 기록으로 개인을 식별하지 않으며, Cloudflare가 처리하는 기간은 Cloudflare의 정책을 따릅니다.</li>
           <li><strong>이메일 문의 기록</strong>: 문의 처리 완료 후 <strong>3년</strong></li>
@@ -239,7 +259,7 @@ const chrome = {
         <p>'새 꿈 묶음' 등 앱 내 구매의 결제는 Apple(App Store) 또는 Google(Google Play)이 처리하며, 회사는 결제 정보를 받지 않습니다. 앱을 내려받고 결제하는 과정의 정보는 <a href="https://www.apple.com/kr/legal/privacy/" target="_blank" rel="noopener">Apple의 개인정보 처리방침</a> 또는 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener">Google 개인정보처리방침</a>에 따라 처리됩니다. 산 것을 다시 설치한 앱이나 다른 기기에서 되찾으려면 앱의 <strong>기록 → 설정 → 구매</strong>에서 <strong>'구매 복원'</strong>을 누르세요.</p>
 
         <h2>제8조 (아동의 개인정보 보호)</h2>
-        <p>회사는 앱을 통해 개인을 알아볼 수 있는 정보를 받지 않으므로 만 14세 미만 아동의 개인정보도 수집하지 않습니다. 익명 플레이 기록은 기록 → 설정 → 개인정보 → '플레이 기록 보내기'에서 끌 수 있습니다. 다만 만 14세 미만 아동이 이메일로 문의하는 경우에는 법정대리인의 동의가 필요할 수 있습니다. 보호자는 <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>로 문의하실 수 있습니다.</p>
+        <p>회사는 앱을 통해 개인을 알아볼 수 있는 정보를 받지 않으므로 만 14세 미만 아동의 개인정보도 수집하지 않습니다. 이용자의 연령대를 확인하도록 법이 요구하는 지역(예: 미국 일부 주)에서는, 스토어가 18세 미만이라고 앱에 알려 주거나 연령대를 확인할 수 없으면 플레이 기록을 모으거나 보내지 않습니다. 연령대는 기기 안에서만 쓰며, 회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다(제2조). 그 밖의 지역에서는 '플레이 기록 보내기' 설정(기본값 켬)에 따라 익명 플레이 기록을 보냅니다. 어느 지역에서나 기록 → 설정 → 개인정보 → '플레이 기록 보내기'에서 끌 수 있습니다. 다만 만 14세 미만 아동이 이메일로 문의하는 경우에는 법정대리인의 동의가 필요할 수 있습니다. 보호자는 <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>로 문의하실 수 있습니다.</p>
 
         <h2>제9조 (개인정보의 파기절차 및 방법)</h2>
         <ul>
@@ -287,7 +307,11 @@ const chrome = {
         </ul>
 
         <h2>제15조 (개인정보 처리방침 변경)</h2>
-        <p>이 개인정보 처리방침은 2026년 12월 18일부터 적용됩니다. 2026년 11월 25일 처음 시행한 방침에서, 익명 플레이 기록으로 보내는 이벤트 목록을 앱이 실제로 보내는 것과 맞게 고쳤습니다(첫 실행 영상·첫 이야기 단계 추가, 보내지 않는 결제 완료 삭제, 보내는 때 보충). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+        <p>이 개인정보 처리방침은 2026년 12월 26일부터 적용됩니다(처음 시행: 2026년 11월 25일). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+        <ul>
+          <li><strong>2026년 12월 26일 개정</strong>: 앱이 스토어가 알려 주는 연령대를 어떻게 확인하는지, 무엇을 기기에만 남기는지, 어떤 경우에 플레이 기록을 보내지 않는지를 추가했습니다. 연령대는 회사로 전송되지 않습니다(제1조·제2조·제3조·제8조). 익명 플레이 기록의 이벤트 목록에 빠져 있던 편지 알림과 첫 이야기 단계 일부를 채워 앱이 실제로 보내는 것과 맞췄습니다(제2조).</li>
+          <li><strong>2026년 12월 18일 개정</strong>: 익명 플레이 기록의 이벤트 목록을 앱이 실제로 보내는 것과 맞게 고쳤습니다(첫 실행 영상·첫 이야기 단계 추가, 보내지 않는 결제 완료 삭제, 보내는 때 보충).</li>
+        </ul>
       </div>
       )}
 
@@ -295,7 +319,7 @@ const chrome = {
       <div class="legal-card">
         <p>PiFl Labs Co., Ltd. ("Company", "we", "us") has established and publishes this Privacy Policy under Article 30 of the Korean Personal Information Protection Act to protect your personal data and to handle related concerns promptly and smoothly. It covers <strong>Haru Seasons</strong> (original Korean title: <span lang="ko">하루의 계절</span>; "App"), a life-sim game, and applies to the App in preference to our <a href="/en/privacy/">general Privacy Policy</a>.</p>
 
-        <p>The App has <strong>no sign-up or login</strong> and does not collect your name, email address, contact details, location, photos from your device or advertising identifier (advertising ID). There are no ads and no tracking. <strong>Your game progress is stored only on your device and is never synced to a server.</strong> The App uses the internet only to download additional resource packs, to send anonymous play records (which you can turn off in Settings) and for in-app purchases through the App Store or Google Play.</p>
+        <p>The App has <strong>no sign-up or login</strong> and does not collect your name, email address, contact details, location, photos from your device or advertising identifier (advertising ID). There are no ads and no tracking. <strong>Your game progress is stored only on your device and is never synced to a server.</strong> The App uses the internet only to download additional resource packs, to send anonymous play records (which you can turn off in Settings), and for in-app purchases and the store age range check (Section 2) through the App Store or Google Play.</p>
 
         <h2>1. Purpose of Processing</h2>
         <ul>
@@ -303,6 +327,7 @@ const chrome = {
           <li><strong>Providing additional resource packs</strong>: If you choose to download them, the App downloads additional resource packs that contain game artwork.</li>
           <li><strong>Improving the game</strong>: Anonymous play records show us how far players get and whether artwork downloads and purchases work properly, so we can improve the game.</li>
           <li><strong>Providing in-app purchases</strong>: The App checks the results of buying or restoring the New Dreams Bundle (Korean version: <span lang="ko">새 꿈 묶음</span>) to unlock the hidden dreams. Payments are handled by Apple or Google (Section 7).</li>
+          <li><strong>Complying with age-related laws</strong> (from app version 1.5.1): In regions where the law requires apps to check users' age range (such as some U.S. states), and nowhere else, the App checks on your device the age range that the App Store or Google Play provides, and uses the result to decide whether to send anonymous play records. Neither the age range nor the result is sent to us (Section 2).</li>
           <li><strong>Responding to inquiries</strong>: Receiving and answering emails you send us and letting you know the outcome</li>
         </ul>
 
@@ -326,7 +351,7 @@ const chrome = {
             <tr>
               <td>Anonymous play records</td>
               <td>A random install number created on your device the first time you open the App (not an advertising ID or a hardware device identifier), app version and build number, operating system type (iOS or Android), the game events listed below with each event's device time, sequence number and story number, and the time our server received them</td>
-              <td>While the setting is on (it is on by default), sent to our server (Cloudflare Workers and D1) over an encrypted connection (HTTPS). Names, contact details, advertising IDs and location are never sent</td>
+              <td>While the setting is on (it is on by default), sent to our server (Cloudflare Workers and D1) over an encrypted connection (HTTPS). Names, contact details, advertising IDs and location are never sent. For cases where play records are not sent because of the age range check, see the “Store age range check” paragraph below this table</td>
             </tr>
             <tr>
               <td>Downloading additional resource packs</td>
@@ -339,6 +364,11 @@ const chrome = {
               <td>Payments are handled by Apple (App Store) or Google (Google Play). We do not receive payment information; the App stores on your device only the purchase result the store reports</td>
             </tr>
             <tr>
+              <td>Store age range check (from app version 1.5.1)</td>
+              <td>Only in regions where the law requires it (such as some U.S. states): the age range the store provides, and whether a parent or guardian has approved a significant change to the App. Only the result of the check stays on your device: a category (adult, 13 to 17, under 13, or not confirmed), whether that approval is pending or was declined, and the time of the next check</td>
+              <td>Provided to the App by the App Store or Google Play. The App does not keep the store's original answer; only the result of the check is stored, in the App's storage on your device. Neither is sent to our servers or to any third party</td>
+            </tr>
+            <tr>
               <td>Email inquiries</td>
               <td>Email address, name (optional) and the content of your inquiry</td>
               <td>Collected only when you email our support or privacy address yourself</td>
@@ -347,26 +377,36 @@ const chrome = {
         </table>
         </ScrollableLegalTable>
 
-        <p>The anonymous play records contain only these 9 game events.</p>
+        <p>The anonymous play records contain only these 10 game events.</p>
         <ul>
           <li><strong>Launch</strong> (open): when you open the App — marked “testlab” only when it is opened on an Android automated test device (Google Play's pre-launch testing)</li>
-          <li><strong>Season progress</strong> (season): when a season ends — which season ended and Haru's age at the time</li>
+          <li><strong>Season progress</strong> (season): when a season ends — which season ended and the age of Haru, the game's main character, at the time (not your age)</li>
           <li><strong>Ending</strong> (ending): when you reach an ending — which ending</li>
           <li><strong>New story</strong> (run2): when you start a new story — which story number this is on the device</li>
           <li><strong>Artwork download result</strong> (pack): Get Art · Later · failed (a short reason code) · all downloaded</li>
-          <li><strong>First-launch video</strong> (intro): the short video shown before the first screen of a new story until you tap “Begin” on this device — started · which scene it was skipped at · watched to the end (if you close the App while it plays, it is shown and sent again next time)</li>
-          <li><strong>First-story steps</strong> (first_flow): in the first story on this device, when you first reach the home screen · Schedule · season playback · the story screen (once per step) — the step name</li>
+          <li><strong>First-launch video</strong> (intro): the short video shown before the first screen of a new story until you tap “I'll ride beside you” on this device — started · which scene it was skipped at · watched to the end (if you close the App while it plays, it is shown and sent again next time)</li>
+          <li><strong>First-story steps</strong> (first_flow): in the first story on this device, when you answer Haru's question at the dinner table on the first evening, when you first reach the home screen · Schedule · season playback · the story screen, when you first fill one slot of the schedule, and when you first have all three slots filled (once per step) — the step name (the answer you chose is not sent)</li>
+          <li><strong>Letter notification</strong> (letter): when the App asks whether you would like Haru's letters as notifications, when you answer, when notifications are allowed or not allowed on your device, and when you open the App by tapping a letter notification — which of these happened, including whether you answered yes or no (the letter's text and the time the notification is scheduled for are not sent)</li>
           <li><strong>Purchase screen</strong> (pay_view): when a buy button is shown — the item name</li>
           <li><strong>Purchase not completed</strong> (pay_cancel): when a payment was cancelled, is pending or failed — the item name and the reason</li>
         </ul>
         <p>Completed purchases are not sent (we see sales counts in the App Store and Google Play sales reports).</p>
-        <p>Play records are sent when you open the App, when a season ends and when the App goes to the background or is closed; artwork download results, first-launch video events and first-story steps are sent right after they are recorded. Records that could not be sent are kept on your device, up to 200, and sent again later; if the same records fail to send five times in a row, they are discarded without being sent.</p>
+        <p>Play records are sent when you open the App, when a season ends and when the App goes to the background or is closed; artwork download results, first-launch video events, first-story steps and letter notification events are sent right after they are recorded. Records that could not be sent are kept on your device, up to 200, and sent again later; if the same records fail to send five times in a row, they are discarded without being sent.</p>
         <p><strong>IP addresses</strong>: Our server that receives play records does not store IP addresses or User-Agent strings (text describing the app and device). To stop any single source from sending an excessive number of records, however, at the moment it receives records it uses the sender's IP address (for IPv6, the first 64 bits) as a key for Cloudflare's rate-limiting feature, which counts the events received in one minute. This value is not written to our database or logs. Cloudflare, which delivers the requests, may process standard connection logs (such as IP addresses).</p>
         <p><strong>How to turn it off</strong>: In the App, go to <strong>Records → Settings → Privacy</strong> and turn off <strong>Send Play Data</strong> (Korean version: <span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>). The App then deletes the records waiting on your device that have not been sent yet, and stops collecting and sending records. The random install number stays on your device but is not sent.</p>
+        <p><strong>Store age range check</strong> (from app version 1.5.1): The App asks the store whether you are in a region where the law requires apps to check users' age range (such as some U.S. states). If you are, the store may ask whether to share your age range with the App. The App uses this check only to comply with age-related laws, and does not send play records until the check is finished. Every feature of the game stays available, whatever the result.</p>
+        <ul>
+          <li><strong>If the store says you are under 18, or your age range cannot be confirmed</strong> (including when you choose not to share it): The App does not collect or send play records, whatever the Send Play Data setting is, and deletes any records waiting on your device.</li>
+          <li><strong>If the store says you are 18 or older</strong>: Play records are sent according to your setting.</li>
+          <li><strong>If you are not in one of these regions, or the store cannot tell the App whether you are</strong> (for example, on an older operating system or without an internet connection): You are not asked anything, and play records are sent according to your setting.</li>
+          <li><strong>If the result of an earlier check is still on your device</strong>: The App follows that result first, ahead of the cases above. A result based on an age range from the store is followed until the time of the next check (up to 1 year), even if you move to another region. If a later check gets no new answer, or the store cannot tell which region you are in, the App keeps following the earlier result.</li>
+        </ul>
+        <p>The approval status is what the store reports about whether a parent or guardian has approved a significant change to the App. The App uses it only to decide when to check with the store again.</p>
 
         <h2>3. Retention Period</h2>
         <ul>
           <li><strong>Game progress (on your device)</strong>: Kept on your device until you delete the App, and deleted along with it. There is no copy on our servers.</li>
+          <li><strong>Result of the store age range check (on your device)</strong>: Deleted along with the App when you delete it. Your device's own backup (such as iCloud) may include it, as with other app data. There is no copy on our servers.</li>
           <li><strong>Anonymous play records</strong>: Kept for <strong>2 years</strong> from the day our server receives them, then deleted.</li>
           <li><strong>Connection logs from resource pack downloads</strong>: We do not use these logs to identify anyone. How long Cloudflare processes them is governed by Cloudflare's policies.</li>
           <li><strong>Email inquiry records</strong>: <strong>3 years</strong> after the inquiry is resolved</li>
@@ -446,7 +486,7 @@ const chrome = {
         <p>Payments for in-app purchases such as the New Dreams Bundle are handled by Apple (App Store) or Google (Google Play), and we do not receive payment information. Information involved in downloading the App and paying is handled under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a> or <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google's Privacy Policy</a>. To recover a purchase after reinstalling the App or on another device, go to <strong>Records → Settings → Purchases</strong> in the App and tap <strong>Restore Purchases</strong> (Korean version: <span lang="ko">기록 → 설정 → 구매 → 구매 복원</span>).</p>
 
         <h2>8. Children's Privacy</h2>
-        <p>Because we do not receive any information through the App that can identify an individual, we do not collect personal data from children under 14 either. Anonymous play records can be turned off in Records → Settings → Privacy → Send Play Data (Korean version: <span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>). If a child under 14 contacts us by email, however, the consent of a legal guardian may be required. Parents and guardians may contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
+        <p>Because we do not receive any information through the App that can identify an individual, we do not collect personal data from children under 14 either. In regions where the law requires apps to check users' age range (such as some U.S. states), the App does not collect or send play records if the store says the user is under 18 or the age range cannot be confirmed. The age range is used only on the device, and we never receive a user's age or age range through the App (Section 2). In other regions, anonymous play records are sent according to the Send Play Data setting, which is on by default. In any region, they can be turned off in Records → Settings → Privacy → Send Play Data (Korean version: <span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>). If a child under 14 contacts us by email, however, the consent of a legal guardian may be required. Parents and guardians may contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
 
         <h2>9. Data Destruction</h2>
         <ul>
@@ -494,7 +534,11 @@ const chrome = {
         </ul>
 
         <h2>15. Changes to this Policy</h2>
-        <p>This Privacy Policy is effective from December 18, 2026. It corrects the policy first effective on November 25, 2026 so that the list of anonymous play-record events matches what the App actually sends (first-launch video and first-story steps added; purchase completion, which is not sent, removed; sending times completed). Any changes will be announced on this page.</p>
+        <p>This Privacy Policy is effective from December 26, 2026 (first effective November 25, 2026). Any changes will be announced on this page.</p>
+        <ul>
+          <li><strong>Revised December 26, 2026</strong>: Added how the App checks the age range provided by your app store, what stays only on your device, and when play records are not sent. The age range is never sent to us (Sections 1, 2, 3 and 8). Added the letter notification event and some first-story steps that were missing, so that the list of anonymous play-record events matches what the App actually sends (Section 2).</li>
+          <li><strong>Revised December 18, 2026</strong>: Corrected the list of anonymous play-record events to match what the App actually sends (first-launch video and first-story steps added; purchase completion, which is not sent, removed; sending times completed).</li>
+        </ul>
       </div>
       )}
 
@@ -502,7 +546,7 @@ const chrome = {
       <div class="legal-card">
         <p>株式会社ピープルラブズ（PiFl Labs Co., Ltd.、以下「当社」）は、韓国の「個人情報保護法」第30条に基づき、お客様の個人情報を保護し、これに関するご相談を迅速かつ円滑に処理するため、育成シミュレーションゲーム<strong>「ハルの季節」</strong>（韓国語の原題「<span lang="ko">하루의 계절</span>」、以下「本アプリ」）のプライバシーポリシーを次のとおり定めて公開します。本ポリシーは、当社ウェブサイトの<a href="/ja/privacy/">総合プライバシーポリシー</a>に優先して本アプリに適用されます。</p>
 
-        <p>本アプリには<strong>会員登録・ログインがなく</strong>、お名前・メールアドレス・連絡先・位置情報・端末の写真・広告識別子（広告ID）を収集しません。広告もトラッキングもありません。<strong>ゲームの進行状況は端末の中にだけ保存され、サーバーと同期しません。</strong>本アプリがインターネットを使うのは、追加リソースパックのダウンロード、設定でオフにできる匿名のプレイ記録の送信、App Store・Google Playを通じたアプリ内課金だけです。</p>
+        <p>本アプリには<strong>会員登録・ログインがなく</strong>、お名前・メールアドレス・連絡先・位置情報・端末の写真・広告識別子（広告ID）を収集しません。広告もトラッキングもありません。<strong>ゲームの進行状況は端末の中にだけ保存され、サーバーと同期しません。</strong>本アプリがインターネットを使うのは、追加リソースパックのダウンロード、設定でオフにできる匿名のプレイ記録の送信、App Store・Google Playを通じたアプリ内課金と年齢層の確認（第2条）だけです。</p>
 
         <h2>第1条 (利用目的)</h2>
         <ul>
@@ -510,6 +554,7 @@ const chrome = {
           <li><strong>追加リソースパックの提供</strong>: お客様がダウンロードを選んだ場合に、ゲームの絵が入った追加リソースパックをダウンロードできるようにします。</li>
           <li><strong>ゲームの改善</strong>: 匿名のプレイ記録から、利用者がどこまで遊んでいるか、絵のダウンロードや購入の流れが正しく動いているかを把握し、ゲームを改善します。</li>
           <li><strong>アプリ内課金の提供</strong>: 「新しい夢セット」（韓国語版：「<span lang="ko">새 꿈 묶음</span>」）の購入と購入の復元の結果を確認し、隠れた夢を解放します。決済はApple・Googleが処理します（第7条）。</li>
+          <li><strong>年齢に関する法律の遵守</strong>（アプリのバージョン1.5.1から）: 利用者の年齢層の確認が法律で求められる地域（米国の一部の州など）でのみ、App StoreまたはGoogle Playが提供する年齢層を本アプリが端末内で確認し、その結果に応じて匿名のプレイ記録を送るかどうかを決めます。年齢層も確認の結果も、当社には送信されません（第2条）。</li>
           <li><strong>お問い合わせへの対応</strong>: メールでいただいたお問い合わせの受付、回答および対応結果のご連絡</li>
         </ul>
 
@@ -533,7 +578,7 @@ const chrome = {
             <tr>
               <td>匿名のプレイ記録</td>
               <td>初回起動時に端末で作られるランダムなインストール番号（広告IDや端末固有の番号ではありません）、アプリのバージョン・ビルド番号、OSの種類（iOS・Android）、下記のゲームイベントとイベントごとの端末の時刻・通し番号・物語の回数、サーバーが受け取った時刻</td>
-              <td>設定がオンの場合（初期設定はオン）、当社サーバー（Cloudflare Workers・D1）に暗号化された接続（HTTPS）で送信。名前・連絡先・広告ID・位置情報は送りません</td>
+              <td>設定がオンの場合（初期設定はオン）、当社サーバー（Cloudflare Workers・D1）に暗号化された接続（HTTPS）で送信。名前・連絡先・広告ID・位置情報は送りません。年齢層の確認の結果によって送らない場合については、この表の下の「ストアによる年齢層の確認」の段落をご覧ください</td>
             </tr>
             <tr>
               <td>追加リソースパックのダウンロード</td>
@@ -546,6 +591,11 @@ const chrome = {
               <td>決済はApple（App Store）またはGoogle（Google Play）が処理します。当社は決済情報を受け取らず、本アプリはストアから知らされた購入結果だけを端末に保存します</td>
             </tr>
             <tr>
+              <td>ストアによる年齢層の確認（アプリのバージョン1.5.1から）</td>
+              <td>法律で求められる地域（米国の一部の州など）でのみ、ストアが提供する年齢層と、アプリの重要な変更に対する保護者の承認状況。端末に残るのは確認の結果である区分（成人、13〜17歳、13歳未満、未確認）、保護者の承認待ちまたは拒否の状態かどうか、次に確認する時刻だけです</td>
+              <td>App StoreまたはGoogle Playが本アプリに提供。ストアから受け取った値は保存せず、確認の結果だけを端末内のアプリの保存領域に保存。どちらも当社サーバーや第三者には送りません</td>
+            </tr>
+            <tr>
               <td>メールでのお問い合わせ</td>
               <td>メールアドレス、お名前（任意）、お問い合わせ内容</td>
               <td>お客様が当社のサポート・個人情報窓口のメールアドレスに直接送った場合にのみ収集</td>
@@ -554,26 +604,36 @@ const chrome = {
         </table>
         </ScrollableLegalTable>
 
-        <p>匿名のプレイ記録として送るゲームイベントは、次の9種類だけです。</p>
+        <p>匿名のプレイ記録として送るゲームイベントは、次の10種類だけです。</p>
         <ul>
           <li><strong>起動</strong>（open）: アプリを起動したとき — Androidの自動テスト端末（Google Playの公開前テスト用端末）で起動したときだけ、その印（testlab）</li>
-          <li><strong>季節の進行</strong>（season）: 季節が終わったとき — 終わった季節と、そのときのハルの年齢</li>
+          <li><strong>季節の進行</strong>（season）: 季節が終わったとき — 終わった季節と、そのときのゲームの主人公「ハル」の年齢（利用者の年齢ではありません）</li>
           <li><strong>エンディング</strong>（ending）: エンディングを迎えたとき — エンディングの種類</li>
           <li><strong>新しい物語の開始</strong>（run2）: 新しい物語を始めたとき — この端末で何回目の物語か</li>
           <li><strong>追加の絵のダウンロード結果</strong>（pack）: ダウンロード · あとで · 失敗（短い原因コード） · すべて受け取り済み</li>
-          <li><strong>最初の動画</strong>（intro）: この端末で「はじめる」を押すまで、新しい物語の最初の画面の前に流れる短い動画 — 再生開始 · 何番目の場面でスキップしたか · 最後まで見た（再生中にアプリを閉じると、次回また流れて再び送ります）</li>
-          <li><strong>最初の物語の段階</strong>（first_flow）: この端末での最初の物語で、ホーム画面 · 予定を立てる · 季節の再生 · 物語の画面に初めて着いたとき（段階ごとに1回） — 段階の名前</li>
+          <li><strong>最初の動画</strong>（intro）: この端末で「となりに乗るよ」を押すまで、新しい物語の最初の画面の前に流れる短い動画 — 再生開始 · 何番目の場面でスキップしたか · 最後まで見た（再生中にアプリを閉じると、次回また流れて再び送ります）</li>
+          <li><strong>最初の物語の段階</strong>（first_flow）: この端末での最初の物語で、最初の日の夕食の食卓でハルの質問に答えたとき、ホーム画面 · 予定を立てる · 季節の再生 · 物語の画面に初めて着いたとき、予定の枠を初めて1つ埋めたとき、3枠すべてを初めて埋めたとき（段階ごとに1回） — 段階の名前（選んだ答えは送りません）</li>
+          <li><strong>手紙の通知</strong>（letter）: ハルの手紙を通知で受け取るかをたずねる画面が出たとき、その画面で答えたとき、端末で通知が許可された、または許可されなかったとき、手紙の通知をタップしてアプリを開いたとき — そのうちのどれに当たるかと、受け取るかどうかの答え（手紙の内容と、通知が届く予定の時刻は送りません）</li>
           <li><strong>購入画面</strong>（pay_view）: 購入ボタンが表示されたとき — 商品名</li>
           <li><strong>購入未完了</strong>（pay_cancel）: 決済がキャンセル・保留・エラーで完了しなかったとき — 商品名とその理由</li>
         </ul>
         <p>購入完了は送りません（販売数はApp Store・Google Playの販売レポートで確認します）。</p>
-        <p>プレイ記録は、アプリを起動したとき、季節が終わったとき、アプリがバックグラウンドに移ったときや閉じたときに送り、追加の絵のダウンロード結果・最初の動画・最初の物語の段階は記録した直後に送ります。送れなかった記録は端末に最大200件までためておいてあとで送り直し、同じ記録を5回続けて送れなかった場合は送らずに破棄します。</p>
+        <p>プレイ記録は、アプリを起動したとき、季節が終わったとき、アプリがバックグラウンドに移ったときや閉じたときに送り、追加の絵のダウンロード結果・最初の動画・最初の物語の段階・手紙の通知は記録した直後に送ります。送れなかった記録は端末に最大200件までためておいてあとで送り直し、同じ記録を5回続けて送れなかった場合は送らずに破棄します。</p>
         <p><strong>IPアドレス</strong>: プレイ記録を受け取る当社サーバーは、IPアドレスとUser-Agent（アプリ・端末の情報を示す文字列）を保存しません。ただし、一か所から記録が過剰に送られるのを防ぐため、受け取る時点で送信元のIPアドレス（IPv6は先頭64ビット単位）をキーとして、1分間に受け取ったイベント数をCloudflareのレート制限機能で数えます。この値は当社のデータベースやログには記録しません。リクエストを中継するCloudflareは、通常の接続記録（IPアドレスなど）を取り扱うことがあります。</p>
         <p><strong>オフにする方法</strong>: アプリの<strong>記録 → 設定 → プライバシー</strong>で<strong>「プレイ記録の送信」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>）をオフにすると、端末にたまっていてまだ送っていない記録を削除し、それ以降は記録を集めることも送ることもしません。ランダムなインストール番号は端末に残りますが、送信はしません。</p>
+        <p><strong>ストアによる年齢層の確認</strong>（アプリのバージョン1.5.1から）: 本アプリは、利用者の年齢層の確認が法律で求められる地域（米国の一部の州など）に当たるかどうかをストアに問い合わせます。該当する地域では、年齢層を本アプリに共有するかをストアがたずねる画面が表示されることがあります。この確認は年齢に関する法律を守るためだけに使い、確認が終わるまでプレイ記録は送りません。確認の結果にかかわらず、ゲームのすべての機能をそのまま利用できます。</p>
+        <ul>
+          <li><strong>ストアが18歳未満と知らせた場合や、年齢層を確認できない場合</strong>（共有しないことを選んだ場合を含みます）: 「プレイ記録の送信」の設定にかかわらず、プレイ記録を集めることも送ることもせず、端末にたまっていた記録も削除します。</li>
+          <li><strong>ストアが18歳以上と知らせた場合</strong>: プレイ記録は設定に従って送ります。</li>
+          <li><strong>該当する地域ではない場合や、該当する地域かどうかをストアから確認できない場合</strong>（OSが古いとき、インターネットに接続していないときなど）: この画面は表示されず、プレイ記録は設定に従って送ります。</li>
+          <li><strong>以前に確認した結果が端末に残っている場合</strong>: 上記の場合よりも、その結果を優先します。ストアが知らせた年齢層に基づく結果には、次に確認する時刻まで（最長1年）、別の地域に移っても従います。再び確認したときに新しい回答を得られない場合や、地域を確認できない場合は、以前の結果に引き続き従います。</li>
+        </ul>
+        <p>保護者の承認状況とは、アプリの重要な変更を保護者が承認したかどうかをストアが知らせるもので、本アプリはストアに再び確認する時期を決めるためだけに使います。</p>
 
         <h2>第3条 (保有期間)</h2>
         <ul>
           <li><strong>ゲームの進行状況（端末内）</strong>: 本アプリを削除するまで端末に保存され、削除すると一緒に削除されます。当社のサーバーにコピーはありません。</li>
+          <li><strong>ストアによる年齢層の確認の結果（端末内）</strong>: 本アプリを削除すると一緒に削除されます。ほかのアプリのデータと同様に、端末自体のバックアップ（iCloudなど）に含まれることがあります。当社のサーバーにコピーはありません。</li>
           <li><strong>匿名のプレイ記録</strong>: 当社サーバーが受け取った日から<strong>2年</strong>間保存したあと削除します。</li>
           <li><strong>追加リソースパックのダウンロード時の接続記録</strong>: 当社はこの記録で個人を特定しません。Cloudflareが取り扱う期間はCloudflareのポリシーに従います。</li>
           <li><strong>メールでのお問い合わせ記録</strong>: 対応完了後 <strong>3年</strong></li>
@@ -653,7 +713,7 @@ const chrome = {
         <p>「新しい夢セット」などアプリ内課金の決済はApple（App Store）またはGoogle（Google Play）が処理し、当社は決済情報を受け取りません。本アプリのダウンロードと決済に関する情報は、<a href="https://www.apple.com/jp/legal/privacy/" target="_blank" rel="noopener">Appleのプライバシーポリシー</a>または<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>に従って取り扱われます。再インストールしたアプリや別の端末で購入を取り戻すには、アプリの<strong>記録 → 設定 → 購入</strong>で<strong>「購入を復元」</strong>（韓国語版：<span lang="ko">기록 → 설정 → 구매 → 구매 복원</span>）を押してください。</p>
 
         <h2>第8条 (子どものプライバシー)</h2>
-        <p>当社は本アプリを通じて個人を特定できる情報を受け取らないため、満14歳未満のお子様の個人情報も収集しません。匿名のプレイ記録は、記録 → 設定 → プライバシー →「プレイ記録の送信」（韓国語版：<span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>）でオフにできます。ただし、満14歳未満のお子様がメールでお問い合わせをする場合は、法定代理人の同意が必要になることがあります。保護者の方は <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までお問い合わせください。</p>
+        <p>当社は本アプリを通じて個人を特定できる情報を受け取らないため、満14歳未満のお子様の個人情報も収集しません。利用者の年齢層の確認が法律で求められる地域（米国の一部の州など）では、ストアが18歳未満と知らせた場合や年齢層を確認できない場合、プレイ記録を集めることも送ることもしません。年齢層は端末内でのみ使い、当社が本アプリを通じて利用者の年齢や年齢層を受け取ることはありません（第2条）。その他の地域では、「プレイ記録の送信」の設定（初期設定はオン）に従って匿名のプレイ記録を送ります。どの地域でも、匿名のプレイ記録は、記録 → 設定 → プライバシー →「プレイ記録の送信」（韓国語版：<span lang="ko">기록 → 설정 → 개인정보 → 플레이 기록 보내기</span>）でオフにできます。ただし、満14歳未満のお子様がメールでお問い合わせをする場合は、法定代理人の同意が必要になることがあります。保護者の方は <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までお問い合わせください。</p>
 
         <h2>第9条 (個人情報の破棄手続および方法)</h2>
         <ul>
@@ -701,7 +761,11 @@ const chrome = {
         </ul>
 
         <h2>第15条 (改定)</h2>
-        <p>本プライバシーポリシーは、2026年12月18日から施行します。2026年11月25日に施行した内容から、匿名のプレイ記録として送るイベントの一覧を、アプリが実際に送るものに合わせて改めました（最初の動画・最初の物語の段階を追加、送っていない購入完了を削除、送信のタイミングを補足）。変更がある場合は、本ページを通じてお知らせします。</p>
+        <p>本プライバシーポリシーは、2026年12月26日から施行します（初回施行日: 2026年11月25日）。変更がある場合は、本ページを通じてお知らせします。</p>
+        <ul>
+          <li><strong>2026年12月26日改定</strong>: ストアが提供する年齢層の確認方法、端末にだけ残る情報、プレイ記録を送らない場合についての説明を追加しました。年齢層が当社に送信されることはありません（第1条・第2条・第3条・第8条）。匿名のプレイ記録のイベント一覧から抜けていた手紙の通知と、最初の物語の段階の一部を加え、アプリが実際に送るものに合わせました（第2条）。</li>
+          <li><strong>2026年12月18日改定</strong>: 匿名のプレイ記録のイベント一覧を、アプリが実際に送るものに合わせて改めました（最初の動画・最初の物語の段階を追加、送っていない購入完了を削除、送信のタイミングを補足）。</li>
+        </ul>
       </div>
       )}
     </div>

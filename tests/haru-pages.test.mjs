@@ -136,8 +136,9 @@ test('Haru pages use the 1.2.0 names and drop Korean-only, Korean-storefront, ol
 
 test('privacy pages carry the verified facts in every locale', { skip }, () => {
   const retention = { ko: '<strong>2년</strong>', en: '<strong>2 years</strong>', ja: '<strong>2年</strong>' };
-  // 시행일 2026-12-18: 이벤트 목록을 앱과 맞춘 날(처음 시행 2026-11-25 도 제15조에 남긴다).
-  const effective = { ko: '2026년 12월 18일', en: 'December 18, 2026', ja: '2026年12月18日' };
+  // 시행일 2026-12-26: 스토어 연령대 확인(앱 1.5.1)을 더한 날(처음 시행 2026-11-25 와 12-18 개정도 제15조에 남긴다).
+  const effective = { ko: '시행일: 2026년 12월 26일', en: 'Effective Date: December 26, 2026', ja: '施行日: 2026年12月26日' };
+  const revised = { ko: '2026년 12월 18일 개정', en: 'Revised December 18, 2026', ja: '2026年12月18日改定' };
   const firstEffective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
   // 끄는 곳·복원 버튼은 그 언어판 화면 글자로 먼저 적는다(한국어판 글자는 아래 공통 검사가 본다).
   const localLabels = { ko: [], en: ['Records → Settings → Privacy', 'Send Play Data', 'Restore Purchases'], ja: ['記録 → 設定 → プライバシー', 'プレイ記録の送信', '購入を復元'] };
@@ -148,8 +149,9 @@ test('privacy pages carry the verified facts in every locale', { skip }, () => {
     assert.ok(body.includes(retention[locale]), `${locale}: 2-year retention`);
     assert.ok(body.includes('https://packs.pifl-labs.com'), `${locale}: pack host`);
     assert.ok(body.includes(firstEffective[locale]), `${locale}: first effective date kept`);
-    // 앱이 보내는 이벤트 = haru season/scripts/app/analytics_queue.gd NAMES(9종). pay_done 은 2026-12-06 부터 보내지 않는다.
-    for (const event of ['open', 'season', 'ending', 'run2', 'pack', 'intro', 'first_flow', 'pay_view', 'pay_cancel']) {
+    assert.ok(body.includes(revised[locale]), `${locale}: earlier revision kept`);
+    // 앱이 보내는 이벤트 = haru season/scripts/app/analytics_queue.gd NAMES(10종). pay_done 은 2026-12-06 부터 보내지 않는다.
+    for (const event of ['open', 'season', 'ending', 'run2', 'pack', 'intro', 'first_flow', 'letter', 'pay_view', 'pay_cancel']) {
       assert.ok(body.includes(`(${event})`) || body.includes(`（${event}）`), `${locale}: event ${event}`);
     }
     assert.ok(!body.includes('(pay_done)') && !body.includes('（pay_done）'), `${locale}: no event the app does not send`);
@@ -157,6 +159,19 @@ test('privacy pages carry the verified facts in every locale', { skip }, () => {
     assert.ok(body.includes('Cloudflare, Inc.'), `${locale}: Cloudflare processor`);
     assert.ok(/Google LLC[ （(]+Google Workspace/.test(body), `${locale}: Google Workspace processor`);
     assert.ok(body.includes('IPv6'), `${locale}: IP handling for rate limits`);
+  }
+});
+
+test('privacy pages explain the store age range check in every locale', { skip }, () => {
+  // 앱 1.5.1(haru release/1.5.1): 기기에 남는 것은 구분·보호자 승인 상태·다음 확인 시각뿐, 보호 대상이면 플레이 기록을 모으지도 보내지도 않는다.
+  const facts = {
+    ko: ['앱 1.5.1 버전부터', '성인, 13~17세, 13세 미만, 확인되지 않음', '스토어가 준 값은 저장하지 않고', "'플레이 기록 보내기' 설정과 관계없이", '게임의 모든 기능을 그대로 이용할 수 있습니다', '지역이 바뀌어도 그대로 따릅니다', '회사는 앱을 통해 이용자의 나이나 연령대를 받지 않습니다', '연령대 확인(제2조)뿐입니다', "'옆에 탈게'", '<strong>2026년 12월 26일 개정</strong>'],
+    en: ['from app version 1.5.1', 'adult, 13 to 17, under 13, or not confirmed', "The App does not keep the store's original answer", 'whatever the Send Play Data setting is', 'Every feature of the game stays available', 'even if you move to another region', "we never receive a user's age or age range through the App", 'the store age range check (Section 2)', "“I'll ride beside you”", '<strong>Revised December 26, 2026</strong>'],
+    ja: ['アプリのバージョン1.5.1から', '成人、13〜17歳、13歳未満、未確認', 'ストアから受け取った値は保存せず', '「プレイ記録の送信」の設定にかかわらず', 'ゲームのすべての機能をそのまま利用できます', '別の地域に移っても従います', '利用者の年齢や年齢層を受け取ることはありません', '年齢層の確認（第2条）だけです', '「となりに乗るよ」', '<strong>2026年12月26日改定</strong>'],
+  };
+  for (const locale of LOCALES) {
+    const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");
+    for (const fact of facts[locale]) assert.ok(body.includes(fact), `${locale}: ${fact}`);
   }
 });
 
