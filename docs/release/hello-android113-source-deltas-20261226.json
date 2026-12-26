@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "30d7d27b04aa4a48e370c573d37aa46abe7ef31de077e734d7ffea44c67f6919",
+    "afterSHA256": "3f22d4799e6c59fe724182786cf80532f4d4e038e9d05b4ebd9e765f310132f4",
+    "deltas": [
+      {
+        "old": "  // 1.1.2 on both stores: public/archive-hello-ios-112-20261226.json, public/archive-hello-android-112-20261224.json.\n  release: {\n    ios: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-26' },\n    android: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-24' },",
+        "new": "  // Android 1.1.3: public/archive-hello-android-113-20261226.json. iOS 1.1.2: public/archive-hello-ios-112-20261226.json; iOS 1.1.3 is not public yet.\n  release: {\n    ios: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-26' },\n    android: { version: '1.1.3', updated: '2026-12-26', checkedAt: '2026-12-26' },"
+      }
+    ]
+  }
+}

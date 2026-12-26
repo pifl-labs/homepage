@@ -39,6 +39,7 @@ import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type
 import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import hello113 from '../../public/archive-hello-android-113-20261226.json' with {type:'json'};
 import hello112ios from '../../public/archive-hello-ios-112-20261226.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
@@ -1195,7 +1196,26 @@ const draw142Event = (() => {
  };
 })();
 
+// KanaSprout 1.1.3 on Google Play: a store age range check where the law requires it; nothing in the lessons changes.
+// The App Store still serves 1.1.2, so this record is Android only.
+const hello113Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hello113.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hello113.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('일부 지역에서만 스토어로 연령대를 확인해요','一部の地域でだけ、ストアで年齢層を確認します','An age range check, only in regions that require it'),
+  summary:l(
+   '일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 다른 곳으로 보내지 않아요.',
+   '一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面は変わらず、確認した結果をアプリが外部に送ることはありません。',
+   "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere.",
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello113.observedAt,url:'/archive-hello-android-113-20261226.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ hello113Event,
  draw142Event,
  bridge123Event,
  ...voyage152Events,

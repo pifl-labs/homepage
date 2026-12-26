@@ -37,6 +37,40 @@
       }
     },
     {
+      "id": "pipi-hello-android-113-20261226",
+      "app": "pipi-hello",
+      "platform": "android",
+      "version": "1.1.3",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-26",
+      "title": {
+        "ko": "일부 지역에서만 스토어로 연령대를 확인해요",
+        "ja": "一部の地域でだけ、ストアで年齢層を確認します",
+        "en": "An age range check, only in regions that require it"
+      },
+      "summary": {
+        "ko": "일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 다른 곳으로 보내지 않아요.",
+        "ja": "一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面は変わらず、確認した結果をアプリが外部に送ることはありません。",
+        "en": "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere."
+      },
+      "contentEvidence": {
+        "id": "pipi-hello-android-113-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-hello-android-113-20261226.json"
+      }
+    },
+    {
       "id": "pipi-tide-android-142-20261226",
       "app": "pipi-tide",
       "platform": "android",
