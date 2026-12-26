@@ -84,6 +84,11 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
                             <td>광고를 불러올 때 Google AdMob SDK가 자동 수집(iOS 광고 ID는 추적 허용 시에만, 광고 동의를 묻는 지역에서는 동의 화면을 거친 뒤)</td>
                         </tr>
                         <tr>
+                            <td>연령대(일부 지역)</td>
+                            <td>Google Play 또는 App Store가 알려 주는 연령대. 스토어가 준 값은 저장하지 않으며, 기기에는 앱이 따를 구분(성인, 13~17세, 13세 미만, 확인되지 않음), 보호자 승인 대기 여부, 다음 확인 시각만 남습니다. 이 정보는 서버·광고사·분석 도구로 보내지 않습니다. 앱을 삭제하면 지워지며, 다른 앱 데이터처럼 기기 자체의 백업(iCloud·Google 백업 등)에는 포함될 수 있습니다</td>
+                            <td>법이 요구하는 일부 지역에서 앱이 기기 안에서 확인(앱 버전 1.4.2부터)</td>
+                        </tr>
+                        <tr>
                             <td>인앱 결제</td>
                             <td>구매 영수증, 거래 ID, 구매 상품·플랫폼, 변환권 잔액</td>
                             <td>Apple App Store / Google Play 결제 시스템(구매를 확인한 뒤 회사 서버가 구매 기록과 변환권 잔액을 Firestore에 기록)</td>
@@ -222,6 +227,11 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
 
                 <h2>제13조 (아동의 개인정보 보호)</h2>
                 <p>본 앱은 일반 이용가 등급으로, 만 14세 미만 아동을 주요 대상으로 하지 않습니다. 회사는 만 14세 미만 아동의 개인정보를 알면서 수집하지 않으며, 만약 수집된 사실이 확인될 경우 즉시 해당 정보를 삭제합니다. 보호자는 <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>로 삭제를 요청하실 수 있습니다.</p>
+                <p>앱 버전 1.4.2부터, 법이 요구하는 일부 지역에서는 Google Play 또는 App Store가 알려 주는 연령대를 앱이 기기 안에서 확인합니다. 스토어가 연령대를 앱에 알려 줄지 물을 수 있으며, 알려 주지 않아도 색칠·그리기 등 앱의 기본 기능은 그대로 쓸 수 있습니다. 이 지역에서는 연령대에 따라 다음과 같이 달라집니다. 다만 기기나 스토어가 이 확인을 지원하지 않거나(예: iOS 26.2 미만) 응답하지 않아 대상 지역인지 알 수 없으면, 아래 제한이 적용되지 않을 수 있습니다.</p>
+                <ul>
+                    <li><strong>만 18세 미만이거나 스토어가 연령대를 알려 주지 않은 경우</strong>: Google AdMob 광고와 추적 허용 요청, Firebase Analytics·Crashlytics 수집을 켜지 않으며, 이미 켜져 있었다면 끕니다. 이 경우 다른 조항의 광고·분석 자동 수집 설명은 적용되지 않습니다.</li>
+                    <li><strong>만 13세 미만인 경우</strong>: 위에 더해 사진과 글을 AI로 보내지 않고 변환권을 판매하지 않습니다. 이미 구매한 변환권의 지급과 구매 복원은 그대로 이용할 수 있습니다.</li>
+                </ul>
 
                 <h2>제14조 (국외 이전)</h2>
                 <p>회사는 서비스 제공을 위해 개인정보를 다음과 같이 국외로 이전할 수 있습니다.</p>
@@ -355,7 +365,7 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
                 {sameDay ? (
                 <p>이 개인정보 처리방침은 {effectiveDate}부터 적용됩니다(변경 내용: AI 사진 변환 제공자에 OpenAI 추가, Google Gemini 보관 기간과 연결 방식(Gemini API) 정정, 모든 이전받는 자의 국외 이전 세부(연락처·이전 항목·시기·방법·이용 목적·보유 기간·거부 방법) 추가, 변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가, 분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정, 앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제 — 이전 방침 시행일: {previousDate}). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
                 ) : (
-                <p>이 개인정보 처리방침은 {effectiveDate}부터 적용됩니다(변경 내용: Google Gemini 연결 방식(Gemini API) 정정, Google(Firebase·Gemini API·AdMob·Google Play)과 Apple의 국외 이전 세부(연락처·이전 항목·시기·방법·이용 목적·보유 기간·거부 방법) 추가, 변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가, 분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정, 앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제 — 이전 방침 시행일: {previousDate}). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+                <p>이 개인정보 처리방침은 {effectiveDate}부터 적용됩니다(변경 내용: 스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보(제2조), 연령대에 따른 광고·분석·AI·변환권 구매 제한(제13조) 추가 — 이전 방침 시행일: {previousDate}). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
                 )}
 
                 <h2>For International Users</h2>
