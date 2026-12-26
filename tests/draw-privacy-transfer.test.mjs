@@ -325,6 +325,20 @@ for (const [locale, lang] of PAGES) {
   });
 }
 
+// 앱은 스토어가 준 값은 저장하지 않지만 판정 구분(성인·13~17세·13세 미만·확인되지 않음)은 기기에 남긴다(pipi-draw#424).
+const AGE_NOTES = {
+  ko: ['스토어가 준 값은 저장하지 않으며, 기기에는 앱이 따를 구분(성인, 13~17세, 13세 미만, 확인되지 않음)과 다음 확인 시각만 남습니다', '만 13세 미만인 경우', '변환권을 판매하지 않습니다'],
+  ja: ['端末に残るのは、アプリが従う区分（成人、13〜17歳、13歳未満、未確認）と次に確認する時刻だけです', '満13歳未満の場合', '変換チケットを販売しません'],
+  en: ['Only the category the App follows (adult, 13 to 17, under 13, or not confirmed) and the time of the next check stay on your device', 'Under 13', 'conversion packs are not sold'],
+};
+for (const [dir, lang] of [['ko/', 'ko'], ['ja/', 'ja'], ['en/', 'en'], ['', 'en']]) {
+  test(`Draw ${dir || 'root'} policy: what the age range check keeps on the device is stated as it is`, () => {
+    const page = readFileSync(new URL(`../src/pages/${dir}apps/pipi-draw/privacy.astro`, import.meta.url), 'utf8');
+    for (const note of AGE_NOTES[lang]) assert.ok(page.includes(note), note);
+    assert.doesNotMatch(page, /연령대[는를]? 저장하(?:지|거나)|年齢層[はを]?保存し|age range is not stored/i);
+  });
+}
+
 test('Draw privacy dates render per language and reject bad dates', async () => {
   const { DRAW_PRIVACY_EFFECTIVE_DATE, drawPrivacyEffectiveDate } = await import('../src/data/pipi-draw-privacy.mjs');
   assert.equal(DRAW_PRIVACY_EFFECTIVE_DATE, CURRENT_EFFECTIVE_DATE);
