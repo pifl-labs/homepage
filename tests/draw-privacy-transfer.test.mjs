@@ -327,9 +327,9 @@ for (const [locale, lang] of PAGES) {
 
 // 앱은 스토어가 준 값은 저장하지 않지만 판정 구분(성인·13~17세·13세 미만·확인되지 않음)은 기기에 남긴다(pipi-draw#424).
 const AGE_NOTES = {
-  ko: ['스토어가 준 값은 저장하지 않으며, 기기에는 앱이 따를 구분(성인, 13~17세, 13세 미만, 확인되지 않음)과 다음 확인 시각만 남습니다', '만 13세 미만인 경우', '변환권을 판매하지 않습니다'],
-  ja: ['端末に残るのは、アプリが従う区分（成人、13〜17歳、13歳未満、未確認）と次に確認する時刻だけです', '満13歳未満の場合', '変換チケットを販売しません'],
-  en: ['Only the category the App follows (adult, 13 to 17, under 13, or not confirmed) and the time of the next check stay on your device', 'Under 13', 'conversion packs are not sold'],
+  ko: ['스토어가 준 값은 저장하지 않으며, 기기에는 앱이 따를 구분(성인, 13~17세, 13세 미만, 확인되지 않음), 보호자 승인 대기 여부, 다음 확인 시각만 남습니다', '앱 버전 1.4.2부터', '대상 지역인지 알 수 없으면, 아래 제한이 적용되지 않을 수 있습니다', '만 18세 미만이거나 스토어가 연령대를 알려 주지 않은 경우', '이미 켜져 있었다면 끕니다', '만 13세 미만인 경우', '변환권을 판매하지 않습니다'],
+  ja: ['端末に残るのは、アプリが従う区分（成人、13〜17歳、13歳未満、未確認）、保護者の承認待ちかどうか、次に確認する時刻だけです', 'アプリのバージョン1.4.2から', '以下の制限が適用されないことがあります', '満18歳未満、またはストアが年齢層を知らせなかった場合', 'すでに有効だった場合は停止します', '満13歳未満の場合', '変換チケットを販売しません'],
+  en: ['Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian approval is pending, and the time of the next check stay on your device', 'app version 1.4.2', 'the limits below may not apply', 'Under 18, or the store did not provide the age range', 'turned off if they were already on', 'Under 13', 'conversion packs are not sold'],
 };
 for (const [dir, lang] of [['ko/', 'ko'], ['ja/', 'ja'], ['en/', 'en'], ['', 'en']]) {
   test(`Draw ${dir || 'root'} policy: what the age range check keeps on the device is stated as it is`, () => {

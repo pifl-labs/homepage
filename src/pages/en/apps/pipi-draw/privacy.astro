@@ -81,8 +81,8 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                         </tr>
                         <tr>
                             <td>Age range (some regions)</td>
-                            <td>The age range that Google Play or the App Store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed) and the time of the next check stay on your device, and they are not sent to our servers, advertisers or analytics tools. They are removed when you delete the App, but like other app data they may be included in your device’s own backups (such as iCloud or Google backup)</td>
-                            <td>Checked by the app on your device in some regions where the law requires it (from app versions released on or after December 26, 2026)</td>
+                            <td>The age range that Google Play or the App Store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian approval is pending, and the time of the next check stay on your device, and they are not sent to our servers, advertisers or analytics tools. They are removed when you delete the App, but like other app data they may be included in your device’s own backups (such as iCloud or Google backup)</td>
+                            <td>Checked by the app on your device in some regions where the law requires it (from app version 1.4.2)</td>
                         </tr>
                         <tr>
                             <td>In-App Purchases</td>
@@ -221,9 +221,9 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
 
                 <h2>13. Children's Privacy</h2>
                 <p>The App is rated for general audiences and is not directed at children under 14. We do not knowingly collect personal data from children under 14. If we become aware of such collection, we will delete it immediately. Parents may request deletion at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
-                <p>From app versions released on or after December 26, 2026, in some regions where the law requires it, the App checks on your device the age range that Google Play or the App Store provides. The store may ask whether to share your age range with the App. You can use the basic features, such as coloring and drawing, without sharing it. In those regions, the App works as follows depending on the age range.</p>
+                <p>Starting with app version 1.4.2, in some regions where the law requires it, the App checks on your device the age range that Google Play or the App Store provides. The store may ask whether to share your age range with the App. You can use the basic features, such as coloring and drawing, without sharing it. In those regions, the App works as follows depending on the age range. However, if the App cannot tell whether you are in one of these regions because your device or app store does not support this check (for example, iOS versions earlier than 26.2) or does not respond, the limits below may not apply.</p>
                 <ul>
-                    <li><strong>Under 18, or the age range cannot be confirmed</strong>: Google AdMob ads, the tracking request, and Firebase Analytics and Crashlytics collection stay off.</li>
+                    <li><strong>Under 18, or the store did not provide the age range</strong>: Google AdMob ads, the tracking request, and Firebase Analytics and Crashlytics collection stay off, and are turned off if they were already on. In this case, the descriptions of automatic ad and analytics collection in other sections do not apply.</li>
                     <li><strong>Under 13</strong>: in addition, photos and text are not sent to AI and conversion packs are not sold. Delivery of packs already purchased and restoring purchases still work.</li>
                 </ul>
 
