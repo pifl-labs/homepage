@@ -297,7 +297,8 @@ test('built cards: notes describe 1.1.2 practice and Skip tracing by version (li
   for (const html of [cards, cardsPrint]) {
     assert.ok(html.includes('In version 1.1.2 and later, practice is chosen again on every visit'));
     assert.ok(html.includes('<span class="bl-ui">Skip tracing</span> button lets a child move on without tracing'));
-    assert.ok(html.includes('Topic content is the same from version 1.1.0 through 1.2.2'));
+    assert.ok(plain(html).includes("Topic content follows version 1.2.3 and is shown with the app's English guidance."));
+    assert.ok(plain(html).includes('From version 1.1.0 through 1.2.2 the topics, items and tags are the same, but 24 grown-up tips and 17 off-screen missions'));
     assert.doesNotMatch(html, /Korean Bridge 1\.1\.0 curriculum/);
   }
 });
@@ -340,7 +341,8 @@ test('built guide: 1.1.0-only steps are gone', () => {
 
 test('built pages: versions appear only as "version X or later", "and later" or a range', () => {
   for (const html of [guide, cards, cardsPrint]) {
-    const mentions = [...plain(html).matchAll(/version (\d+\.\d+\.\d+)( or later| and later| through \d+\.\d+\.\d+)?/gi)];
+    // The cards quote one version's topic text, so that sentence names the version alone.
+    const mentions = [...plain(html).replace('Topic content follows version 1.2.3 and is shown', '').matchAll(/version (\d+\.\d+\.\d+)( or later| and later| through \d+\.\d+\.\d+)?/gi)];
     assert.ok(mentions.length > 0);
     for (const m of mentions) assert.ok(m[2], `bare version mention: ${m[0]}`);
   }

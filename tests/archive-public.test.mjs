@@ -296,6 +296,17 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-bridge-123-20261226.json') {
+   // Play Console production release plus the public listings. The iOS record of the same version keeps its own 2026-12-24 receipt.
+   const proof=JSON.parse(read('public/archive-bridge-123-20261226.json')),{android}=proof;
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.deepEqual([e.id,e.app,e.platform,e.source,e.version,e.build,e.url,e.region],[android.id,'pipi-bridge','android','play-console','1.2.3','32',android.url,'KR · JP · US']);
+   assert.deepEqual(android.playConsole,{track:'production',status:'Available on Google Play',rolloutPercent:100,publishedKST:'2026-12-25 08:41',versionCodes:['32']});
+   assert.deepEqual(e.publication,{date:android.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   // The listing's update day is earlier than the release day and is only shown as such.
+   assert.equal(e.storeUpdated,'2026-12-23');
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-voyage-152-20261226.json') {
    // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
    const proof=JSON.parse(read('public/archive-voyage-152-20261226.json')),{ios,android}=proof;
