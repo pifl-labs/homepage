@@ -13,7 +13,7 @@ What changed on the site:
 
 - App page release line: 1.2.2 → 1.2.3, iOS Dec 24 and Android Dec 25. Two feature entries gain one sentence each (ko, ja, en): Today’s Korean at the end of the day’s activities, and the meaning of math, nature and feelings questions in the help language. Source delta: [bridge-123-source-deltas-20261226.json](bridge-123-source-deltas-20261226.json).
 - Archive: the iOS record of 1.2.3 (`pipi-bridge-ios-123-20261224`) was already public and is unchanged. The new Android record `pipi-bridge-android-123-20261225` joins it in one shared card, `pipi-bridge-shared-1.2.3`. The card text is the reviewed homepage text of the app’s `docs/release/1.2.3.md`.
-- Topic cards: the app rewrote 24 English grown-up tips and 17 off-screen missions between d495661 (1.2.2) and a4019f5 (1.2.3). The cards quote them, so they now carry the 1.2.3 text, and the note says which versions read differently. Topics, items, practice pools and tags are the same in both versions.
+- Topic cards: the app rewrote 24 English grown-up tips and 17 off-screen missions between d495661 (1.2.2) and a4019f5 (1.2.3). The cards quote them, so they now carry the 1.2.3 text, and the note says which versions read differently. Topics, items, practice pools and tags are the same in both versions. The store notes count the 16 nature and feelings missions; the 17th is the “안녕” mission.
 
 Checked and left as they are:
 

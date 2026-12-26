@@ -25,8 +25,8 @@ const sky100 = JSON.parse(readFileSync(new URL('../public/archive-sky-ios-100-20
 const haru100 = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json',import.meta.url),'utf8'));
 // 2026-12-17: Haru iOS 1.1.1 and its public Google Play listing (same-morning receipt).
 const tideStore = JSON.parse(readFileSync(new URL('../public/archive-tide-131-20261217.json',import.meta.url),'utf8'));
-// 2026-12-25: Tidewalk iOS 1.4.0 (Apple Lookup, KR).
-const tide140ios = JSON.parse(readFileSync(new URL('../public/archive-tide-ios-140-20261225.json',import.meta.url),'utf8'));
+// 2026-12-26: Tidewalk iOS 1.4.1 (Apple Lookup, KR).
+const tide141ios = JSON.parse(readFileSync(new URL('../public/archive-tide-ios-141-20261226.json',import.meta.url),'utf8'));
 const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261224.json',import.meta.url),'utf8'));
 const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json',import.meta.url),'utf8'));
 const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
@@ -41,7 +41,7 @@ const voyage152=JSON.parse(readFileSync(new URL('../public/archive-voyage-152-20
 const voyageListing=JSON.parse(readFileSync(new URL('../docs/release/voyage-152-listing-media-20261226.json',import.meta.url),'utf8'));
 // 2026-12-26: Korean Bridge 1.2.3 (32) on both stores (Apple Lookup in KR/JP/US, Play production release).
 const bridge123=JSON.parse(readFileSync(new URL('../public/archive-bridge-123-20261226.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide140ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+const recentIOS=slug=>slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide141ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -86,7 +86,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, tide140ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, tide141ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {

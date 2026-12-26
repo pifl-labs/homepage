@@ -3,6 +3,39 @@
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
     {
+      "id": "pipi-tide-ios-141-20261226",
+      "app": "pipi-tide",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.4.1",
+      "url": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-26",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-25T20:14:43Z"
+      },
+      "title": {
+        "ko": "바닷길이 잠길 높이에 가까운 만조에 주의를 띄워요",
+        "ja": "満潮が水没する高さに近い日に注意を表示",
+        "en": "A caution when high tide comes close to flooding a sea road"
+      },
+      "summary": {
+        "ko": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 시각과 함께 주의가 떠요. 그런 날과 겨우 잠기는 날에는 ‘건너가기 시작’의 나올 시각을 만조 전으로 앞당기고, 나올 시각이 다른 날이면 날짜도 보여 줘요. 표시가 없는 날에도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요.",
+        "ja": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、時刻とともに注意を表示します。そのような日と、わずかに水没する日は、「Start crossing」の戻る目安を満潮の前に早めます。戻る目安が別の日の場合は日付も表示します。表示がない日でも水没することがあります。公式の規制と現地の案内を優先してください。",
+        "en": "When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time. On those days, and when the tide only just covers the road, “Start crossing” sets your head-back time before that tide. Head-back times on another day now show the day. A road can flood without a caution, so follow official closures and local guidance first."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-ios-141-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-tide-ios-141-20261226.json"
+      }
+    },
+    {
       "id": "dialogos-ios-115-20261226",
       "app": "dialogos",
       "platform": "ios",

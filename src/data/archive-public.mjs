@@ -41,6 +41,7 @@ import hello112 from '../../public/archive-hello-android-112-20261224.json' with
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
 import tide141 from '../../public/archive-tide-android-141-20261225.json' with {type:'json'};
+import tide141ios from '../../public/archive-tide-ios-141-20261226.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -991,21 +992,32 @@ const tide140Events = (() => {
  ];
 })();
 
-// Tidewalk 1.4.1 on Google Play: the high-tide caution. It can miss a flood, so the published limits stay in the summary.
-const tide141Event = (() => {
- const {app,observedAt,android:{KR:r}} = tide141;
- return {
-  id:r.id,app,platform:'android',kind:'released',source:'play-console',version:r.version,build:r.build,
-  url:r.url,date:r.date,observedAt,region:'KR',storeUpdated:r.listingUpdated,
-  publication:{date:r.date,basis:r.dateBasis},
+// Tidewalk 1.4.1: the high-tide caution. It can miss a flood, so the published limits stay in the summary.
+// Both stores published the same notes; each record keeps its own date and source.
+const tide141Events = (() => {
+ const android = tide141.android.KR, ios = tide141ios.ios.KR;
+ const copy = {
   title:l('바닷길이 잠길 높이에 가까운 만조에 주의를 띄워요','満潮が水没する高さに近い日に注意を表示','A caution when high tide comes close to flooding a sea road'),
   summary:l(
    '예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 시각과 함께 주의가 떠요. 그런 날과 겨우 잠기는 날에는 ‘건너가기 시작’의 나올 시각을 만조 전으로 앞당기고, 나올 시각이 다른 날이면 날짜도 보여 줘요. 표시가 없는 날에도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요.',
    '予報の満潮が、海の道が水没する高さにわずかに届かない日は、時刻とともに注意を表示します。そのような日と、わずかに水没する日は、「Start crossing」の戻る目安を満潮の前に早めます。戻る目安が別の日の場合は日付も表示します。表示がない日でも水没することがあります。公式の規制と現地の案内を優先してください。',
    'When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time. On those days, and when the tide only just covers the road, “Start crossing” sets your head-back time before that tide. Head-back times on another day now show the day. A road can flood without a caution, so follow official closures and local guidance first.',
   ),
-  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-141-20261225.json'},
  };
+ return [
+  {
+   id:android.id,app:tide141.app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt:tide141.observedAt,region:'KR',storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:'store-release-notes',checkedAt:tide141.observedAt,url:'/archive-tide-android-141-20261225.json'},
+  },
+  {
+   id:ios.id,app:tide141ios.app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt:tide141ios.observedAt,region:'KR',
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:tide141ios.observedAt,url:'/archive-tide-ios-141-20261226.json'},
+  },
+ ];
 })();
 
 // Fixes only: a letter kept when nothing was sent, reminders at the local time, a rewritten week arrives.
@@ -1139,7 +1151,7 @@ export const publicArchiveEvents = [
  legion130Event,
  gathering133Event,
  gathering132Event,
- tide141Event,
+ ...tide141Events,
  ...tide140Events,
  hello112Event,
  ...lateDec24Events,

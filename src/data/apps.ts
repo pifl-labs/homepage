@@ -915,7 +915,7 @@ const bridge: AppMeta = {
       ctaSub: '無料でダウンロード。',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: 'アクティビティ10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。活動を終えると「今日の韓国語」で、その日に出てきた表現を3つまで絵と音声で振り返れます。' },
+        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: '活動10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。活動を終えると「今日の韓国語」で、その日に出てきた表現を3つまで絵と音声で振り返れます。' },
         { icon: 'fa-language',     title: '保護者案内は5言語',     desc: '韓国語・英語・日本語・簡体中国語・ベトナム語で保護者画面を用意しています。韓国語で出る算数・自然・気持ちの問題の意味は、日本語など韓国語以外の4言語で読めます。' },
         { icon: 'fa-volume-high',  title: '韓国語の音声',          desc: '300の学習目標すべての韓国語音声をアプリに収録。ネットがなくても発音を聞けます。' },
         { icon: 'fa-shield-heart', title: '広告・アカウント・課金なし', desc: '子どもの画面に広告はなく、進捗は端末内にのみ保存されます。' },
@@ -932,7 +932,7 @@ const bridge: AppMeta = {
       shots: [],
       features: [
         { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a short break after the fifth, and spaced review — paced to a small child. At the end, Today’s Korean brings back up to three of the day’s phrases with pictures and sound.' },
-        { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese. Math, nature and feelings questions are asked in Korean and show their meaning in the other four languages.' },
+        { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese. Math, nature and feelings questions are asked in Korean, and you can read their meaning in any of the other four languages.' },
         { icon: 'fa-volume-high',  title: 'Korean audio',         desc: 'Korean audio for all 300 learning goals ships inside the app, so pronunciation works offline.' },
         { icon: 'fa-shield-heart', title: 'No ads, account or purchases', desc: 'Nothing is sold to the child, and progress stays on the device.' },
       ],
@@ -1075,10 +1075,10 @@ const tide: AppMeta = {
     "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
-  // iOS 1.4.0: public/archive-tide-ios-140-20261225.json. Android 1.4.1: public/archive-tide-android-141-20261225.json.
-  // The high-tide caution is described as Android only until the App Store serves 1.4.1. Keep its limits in the same card.
+  // 1.4.1 on both Korean stores: public/archive-tide-ios-141-20261226.json, public/archive-tide-android-141-20261225.json.
+  // The high-tide caution can miss a flood. Keep its limits in the same card.
   release: {
-    ios: { version: '1.4.0', updated: '2026-12-25', checkedAt: '2026-12-25' },
+    ios: { version: '1.4.1', updated: '2026-12-26', checkedAt: '2026-12-26' },
     android: { version: '1.4.1', updated: '2026-12-25', checkedAt: '2026-12-25' },
     checkedAt: '2026-11-02',
   },
@@ -1095,7 +1095,7 @@ const tide: AppMeta = {
       "shots": [],
       "features": [
         { "icon": "fa-calendar-check", "title": "바닷길에 갈 날 저장", "desc": "이번 주 바닷길에 갈 날을 5건까지 저장할 수 있어요. 홈에 뜨는 가까운 3건을 누르면 열림 시각을 다시 볼 수 있어요." },
-        { "icon": "fa-triangle-exclamation", "title": "만조 주의 표시 (Android)", "desc": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 Android 앱의 바닷길 화면에 시각과 함께 주의가 보여요. 표시가 없는 날이나 장소에서도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요." }
+        { "icon": "fa-triangle-exclamation", "title": "만조 주의 표시", "desc": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 앱의 바닷길 화면에 시각과 함께 주의가 보여요. 표시가 없는 날이나 장소에서도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요." }
       ]
     },
     "ja": {
@@ -1110,7 +1110,7 @@ const tide: AppMeta = {
       "shots": [],
       "features": [
         { "icon": "fa-calendar-check", "title": "海の道へ行く日を保存", "desc": "今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに、近い日付から3件が並び、タップすると通行時間をもう一度確認できます。" },
-        { "icon": "fa-triangle-exclamation", "title": "満潮の注意表示（Android）", "desc": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、Androidアプリの海の道の画面に、時刻とともに注意が表示されます。表示がない日や場所でも水没することがあります。公式の規制と現地の案内を優先してください。" }
+        { "icon": "fa-triangle-exclamation", "title": "満潮の注意表示", "desc": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、アプリの海の道の画面に、時刻とともに注意が表示されます。表示がない日や場所でも水没することがあります。公式の規制と現地の案内を優先してください。" }
       ]
     },
     "en": {
@@ -1125,7 +1125,7 @@ const tide: AppMeta = {
       "shots": [],
       "features": [
         { "icon": "fa-calendar-check", "title": "Save your sea road visits", "desc": "Save up to 5 sea road visits for the week ahead. Home lists your next 3, and tapping one shows its opening times again." },
-        { "icon": "fa-triangle-exclamation", "title": "High-tide caution (Android)", "desc": "When the forecast high tide stops just short of flooding a sea road, the Android app shows a caution with the time on its sea road screens. Roads without a caution can flood too, so follow official closures and local guidance first." }
+        { "icon": "fa-triangle-exclamation", "title": "High-tide caution", "desc": "When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time on its sea road screens. Roads without a caution can flood too, so follow official closures and local guidance first." }
       ]
     }
   },
