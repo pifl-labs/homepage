@@ -1204,7 +1204,7 @@ const hello113Event = (() => {
   id,app,platform,version,kind:'released',source:'public-store',
   url:markets.KR.url,date,observedAt:hello113.observedAt,region:archivedMarkets(markets),
   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
-  title:l('일부 지역에서만 스토어로 연령대를 확인해요','一部の地域でだけ、ストアで年齢層を確認します','An age range check, only in regions that require it'),
+  title:l('일부 지역에서만 스토어로 연령대를 확인해요','一部の地域でのみ、ストアで年齢層を確認します','An age range check, only in regions that require it'),
   summary:l(
    '일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 다른 곳으로 보내지 않아요.',
    '一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面は変わらず、確認した結果をアプリが外部に送ることはありません。',
