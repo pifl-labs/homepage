@@ -10,7 +10,7 @@ const read = locale => readRepo(pagePath(locale));
 
 // 이번 판의 게시일. 게시가 한국시간 10월 1일을 넘기면 src/data/pipi-draw-privacy.mjs 의
 // DRAW_PRIVACY_EFFECTIVE_DATE 와 함께 이 값을 실제 게시일로 바꾼다(이전 시행일·변경 내용 문단은 자동으로 바뀐다).
-const CURRENT_EFFECTIVE_DATE = '2026-10-01';
+const CURRENT_EFFECTIVE_DATE = '2026-12-26';
 
 const entities = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
 const text = html => entities(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -159,18 +159,14 @@ const CHANGE_NOTES = {
   ko: {
     sameDay: ['AI 사진 변환 제공자에 OpenAI 추가', '모든 이전받는 자의 국외 이전 세부', '변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가',
       '분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정', '앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제'],
-    later: ['Google Gemini 연결 방식(Gemini API) 정정', 'Google(Firebase·Gemini API·AdMob·Google Play)과 Apple의 국외 이전 세부',
-      '변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가', '분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정',
-      '앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제'],
+    later: ['스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보(제2조)', '연령대에 따른 광고·분석·AI·변환권 구매 제한(제13조) 추가'],
     onlySameDay: 'OpenAI 추가',
     hardcodedDates: /2026년 10월 1일|2026년 6월 4일/,
   },
   ja: {
     sameDay: ['AI写真変換の提供者にOpenAIを追加', 'すべての移転先について国外移転の詳細', '変換ジョブの記録とAI結果の報告記録の項目・保有期間を追加',
       '分析・エラー・広告情報の自動収集を明記し写真の送信サイズを訂正', '本アプリで提供していないポイントパック・プレミアムサブスクリプションの課金の記載を削除'],
-    later: ['Google Geminiの接続方式(Gemini API)を訂正', 'Google(Firebase・Gemini API・AdMob・Google Play)とAppleへの国外移転の詳細',
-      '変換ジョブの記録とAI結果の報告記録の項目・保有期間を追加', '分析・エラー・広告情報の自動収集を明記し写真の送信サイズを訂正',
-      '本アプリで提供していないポイントパック・プレミアムサブスクリプションの課金の記載を削除'],
+    later: ['ストアが知らせる年齢層の確認方法と端末に残る情報(第2条)', '年齢層に応じた広告・分析・AI・変換チケット購入の制限(第13条)を追加'],
     onlySameDay: 'OpenAIを追加',
     hardcodedDates: /2026年10月1日|2026年6月4日/,
   },
@@ -178,10 +174,7 @@ const CHANGE_NOTES = {
     sameDay: ['OpenAI added as an AI photo conversion provider', 'added for every recipient', 'conversion job records and AI result reports added with their retention',
       'automatic collection of analytics, error, and ad data stated and photo upload sizes corrected',
       'point pack and premium subscription purchases, which the App does not offer, removed'],
-    later: ['Google Gemini connection method (Gemini API) corrected', 'added for Google (Firebase, Gemini API, AdMob, Google Play) and Apple',
-      'conversion job records and AI result reports added with their retention',
-      'automatic collection of analytics, error, and ad data stated and photo upload sizes corrected',
-      'point pack and premium subscription purchases, which the App does not offer, removed'],
+    later: ['how the App checks the age range from your app store and what stays on your device added (Section 2)', 'limits on ads, analytics, AI and conversion pack purchases by age range added (Section 13)'],
     onlySameDay: 'OpenAI added',
     hardcodedDates: /October 1, 2026|June 4, 2026/,
   },

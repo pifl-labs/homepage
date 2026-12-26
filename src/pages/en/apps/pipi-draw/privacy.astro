@@ -80,6 +80,11 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                             <td>Collected automatically by the Google AdMob SDK when ads load (the iOS advertising ID only if you allow tracking; in regions where ad consent is requested, after the consent screen)</td>
                         </tr>
                         <tr>
+                            <td>Age range (some regions)</td>
+                            <td>The age range that Google Play or the App Store provides. Only the protection setting to apply and the time of the next check stay on your device; the age range is not stored or sent to our servers, advertisers or analytics tools</td>
+                            <td>Checked by the app on your device in some regions where the law requires it (from app versions released on or after December 26, 2026)</td>
+                        </tr>
+                        <tr>
                             <td>In-App Purchases</td>
                             <td>Purchase receipt, transaction ID, product and platform, conversion pack balance</td>
                             <td>Apple App Store / Google Play billing (after checking the purchase, our server records it and the conversion pack balance in Firestore)</td>
@@ -216,6 +221,11 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
 
                 <h2>13. Children's Privacy</h2>
                 <p>The App is rated for general audiences and is not directed at children under 14. We do not knowingly collect personal data from children under 14. If we become aware of such collection, we will delete it immediately. Parents may request deletion at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
+                <p>From app versions released on or after December 26, 2026, in some regions where the law requires it, the App checks on your device the age range that Google Play or the App Store provides. The store may ask whether to share your age range with the App. You can use the basic features, such as coloring and drawing, without sharing it. In those regions, the App works as follows depending on the age range.</p>
+                <ul>
+                    <li><strong>Under 18, or the age range cannot be confirmed</strong>: Google AdMob ads, the tracking request, and Firebase Analytics and Crashlytics collection stay off.</li>
+                    <li><strong>Under 13</strong>: in addition, photos and text are not sent to AI and conversion packs are not sold. Delivery of packs already purchased and restoring purchases still work.</li>
+                </ul>
 
                 <h2>14. International Data Transfers</h2>
                 <table>
@@ -341,7 +351,7 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                 {sameDay ? (
                 <p>This Privacy Policy is effective as of {effectiveDate} (changes: OpenAI added as an AI photo conversion provider; Google Gemini retention and connection method (Gemini API) corrected; overseas transfer details — contact, items, timing and method, purpose, retention, and how to refuse — added for every recipient; conversion job records and AI result reports added with their retention; automatic collection of analytics, error, and ad data stated and photo upload sizes corrected; point pack and premium subscription purchases, which the App does not offer, removed; previous version effective {previousDate}). Any changes will be announced on this page.</p>
                 ) : (
-                <p>This Privacy Policy is effective as of {effectiveDate} (changes: Google Gemini connection method (Gemini API) corrected; overseas transfer details — contact, items, timing and method, purpose, retention, and how to refuse — added for Google (Firebase, Gemini API, AdMob, Google Play) and Apple; conversion job records and AI result reports added with their retention; automatic collection of analytics, error, and ad data stated and photo upload sizes corrected; point pack and premium subscription purchases, which the App does not offer, removed; previous version effective {previousDate}). Any changes will be announced on this page.</p>
+                <p>This Privacy Policy is effective as of {effectiveDate} (changes: how the App checks the age range from your app store and what stays on your device added (Section 2); limits on ads, analytics, AI and conversion pack purchases by age range added (Section 13); previous version effective {previousDate}). Any changes will be announced on this page.</p>
                 )}
             </div>
         </div>
