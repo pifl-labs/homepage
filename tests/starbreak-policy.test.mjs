@@ -30,13 +30,13 @@ test('the policy names the company, the date, what is kept from e-mail and a con
   for (const t of ['주식회사 피플랩스', '인터넷에 연결하지 않습니다', 'Google Workspace', '최대 3년', '개인정보 보호책임자', '1833-6972']) {
     assert.ok(ko.includes(t), t);
   }
-  assert.ok(read('ko').includes('시행일: 2026년 12월 23일'));
+  assert.ok(read('ko').includes('시행일: 2026년 12월 26일'));
   for (const prefix of ['en', 'ja', '']) {
     const html = read(prefix);
     for (const t of ['PiFl Labs Co., Ltd.', 'It does not connect to the internet.', 'Google Workspace', 'up to three years', 'privacy officer is']) {
       assert.ok(main(html).includes(t), `${prefix || 'root'}: ${t}`);
     }
-    assert.ok(html.includes('Effective: December 23, 2026'));
+    assert.ok(html.includes('Effective: December 26, 2026'));
   }
   assert.ok(main(read('ja')).includes('要点'));
 });
