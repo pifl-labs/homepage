@@ -35,7 +35,7 @@ const alternates=['ko','ja','en'].map(l=>({hreflang:l,href:`https://pifl-labs.co
   </header>
   <fieldset class="archive-app-picker">
    <legend>{c.chooseApps}</legend><p class="archive-picker-help">{c.multiHelp}</p>
-   <div class="archive-app-buttons">{archiveApps.map(app=><button type="button" data-app-toggle={app.slug} aria-pressed="false" aria-label={appName(app,lang)} title={appName(app,lang)}><img src={appIconSrc(app.slug)} width="28" height="28" alt=""/><span>{appName(app,lang).split(/[:：]|\s[-–—]\s/)[0]}</span><span class="archive-check" aria-hidden="true">✓</span></button>)}</div>
+   <div class="archive-app-buttons">{archiveApps.map(app=><button type="button" data-app-toggle={app.slug} aria-pressed="false" aria-label={appName(app,lang)} title={appName(app,lang)}><img src={appIconSrc(app.slug)} width="28" height="28" alt=""/><span>{appName(app,lang).split(/[:：]|\s*—\s*|\s[-–]\s/)[0]}</span><span class="archive-check" aria-hidden="true">✓</span></button>)}</div>
    <div class="archive-selection"><p role="status" aria-live="polite" data-selection-status>{c.all}</p><button type="button" data-clear-apps disabled>{c.clearApps}</button></div>
   </fieldset>
   <form class="archive-filters" aria-label={c.title}>

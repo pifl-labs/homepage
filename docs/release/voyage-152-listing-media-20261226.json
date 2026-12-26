@@ -1,0 +1,142 @@
+{
+  "observedAt": "2026-12-26",
+  "slug": "pipi-word-voyage",
+  "appStoreConnectRead": true,
+  "note": "Hangul Voyage 1.5.2 (40) is public on the App Store (KR, JP, US) and on Google Play. App Store Connect was read: version 1.5.2 is READY_FOR_SALE with build 40, and its en-US iPhone 6.5\" listing carries the ten images of the committed pipi_word_voyage set (each sourceFileChecksum equals the file's md5). They replace the 1.3.1 images. The set was captured on 2026-12-24 for this release. The first image joins two frames of one play, taken less than a second apart; the second is a cropped and enlarged results screen whose heading area was cleared for the caption (pipi_word_voyage docs/release/1.5.2+40.md, section 5).",
+  "source": "https://appstoreconnect.apple.com/apps/6788949612/distribution/ios/version/deliverable",
+  "pipiWordVoyageCommit": "5aae00e5c58b7efdb265f14acca0cdb5d6935290",
+  "publicLookup": {
+    "url": "https://itunes.apple.com/lookup?id=6788949612&country={kr,jp,us}",
+    "checkedAt": "2026-12-26",
+    "observedAt": "2026-12-25T23:58:24Z",
+    "results": {
+      "KR": {
+        "trackId": 6788949612,
+        "version": "1.5.2",
+        "currentVersionReleaseDate": "2026-12-24T21:57:56Z"
+      },
+      "JP": {
+        "trackId": 6788949612,
+        "version": "1.5.2",
+        "currentVersionReleaseDate": "2026-12-24T21:57:56Z"
+      },
+      "US": {
+        "trackId": 6788949612,
+        "version": "1.5.2",
+        "currentVersionReleaseDate": "2026-12-24T21:57:56Z"
+      }
+    }
+  },
+  "listingMedia": {
+    "version": "1.5.2",
+    "build": "40",
+    "state": "READY_FOR_SALE",
+    "pending": false,
+    "language": "en-US",
+    "displayType": "APP_IPHONE_65",
+    "shotSources": [
+      "https://is1-ssl.mzstatic.com/image/thumb/YphhcV1ED8gI2UCCx1rPQw/331x720bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/AzD5yLzE4PvrmY6J3RBvzg/331x720bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/IaxiK3ldioAm5tsyoUOqAg/331x720bb.png"
+    ],
+    "screenshots": [
+      {
+        "fileName": "iphone_0_chain.png",
+        "sourceFileChecksum": "461464be49895d9eca2e0e10a084b02b",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_0_chain.png",
+        "assetToken": "YphhcV1ED8gI2UCCx1rPQw"
+      },
+      {
+        "fileName": "iphone_1_duel.png",
+        "sourceFileChecksum": "fee6e2160cbe261df066ddb621e4e382",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_1_duel.png",
+        "assetToken": "AzD5yLzE4PvrmY6J3RBvzg"
+      },
+      {
+        "fileName": "iphone_2_wordsearch.png",
+        "sourceFileChecksum": "239db01c6dad080e32933f03a7e6c60c",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_2_wordsearch.png",
+        "assetToken": "IaxiK3ldioAm5tsyoUOqAg"
+      },
+      {
+        "fileName": "iphone_3_chosung.png",
+        "sourceFileChecksum": "ac2d5654619188884c0557a463dd2799",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_3_chosung.png",
+        "assetToken": "Qv108VbqgQjGqEDiJ7BmBQ"
+      },
+      {
+        "fileName": "iphone_4_proverb.png",
+        "sourceFileChecksum": "553144c3cc10754075b7a64c53c2a116",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_4_proverb.png",
+        "assetToken": "GX93zoTdyTxuqsS54V_UyA"
+      },
+      {
+        "fileName": "iphone_5_voyage.png",
+        "sourceFileChecksum": "7dc3f38e5539140f7c283a1e396d5f43",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_5_voyage.png",
+        "assetToken": "creW1CTvdiIe8ezUIMr_yA"
+      },
+      {
+        "fileName": "iphone_6_daily.png",
+        "sourceFileChecksum": "0b180c2f77107cdbc1261125bbef1be3",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_6_daily.png",
+        "assetToken": "8nJzn5OE74rhwq-EZ-v4Rw"
+      },
+      {
+        "fileName": "iphone_7_game.png",
+        "sourceFileChecksum": "7f5e8ef7fc5ac28536ab00a2bdefc356",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_7_game.png",
+        "assetToken": "QJAq3P_Cu5g6oExMvjt7jQ"
+      },
+      {
+        "fileName": "iphone_8_nebula.png",
+        "sourceFileChecksum": "de77ad18553c6b8b067fa0bc6ba5d23b",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_8_nebula.png",
+        "assetToken": "O7Jh9gYhhW0fygyrInGeWg"
+      },
+      {
+        "fileName": "iphone_9_home.png",
+        "sourceFileChecksum": "e3b81181c17b34dfd94972debe858e2f",
+        "sameFileAs": "ios/fastlane/screenshots/en-US/iphone_9_home.png",
+        "assetToken": "fVgRfsu_s5w0VWHuukW8hQ"
+      }
+    ],
+    "shotSourceNote": "App Store Connect asset URLs of the 1.5.2 en-US iPhone 6.5\" listing (first three), from imageAsset.templateUrl at 331x720 PNG."
+  },
+  "derived": {
+    "/assets/apps/pipi-word-voyage/submission/20261224-1.webp": {
+      "from": "ios/fastlane/screenshots/en-US/iphone_0_chain.png",
+      "size": [
+        331,
+        716
+      ],
+      "method": "cwebp -q 85 -m 6 -resize 331 716",
+      "sha256": "a35a1286534da506f2e1c6ca3bb4007c3273f92ac9f9cd624c1b88968ab10770"
+    },
+    "/assets/apps/pipi-word-voyage/submission/20261224-2.webp": {
+      "from": "ios/fastlane/screenshots/en-US/iphone_1_duel.png",
+      "size": [
+        331,
+        716
+      ],
+      "method": "cwebp -q 85 -m 6 -resize 331 716",
+      "sha256": "7831bebd62a28570c88425ce63a4dba227d2a37a7f01bd62179a579a14aceca8"
+    },
+    "/assets/apps/pipi-word-voyage/submission/20261224-3.webp": {
+      "from": "ios/fastlane/screenshots/en-US/iphone_2_wordsearch.png",
+      "size": [
+        331,
+        716
+      ],
+      "method": "cwebp -q 85 -m 6 -resize 331 716",
+      "sha256": "61bc9c8fc584059f81acb8e2645cb73df22ee2a9cc6ed2471265b4213c3b600e"
+    }
+  },
+  "retired": {
+    "/assets/apps/pipi-word-voyage/submission/20261023-2.webp": "159a93ce9ec0213e0b880d05214c0fe27a5e7fae3e9ec1daf5916e034488b266",
+    "/assets/apps/pipi-word-voyage/submission/20261023-3.webp": "c0ded4616087dd211ca6b78a0eab4c53a03c5d16763c249740317a21b99cbdd2"
+  },
+  "keptForArchive": {
+    "/assets/apps/pipi-word-voyage/submission/20261023-1.webp": "The archive keeps this dated 2026-10-23 image (src/data/archive-extra.mjs)."
+  }
+}

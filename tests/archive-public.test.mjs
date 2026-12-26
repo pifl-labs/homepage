@@ -296,6 +296,28 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-voyage-152-20261226.json') {
+   // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
+   const proof=JSON.parse(read('public/archive-voyage-152-20261226.json')),{ios,android}=proof;
+   assert.equal(e.observedAt,proof.observedAt);assert.equal(e.version,'1.5.2');
+   for(const [C,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    assert.deepEqual([ios[C].version,ios[C].releaseTimestamp,ios[C].bundleId,ios[C].appId],['1.5.2',ios.KR.releaseTimestamp,'com.pifl.pipi.wordvoyage',6788949612]);
+    assert.equal(ios[C].releaseNotes,android.releaseNotes[lang]);
+    const m=android.publicListing.markets[C];
+    assert.deepEqual([m.version,m.name,m.releaseNotesLanguage,m.updated.match(/\d+/g).length],[android.version,ios[C].name,lang,C==='US'?2:3]);
+   }
+   if(e.platform==='ios') {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[ios.KR.id,'pipi-word-voyage','public-store',undefined,ios.KR.storeUrl,'KR · JP · US']);
+    assert.equal(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(ios.KR.releaseTimestamp)),ios.KR.dateKST);
+    assert.deepEqual(e.publication,{date:ios.KR.dateKST,basis:'ios-released-kst',timestamp:ios.KR.releaseTimestamp});
+   } else {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[android.id,'pipi-word-voyage','play-console','40',android.url,'KR · JP · US']);
+    // Only the day was read from Play Console, so no time of day may appear.
+    assert.deepEqual(android.playConsole,{track:'production',status:'completed',rolloutPercent:100,publishedDate:android.date,versionCodes:['40']});
+    assert.deepEqual(e.publication,{date:android.date,basis:'play-console-published'});
+   }
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-dialogos-115-20261226.json') {
    // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
    const proof=JSON.parse(read('public/archive-dialogos-115-20261226.json')),{ios,android}=proof;

@@ -771,17 +771,17 @@ const draw: AppMeta = {
 };
 
 // 낱말항해 — 콘텐츠 SSOT = games/pipi_word_voyage/docs/release/_app-facts.md.
-// 한국어 퍼즐, ko/ja/en UI. 양 스토어의 로케일별 공개 표시명은 2026-09-24 확인.
+// 한국어 퍼즐, ko/ja/en UI. 양 스토어의 로케일별 공개 표시명은 2026-12-26 확인(public/archive-voyage-152-20261226.json).
 // home.webp는 개명 전 앱 제목, logbook.webp는 '모든 낱말 영구 저장' 주장 포함:
 // 새 실물 캡처가 준비되기 전까지 두 장 모두 랜딩 캐러셀에서 비노출(원본 보존).
 const wordVoyage: AppMeta = {
   slug: 'pipi-word-voyage',
-  name: 'Hangul Voyage: Korean Puzzle',
-  nameByLang: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル' },
+  name: 'Hangul Voyage—Korean Word Game',
+  nameByLang: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム' },
   previousName: 'PiPi Word Voyage',
   storeNames: {
-    ios: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル', en: 'Hangul Voyage: Korean Puzzle' },
-    android: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル', en: 'Hangul Voyage: Korean Puzzle' },
+    ios: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム', en: 'Hangul Voyage—Korean Word Game' },
+    android: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム', en: 'Hangul Voyage—Korean Word Game' },
   },
   status: 'live',
   category: { ko: '게임 · 낱말 퍼즐', ja: 'ゲーム · 単語パズル', en: 'Games · Word Puzzle' },
@@ -792,9 +792,9 @@ const wordVoyage: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    ios: { version: '1.5.2', updated: '2026-12-25', checkedAt: '2026-12-26' },
     // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.
-    android: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    android: { version: '1.5.2', updated: '2026-12-24', checkedAt: '2026-12-26' },
     since: '2026-07-13',
     checkedAt: '2026-11-02',
   },
@@ -815,7 +815,7 @@ const wordVoyage: AppMeta = {
       ],
       features: [
         { icon: 'fa-spell-check',  title: '한글 낱말 퍼즐',      desc: '글자를 이어 목표 낱말을 완성하고, 목표 밖의 보너스 낱말도 찾아보세요.' },
-        { icon: 'fa-calendar-day', title: '오늘의 퍼즐 · 스트릭', desc: '하루 한 판, 연속 항해 기록이 매일의 동기를 만듭니다.' },
+        { icon: 'fa-calendar-day', title: '오늘의 퍼즐 · 스트릭', desc: '하루 한 판, 연속 항해 기록이 매일의 동기를 만듭니다. 퍼즐을 마치면 친구에게 도전장을 보내 같은 퍼즐로 기록을 겨룰 수 있고, 계정이나 서버는 필요 없습니다.' },
         { icon: 'fa-book-open',    title: '보너스 낱말 도감', desc: '새로 발견한 보너스 낱말을 항해일지에서 다시 볼 수 있습니다.' },
         { icon: 'fa-wifi',         title: '계정 없이 바로 시작',  desc: '로그인 없이 시작하고 진행도는 기기에 저장됩니다. 광고와 앱 개선용 사용 통계에 네트워크가 사용될 수 있습니다.' },
       ],
@@ -835,7 +835,7 @@ const wordVoyage: AppMeta = {
       ],
       features: [
         { icon: 'fa-spell-check',  title: '韓国語の単語パズル',   desc: '文字をつないで目標の単語を完成。目標以外のボーナス単語も探せます。' },
-        { icon: 'fa-calendar-day', title: '今日のパズル · 連続記録', desc: '一日一回のパズルで、連続記録を伸ばせます。' },
+        { icon: 'fa-calendar-day', title: '今日のパズル · 連続記録', desc: '一日一回のパズルで、連続記録を伸ばせます。解き終えたら友だちに挑戦状を送り、同じパズルで記録を競えます。アカウントもサーバーも不要です。' },
         { icon: 'fa-book-open',    title: 'ボーナス単語の図鑑',   desc: '新しく見つけたボーナス単語を航海日誌で見返せます。' },
         { icon: 'fa-wifi',         title: 'アカウント不要ですぐ開始', desc: 'ログインなしで始められ、進捗は端末に保存されます。広告表示とアプリ改善のための利用統計に通信を使用する場合があります。' },
       ],
@@ -855,7 +855,7 @@ const wordVoyage: AppMeta = {
       ],
       features: [
         { icon: 'fa-spell-check',  title: 'Korean word puzzles', desc: 'Link letters to complete target words, and find bonus words beyond the board.' },
-        { icon: 'fa-calendar-day', title: 'Daily puzzle & streak',     desc: 'One puzzle a day builds a voyage streak that keeps you coming back.' },
+        { icon: 'fa-calendar-day', title: 'Daily puzzle & streak',     desc: 'One puzzle a day builds a voyage streak that keeps you coming back. When you finish, challenge a friend to beat your record on the same puzzle. No account or server needed.' },
         { icon: 'fa-book-open',    title: 'Bonus-word logbook',            desc: 'Revisit the bonus words you discover in the voyage logbook.' },
         { icon: 'fa-wifi',         title: 'No account needed',         desc: 'Start without a login; progress stays on your device. Network access may be used for ads and usage analytics that help improve the app.' },
       ],
