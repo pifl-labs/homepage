@@ -1076,10 +1076,10 @@ const tide: AppMeta = {
     "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
-  // iOS 1.4.1: public/archive-tide-ios-141-20261226.json. Android 1.4.2: public/archive-tide-android-142-20261226.json.
+  // 1.4.2 on both Korean stores: public/archive-tide-ios-142-20261227.json, public/archive-tide-android-142-20261226.json.
   // The high-tide caution can miss a flood. Keep its limits in the same card.
   release: {
-    ios: { version: '1.4.1', updated: '2026-12-26', checkedAt: '2026-12-26' },
+    ios: { version: '1.4.2', updated: '2026-12-27', checkedAt: '2026-12-27' },
     android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },
     checkedAt: '2026-11-02',
   },

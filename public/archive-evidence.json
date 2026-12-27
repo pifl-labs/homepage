@@ -36,6 +36,39 @@
       }
     },
     {
+      "id": "pipi-tide-ios-142-20261227",
+      "app": "pipi-tide",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.4.2",
+      "url": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-27",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-26T21:50:52Z"
+      },
+      "title": {
+        "ko": "겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요",
+        "ja": "わずかに水没した道は、遅く開く場合があると表示",
+        "en": "A note that a barely covered road may reopen late"
+      },
+      "summary": {
+        "ko": "겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. 법으로 정한 일부 지역에서는 Apple이 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않고 추적 허용도 묻지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요.",
+        "ja": "わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。法律で定められた一部の地域では、Appleが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示せず、トラッキングの許可も求めません。その他の地域では変わりません。",
+        "en": "While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. In some regions, as the law requires, the app checks the age range Apple provides, on your device. If you are under 18 or your age range is unavailable, it shows no ads and does not ask for permission to track you. Nothing changes elsewhere."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-ios-142-20261227",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-27",
+        "url": "/archive-tide-ios-142-20261227.json"
+      }
+    },
+    {
       "id": "pipi-bridge-android-124-20261226",
       "app": "pipi-bridge",
       "platform": "android",
