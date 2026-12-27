@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 
 // 스토어 연령대 확인을 적은 방침 5개(단어장·디데이·물시계·한글 항해·가계부).
 // 기준: 모노레포 docs/compliance/US-AGE-SIGNALS-SPEC.md §7-7. 기기에 남는 것은 {mode, changeLocked, recheckAt} 이고 스토어가 준 값은 남지 않는다.
-const read = path => readFileSync(new URL(`../src/pages/${path}/privacy.astro`, import.meta.url), 'utf8').replace(/<[^>]+>/g, '');
+const source = path => readFileSync(new URL(`../src/pages/${path}/privacy.astro`, import.meta.url), 'utf8');
+const read = path => source(path).replace(/<[^>]+>/g, '');
+const EFFECTIVE = /2026년 12월 28일|December 28, 2026|2026年12月28日|(?:2026-12-28.*){2}/;
 const pages = (app, locales = ['en', 'ko', 'ja']) => [['en', `apps/${app}`], ...locales.map(l => [l, `${l}/apps/${app}`])];
 
 const stored = {
@@ -36,6 +38,8 @@ for (const a of apps) test(`${a.app}: every language states the store age check,
   for (const [lang, path] of pages(a.app, a.locales)) {
     const text = read(path);
     for (const phrase of [...stored[lang], ...limits[lang], since[lang](a), ...(a.only ? [a.only[lang]] : [])]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
+    // 변경 조항에도 같은 날짜가 있어 머리말 시행일은 따로 본다.
+    assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), EFFECTIVE, `${path}: 머리말 시행일`);
     // 분석 도구가 없는 앱이 '분석을 끈다'고 쓰거나, 있는 앱이 빠뜨리면 안 된다.
     assert.equal(analytics[lang].test(text), Boolean(a.analytics), `${path}: 분석 문구`);
   }

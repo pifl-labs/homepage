@@ -69,6 +69,7 @@ for (const { locale, revision, sdk, identifier, location, ads, att, oldAtt, othe
     for (const expected of [revision, 'datetime="2026-12-28"', sdk, identifier, location, ads, att, otherId, transfer, 'IDFA']) {
       assert.ok(page.includes(expected), `${locale}: missing ${expected}`);
     }
+    assert.equal(page.split('datetime="2026-12-28"').length - 1, 2, `${locale}: effective and last-updated dates`);
     assert.ok(!page.includes(noTracking), `${locale}: unsupported tracking promise remains`);
     // 1.0.14(33)부터 iOS 는 광고 시작 전에 ATT 를 묻는다(App Store 5.1.2(i) 거절 대응).
     assert.ok(!page.includes(oldAtt), `${locale}: outdated 'no ATT request' statement remains`);
