@@ -21,9 +21,19 @@
       ]
     },
     "releaseNotes": {
-      "ko": "변환권을 살 때 결과를 더 분명하게 알려 드려요.\n• 지급 완료 · 결제 승인 대기 · 오류 안내가 구매 창 안에 바로 보여요\n• 결제 승인을 기다리는 중이면, 승인되는 대로 자동으로 받을 수 있다고 알려 드려요\n• 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인해 광고와 AI 기능을 맞춰요\n• 작은 문제를 고쳤어요",
-      "ja": "変換チケットを買うときの結果を、もっとわかりやすくお知らせします。\n• 受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します\n• お支払いの承認を待っているときは、承認されしだい自動で受け取れることをお伝えします\n• 一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、広告とAI機能を調整します\n• 小さな問題を直しました",
-      "en": "Clearer results when you buy conversion packs.\n• Confirmations, pending approvals and errors now show right inside the purchase sheet\n• If a payment is waiting for approval, we say so; your purchase arrives automatically once it's approved\n• In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features\n• Small fixes"
+      "ko": "변환권을 살 때 결과를 더 분명하게 알려 드려요.\n• 지급 완료 · 결제 승인 대기 · 오류 안내가 구매 창 안에 바로 보여요\n• 결제 승인을 기다리는 중이면, 승인되는 대로 자동으로 받을 수 있다고 알려 드려요\n• 법에 따라 스토어가 연령 확인 대상이라고 알려 주면(일부 지역), 연령대를 기기 안에서 확인해요. 18세 미만이거나 확인되지 않으면 외부 광고를 띄우지 않고, 13세 미만은 AI 기능과 변환권 구매를 쓸 수 없어요. 그 밖에는 달라지지 않아요\n• 작은 문제를 고쳤어요",
+      "ja": "変換チケットを買うときの結果を、もっとわかりやすくお知らせします。\n• 受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します\n• お支払いの承認を待っているときは、承認されしだい自動で受け取れることをお伝えします\n• 法律にもとづき、ストアが年齢確認の対象と知らせた場合（一部の地域）は、年齢層を端末の中で確認します。18歳未満または確認できない場合は他社の広告を表示せず、13歳未満はAI機能と変換チケットの購入を利用できません。それ以外は変わりません\n• 小さな問題を直しました",
+      "en": "Clearer results when you buy conversion packs.\n• Confirmations, pending approvals and errors now show right inside the purchase sheet\n• If a payment is waiting for approval, we say so; your purchase arrives automatically once it's approved\n• If your app store says the law requires an age check, the app checks your age range on your device: no third-party ads under 18 or if your age is unknown, and no AI features or conversion pack purchases under 13. Otherwise nothing changes\n• Small fixes"
+    },
+    "releaseNotesRevision": {
+      "publishedKST": "2026-12-27 23:45",
+      "observedAt": "2026-12-27T14:46:03Z",
+      "reason": "The age check line now says what the app does. Same build; no other release change.",
+      "previousReleaseNotes": {
+        "ko": "변환권을 살 때 결과를 더 분명하게 알려 드려요.\n• 지급 완료 · 결제 승인 대기 · 오류 안내가 구매 창 안에 바로 보여요\n• 결제 승인을 기다리는 중이면, 승인되는 대로 자동으로 받을 수 있다고 알려 드려요\n• 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인해 광고와 AI 기능을 맞춰요\n• 작은 문제를 고쳤어요",
+        "ja": "変換チケットを買うときの結果を、もっとわかりやすくお知らせします。\n• 受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します\n• お支払いの承認を待っているときは、承認されしだい自動で受け取れることをお伝えします\n• 一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、広告とAI機能を調整します\n• 小さな問題を直しました",
+        "en": "Clearer results when you buy conversion packs.\n• Confirmations, pending approvals and errors now show right inside the purchase sheet\n• If a payment is waiting for approval, we say so; your purchase arrives automatically once it's approved\n• In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features\n• Small fixes"
+      }
     },
     "publicListing": {
       "observedAt": "2026-12-26T06:17:56Z",

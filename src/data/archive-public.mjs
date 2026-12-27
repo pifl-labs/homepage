@@ -1188,9 +1188,9 @@ const draw142Event = (() => {
   publication:{date:android.date,basis:android.dateBasis},
   title:l('변환권 구매 결과를 구매 창에서 바로 알려 줘요','変換チケットの購入結果を購入画面でお知らせ','Purchase results inside the purchase sheet'),
   summary:l(
-   '변환권 지급 완료·결제 승인 대기·오류 안내가 구매 창 안에 바로 보여요. 결제 승인을 기다리는 중이면 승인되는 대로 자동으로 받을 수 있다고 알려 줘요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인해 광고와 AI 기능을 맞춰요.',
-   '変換チケットの受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します。承認を待っているときは、承認されしだい自動で受け取れることをお伝えします。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、広告とAI機能を調整します。',
-   'When you buy a conversion pack, confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features.',
+   '변환권 지급 완료·결제 승인 대기·오류 안내가 구매 창 안에 바로 보여요. 결제 승인을 기다리는 중이면 승인되는 대로 자동으로 받을 수 있다고 알려 줘요. 법에 따라 스토어가 연령 확인 대상이라고 알려 주면(일부 지역), 18세 미만이거나 연령대가 확인되지 않을 때 외부 광고를 띄우지 않고, 13세 미만은 AI 기능과 변환권 구매를 쓸 수 없어요.',
+   '変換チケットの受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します。承認を待っているときは、承認されしだい自動で受け取れることをお伝えします。法律にもとづき、ストアが年齢確認の対象と知らせた場合（一部の地域）、18歳未満または年齢層を確認できないときは他社の広告を表示せず、13歳未満はAI機能と変換チケットの購入を利用できません。',
+   'When you buy a conversion pack, confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. If your app store says the law requires an age check, there are no third-party ads if you’re under 18 or your age range is unavailable, and no AI features or conversion pack purchases under 13.',
   ),
   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-draw-android-142-20261226.json'},
  };
