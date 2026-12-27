@@ -784,12 +784,15 @@ test('Photo Outlines Android 1.4.2: an Android-only card while the App Store ser
  for(const c of ['KR','JP']) assert.equal(android.publicListing.markets[c].updated.match(/\d+/g).join('-'),android.listingUpdated);
  assert.equal(android.publicListing.markets.US.updated,'Dec 26, 2026');
  assert.deepEqual(title,{ko:'변환권 구매 결과를 구매 창에서 바로 알려 줘요',ja:'変換チケットの購入結果を購入画面でお知らせ',en:'Purchase results inside the purchase sheet'});
- // Restore Purchases is an iOS-only change, and the age check applies in some regions only.
+ // Restore Purchases is an iOS-only change, and the age check applies only when the store asks for it.
+ // Ads are turned off, not matched to an age: wording like 'adjust ads' must not come back.
+ for(const lang of ['ko','ja','en']) for(const s of [summary[lang],android.releaseNotes[lang]]) assert.doesNotMatch(s,/맞춰|맞춘|調整|adjust|tailor/);
+ assert.match(android.releaseNotesRevision.previousReleaseNotes.ko,/맞춰요/,'the first public wording stays on record');
  for(const lang of ['ko','ja','en']) assert.doesNotMatch(summary[lang],/복원|復元|[Rr]estore|iOS|모든 지역|すべての地域|all regions|every/);
  for(const [lang,terms] of Object.entries({
-  ko:['지급 완료','승인 대기','오류 안내','구매 창 안에 바로','승인되는 대로 자동으로','일부 지역','법에 따라','기기 안에서 확인해'],
-  ja:['受け取り完了','承認待ち','エラーのお知らせ','購入画面の中に','承認されしだい自動で','一部の地域','法律にもとづいて','端末の中で確認し'],
-  en:['onfirmations, pending approvals and errors','inside the purchase sheet','waiting for approval','arrives automatically once it’s approved','n some regions','as the law requires','on your device'],
+  ko:['지급 완료','승인 대기','오류 안내','구매 창 안에 바로','승인되는 대로 자동으로','법에 따라 스토어가 연령 확인 대상이라고 알려 주면(일부 지역)','18세 미만이거나','외부 광고를 띄우지 않고','13세 미만은 AI 기능과 변환권 구매를 쓸 수 없어요'],
+  ja:['受け取り完了','承認待ち','エラーのお知らせ','購入画面の中に','承認されしだい自動で','法律にもとづき、ストアが年齢確認の対象と知らせた場合（一部の地域）','18歳未満または','他社の広告を表示せず','13歳未満はAI機能と変換チケットの購入を利用できません'],
+  en:['onfirmations, pending approvals and errors','inside the purchase sheet','waiting for approval','arrives automatically once it’s approved','f your app store says the law requires an age check','no third-party ads','no AI features or conversion pack purchases under 13'],
  })) for(const term of terms) {
   assert.ok(summary[lang].includes(term),lang+' card '+term);
   assert.ok(android.releaseNotes[lang].replace(/'/g,'’').includes(term),lang+' notes '+term);
