@@ -1,0 +1,23 @@
+{
+  "app": "pipi-tide",
+  "observedAt": "2026-12-27",
+  "scope": "Apple Lookup for the Korean App Store, read in Korean and English on 2026-12-27 at 23:21 KST. The JP and US lookups returned no result. The first two notes match Google Play's 1.4.2 notes in archive-tide-android-142-20261226.json. The third names Apple as the source of the age range and adds that the app does not ask to track, which applies to iOS only.",
+  "ios": {
+    "KR": {
+      "id": "pipi-tide-ios-142-20261227",
+      "appId": 6820126418,
+      "bundleId": "com.pifl.pipi.tide",
+      "name": "물시계 - 바닷길·갯벌 물때 타이머",
+      "version": "1.4.2",
+      "releaseTimestamp": "2026-12-26T21:50:52Z",
+      "dateKST": "2026-12-27",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6820126418&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "releaseNotes": "1.4.2 개선\n- 겨우 잠기는 만조로 바닷길이 닫혀 있는 동안에는 '예보보다 늦게 열릴 수 있어요'라고 알려 드려요\n- 하루 전체 시각을 계산하지 않는 바닷길에는 공식 지수 시각만 보여 드린다고 안내해요\n- 법으로 정한 일부 지역에서는 Apple이 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않고 추적 허용도 묻지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요",
+      "translatedNotes": {
+        "en": "What's new in 1.4.2\n- While a sea road is closed by a high tide that only just covers it, the app now says \"It may reopen later than forecast\"\n- Sea roads without calculated full-day times now say they show official index times only\n- In some regions, as the law requires, the app checks the age range Apple provides, on your device. If you are under 18 or your age range is unavailable, it shows no ads and makes no tracking request. Nothing changes elsewhere"
+      },
+      "developerWebsite": "https://pifl-labs.com/ko/apps/pipi-tide/"
+    }
+  }
+}

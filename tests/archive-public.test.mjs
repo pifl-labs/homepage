@@ -521,7 +521,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang]);
    continue;
   }
-  if(['/archive-tide-ios-140-20261225.json','/archive-tide-ios-141-20261226.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-tide-ios-140-20261225.json','/archive-tide-ios-141-20261226.json','/archive-tide-ios-142-20261227.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url)),r=proof.ios.KR;
    assert.deepEqual([e.app,e.platform,e.version,e.url,e.build],['pipi-tide','ios',r.version,r.storeUrl,undefined]);
    assert.equal(e.source,'public-store');assert.equal(e.region,'KR');assert.equal(e.observedAt,proof.observedAt);
