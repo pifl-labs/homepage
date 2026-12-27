@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "f2af5df761fa8b2f3e4b05a705303dca248b2df7282f30110b32a093d78ba223",
+    "afterSHA256": "e61b2f7c14812c82101727c1e01df0ecdaaac73d126b8c7d7d9bd58a8ee28b32",
+    "deltas": [
+      {
+        "old": "  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.\n  release: {\n    ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },\n    android: { version: '1.2.3', updated: '2026-12-25', checkedAt: '2026-12-26' },",
+        "new": "  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.\n  // Android 1.2.4: public/archive-bridge-android-124-20261227.json. iOS 1.2.3: public/archive-bridge-123-20261226.json; iOS 1.2.4 is not public yet.\n  release: {\n    ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },\n    android: { version: '1.2.4', updated: '2026-12-26', checkedAt: '2026-12-27' },"
+      }
+    ]
+  }
+}

@@ -22,6 +22,7 @@ import dialogos114Android from '../../public/archive-dialogos-android-114-202612
 import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
 import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
 import bridge123 from '../../public/archive-bridge-123-20261226.json' with {type:'json'};
+import bridge124 from '../../public/archive-bridge-android-124-20261227.json' with {type:'json'};
 
 import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
 import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
@@ -1179,6 +1180,24 @@ const bridge123Event = (() => {
  };
 })();
 
+// Korean Bridge 1.2.4 on Google Play. The App Store still serves 1.2.3, so this record is Android only.
+// When iOS 1.2.4 is public, its own record joins this one through sharedReleasePairs (pipi-bridge-shared-1.2.4).
+const bridge124Event = (() => {
+ const {app,observedAt,android} = bridge124;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('게임 효과음과 소리 끔 수정','ゲームの効果音と、音オフの修正','Sound effects and a sound-off fix'),
+  summary:l(
+   '놀이 게임과 일부 연습, 마침 화면에 짧은 효과음을 넣었어요. 한국어 음성이 나오는 동안이나 틀렸을 때는 울리지 않아요. 소리를 꺼도 소리가 나던 게임 세 개를 고쳤고, 법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요.',
+   '「あそぶ」のゲームと一部の練習、終わったときの画面に短い効果音を追加しました。韓国語の音声が流れている間や間違えたときは鳴りません。音をオフにしても音が出ていた3つのゲームを直し、法令で確認が求められる一部の地域ではアプリストアが提供する年齢層を確認します。',
+   'Short sound effects in the app’s games, some practices and the finish screens, never over the Korean voice or after a wrong answer. Three games that kept making sound with sound off are fixed, and in some regions, by law, the app checks the app store’s age range.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-bridge-android-124-20261227.json'},
+ };
+})();
+
 // Photo Outlines 1.4.2 on Google Play. Android 1.4.1 (2026-12-23) is in archive-late-releases-20261224.json.
 // The App Store still serves 1.4.0, so this record is Android only.
 const draw142Event = (() => {
@@ -1227,6 +1246,7 @@ const hello113Events = (() => {
 })();
 
 export const publicArchiveEvents = [
+ bridge124Event,
  ...hello113Events,
  draw142Event,
  bridge123Event,

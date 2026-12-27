@@ -307,6 +307,14 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.storeUpdated,'2026-12-23');
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-bridge-android-124-20261227.json') {
+   const proof=JSON.parse(read('public/archive-bridge-android-124-20261227.json')),{android}=proof;
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.deepEqual([e.id,e.app,e.platform,e.source,e.version,e.build,e.url,e.region],[android.id,'pipi-bridge','android','play-console','1.2.4','33',android.url,'KR · JP · US']);
+   assert.deepEqual(e.publication,{date:android.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   assert.equal(e.storeUpdated,android.listingUpdated);
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-voyage-152-20261226.json') {
    // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
    const proof=JSON.parse(read('public/archive-voyage-152-20261226.json')),{ios,android}=proof;
