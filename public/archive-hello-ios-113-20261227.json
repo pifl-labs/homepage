@@ -1,0 +1,38 @@
+{
+  "app": "pipi-hello",
+  "observedAt": "2026-12-27",
+  "scope": "KanaSprout 1.1.3 on the App Store, read from Apple Lookup for KR, JP and US on 2026-12-27 at 23:17 KST. The notes are the same as the Google Play notes in each language. Lookup does not show a build number.",
+  "ios": {
+    "KR": {
+      "id": "pipi-hello-ios-113-20261227",
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "말놀이 새싹: 어린이 일본어",
+      "version": "1.1.3",
+      "releaseTimestamp": "2026-12-26T21:48:30Z",
+      "dateKST": "2026-12-27",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%A7%90%EB%86%80%EC%9D%B4-%EC%83%88%EC%8B%B9-%EC%96%B4%EB%A6%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%96%B4/id6777299814",
+      "releaseNotes": "일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 지금과 똑같아요. 확인한 결과를 앱이 다른 곳으로 보내지 않아요."
+    },
+    "JP": {
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "ハングルの芽：子どもの韓国語",
+      "version": "1.1.3",
+      "releaseTimestamp": "2026-12-26T21:48:30Z",
+      "dateKST": "2026-12-27",
+      "storeUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E3%81%AE%E8%8A%BD-%E5%AD%90%E3%81%A9%E3%82%82%E3%81%AE%E9%9F%93%E5%9B%BD%E8%AA%9E/id6777299814",
+      "releaseNotes": "一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面はこれまでと変わりません。確認した結果をアプリが外部に送ることはありません。"
+    },
+    "US": {
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "KanaSprout: Japanese for Kids",
+      "version": "1.1.3",
+      "releaseTimestamp": "2026-12-26T21:48:30Z",
+      "dateKST": "2026-12-27",
+      "storeUrl": "https://apps.apple.com/us/app/kanasprout-japanese-for-kids/id6777299814",
+      "releaseNotes": "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere."
+    }
+  }
+}
