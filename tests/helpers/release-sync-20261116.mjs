@@ -193,4 +193,4 @@ export const currentAndroidName=(slug,lang)=>slug==='pipi-word-voyage'?voyage152
 const kstDay = timestamp => new Intl.DateTimeFormat('sv-SE',{
 timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',
 }).format(new Date(timestamp));
-export const expectedRelease=(slug,platform)=>{const r=platform==='ios'?currentIOS(slug):currentAndroid(slug);return {version:r.version,updated:platform==='ios'?(slug==='pipi-word-voyage'||slug==='pipi-tide'||laterStore.ios[slug]||slug==='pipi-draw'||laterIOSMarkets[slug]||historyLatest.ios.some(a=>a.app===slug)?kstDay(r.currentVersionReleaseDate):r.currentVersionReleaseDate.slice(0,10)):androidDay(r),checkedAt:checkedAtFor(slug,platform)};};
+export const expectedRelease=(slug,platform)=>{const r=platform==='ios'?currentIOS(slug):currentAndroid(slug);return {version:r.version,updated:platform==='ios'?(slug==='pipi-hello'||slug==='pipi-word-voyage'||slug==='pipi-tide'||laterStore.ios[slug]||slug==='pipi-draw'||laterIOSMarkets[slug]||historyLatest.ios.some(a=>a.app===slug)?kstDay(r.currentVersionReleaseDate):r.currentVersionReleaseDate.slice(0,10)):androidDay(r),checkedAt:checkedAtFor(slug,platform)};};
