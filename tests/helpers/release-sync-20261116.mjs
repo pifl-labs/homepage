@@ -98,7 +98,6 @@ const bp113Deltas=JSON.parse(readFileSync(new URL('../../docs/release/bp-113-sou
 export const hello112Store=JSON.parse(readFileSync(new URL('../../public/archive-hello-android-112-20261224.json',import.meta.url),'utf8'));
 const hello112Deltas=JSON.parse(readFileSync(new URL('../../docs/release/hello-android112-source-deltas-20261224.json',import.meta.url),'utf8'));
 /** 2026-12-26: KanaSprout iOS 1.1.2 (Apple Lookup, KR/JP/US); hello block only. */
-export const hello112IOSStore=JSON.parse(readFileSync(new URL('../../public/archive-hello-ios-112-20261226.json',import.meta.url),'utf8'));
 const hello112IOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/hello-ios112-source-deltas-20261226.json',import.meta.url),'utf8'));
 /** 2026-12-26: KanaSprout Android 1.1.3, public listing in three markets; hello block only. */
 export const hello113Store=JSON.parse(readFileSync(new URL('../../public/archive-hello-android-113-20261226.json',import.meta.url),'utf8'));

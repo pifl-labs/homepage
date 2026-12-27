@@ -9,6 +9,7 @@ Both stores now serve 1.1.3. Evidence: [Apple Lookup](../../public/archive-hello
 
 - The release notes are identical on both stores in each language, so the two records share one archive card. Each keeps its own date and source.
 - The landing shows one shared "v1.1.3" again, and the structured data carries it.
+- No new layout: the shared card and the version line are the same components as for 1.1.2, and only data changed. The card text was checked on screen for #312 (KO at 1024, JA at 375, EN at 375); dark/light and 200% text were not repeated for that reason.
 - Lessons and screens are the same as in 1.1.2, so the landing texts and pictures stay. The privacy policy already covers the age range check (pifl-labs/homepage#305).
 
 Exact source changes to `src/data/apps.ts` are in [the delta layer](hello-ios113-source-deltas-20261227.json).
