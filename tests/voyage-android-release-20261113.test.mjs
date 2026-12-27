@@ -1,4 +1,4 @@
-import {currentIOS,currentAndroid,androidDay,syncReceipt,beforeReleaseSync,expectedRelease,refreshReceipt} from './helpers/release-sync-20261116.mjs';
+import {currentIOS,beforeReleaseSync,expectedRelease,voyage152Store} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,6 +8,8 @@ import { apps, displayVersion, releaseVersionLabel, releaseObservationDates } fr
 const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const receipt = JSON.parse(read('../docs/release/voyage-android-public-20261113.json'));
 const voyage = apps['pipi-word-voyage'];
+// The submitted-images record names its own version; it is checked against its receipt in voyage-152-public.test.mjs.
+const submitted = JSON.parse(read('../src/data/app-submission-media.json'))['pipi-word-voyage'];
 const sha = text => createHash('sha256').update(text).digest('hex');
 
 test('Voyage Android receipt comes from the actual public KO/KR JA/JP EN/US About dialogs', () => {
@@ -32,7 +34,7 @@ test('Voyage uses current independent platform receipts and preserves shared his
   assert.equal(voyage.release.since, '2026-07-13');
   assert.equal(displayVersion(voyage), currentIOS('pipi-word-voyage').version);
   assert.equal(releaseVersionLabel(voyage), `v${currentIOS('pipi-word-voyage').version}`);
-  assert.deepEqual(releaseObservationDates(voyage), ['2026-11-02',refreshReceipt.observedAt]);
+  assert.deepEqual(releaseObservationDates(voyage), ['2026-11-02',voyage152Store.observedAt]);
 });
 
 test('reversing the exact dated Android-field delta restores all original app data bytes', () => {
@@ -74,7 +76,8 @@ for (const lang of ['en','ko','ja']) test(`${lang}: current Android and prior iO
   assert.ok(html.includes(`v${currentIOS('pipi-word-voyage').version}`));
   assert.doesNotMatch(html, /iOS v1\.3\.1/);
   assert.ok(html.includes(`datetime="${expectedRelease('pipi-word-voyage','ios').updated}"`));
-  assert.ok(html.includes('iOS 1.3.1 (34)'));
+  assert.ok(html.includes(`iOS ${submitted.version}`));
+  assert.ok(!html.includes('iOS 1.3.1 (34)'), 'the replaced listing record is gone');
   assert.match(html, /datetime="2026-07-13" class="voyage-release-since-date"/);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
   const app = schemas.find(s => s['@type'] === 'SoftwareApplication');
@@ -83,5 +86,9 @@ for (const lang of ['en','ko','ja']) test(`${lang}: current Android and prior iO
   assert.equal(app.dateModified, expectedRelease('pipi-word-voyage','ios').updated);
   const home = read(`../dist/${lang}/index.html`);
   assert.ok(home.includes(`v${currentIOS('pipi-word-voyage').version}`));
-  assert.match(home, /datetime="2026-11-16"/);
+  const card = [...home.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(.*?)<\/article>/gs)].map(m => m[1]).find(c => c.includes(`href="/${lang}/apps/pipi-word-voyage/"`));
+  for (const platform of ['ios','android']) {
+    const {version, updated} = expectedRelease('pipi-word-voyage', platform);
+    assert.match(card, new RegExp(`data-fleet-platform="${platform}"(?:(?!data-fleet-platform).)*v${version.replaceAll('.','\\.')}(?:(?!data-fleet-platform).)*datetime="${updated}"`, 's'), platform);
+  }
 });

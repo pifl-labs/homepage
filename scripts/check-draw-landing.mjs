@@ -15,8 +15,8 @@ import { createHash } from 'node:crypto';
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json', import.meta.url), 'utf8'));
 const draw140 = JSON.parse(readFileSync(new URL('../public/archive-draw-140-20261222.json', import.meta.url), 'utf8'));
 const drawIOS = draw140.ios;
-// The Play receipt and App Store receipt preserve separate publication dates.
-const drawAndroid = draw140.android;
+// The Play receipt and App Store receipt preserve separate publication dates. 2026-12-26: Android moved to 1.4.2 first.
+const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-142-20261226.json', import.meta.url), 'utf8')).android;
 assert.equal(new URL(drawAndroid.url).searchParams.get('id'),'com.pifl.pipi.draw');
 const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(drawIOS.KR.releaseTimestamp));
 // Both public apps have the puzzle and the on-device photo filters, so neither is described as one platform's feature.

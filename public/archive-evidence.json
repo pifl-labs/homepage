@@ -1,7 +1,175 @@
 {
-  "checkedAt": "2026-12-25",
+  "checkedAt": "2026-12-26",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-draw-android-142-20261226",
+      "app": "pipi-draw",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.4.2",
+      "build": "74",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-26",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "변환권 구매 결과를 구매 창에서 바로 알려 줘요",
+        "ja": "変換チケットの購入結果を購入画面でお知らせ",
+        "en": "Purchase results inside the purchase sheet"
+      },
+      "summary": {
+        "ko": "변환권 지급 완료·결제 승인 대기·오류 안내가 구매 창 안에 바로 보여요. 결제 승인을 기다리는 중이면 승인되는 대로 자동으로 받을 수 있다고 알려 줘요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인해 광고와 AI 기능을 맞춰요.",
+        "ja": "変換チケットの受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します。承認を待っているときは、承認されしだい自動で受け取れることをお伝えします。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、広告とAI機能を調整します。",
+        "en": "When you buy a conversion pack, confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features."
+      },
+      "contentEvidence": {
+        "id": "pipi-draw-android-142-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-draw-android-142-20261226.json"
+      }
+    },
+    {
+      "id": "pipi-hello-android-113-20261226",
+      "app": "pipi-hello",
+      "platform": "android",
+      "version": "1.1.3",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-26",
+      "title": {
+        "ko": "일부 지역에서만 스토어로 연령대를 확인해요",
+        "ja": "一部の地域でのみ、ストアで年齢層を確認します",
+        "en": "An age range check, only in regions that require it"
+      },
+      "summary": {
+        "ko": "일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 다른 곳으로 보내지 않아요.",
+        "ja": "一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面は変わらず、確認した結果をアプリが外部に送ることはありません。",
+        "en": "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere."
+      },
+      "contentEvidence": {
+        "id": "pipi-hello-android-113-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-hello-android-113-20261226.json"
+      }
+    },
+    {
+      "id": "pipi-tide-android-142-20261226",
+      "app": "pipi-tide",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.4.2",
+      "build": "21",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-26",
+      "region": "KR",
+      "storeUpdated": "2026-12-26",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요",
+        "ja": "わずかに水没した道は、遅く開く場合があると表示",
+        "en": "A note that a barely covered road may reopen late"
+      },
+      "summary": {
+        "ko": "겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요.",
+        "ja": "わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示しません。その他の地域では変わりません。",
+        "en": "While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. In some regions, as the law requires, the app checks the age range your app store provides, on your device, and shows no ads if you are under 18 or your age range is unavailable. Nothing changes elsewhere."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-android-142-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-tide-android-142-20261226.json"
+      }
+    },
+    {
+      "id": "pipi-tide-ios-141-20261226",
+      "app": "pipi-tide",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.4.1",
+      "url": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-26",
+      "region": "KR",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-25T20:14:43Z"
+      },
+      "title": {
+        "ko": "바닷길이 잠길 높이에 가까운 만조에 주의를 띄워요",
+        "ja": "満潮が水没する高さに近い日に注意を表示",
+        "en": "A caution when high tide comes close to flooding a sea road"
+      },
+      "summary": {
+        "ko": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 시각과 함께 주의가 떠요. 그런 날과 겨우 잠기는 날에는 ‘건너가기 시작’의 나올 시각을 만조 전으로 앞당기고, 나올 시각이 다른 날이면 날짜도 보여 줘요. 표시가 없는 날에도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요.",
+        "ja": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、時刻とともに注意を表示します。そのような日と、わずかに水没する日は、「Start crossing」の戻る目安を満潮の前に早めます。戻る目安が別の日の場合は日付も表示します。表示がない日でも水没することがあります。公式の規制と現地の案内を優先してください。",
+        "en": "When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time. On those days, and when the tide only just covers the road, “Start crossing” sets your head-back time before that tide. Head-back times on another day now show the day. A road can flood without a caution, so follow official closures and local guidance first."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-ios-141-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-tide-ios-141-20261226.json"
+      }
+    },
+    {
+      "id": "dialogos-ios-115-20261226",
+      "app": "dialogos",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.1.5",
+      "url": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T21:09:10Z"
+      },
+      "title": {
+        "ko": "보내면 키보드가 내려가 답이 바로 보여요",
+        "ja": "送るとキーボードが閉じ、答えがすぐ見えます",
+        "en": "The keyboard closes so you can read the reply"
+      },
+      "summary": {
+        "ko": "메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같고, 입력창을 한 번 누르면 답을 기다리는 동안 다음 말을 적을 수 있어요. 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제도 고쳤어요.",
+        "ja": "メッセージを送るか▶を押すと画面のキーボードが閉じ、哲学者の答えやその下の問いが隠れません。1対1でも饗宴でも同じで、入力欄を一度押せば、答えを待つあいだに次の言葉を書けます。文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題も直しました。",
+        "en": "Send a message or tap ▶ and the on-screen keyboard goes away, so it no longer covers the philosopher’s answer or the question below it, in one-to-one chats and in the Symposium. Tap the message box once to write your next thought while the reply comes. With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column."
+      },
+      "contentEvidence": {
+        "id": "dialogos-ios-115-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-dialogos-115-20261226.json"
+      }
+    },
     {
       "id": "gathering-scroll-android-132-20261225",
       "app": "gathering-scroll",
@@ -68,6 +236,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-25",
         "url": "/archive-hanpok-133-20261225.json"
+      }
+    },
+    {
+      "id": "pipi-bridge-android-123-20261225",
+      "app": "pipi-bridge",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.2.3",
+      "build": "32",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-23",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "하루 끝 ‘오늘의 한국어’와 질문의 뜻",
+        "ja": "一日の終わりの「今日の韓国語」と問題文の意味",
+        "en": "Today’s Korean and question meanings"
+      },
+      "summary": {
+        "ko": "오늘 활동을 마치면 그날 만난 한국어를 세 개까지 그림·소리와 함께 다시 보고, 하나를 집에서 써 봐요. 한국어로 묻는 수학·자연·감정 문제의 뜻을 도움말 언어로 볼 수 있어요. 한글 따라 쓰기 20자 중 14자의 획순을 바로잡았어요.",
+        "ja": "今日の活動を終えると、その日に出てきた韓国語を3つまで絵と音声で振り返り、1つをおうちで使ってみます。韓国語で出る算数・自然・気持ちの問題の意味を、案内の言語で読めます。ハングルのなぞり書き20文字のうち14文字の書き順を修正しました。",
+        "en": "After the day’s activities, see up to three of its Korean phrases again with pictures and sound, and use one at home. Math, nature and feelings questions show their meaning in the help language. Stroke order corrected for 14 of the 20 Hangul letters to trace."
+      },
+      "contentEvidence": {
+        "id": "pipi-bridge-android-123-20261225",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-bridge-123-20261226.json"
       }
     },
     {
@@ -203,6 +405,73 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-25",
         "url": "/archive-tide-ios-140-20261225.json"
+      }
+    },
+    {
+      "id": "pipi-word-voyage-ios-152-20261226",
+      "app": "pipi-word-voyage",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.5.2",
+      "url": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T21:57:56Z"
+      },
+      "title": {
+        "ko": "불러오지 못한 기록도 지우지 않고 지켜요",
+        "ja": "読み込めなかった記録も、消さずに残します",
+        "en": "Saved progress is kept even when it can’t load"
+      },
+      "summary": {
+        "ko": "기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록·코인·항해일지·연속 기록이 지워지지 않고, 이어서 놀 수 있어요. 코인을 드리지 못했으면 결과 화면에서 알려 드려요. 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수도 바로 바뀌어요.",
+        "ja": "端末に保存した記録を読み込めないことがあっても、島の記録・コイン・ことば日誌・連続記録が消えず、続けて遊べます。コインをお渡しできなかったときは結果画面でお知らせします。パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。",
+        "en": "If your device can’t load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten, and you can keep playing. The results screen tells you if coins couldn’t be added. Your remaining ad hints for the day now update at midnight, even while a puzzle is open."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-ios-152-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-voyage-152-20261226.json"
+      }
+    },
+    {
+      "id": "dialogos-android-115-20261226",
+      "app": "dialogos",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.1.5",
+      "build": "25",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-24",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "보내면 키보드가 내려가 답이 바로 보여요",
+        "ja": "送るとキーボードが閉じ、答えがすぐ見えます",
+        "en": "The keyboard closes so you can read the reply"
+      },
+      "summary": {
+        "ko": "메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같고, 입력창을 한 번 누르면 답을 기다리는 동안 다음 말을 적을 수 있어요. 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제도 고쳤어요.",
+        "ja": "メッセージを送るか▶を押すと画面のキーボードが閉じ、哲学者の答えやその下の問いが隠れません。1対1でも饗宴でも同じで、入力欄を一度押せば、答えを待つあいだに次の言葉を書けます。文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題も直しました。",
+        "en": "Send a message or tap ▶ and the on-screen keyboard goes away, so it no longer covers the philosopher’s answer or the question below it, in one-to-one chats and in the Symposium. Tap the message box once to write your next thought while the reply comes. With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column."
+      },
+      "contentEvidence": {
+        "id": "dialogos-android-115-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-dialogos-115-20261226.json"
       }
     },
     {
@@ -553,6 +822,39 @@
       }
     },
     {
+      "id": "pipi-hello-ios-112-20261226",
+      "app": "pipi-hello",
+      "platform": "ios",
+      "version": "1.1.2",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%A7%90%EB%86%80%EC%9D%B4-%EC%83%88%EC%8B%B9-%EC%96%B4%EB%A6%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%96%B4/id6777299814",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-24T13:01:19Z"
+      },
+      "title": {
+        "ko": "정답·오답 소리가 또렷해졌어요",
+        "ja": "正解・まちがいの音がはっきり聞こえます",
+        "en": "Right-answer and wrong-answer sounds are easier to hear"
+      },
+      "summary": {
+        "ko": "글자 발음보다 작아 잘 들리지 않던 정답·오답 소리를 또렷한 소리로 바꿨어요. 쓰기 연습에서 획을 맞게 그으면 톡 소리가 나고, 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요.",
+        "ja": "文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習では、一画ずつ正しくなぞるたびに軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。",
+        "en": "The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easier to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime."
+      },
+      "contentEvidence": {
+        "id": "pipi-hello-ios-112-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-hello-ios-112-20261226.json"
+      }
+    },
+    {
       "id": "pipi-legion-android-122-20261224",
       "app": "pipi-legion",
       "platform": "android",
@@ -684,6 +986,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-24",
         "url": "/archive-tide-android-140-20261224.json"
+      }
+    },
+    {
+      "id": "pipi-word-voyage-android-152-20261226",
+      "app": "pipi-word-voyage",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.5.2",
+      "build": "40",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-26",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-24",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "불러오지 못한 기록도 지우지 않고 지켜요",
+        "ja": "読み込めなかった記録も、消さずに残します",
+        "en": "Saved progress is kept even when it can’t load"
+      },
+      "summary": {
+        "ko": "기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록·코인·항해일지·연속 기록이 지워지지 않고, 이어서 놀 수 있어요. 코인을 드리지 못했으면 결과 화면에서 알려 드려요. 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수도 바로 바뀌어요.",
+        "ja": "端末に保存した記録を読み込めないことがあっても、島の記録・コイン・ことば日誌・連続記録が消えず、続けて遊べます。コインをお渡しできなかったときは結果画面でお知らせします。パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。",
+        "en": "If your device can’t load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten, and you can keep playing. The results screen tells you if coins couldn’t be added. Your remaining ad hints for the day now update at midnight, even while a puzzle is open."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-android-152-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-26",
+        "url": "/archive-voyage-152-20261226.json"
       }
     },
     {

@@ -1,0 +1,95 @@
+{
+  "app": "pipi-bridge",
+  "observedAt": "2026-12-26",
+  "scope": "Korean Bridge 1.2.3 on both stores, read on 2026-12-26 (KST). iOS: Apple Lookup for KR, JP and US; the iOS archive record of 2026-12-24 is unchanged. Android: the Play Console production release and the public listings in KR, JP and US. Both stores carry the same name and the same notes in each language. The Android release day comes from Play Console (published 2026-12-25 08:41 KST); the public listing shows December 23 as its update day, which is kept separately.",
+  "ios": {
+    "KR": {
+      "id": "pipi-bridge-ios-123-20261224",
+      "appId": 6801205183,
+      "bundleId": "com.pifl.pipi.bridge",
+      "name": "Korean Bridge - 어린이 한국어·한글·수학",
+      "version": "1.2.3",
+      "releaseTimestamp": "2026-12-24T02:49:59Z",
+      "dateKST": "2026-12-24",
+      "lookupUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.bridge&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/korean-bridge-%EC%96%B4%EB%A6%B0%EC%9D%B4-%ED%95%9C%EA%B5%AD%EC%96%B4-%ED%95%9C%EA%B8%80-%EC%88%98%ED%95%99/id6801205183",
+      "releaseNotes": "• 오늘 활동을 마치면 '오늘의 한국어'가 나와요. 오늘 만난 표현을 세 개까지 그림, 뜻과 함께 보고 소리로 다시 들을 수 있어요. 화면 밖 미션에서는 그중 하나를 집에서 써 봐요.\n• 한국어로 묻는 수학·자연·감정 문제의 뜻을 도움말 언어로 보여 줘요. 뜻을 보면 답을 알 수 있는 문제는 '뜻 보기'를 누르거나 맞힌 뒤에 뜻이 나와요. 도움말 언어가 한국어면 '오늘의 한국어'와 문제 모두 뜻은 따로 나오지 않아요.\n• 한글 따라 쓰기 20자 중 14자의 획순과 획수를 바로잡았어요.\n• 학습 묶음을 마친 뒤 하는 연습은 그림만 보고 푸는 퍼즐보다 한국어를 듣고 푸는 게임이 먼저 나와요. 수학은 그대로예요.\n• 수학·자연 주제에서 맞힌 뒤 문장의 뜻 대신 그림 이름이 나오던 곳을 바로잡았어요. 자연·감정 학습 목표의 보호자·선생님 도움말 24개와 화면 밖 미션 16개도 새로 썼어요.\n• 작은 화면이나 큰 글씨에서 한국어 낱말 중간에 줄이 바뀌던 곳을 많이 고쳤어요."
+    },
+    "JP": {
+      "id": "pipi-bridge-ios-123-20261224",
+      "appId": 6801205183,
+      "bundleId": "com.pifl.pipi.bridge",
+      "name": "Korean Bridge - 子どもハングル・算数",
+      "version": "1.2.3",
+      "releaseTimestamp": "2026-12-24T02:49:59Z",
+      "dateKST": "2026-12-24",
+      "lookupUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.bridge&country=jp",
+      "storeUrl": "https://apps.apple.com/jp/app/korean-bridge-%E5%AD%90%E3%81%A9%E3%82%82%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB-%E7%AE%97%E6%95%B0/id6801205183",
+      "releaseNotes": "• 今日の活動を終えると、最後の画面に「今日の韓国語」が出ます。その日に出てきた韓国語を3つまで、絵・音声・意味つきで振り返れます。「画面を離れて挑戦」では、そのうち1つをおうちで使ってみます。\n• 算数・自然・気持ちの問題は韓国語で出ます。その問題文の意味を、案内用に選んだ言語（日本語など）でも読めるようにしました。訳から答えがわかる問題では、「意味を見る」を押すか、正解すると訳が出ます。\n• ハングルのなぞり書きで、練習できる20文字のうち14文字の書き順と画数を修正しました。\n• 学習セットのあとの練習では、絵だけで解くパズルより、韓国語を聞いて答えるゲームが先に出るようにしました（算数を除く）。\n• 算数と自然・気持ちで、答えたあとに出る意味の誤りを直しました。一部で、韓国語の文の意味ではなく絵の名前が出ていました。自然・気持ちの学習目標では、保護者・先生向けヒント24件と「画面を離れて挑戦」16件も書き直しました。\n• 小さな画面や大きな文字で、韓国語が単語の途中で改行されていた箇所を多く直しました。"
+    },
+    "US": {
+      "id": "pipi-bridge-ios-123-20261224",
+      "appId": 6801205183,
+      "bundleId": "com.pifl.pipi.bridge",
+      "name": "Korean Bridge: Hangul for Kids",
+      "version": "1.2.3",
+      "releaseTimestamp": "2026-12-24T02:49:59Z",
+      "dateKST": "2026-12-24",
+      "lookupUrl": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.bridge&country=us",
+      "storeUrl": "https://apps.apple.com/us/app/korean-bridge-hangul-for-kids/id6801205183",
+      "releaseNotes": "• Today's Korean: after the activities, see up to three phrases from them, with pictures, sound and meanings. Use one at home.\n• Math, nature and feelings questions now show their meaning in your help language. If it would give away the answer, tap Show meaning to see it.\n• Stroke order and count corrected for 14 of the 20 Hangul letters to trace.\n• In extra practice, listening games now come before picture-only puzzles, except in math.\n• Some nature tips rewritten; answer meanings fixed."
+    }
+  },
+  "android": {
+    "id": "pipi-bridge-android-123-20261225",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-26",
+    "platform": "android",
+    "version": "1.2.3",
+    "build": "32",
+    "date": "2026-12-25",
+    "dateBasis": "play-console-published",
+    "listingUpdated": "2026-12-23",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR",
+    "playConsole": {
+      "track": "production",
+      "status": "Available on Google Play",
+      "rolloutPercent": 100,
+      "publishedKST": "2026-12-25 08:41",
+      "versionCodes": [
+        "32"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "• 오늘 활동을 마치면 '오늘의 한국어'가 나와요. 오늘 만난 표현을 세 개까지 그림, 뜻과 함께 보고 소리로 다시 들을 수 있어요. 화면 밖 미션에서는 그중 하나를 집에서 써 봐요.\n• 한국어로 묻는 수학·자연·감정 문제의 뜻을 도움말 언어로 보여 줘요. 뜻을 보면 답을 알 수 있는 문제는 '뜻 보기'를 누르거나 맞힌 뒤에 뜻이 나와요. 도움말 언어가 한국어면 '오늘의 한국어'와 문제 모두 뜻은 따로 나오지 않아요.\n• 한글 따라 쓰기 20자 중 14자의 획순과 획수를 바로잡았어요.\n• 학습 묶음을 마친 뒤 하는 연습은 그림만 보고 푸는 퍼즐보다 한국어를 듣고 푸는 게임이 먼저 나와요. 수학은 그대로예요.\n• 수학·자연 주제에서 맞힌 뒤 문장의 뜻 대신 그림 이름이 나오던 곳을 바로잡았어요. 자연·감정 학습 목표의 보호자·선생님 도움말 24개와 화면 밖 미션 16개도 새로 썼어요.\n• 작은 화면이나 큰 글씨에서 한국어 낱말 중간에 줄이 바뀌던 곳을 많이 고쳤어요.",
+      "ja": "• 今日の活動を終えると、最後の画面に「今日の韓国語」が出ます。その日に出てきた韓国語を3つまで、絵・音声・意味つきで振り返れます。「画面を離れて挑戦」では、そのうち1つをおうちで使ってみます。\n• 算数・自然・気持ちの問題は韓国語で出ます。その問題文の意味を、案内用に選んだ言語（日本語など）でも読めるようにしました。訳から答えがわかる問題では、「意味を見る」を押すか、正解すると訳が出ます。\n• ハングルのなぞり書きで、練習できる20文字のうち14文字の書き順と画数を修正しました。\n• 学習セットのあとの練習では、絵だけで解くパズルより、韓国語を聞いて答えるゲームが先に出るようにしました（算数を除く）。\n• 算数と自然・気持ちで、答えたあとに出る意味の誤りを直しました。一部で、韓国語の文の意味ではなく絵の名前が出ていました。自然・気持ちの学習目標では、保護者・先生向けヒント24件と「画面を離れて挑戦」16件も書き直しました。\n• 小さな画面や大きな文字で、韓国語が単語の途中で改行されていた箇所を多く直しました。",
+      "en": "• Today's Korean: after the activities, see up to three phrases from them, with pictures, sound and meanings. Use one at home.\n• Math, nature and feelings questions now show their meaning in your help language. If it would give away the answer, tap Show meaning to see it.\n• Stroke order and count corrected for 14 of the 20 Hangul letters to trace.\n• In extra practice, listening games now come before picture-only puzzles, except in math.\n• Some nature tips rewritten; answer meanings fixed."
+    },
+    "publicListing": {
+      "observedAt": "2026-12-26T04:38:50Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR",
+          "name": "Korean Bridge - 어린이 한국어·한글·수학",
+          "version": "1.2.3",
+          "updated": "2026. 12. 23.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ja&gl=JP",
+          "name": "Korean Bridge - 子どもハングル・算数",
+          "version": "1.2.3",
+          "updated": "2026/12/23",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=en&gl=US",
+          "name": "Korean Bridge: Hangul for Kids",
+          "version": "1.2.3",
+          "updated": "Dec 23, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  }
+}

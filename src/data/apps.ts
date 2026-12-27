@@ -224,10 +224,10 @@ const hello: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.hello',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // Android 1.1.2: public/archive-hello-android-112-20261224.json. iOS 1.1.2 is not public yet.
+  // Android 1.1.3: public/archive-hello-android-113-20261226.json. iOS 1.1.2: public/archive-hello-ios-112-20261226.json; iOS 1.1.3 is not public yet.
   release: {
-    ios: { version: '1.1.1', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-24' },
+    ios: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-26' },
+    android: { version: '1.1.3', updated: '2026-12-26', checkedAt: '2026-12-26' },
     since: '2026-06-24',
     checkedAt: '2026-11-02',
   },
@@ -601,8 +601,8 @@ const dialogos: AppMeta = {
   category: { ko: '라이프스타일 · 철학', ja: 'ライフスタイル · 哲学', en: 'Lifestyle · Philosophy' },
   stores: { ios: 'https://apps.apple.com/app/id6780508628', android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.thus' },
   release: {
-    ios: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-12' },
-    android: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-15' },
+    ios: { version: '1.1.5', updated: '2026-12-25', checkedAt: '2026-12-26' },
+    android: { version: '1.1.5', updated: '2026-12-24', checkedAt: '2026-12-26' },
     checkedAt: '2026-11-02',
   },
   heroShot: 'home-20261116',
@@ -617,13 +617,13 @@ const dialogos: AppMeta = {
       ctaSub: '하루 30회 무료 대화. 추가 깊은 대화와 Pro 구독은 선택 구매.',
       shots: [
         { file: 'home-20261116',         label: '철학자와 마주 앉다', desc: '철학자마다 말하는 방식과 이야기하기 좋은 고민을 보고, 오늘의 대화 상대를 고릅니다.' },
-        { file: 'chat_marcus-20261116',  label: '원전에 근거한 답, 출처까지', desc: '모든 답변에 퍼블릭 도메인 원전 출처가 함께 붙습니다.' },
+        { file: 'chat_marcus-20261116',  label: '원전에 근거한 답, 출처까지', desc: '원전을 인용한 답에는 퍼블릭 도메인 출처가 함께 붙습니다.' },
         { file: 'symposium-20261119',    label: '한 철학자의 답을 다른 철학자가 이어받다', desc: '향연에서는 한 철학자가 답하면 다른 철학자가 그 말을 받아 이어 말하고, 끝에는 당신에게 묻습니다.' },
         { file: 'mentor_sheet-20261116', label: '대화 전에, 그 사람을 먼저 만나다', desc: '철학자를 누르면 다른 철학자와의 관계를 근거가 된 책·절과 함께 볼 수 있습니다.' },
       ],
       features: [
         { icon: 'fa-feather',     title: '철학자마다 다른 목소리', desc: '플라톤 대화편의 소크라테스, 에피쿠로스와 세네카의 편지, 에픽테토스의 엥케이리디온, 마르쿠스의 명상록, 니체의 『차라투스트라는 이렇게 말했다』 — 저마다의 목소리로 답합니다.' },
-        { icon: 'fa-quote-right', title: '원전 근거 인용',   desc: '명언 붙여넣기가 아니라, 답변마다 퍼블릭 도메인 출처를 표기.' },
+        { icon: 'fa-quote-right', title: '원전 근거 인용',   desc: '명언 붙여넣기가 아니라, 원전을 인용할 때마다 퍼블릭 도메인 출처를 표기.' },
         { icon: 'fa-ban',         title: '광고·계정 없음',   desc: '대화 기록은 기기에 저장됩니다. AI 답변에는 인터넷과 외부 처리가 필요합니다.' },
         { icon: 'fa-language',    title: 'ja · ko · en 네이티브', desc: '번역이 아닌 시장별 네이티브 톤으로 대화합니다.' },
       ],
@@ -638,13 +638,13 @@ const dialogos: AppMeta = {
       ctaSub: '1日30回まで無料。深い対話の追加購入とProの購読は任意。',
       shots: [
         { file: 'home-20261116',         label: '賢者と向き合う', desc: '哲学者ごとの語り口と、どんな悩みに向いているかを見て、今日の相手を選ぶ。' },
-        { file: 'chat_marcus-20261116',  label: '原典に基づく答え、出典つき', desc: 'すべての返答にパブリックドメイン原典の出典が添えられます。' },
+        { file: 'chat_marcus-20261116',  label: '原典に基づく答え、出典つき', desc: '原典を引用した答えには、パブリックドメインの出典が添えられます。' },
         { file: 'symposium-20261119',    label: '一人が答え、もう一人が受けて語る', desc: '饗宴では、一人の哲学者が答えると、もう一人がその言葉を受けて話を続け、最後にあなたに問いかけます。' },
         { file: 'mentor_sheet-20261116', label: '話す前に、その人に出会う', desc: '哲学者をタップすると、ほかの哲学者との関係を、根拠となる書物と節とあわせて確かめられます。' },
       ],
       features: [
         { icon: 'fa-feather',     title: '賢者ごとの声',     desc: 'プラトン対話篇のソクラテス、エピクロスとセネカの手紙、エピクテトスの提要、マルクスの自省録、ニーチェの『ツァラトゥストラはこう言った』——それぞれの声で答えます。' },
-        { icon: 'fa-quote-right', title: '原典に基づく出典', desc: '名言の貼り付けではなく、返答ごとにパブリックドメインの出典を表示。' },
+        { icon: 'fa-quote-right', title: '原典に基づく出典', desc: '名言の貼り付けではなく、原典を引用するたびにパブリックドメインの出典を表示。' },
         { icon: 'fa-ban',         title: '広告・アカウントなし', desc: '履歴は端末に保存。AIの返答にはインターネット接続と外部処理が必要です。' },
         { icon: 'fa-language',    title: 'ja · ko · en ネイティブ', desc: '翻訳ではなく市場ごとのネイティブなトーンで対話します。' },
       ],
@@ -652,20 +652,20 @@ const dialogos: AppMeta = {
     en: {
       tagline: 'Sit down with\na philosopher',
       lede: "Talk one-on-one with Socrates, Epicurus, Seneca, Epictetus, Marcus Aurelius, and Nietzsche. Anxiety about work, a difficult relationship, a hard decision — bring your question, and each philosopher answers in their own voice, grounded in public-domain sources. No ads, no account.",
-      metaDesc: 'Talk one-on-one with Socrates, Epicurus, Seneca, Epictetus, Marcus Aurelius and Nietzsche. Every reply is grounded in public-domain sources, with citations. No ads, no account.',
+      metaDesc: 'Talk one-on-one with Socrates, Epicurus, Seneca, Epictetus, Marcus Aurelius and Nietzsche. Answers draw on public-domain sources, and each passage quoted is cited. No ads, no account.',
       shotsTitle: 'The moment you sit with a sage',
       featuresTitle: 'Why Dialogos',
       ctaTitle: 'Start with a question',
       ctaSub: 'Free up to 30 messages a day. Optional deep-reply packs and Pro subscriptions.',
       shots: [
         { file: 'home-20261116',         label: 'Sit down with a philosopher', desc: "See how each philosopher talks and which worries suit them, then choose today's mentor." },
-        { file: 'chat_marcus-20261116',  label: 'Grounded in sources, cited',   desc: 'Every reply carries a public-domain source citation.' },
+        { file: 'chat_marcus-20261116',  label: 'Grounded in sources, cited',   desc: 'A reply that quotes a passage shows its public-domain source.' },
         { file: 'symposium-20261119',    label: 'One answers, the other takes it up', desc: 'In the Symposium, one philosopher answers, the other takes up what he said and then turns to you.' },
         { file: 'mentor_sheet-20261116', label: 'Meet them before you talk',    desc: 'Tap a philosopher to see how they relate to the others, with the book and section behind it.' },
       ],
       features: [
         { icon: 'fa-feather',     title: 'A voice for each philosopher', desc: "Plato's dialogues for Socrates, the letters of Epicurus and Seneca, Epictetus's Enchiridion, Marcus's Meditations, Nietzsche's Thus Spoke Zarathustra — each in their own voice." },
-        { icon: 'fa-quote-right', title: 'Grounded in sources', desc: 'Not quote-wallpaper — every reply shows its public-domain source.' },
+        { icon: 'fa-quote-right', title: 'Grounded in sources', desc: 'Not quote-wallpaper — each passage quoted shows its public-domain source.' },
         { icon: 'fa-ban',         title: 'No ads, no account', desc: 'History stays on your device. AI replies require internet access and external processing.' },
         { icon: 'fa-language',    title: 'Native in ja · ko · en', desc: 'Not translated — a native tone written for each market.' },
       ],
@@ -693,9 +693,9 @@ const draw: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 프로덕션 게시일. See public/archive-draw-140-20261222.json.
+    // iOS는 공개 시각의 한국 날짜(public/archive-draw-140-20261222.json), Android는 Google Play 프로덕션 게시일(public/archive-draw-android-142-20261226.json).
     ios: { version: '1.4.0', updated: '2026-12-22', checkedAt: '2026-12-22' },
-    android: { version: '1.4.0', updated: '2026-12-21', checkedAt: '2026-12-22' },
+    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
   },
@@ -771,17 +771,17 @@ const draw: AppMeta = {
 };
 
 // 낱말항해 — 콘텐츠 SSOT = games/pipi_word_voyage/docs/release/_app-facts.md.
-// 한국어 퍼즐, ko/ja/en UI. 양 스토어의 로케일별 공개 표시명은 2026-09-24 확인.
+// 한국어 퍼즐, ko/ja/en UI. 양 스토어의 로케일별 공개 표시명은 2026-12-26 확인(public/archive-voyage-152-20261226.json).
 // home.webp는 개명 전 앱 제목, logbook.webp는 '모든 낱말 영구 저장' 주장 포함:
 // 새 실물 캡처가 준비되기 전까지 두 장 모두 랜딩 캐러셀에서 비노출(원본 보존).
 const wordVoyage: AppMeta = {
   slug: 'pipi-word-voyage',
-  name: 'Hangul Voyage: Korean Puzzle',
-  nameByLang: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル' },
+  name: 'Hangul Voyage—Korean Word Game',
+  nameByLang: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム' },
   previousName: 'PiPi Word Voyage',
   storeNames: {
-    ios: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル', en: 'Hangul Voyage: Korean Puzzle' },
-    android: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル', en: 'Hangul Voyage: Korean Puzzle' },
+    ios: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム', en: 'Hangul Voyage—Korean Word Game' },
+    android: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム', en: 'Hangul Voyage—Korean Word Game' },
   },
   status: 'live',
   category: { ko: '게임 · 낱말 퍼즐', ja: 'ゲーム · 単語パズル', en: 'Games · Word Puzzle' },
@@ -792,9 +792,9 @@ const wordVoyage: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    ios: { version: '1.5.2', updated: '2026-12-25', checkedAt: '2026-12-26' },
     // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.
-    android: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    android: { version: '1.5.2', updated: '2026-12-24', checkedAt: '2026-12-26' },
     since: '2026-07-13',
     checkedAt: '2026-11-02',
   },
@@ -815,7 +815,7 @@ const wordVoyage: AppMeta = {
       ],
       features: [
         { icon: 'fa-spell-check',  title: '한글 낱말 퍼즐',      desc: '글자를 이어 목표 낱말을 완성하고, 목표 밖의 보너스 낱말도 찾아보세요.' },
-        { icon: 'fa-calendar-day', title: '오늘의 퍼즐 · 스트릭', desc: '하루 한 판, 연속 항해 기록이 매일의 동기를 만듭니다.' },
+        { icon: 'fa-calendar-day', title: '오늘의 퍼즐 · 스트릭', desc: '하루 한 판, 연속 항해 기록이 매일의 동기를 만듭니다. 퍼즐을 마치면 친구에게 도전장을 보내 같은 퍼즐로 기록을 겨룰 수 있고, 계정이나 서버는 필요 없습니다.' },
         { icon: 'fa-book-open',    title: '보너스 낱말 도감', desc: '새로 발견한 보너스 낱말을 항해일지에서 다시 볼 수 있습니다.' },
         { icon: 'fa-wifi',         title: '계정 없이 바로 시작',  desc: '로그인 없이 시작하고 진행도는 기기에 저장됩니다. 광고와 앱 개선용 사용 통계에 네트워크가 사용될 수 있습니다.' },
       ],
@@ -835,7 +835,7 @@ const wordVoyage: AppMeta = {
       ],
       features: [
         { icon: 'fa-spell-check',  title: '韓国語の単語パズル',   desc: '文字をつないで目標の単語を完成。目標以外のボーナス単語も探せます。' },
-        { icon: 'fa-calendar-day', title: '今日のパズル · 連続記録', desc: '一日一回のパズルで、連続記録を伸ばせます。' },
+        { icon: 'fa-calendar-day', title: '今日のパズル · 連続記録', desc: '一日一回のパズルで、連続記録を伸ばせます。解き終えたら友だちに挑戦状を送り、同じパズルで記録を競えます。アカウントもサーバーも不要です。' },
         { icon: 'fa-book-open',    title: 'ボーナス単語の図鑑',   desc: '新しく見つけたボーナス単語を航海日誌で見返せます。' },
         { icon: 'fa-wifi',         title: 'アカウント不要ですぐ開始', desc: 'ログインなしで始められ、進捗は端末に保存されます。広告表示とアプリ改善のための利用統計に通信を使用する場合があります。' },
       ],
@@ -855,7 +855,7 @@ const wordVoyage: AppMeta = {
       ],
       features: [
         { icon: 'fa-spell-check',  title: 'Korean word puzzles', desc: 'Link letters to complete target words, and find bonus words beyond the board.' },
-        { icon: 'fa-calendar-day', title: 'Daily puzzle & streak',     desc: 'One puzzle a day builds a voyage streak that keeps you coming back.' },
+        { icon: 'fa-calendar-day', title: 'Daily puzzle & streak',     desc: 'One puzzle a day builds a voyage streak that keeps you coming back. When you finish, challenge a friend to beat your record on the same puzzle. No account or server needed.' },
         { icon: 'fa-book-open',    title: 'Bonus-word logbook',            desc: 'Revisit the bonus words you discover in the voyage logbook.' },
         { icon: 'fa-wifi',         title: 'No account needed',         desc: 'Start without a login; progress stays on your device. Network access may be used for ads and usage analytics that help improve the app.' },
       ],
@@ -883,8 +883,8 @@ const bridge: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.2.2', updated: '2026-11-23', checkedAt: '2026-12-09' },
-    android: { version: '1.2.2', updated: '2026-12-02', checkedAt: '2026-12-09' },
+    ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },
+    android: { version: '1.2.3', updated: '2026-12-25', checkedAt: '2026-12-26' },
     // 양 스토어 중 실제 최초 공개일은 확인되지 않아 since를 표시하지 않는다.
     checkedAt: '2026-11-02',
   },
@@ -899,8 +899,8 @@ const bridge: AppMeta = {
       ctaSub: '무료로 시작하세요.',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: '하루 10분 루틴',      desc: '활동 10개, 다섯 번째 활동 뒤 짧은 쉼, 그리고 간격 복습 — 아이 호흡에 맞춰 진행합니다.' },
-        { icon: 'fa-language',     title: '부모 안내 5개 언어',   desc: '한국어·영어·일본어·중국어 간체·베트남어로 부모 화면을 제공합니다.' },
+        { icon: 'fa-clock',        title: '하루 10분 루틴',      desc: '활동 10개, 다섯 번째 활동 뒤 짧은 쉼, 그리고 간격 복습 — 아이 호흡에 맞춰 진행합니다. 활동을 마치면 ‘오늘의 한국어’에서 그날 만난 표현을 세 개까지 그림과 소리로 다시 봅니다.' },
+        { icon: 'fa-language',     title: '부모 안내 5개 언어',   desc: '한국어·영어·일본어·중국어 간체·베트남어로 부모 화면을 제공합니다. 한국어로 묻는 수학·자연·감정 문제의 뜻은 한국어를 뺀 네 언어로 볼 수 있습니다.' },
         { icon: 'fa-volume-high',  title: '한국어 음성',          desc: '300개 학습 목표의 한국어 음성을 앱에 담아, 인터넷 없이도 발음을 들려줍니다.' },
         { icon: 'fa-shield-heart', title: '광고·계정·결제 없음',  desc: '아이 화면에 광고가 없고, 진도는 기기 안에만 저장됩니다.' },
       ],
@@ -915,8 +915,8 @@ const bridge: AppMeta = {
       ctaSub: '無料でダウンロード。',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: 'アクティビティ10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。' },
-        { icon: 'fa-language',     title: '保護者案内は5言語',     desc: '韓国語・英語・日本語・簡体中国語・ベトナム語で保護者画面を用意しています。' },
+        { icon: 'fa-clock',        title: '1日10分の習慣',        desc: '活動10個、5個目のあとに短い休憩、そして間隔をあけた復習 — 子どもの呼吸に合わせて進みます。活動を終えると「今日の韓国語」で、その日に出てきた表現を3つまで絵と音声で振り返れます。' },
+        { icon: 'fa-language',     title: '保護者案内は5言語',     desc: '韓国語・英語・日本語・簡体中国語・ベトナム語で保護者画面を用意しています。韓国語で出る算数・自然・気持ちの問題の意味は、日本語など韓国語以外の4言語で読めます。' },
         { icon: 'fa-volume-high',  title: '韓国語の音声',          desc: '300の学習目標すべての韓国語音声をアプリに収録。ネットがなくても発音を聞けます。' },
         { icon: 'fa-shield-heart', title: '広告・アカウント・課金なし', desc: '子どもの画面に広告はなく、進捗は端末内にのみ保存されます。' },
       ],
@@ -931,8 +931,8 @@ const bridge: AppMeta = {
       ctaSub: 'Free to download.',
       shots: [],
       features: [
-        { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a short break after the fifth, and spaced review — paced to a small child.' },
-        { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese.' },
+        { icon: 'fa-clock',        title: 'Ten minutes a day',    desc: 'Ten activities, a short break after the fifth, and spaced review — paced to a small child. At the end, Today’s Korean brings back up to three of the day’s phrases with pictures and sound.' },
+        { icon: 'fa-language',     title: 'Parent guide in 5 languages', desc: 'Korean, English, Japanese, Simplified Chinese and Vietnamese. Math, nature and feelings questions are asked in Korean, and you can read their meaning in any of the other four languages.' },
         { icon: 'fa-volume-high',  title: 'Korean audio',         desc: 'Korean audio for all 300 learning goals ships inside the app, so pronunciation works offline.' },
         { icon: 'fa-shield-heart', title: 'No ads, account or purchases', desc: 'Nothing is sold to the child, and progress stays on the device.' },
       ],
@@ -1075,11 +1075,11 @@ const tide: AppMeta = {
     "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
-  // iOS 1.4.0: public/archive-tide-ios-140-20261225.json. Android 1.4.1: public/archive-tide-android-141-20261225.json.
-  // The high-tide caution is described as Android only until the App Store serves 1.4.1. Keep its limits in the same card.
+  // iOS 1.4.1: public/archive-tide-ios-141-20261226.json. Android 1.4.2: public/archive-tide-android-142-20261226.json.
+  // The high-tide caution can miss a flood. Keep its limits in the same card.
   release: {
-    ios: { version: '1.4.0', updated: '2026-12-25', checkedAt: '2026-12-25' },
-    android: { version: '1.4.1', updated: '2026-12-25', checkedAt: '2026-12-25' },
+    ios: { version: '1.4.1', updated: '2026-12-26', checkedAt: '2026-12-26' },
+    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },
     checkedAt: '2026-11-02',
   },
   "content": {
@@ -1095,7 +1095,7 @@ const tide: AppMeta = {
       "shots": [],
       "features": [
         { "icon": "fa-calendar-check", "title": "바닷길에 갈 날 저장", "desc": "이번 주 바닷길에 갈 날을 5건까지 저장할 수 있어요. 홈에 뜨는 가까운 3건을 누르면 열림 시각을 다시 볼 수 있어요." },
-        { "icon": "fa-triangle-exclamation", "title": "만조 주의 표시 (Android)", "desc": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 Android 앱의 바닷길 화면에 시각과 함께 주의가 보여요. 표시가 없는 날이나 장소에서도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요." }
+        { "icon": "fa-triangle-exclamation", "title": "만조 주의 표시", "desc": "예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 앱의 바닷길 화면에 시각과 함께 주의가 보여요. 표시가 없는 날이나 장소에서도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요." }
       ]
     },
     "ja": {
@@ -1110,7 +1110,7 @@ const tide: AppMeta = {
       "shots": [],
       "features": [
         { "icon": "fa-calendar-check", "title": "海の道へ行く日を保存", "desc": "今週海の道へ行く日を5件まで保存できます。韓国の観測所を表示中のホームに、近い日付から3件が並び、タップすると通行時間をもう一度確認できます。" },
-        { "icon": "fa-triangle-exclamation", "title": "満潮の注意表示（Android）", "desc": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、Androidアプリの海の道の画面に、時刻とともに注意が表示されます。表示がない日や場所でも水没することがあります。公式の規制と現地の案内を優先してください。" }
+        { "icon": "fa-triangle-exclamation", "title": "満潮の注意表示", "desc": "予報の満潮が、海の道が水没する高さにわずかに届かない日は、アプリの海の道の画面に、時刻とともに注意が表示されます。表示がない日や場所でも水没することがあります。公式の規制と現地の案内を優先してください。" }
       ]
     },
     "en": {
@@ -1125,7 +1125,7 @@ const tide: AppMeta = {
       "shots": [],
       "features": [
         { "icon": "fa-calendar-check", "title": "Save your sea road visits", "desc": "Save up to 5 sea road visits for the week ahead. Home lists your next 3, and tapping one shows its opening times again." },
-        { "icon": "fa-triangle-exclamation", "title": "High-tide caution (Android)", "desc": "When the forecast high tide stops just short of flooding a sea road, the Android app shows a caution with the time on its sea road screens. Roads without a caution can flood too, so follow official closures and local guidance first." }
+        { "icon": "fa-triangle-exclamation", "title": "High-tide caution", "desc": "When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time on its sea road screens. Roads without a caution can flood too, so follow official closures and local guidance first." }
       ]
     }
   },
@@ -1778,9 +1778,9 @@ const haru: AppMeta = {
   stores: { ios: haru100Evidence.markets.KR.storeUrl, android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.haru' },
   iosStorefront: 'KR',
   release: {
-    // 2026-12-24 공개 확인: docs/release/haru-store-20261224.json
-    ios: { version: '1.4.6', updated: '2026-12-24', checkedAt: '2026-12-24' },
-    android: { version: '1.4.7', updated: '2026-12-24', checkedAt: '2026-12-24' },
+    // 2026-12-27 공개 확인: docs/release/haru-store-20261227.json
+    ios: { version: '1.5.1', updated: '2026-12-27', checkedAt: '2026-12-27' },
+    android: { version: '1.5.1', updated: '2026-12-26', checkedAt: '2026-12-27' },
     since: haru100Evidence.markets.KR.dateKST, checkedAt: haru100Evidence.checkedAt,
   },
   catalogPreview: false,

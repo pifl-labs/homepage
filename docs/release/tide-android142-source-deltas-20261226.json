@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "890e4842f3577089acb2bc20fa02dd8be1eb2b3d64b8b1f2ac504f72b4b5fe6c",
+    "afterSHA256": "30d7d27b04aa4a48e370c573d37aa46abe7ef31de077e734d7ffea44c67f6919",
+    "deltas": [
+      {
+        "old": "  // 1.4.1 on both Korean stores: public/archive-tide-ios-141-20261226.json, public/archive-tide-android-141-20261225.json.\n  // The high-tide caution can miss a flood. Keep its limits in the same card.\n  release: {\n    ios: { version: '1.4.1', updated: '2026-12-26', checkedAt: '2026-12-26' },\n    android: { version: '1.4.1', updated: '2026-12-25', checkedAt: '2026-12-25' },\n",
+        "new": "  // iOS 1.4.1: public/archive-tide-ios-141-20261226.json. Android 1.4.2: public/archive-tide-android-142-20261226.json.\n  // The high-tide caution can miss a flood. Keep its limits in the same card.\n  release: {\n    ios: { version: '1.4.1', updated: '2026-12-26', checkedAt: '2026-12-26' },\n    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },\n"
+      }
+    ]
+  }
+}

@@ -83,13 +83,17 @@ const ko = {
   statute: /「개인정보 보호법」 제30조|제17조 및 제18조/g,
   maxBlock: 320,
   hero: {
-    effective: '시행일: 2026년 11월 19일',
+    effective: '시행일: 2026년 12월 26일',
     firstEffective: '최초 시행: 2026년 6월 14일',
     provider: '제공자: PiFl Labs',
     name: 'Dialogos',
   },
   roles: ['수탁자', '수탁자', '수탁자', '결제에 관한 독립 관리자'],
   refs: [
+    ['기기 안에서 기능을 제한합니다(제2조)', ['items']],
+    ['이용 목적(제1조)과 앱 권한 안내(제7조)에', ['purpose', 'permissions']],
+    ['무엇을 기기에 남기는지 추가했습니다(제2조)', ['items']],
+    ['보호자 확인을 추가했습니다(제11조)', ['children']],
     ['(제3조·제12조 참조)', ['retention', 'transfers']],
     ['(보관 기간은 제3조)', ['retention']],
     ['답변에만(제1조) 사용하고 제3조에 따라 보관합니다', ['purpose', 'retention']],
@@ -126,6 +130,8 @@ const ko = {
       '어떠한 데이터도 판매·임대하지 않으며 광고에 이용하지 않습니다',
     ],
     [A.items]: [
+      // 2026-12-26: store age range (pipi_thus lib/domain/age_signals). The stored category names the age band, so the policy says so.
+      '스토어가 알려 주는 연령대', '2026년 12월 26일 이후 배포되는 앱 버전부터, 법이 요구하는 일부 지역에서는 앱이 Google Play 또는 App Store가 알려 주는 연령대를 확인합니다.', '이 정보는 이용자의 기기 안에서 기능을 제한하는 데에만 쓰며, 당사 서버나 AI 제공자에게 보내지 않습니다.', '스토어가 준 값은 저장하지 않습니다. 기기에는 앱이 따를 구분(성인, 13~17세, 13세 미만, 확인되지 않음)과 다음 확인 시각만 남습니다. 앱을 삭제하면 지워지며, 다른 앱 데이터처럼 기기 자체의 백업(iCloud·Google 백업 등)에는 포함될 수 있습니다.',
       '첫 실행 시 생성되는 임의 토큰', 'AI 제공자에게는 보내지 않습니다',
       '일일 사용 한도 적용과 구매 내용 적용에만',
       '앱은 최근 메시지 최대 40개, 약 22,000자까지 보냅니다',
@@ -201,7 +207,7 @@ const ko = {
     ],
     [A.permissions]: [
       '사색 카드를 사진 앱에 저장하기로 고를 때에만', '사진 보관함에 추가하는 권한(추가 전용)', '앱은 사진을 읽거나 당사로 보내지 않습니다',
-      '그 밖에 허용이 필요한 권한(카메라·마이크·위치·연락처·알림·추적 등)은 요청하지 않습니다', '네트워크 연결과, 구매를 위한 각 스토어의 결제 기능만 사용합니다',
+      '그 밖에 허용이 필요한 권한(카메라·마이크·위치·연락처·알림·추적 등)은 요청하지 않습니다', '네트워크 연결과, 구매를 위한 각 스토어의 결제 기능, 위의 연령대 확인 기능만 사용합니다',
     ],
     [A.destruction]: ['별도의 수작업 없이 기간이 끝나는 때 자동으로 삭제됩니다', '전자적 파일은 복원이 불가능한 방법으로 영구 삭제합니다'],
     [A.rights]: [
@@ -216,6 +222,7 @@ const ko = {
       '앱 자체에서 별도로 암호화하지는 않습니다',
     ],
     [A.children]: [
+      '스토어가 알려 준 연령대로 만 13세 미만임이 확인되면 앱은 다음과 같이 합니다(2026년 12월 26일 이후 배포되는 앱 버전).', '쓴 글을 AI로 보내지 않습니다. 멘토와의 대화와 향연을 이용할 수 없습니다.', '답변 신고를 받지 않습니다. 신고에 담기는 답변과 메시지가 당사 서버로 오지 않습니다.', '구매 화면을 보여 주지 않습니다. 이미 구매하신 내용이 있어도 구매 확인을 위해 스토어 영수증이나 익명 기기 식별자를 당사 서버로 보내지 않습니다.', '오늘의 한 문장, 원전 읽기, 위기 상담 연락처는 그대로 이용할 수 있습니다.', '같은 버전부터, 앱은 멘토와 대화하기 전에 모든 이용자에게 성인이라는 것, 또는 보호자가 AI 대화 동의 내용을 함께 읽고 동의했다는 것을 확인받습니다.',
       '대한민국은 만 14세', '식별할 수 있는 범위에서 즉시 삭제합니다',
       '청소년도 앱을 이용할 수 있습니다', '멘토의 답을 AI가 쓴다는 것을 늘 알립니다',
       '거주 지역의 위기 상담 연락처를 보여 줍니다', '모든 답변을 신고할 수 있게 합니다(제2조)',
@@ -241,6 +248,7 @@ const ko = {
     [A.officer]: ['회사명: 주식회사 피플랩스 (PiFl Labs Co., Ltd.)'],
     [A.changes]: [
       '변경 시 위 시행일을 갱신하고 중요한 변경은 앱 내에서 안내합니다',
+      ['2026년 12월 26일 개정', '스토어가 알려 주는 연령대를 어떻게 확인하고 무엇을 기기에 남기는지 추가했습니다(제2조).', '만 13세 미만으로 확인됐을 때 앱이 하는 일과 보호자 확인을 추가했습니다(제11조).', '이용 목적(제1조)과 앱 권한 안내(제7조)에 연령대 확인을 추가했습니다.'],
       ['2026년 11월 19일 개정', '무료 향연 판 수를 세는 기기별 카운터를 추가했습니다(무료 판을 이제 깊은 답과 따로 셉니다)',
         '향연 운영 로그에 판을 무엇으로 셌는지와 앱이 쓰는 향연 방식의 버전을 더했습니다',
         '2026년 11월 16일 개정', '답변은 이제 OpenAI만 생성합니다', '서비스 개선 통계 기록을 멈춘 것을 반영했습니다',
@@ -266,13 +274,17 @@ const ja = {
   statute: /(?!)/g,
   maxBlock: 220,
   hero: {
-    effective: '施行日: 2026年11月19日',
+    effective: '施行日: 2026年12月26日',
     firstEffective: '初版施行: 2026年6月14日',
     provider: '提供者: PiFl Labs',
     name: 'Dialogos',
   },
   roles: ['処理者', '処理者', '処理者', '決済に関する独立した管理者'],
   refs: [
+    ['端末の中で機能を制限します(第2条)', ['items']],
+    ['利用目的(第1条)とアプリ権限(第7条)に', ['purpose', 'permissions']],
+    ['端末に何を残すかを追加しました(第2条)', ['items']],
+    ['保護者の確認を追加しました(第11条)', ['children']],
     ['(第3条・第12条参照)', ['retention', 'transfers']],
     ['(保持期間は第3条)', ['retention']],
     ['返信のためだけ(第1条)に使用し、第3条のとおり保管します', ['purpose', 'retention']],
@@ -306,6 +318,8 @@ const ja = {
       'いかなるデータも販売・貸与せず、広告には利用しません',
     ],
     [A.items]: [
+      // 2026-12-26: store age range (pipi_thus lib/domain/age_signals). The stored category names the age band, so the policy says so.
+      'ストアが提供する年齢層', '2026年12月26日以降に配布されるアプリのバージョンから、法律で求められる一部の地域では、アプリが Google Play または App Store の提供する年齢層を確認します。', 'この情報は、利用者の端末の中で機能を制限するためだけに使い、当社サーバーや AI 提供者には送りません。', 'ストアから受け取った値は保存しません。端末に残るのは、アプリが従う区分(成人、13〜17歳、13歳未満、未確認)と次に確認する時刻だけです。アプリを削除すると消去されますが、ほかのアプリデータと同様に、端末自体のバックアップ(iCloud・Google バックアップなど)に含まれる場合があります。',
       '初回起動時に生成されるランダムなトークン', 'AI 提供者には送信しません',
       '1日の利用上限の適用と購入内容の適用のためだけに',
       'アプリが送るのは直近の最大40件・約22,000字までです',
@@ -381,7 +395,7 @@ const ja = {
     ],
     [A.permissions]: [
       '思索カードを写真に保存することを利用者が選んだときにだけ', '写真ライブラリへの追加(追加のみ)の許可', 'アプリが写真を読み取ったり当社へ送ったりすることはありません',
-      'そのほか許可が必要な権限(カメラ・マイク・位置情報・連絡先・通知・トラッキングなど)は求めません', 'ネットワーク接続と、購入のための各ストアの決済機能のみを使用します',
+      'そのほか許可が必要な権限(カメラ・マイク・位置情報・連絡先・通知・トラッキングなど)は求めません', 'ネットワーク接続と、購入のための各ストアの決済機能、上記の年齢層の確認機能のみを使用します',
     ],
     [A.destruction]: ['手作業を介さず、期間の終了時に自動的に削除されます', '電子ファイルは復元不可能な方法で完全に削除します'],
     [A.rights]: [
@@ -396,6 +410,7 @@ const ja = {
       'アプリ独自の暗号化は行いません',
     ],
     [A.children]: [
+      'ストアが提供する年齢層で13歳未満と確認された場合、アプリは次のようにします(2026年12月26日以降に配布されるアプリのバージョン)。', '書いた内容を AI に送りません。賢者との対話と饗宴は利用できません。', '回答の報告を受け付けません。報告に含まれる回答とメッセージが当社サーバーに届くことはありません。', '購入画面を表示しません。すでに購入した内容があっても、購入の確認のためにストアのレシートや匿名デバイス識別子を当社サーバーへ送りません。', '今日の一文、原典を読むこと、相談窓口はこれまでどおり利用できます。', '同じバージョンから、アプリは賢者と対話する前に、成人であること、または保護者が AI 対話への同意の内容を一緒に読んで同意していることを、すべての利用者に確認します。',
       '韓国では14歳', '特定できる範囲で直ちに削除します',
       '10代の方も本アプリを利用できます', '賢者の答えを AI が書いていることを常に示します',
       'お住まいの地域の相談窓口を表示します', 'すべての回答を報告できるようにしています(第2条)',
@@ -422,6 +437,7 @@ const ja = {
     [A.regional]: ['日本の個人情報保護法(APPI)に基づき、日本のユーザーは個人情報の開示、訂正、利用停止を請求する権利を有します'],
     [A.changes]: [
       '更新時は上記の施行日を改定し、重要な変更はアプリ内で通知します',
+      ['2026年12月26日改定', 'ストアが提供する年齢層をどのように確認し、端末に何を残すかを追加しました(第2条)。', '13歳未満と確認された場合のアプリの対応と、保護者の確認を追加しました(第11条)。', '利用目的(第1条)とアプリ権限(第7条)に、年齢層の確認を追加しました。'],
       ['2026年11月19日改定', '無料の饗宴のラウンド数を数える端末ごとのカウンターを追加しました(無料ラウンドを深い回答とは別に数えるようになりました)',
         '饗宴の運用ログに、ラウンドを何で数えたかとアプリが使う饗宴の方式のバージョンを加えました',
         '2026年11月16日改定', '返答は OpenAI のみが生成するようになりました', 'サービス改善のための統計の記録をやめたことを反映しました',
@@ -447,13 +463,17 @@ const en = {
   statute: /(?!)/g,
   maxBlock: 380,
   hero: {
-    effective: 'Effective date: November 19, 2026',
+    effective: 'Effective date: December 26, 2026',
     firstEffective: 'First effective: June 14, 2026',
     provider: 'Provider: PiFl Labs',
     name: 'Dialogos',
   },
   roles: ['Processor', 'Processor', 'Processor', 'Independent controllers for payment'],
   refs: [
+    ['age range from your app store (section 2)', ['items']],
+    ['to the purposes (section 1) and App Permissions (section 7)', ['purpose', 'permissions']],
+    ['what stays on your device, was added (section 2)', ['items']],
+    ['the confirmation by a parent or guardian, were added (section 11)', ['children']],
     ['(see sections 3 and 12)', ['retention', 'transfers']],
     ['(how long it is kept: section 3)', ['retention']],
     ['We use it only to answer you (section 1) and keep it as described in section 3', ['purpose', 'retention']],
@@ -487,6 +507,8 @@ const en = {
       'We do not sell or rent any data, and we do not use it for advertising',
     ],
     [A.items]: [
+      // 2026-12-26: store age range (pipi_thus lib/domain/age_signals). The stored category names the age band, so the policy says so.
+      'Age range from your app store', 'From app versions released on or after December 26, 2026, in some regions where the law requires it, the app checks the age range that Google Play or the App Store provides.', 'We use it only on your device, to limit features. It is not sent to our server or to our AI provider.', 'We do not store the value the store gives. Only the category the app follows (adult, 13 to 17, under 13, or not confirmed) and the time of the next check stay on your device. They are removed when you delete the app, but your device\'s own backup (such as iCloud or Google backup) may include them, as with other app data.',
       'On first launch the app generates a random token stored on your device', 'It is not sent to our AI provider',
       'only to apply the daily limits fairly and to apply your purchases if you buy something',
       'The app sends at most the most recent 40 messages, about 22,000 characters',
@@ -568,7 +590,7 @@ const en = {
     [A.permissions]: [
       'Only when you choose to save a reflection card to Photos', 'permission to add to your photo library (add-only)', 'The app never reads your photos or sends them to us',
       'any other permission that needs your approval (such as camera, microphone, location, contacts, notifications, or tracking)',
-      "only uses the network connection to reach our server and each store's payment system for purchases",
+      "only uses the network connection to reach our server, each store's payment system for purchases, and the age-range check described above",
     ],
     [A.destruction]: ['deleted automatically when it ends, with no manual step', 'Electronic files are permanently deleted using non-recoverable methods'],
     [A.rights]: [
@@ -583,6 +605,7 @@ const en = {
       'without separate app-level encryption',
     ],
     [A.children]: [
+      'If the age range from the store shows that a user is under 13, the app does the following (app versions released on or after December 26, 2026)', 'it does not send what they write to AI; conversations with the mentors and the Symposium are not available', 'it does not accept reports of replies, so the reply and message a report contains do not reach our server', 'it does not show the purchase screen and, even if there is an earlier purchase, does not send the store receipt or the anonymous device identifier to our server to check it', 'today\'s line, the sources and crisis-support contacts stay available', 'From the same versions, before anyone talks with the mentors, the app asks every user to confirm that they are an adult, or that a parent or guardian has read the AI conversation consent with them and agreed.',
       '14 in the Republic of Korea', 'as far as we can identify it',
       'Teenagers may use the app', "the app always tells you that the mentors' replies are written by AI",
       'the app shows crisis-support contacts for your region when a message suggests a crisis', 'you can report any reply (section 2)',
@@ -611,6 +634,7 @@ const en = {
     [A.regional]: ['If you are located in the EEA, you have additional rights under the General Data Protection Regulation'],
     [A.changes]: [
       'we will revise the effective date above and, for material changes, surface a notice in the app',
+      ['Revised December 26, 2026', 'How the app checks the age range from your app store, and what stays on your device, was added (section 2).', 'What the app does when a user is confirmed to be under 13, and the confirmation by a parent or guardian, were added (section 11).', 'The age-range check was added to the purposes (section 1) and App Permissions (section 7).'],
       ['Revised November 19, 2026', 'A per-device counter of the free Symposium rounds played was added (free rounds are now counted apart from deep answers)',
         "The Symposium's operational log notes what paid for a round and the version of the Symposium the app uses",
         'Revised November 16, 2026', 'Replies are now generated by OpenAI alone', 'The service-improvement statistics are no longer recorded',
@@ -689,6 +713,11 @@ for (const c of cases) {
     for (const claim of ['Privacy Manifest', 'PrivacyInfo', 'Keychain', 'Keystore']) {
       assert.ok(!page.includes(claim), `${n}: claims ${claim}`);
     }
+  });
+
+  test(`Dialogos ${n} privacy policy does not claim that no age category is stored`, () => {
+    // pipi_thus AgeRecord keeps the mode (protectedUnder13, protected13to17, ...), which names the age band.
+    assert.doesNotMatch(text(cardHtml(read(c.locale))), /연령대[는를]? 저장하지 않|年齢層[はを]?保存(?:しません|せず)|(?:do|does) not (?:store|save|keep) (?:your|the) age/i);
   });
 
   test(`Dialogos ${n} privacy policy states the purchase-record retention the ledger applies`, () => {

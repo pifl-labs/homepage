@@ -1,0 +1,94 @@
+{
+  "app": "pipi-word-voyage",
+  "observedAt": "2026-12-26",
+  "scope": "Hangul Voyage 1.5.2 on both stores, read on 2026-12-26 (KST). iOS: Apple Lookup for KR, JP and US. Android: the Play Console production release and the public listings in KR, JP and US. Both stores carry the same name and the same notes in each language. The Android release day comes from Play Console; the time of day was not recorded.",
+  "ios": {
+    "KR": {
+      "id": "pipi-word-voyage-ios-152-20261226",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "name": "낱말항해: 한글 단어 퍼즐·초성 퀴즈",
+      "version": "1.5.2",
+      "releaseTimestamp": "2026-12-24T21:57:56Z",
+      "dateKST": "2026-12-25",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6788949612&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "releaseNotes": "• 기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록, 코인, 항해일지, 연속 기록이 지워지지 않게 했어요.\n• 그런 때에도 이어서 놀 수 있고, 코인을 드리지 못했으면 결과 화면에서 알려 드려요.\n• 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수가 바로 바뀌어요."
+    },
+    "JP": {
+      "id": "pipi-word-voyage-ios-152-20261226",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "name": "ハングル航海：韓国語の単語パズル・ゲーム",
+      "version": "1.5.2",
+      "releaseTimestamp": "2026-12-24T21:57:56Z",
+      "dateKST": "2026-12-25",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6788949612&country=jp",
+      "storeUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E8%88%AA%E6%B5%B7-%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%81%AE%E5%8D%98%E8%AA%9E%E3%83%91%E3%82%BA%E3%83%AB-%E3%82%B2%E3%83%BC%E3%83%A0/id6788949612",
+      "releaseNotes": "・端末に保存した記録を読み込めないことがあっても、島の記録、コイン、ことば日誌、連続記録が消えないようにしました。\n・そのような場合も続けて遊べ、コインをお渡しできなかったときは結果画面でお知らせします。\n・パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。"
+    },
+    "US": {
+      "id": "pipi-word-voyage-ios-152-20261226",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "name": "Hangul Voyage—Korean Word Game",
+      "version": "1.5.2",
+      "releaseTimestamp": "2026-12-24T21:57:56Z",
+      "dateKST": "2026-12-25",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6788949612&country=us",
+      "storeUrl": "https://apps.apple.com/us/app/hangul-voyage-korean-word-game/id6788949612",
+      "releaseNotes": "• If your device can't load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten.\n• You can keep playing when that happens, and the results screen tells you if coins couldn't be added.\n• Your remaining ad hints for the day now update at midnight, even while a puzzle is open."
+    }
+  },
+  "android": {
+    "id": "pipi-word-voyage-android-152-20261226",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-26",
+    "platform": "android",
+    "version": "1.5.2",
+    "build": "40",
+    "date": "2026-12-24",
+    "dateBasis": "play-console-published",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+    "playConsole": {
+      "track": "production",
+      "status": "completed",
+      "rolloutPercent": 100,
+      "publishedDate": "2026-12-24",
+      "versionCodes": [
+        "40"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "• 기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록, 코인, 항해일지, 연속 기록이 지워지지 않게 했어요.\n• 그런 때에도 이어서 놀 수 있고, 코인을 드리지 못했으면 결과 화면에서 알려 드려요.\n• 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수가 바로 바뀌어요.",
+      "ja": "・端末に保存した記録を読み込めないことがあっても、島の記録、コイン、ことば日誌、連続記録が消えないようにしました。\n・そのような場合も続けて遊べ、コインをお渡しできなかったときは結果画面でお知らせします。\n・パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。",
+      "en": "• If your device can't load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten.\n• You can keep playing when that happens, and the results screen tells you if coins couldn't be added.\n• Your remaining ad hints for the day now update at midnight, even while a puzzle is open."
+    },
+    "publicListing": {
+      "observedAt": "2026-12-25T23:58:24Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+          "name": "낱말항해: 한글 단어 퍼즐·초성 퀴즈",
+          "version": "1.5.2",
+          "updated": "2026. 12. 24.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ja&gl=JP",
+          "name": "ハングル航海：韓国語の単語パズル・ゲーム",
+          "version": "1.5.2",
+          "updated": "2026/12/24",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=en&gl=US",
+          "name": "Hangul Voyage—Korean Word Game",
+          "version": "1.5.2",
+          "updated": "Dec 24, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  }
+}

@@ -13,7 +13,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
         <div class="container">
             <a href="/ja/" class="legal-back"><i class="fas fa-arrow-left"></i> ホームに戻る</a>
             <h1><i class="fas fa-shield-alt"></i> <span class="text-gradient">PiPi Focus プライバシーポリシー</span></h1>
-            <p class="legal-date">施行日: 2026年4月15日</p>
+            <p class="legal-date">施行日: 2026年12月26日</p>
         </div>
     </section>
 
@@ -45,6 +45,11 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
                             <td>広告識別子</td>
                             <td>広告ID(IDFA/AAID)、おおよその位置(国単位)、デバイス情報(OS、モデル、言語)</td>
                             <td>Google AdMob SDK による自動収集(同意時)</td>
+                        </tr>
+                        <tr>
+                            <td>年齢層(一部の地域)</td>
+                            <td>Google PlayまたはApp Storeが知らせる年齢層。ストアから受け取った値は保存しません。端末に残るのは、アプリが従う区分(成人、13〜17歳、13歳未満、未確認)、保護者の承認待ちかどうか、次に確認する時刻だけです。この情報をサーバー・広告会社・分析ツールへ送信することはありません。アプリを削除すると消去されますが、ほかのアプリデータと同様に、端末自体のバックアップ(iCloudバックアップなど)に含まれることがあります</td>
+                            <td>法律で求められる一部の地域で、アプリが端末の中で確認(アプリのバージョン1.3.1から)</td>
                         </tr>
                         <tr>
                             <td>アプリ内課金</td>
@@ -110,6 +115,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
                     <li><strong>Android ユーザー</strong>: デバイス設定 → Google → 広告 → 「広告 ID を削除」または「広告のカスタマイズをオプトアウト」から制御できます。</li>
                 </ul>
                 <p>Google AdMob のデータ処理についての詳細は <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a> をご参照ください。</p>
+                <p>アプリのバージョン1.3.1から、法律で求められる一部の地域では、Google PlayまたはApp Storeが知らせる年齢層をアプリが端末の中で確認します。年齢層をアプリに知らせるかどうかをストアがたずねることがありますが、知らせなくても、タイマーなどアプリの基本機能はそのまま使えます。これらの地域で<strong>満18歳未満の場合、またはストアが年齢層を知らせなかった場合</strong>は、Google AdMobの広告とトラッキング許可のリクエストを有効にせず、すでに有効だった場合は停止します。この場合、ほかの条項にある広告の自動収集の説明は適用されません。この確認は法律を守るためだけに使います。ただし、端末やストアがこの確認に対応していない場合(iOS 26.2未満など)や応答がない場合に、対象地域かどうかを判断できないときは、この制限が適用されないことがあります。</p>
 
                 <h2>第7条 (アプリ権限)</h2>
                 <p>本アプリはサービス提供のため、以下の権限を要求することがあります。各権限は拒否可能ですが、関連機能の利用が制限される場合があります。</p>
@@ -188,7 +194,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
                 <p>日本の個人情報保護法(APPI)に基づき、日本のユーザーは個人情報の開示、訂正、利用停止を請求する権利を有します。お問い合わせは <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までご連絡ください。</p>
 
                 <h2>第15条 (改定)</h2>
-                <p>本プライバシーポリシーは、2026年4月15日から施行します。変更がある場合は、本ページを通じて告知いたします。</p>
+                <p>本プライバシーポリシーは、2026年12月26日から施行します(変更内容: ストアが知らせる年齢層の確認方法と端末に残る情報(第2条)、年齢層に応じた広告の制限(第6条)を追加。旧ポリシーの施行日: 2026年4月15日)。変更がある場合は、本ページを通じて告知いたします。</p>
             </div>
         </div>
     </main>

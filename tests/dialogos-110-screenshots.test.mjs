@@ -7,15 +7,15 @@ import { archiveMedia } from '../src/data/archive.mjs';
 // Dialogos 1.1.0 (20) was submitted on 2026-11-16 (public since 2026-11-17 KST).
 // The receipt is a read-only App Store Connect listing: the committed pipi-thus store set has the
 // checksums App Store Connect reports, and every WebP here is derived from those exact files.
-// The current record (1.1.1 (21), submitted 2026-11-19) is checked in dialogos-111-screenshots.test.mjs;
+// The current record (1.1.5 (25), public) is checked in dialogos-115-public.test.mjs;
 // this file keeps the 2026-11-16 receipt and the WebP files from it that are still in use.
 const root = new URL('../', import.meta.url);
 const bytes = p => readFileSync(new URL(p, root));
 const json = p => JSON.parse(bytes(p).toString('utf8'));
 const sha = b => createHash('sha256').update(b).digest('hex');
 const receipt = json('docs/release/dialogos-110-listing-media-20261116.json');
-// The symposium images from this set were replaced by the 2026-11-19 set and deleted (no page refers to them).
-const retired = json('docs/release/dialogos-111-listing-media-20261119.json').retired;
+// Images from this set replaced by the 2026-11-19 set (symposium) and by the 1.1.5 listing were deleted (no page refers to them).
+const retired = { ...json('docs/release/dialogos-111-listing-media-20261119.json').retired, ...json('docs/release/dialogos-115-listing-media-20261226.json').retired };
 const asset = p => bytes(`public${p}`);
 // Lossy WebP (VP8): the frame header carries the pixel size.
 const dims = b => {
@@ -44,7 +44,7 @@ test('receipt (2026-11-16): 1.1.0 (20) was in review, listing images are the com
 
 test('every derived WebP still in use is the recorded bytes at the recorded size; replaced ones are gone', () => {
   assert.equal(Object.keys(receipt.derived).length, 15);
-  assert.equal(Object.keys(retired).length, 4);
+  assert.equal(Object.keys(retired).length, 6);
   for (const [path, row] of Object.entries(receipt.derived)) {
     if (retired[path]) {
       assert.equal(retired[path], row.sha256, `retired record matches the 2026-11-16 bytes: ${path}`);

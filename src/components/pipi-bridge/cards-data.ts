@@ -12,6 +12,7 @@
 // '{lessons} new items · practice: up to {practice}' 를 ' · ' 에서 나눠 태그 두 개로 보이고(_tagParts),
 // 따라 쓰기가 있으면 packTracing 'includes letter tracing' 을 세 번째 태그로 붙인다(_packSummary,
 // library_screen.dart). 1.2.2 의 lib/data·library_session.dart 는 1.1.2(43042aa)와 같음을 2026-12-07 대조했다.
+// 1.2.3(a4019f5)은 주제·항목·연습 풀·태그가 그대로이고 영어 도움말 24개·화면 밖 미션 17개만 새로 썼다. 2026-12-26 앱 데이터를 뽑아 그 값으로 맞췄다.
 // 'Fewer practice activities with sound off' 는 앱에 없는 카드 전용 태그다.
 import topicsJson from '../../data/bridge-library-cards.json';
 

@@ -25,16 +25,25 @@ const sky100 = JSON.parse(readFileSync(new URL('../public/archive-sky-ios-100-20
 const haru100 = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-20261208.json',import.meta.url),'utf8'));
 // 2026-12-17: Haru iOS 1.1.1 and its public Google Play listing (same-morning receipt).
 const tideStore = JSON.parse(readFileSync(new URL('../public/archive-tide-131-20261217.json',import.meta.url),'utf8'));
-// 2026-12-25: Tidewalk iOS 1.4.0 (Apple Lookup, KR).
-const tide140ios = JSON.parse(readFileSync(new URL('../public/archive-tide-ios-140-20261225.json',import.meta.url),'utf8'));
-const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261224.json',import.meta.url),'utf8'));
+// 2026-12-26: Tidewalk iOS 1.4.1 (Apple Lookup, KR).
+const tide141ios = JSON.parse(readFileSync(new URL('../public/archive-tide-ios-141-20261226.json',import.meta.url),'utf8'));
+const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261227.json',import.meta.url),'utf8'));
 const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json',import.meta.url),'utf8'));
 const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
 // 2026-12-22: Photo Outlines 1.4.0 (72) on both stores (Apple lookup + Play production receipt).
 const draw140=JSON.parse(readFileSync(new URL('../public/archive-draw-140-20261222.json',import.meta.url),'utf8'));
 // 2026-12-24: Focus and Skylayer on both stores, public listings read in KR/JP/US.
 const dec24Store=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261224.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide140ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+// 2026-12-26: Dialogos 1.1.5 (25) on both stores (Apple Lookup in KR/JP/US, Play production release).
+const dialogos115=JSON.parse(readFileSync(new URL('../public/archive-dialogos-115-20261226.json',import.meta.url),'utf8'));
+// 2026-12-26: Hangul Voyage 1.5.2 (40) on both stores (Apple Lookup in KR/JP/US, Play production release), its store names and listing images.
+const voyage152=JSON.parse(readFileSync(new URL('../public/archive-voyage-152-20261226.json',import.meta.url),'utf8'));
+const voyageListing=JSON.parse(readFileSync(new URL('../docs/release/voyage-152-listing-media-20261226.json',import.meta.url),'utf8'));
+// 2026-12-26: Korean Bridge 1.2.3 (32) on both stores (Apple Lookup in KR/JP/US, Play production release).
+const bridge123=JSON.parse(readFileSync(new URL('../public/archive-bridge-123-20261226.json',import.meta.url),'utf8'));
+// 2026-12-26: KanaSprout iOS 1.1.2 (Apple Lookup, KR/JP/US).
+const hello112ios=JSON.parse(readFileSync(new URL('../public/archive-hello-ios-112-20261226.json',import.meta.url),'utf8'));
+const recentIOS=slug=>slug==='pipi-hello'?hello112ios.ios.KR:slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide141ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -45,7 +54,6 @@ const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-2026
 // 2026-12-11: Photo Outlines Android 1.3.0 (65) supersedes its Dec 1 receipt.
 const playReceipts = {...dec1Android,'pipi-draw':exactPlayReceipt('archive-draw-android-130-20261211.json')};
 for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
-// 2026-12-15: Dialogos Android 1.1.4 (24) — a Play production receipt newer than the Dec 9 store check.
 // 2026-12-25: Hanpok (gathering-scroll) 1.3.3, public listing read in KR/JP/US.
 const hanpokStore = exactPlayReceipt('archive-hanpok-133-20261225.json');
 const hanpok133 = hanpokStore.releases['gathering-scroll-android-133-20261225'].markets.KR;
@@ -58,11 +66,13 @@ const legion140 = legionStore.releases['pipi-legion-android-140-20261225'].marke
 // 2026-12-24: BP Diary 1.1.3 (7), Play production release history plus the public listing in KR/JP/US.
 const bp113 = exactPlayReceipt('archive-bp-android-releases-20261224.json').releases['pipi-bp-android-113-20261224'];
 // 2026-12-24: KanaSprout Android 1.1.2, public listing read in KR/JP/US.
-const helloStore = exactPlayReceipt('archive-hello-android-112-20261224.json');
-const hello112 = helloStore.releases['pipi-hello-android-112-20261224'].markets.KR;
-// 2026-12-25: Tidewalk Android 1.4.1 (20), Play production release plus the public KR listing.
-const tide141 = exactPlayReceipt('archive-tide-android-141-20261225.json');
-const newestPlay = {'pipi-legion':{...legion140,date:legion140.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello112,date:hello112.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw140.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide141.android.KR,dialogos:exactPlayReceipt('archive-dialogos-android-114-20261215.json')};
+const helloStore = exactPlayReceipt('archive-hello-android-113-20261226.json');
+const hello113 = helloStore.releases['pipi-hello-android-113-20261226'].markets.KR;
+// 2026-12-26: Tidewalk Android 1.4.2 (21), Play production release plus the public KR listing.
+const tide142 = exactPlayReceipt('archive-tide-android-142-20261226.json');
+// 2026-12-26: Photo Outlines Android 1.4.2 (74), Play production release plus the public listing in KR/JP/US.
+const draw142 = exactPlayReceipt('archive-draw-android-142-20261226.json');
+const newestPlay = {'pipi-legion':{...legion140,date:legion140.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello113,date:hello113.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage152.android,'pipi-bridge':bridge123.android};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
@@ -80,7 +90,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, tide140ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, hello112ios.observedAt, tide141ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {
@@ -110,7 +120,12 @@ const unchanged = {
   'pipi-dday': ['그날까지: 디데이·기념일 위젯', 'その日まで：カウントダウン', 'Until That Day: Countdown'],
   'pipi-hello': ['말놀이 새싹: 어린이 일본어', 'ハングルの芽：子どもの韓国語', 'KanaSprout: Japanese for Kids'],
 };
-const voyageNames = ['낱말항해: 한글 단어 퍼즐', 'ハングル航海：韓国語の単語パズル', 'Hangul Voyage: Korean Puzzle'];
+const voyageNames = ['KR', 'JP', 'US'].map((country) => {
+  const {name} = voyage152.ios[country];
+  assert.equal(voyage152.android.publicListing.markets[country].name, name, `${country}: both stores list Voyage under one name`);
+  return name;
+});
+assert.deepEqual(voyageNames, ['낱말항해: 한글 단어 퍼즐·초성 퀴즈', 'ハングル航海：韓国語の単語パズル・ゲーム', 'Hangul Voyage—Korean Word Game']);
 const logNames = ['기분 한 칸: 날씨 감정일기', '気分のひとこま：感情日記', 'Mood Tile: Daily Journal'];
 function read(lang, page = '') { return readFileSync(join(dist, lang, page, 'index.html'), 'utf8'); }
 function schemas(html) {
@@ -142,7 +157,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
   const bridgeFleetRow = home.match(/<article\b[^>]*class="fleet-card"[^>]*>(?:(?!<\/article>).)*Korean Bridge(?:(?!<\/article>).)*<\/article>/s)?.[0];
   assert.ok(bridgeFleetRow, `${lang}: Bridge maintenance row`);
   assert.ok(bridgeFleetRow.includes(`v${iosVersion('pipi-bridge')}`), `${lang}: verified version is visible`);
-  assert.match(bridgeFleetRow, /data-fleet-platform="ios".*datetime="2026-11-23".*data-fleet-platform="android".*datetime="2026-12-07"/s, `${lang}: each store keeps its own date`);
+  assert.match(bridgeFleetRow, new RegExp(`data-fleet-platform="ios".*datetime="${iosDay('pipi-bridge')}".*data-fleet-platform="android".*datetime="${playDay('pipi-bridge')}"`, 's'), `${lang}: each store keeps its own date`);
   const focusItem = homeItems.find(a => a.url.endsWith('/pipi-focus/'));
   for (const item of [detailSchema, focusItem]) {
     assert.equal(item.name, name);
@@ -213,10 +228,10 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
   assert.equal(notices(voyage).length, 0, `${lang}: stores have the same localized listing name`);
   assert.ok(!voyage.includes(`/assets/apps/pipi-word-voyage/${lang}/home.webp`), `${lang}: stale old-name home shot hidden`);
   assert.ok(!voyage.includes(`/assets/apps/pipi-word-voyage/${lang}/logbook.webp`), `${lang}: misleading all-words shot hidden`);
-  for (const shot of [1, 2, 3]) {
-    assert.ok(voyage.includes(`/assets/apps/pipi-word-voyage/submission/20261023-${shot}.webp`), `${lang}: current listing screenshot ${shot}`);
-  }
-  assert.ok(voyage.includes(`${seen('pipi-word-voyage').listingMedia.version} (${seen('pipi-word-voyage').listingMedia.build})`), `${lang}: attached listing build identified`);
+  assert.equal(Object.keys(voyageListing.derived).length, 3);
+  for (const shot of Object.keys(voyageListing.derived)) assert.ok(voyage.includes(`src="${shot}"`), `${lang}: current listing screenshot ${shot}`);
+  assert.ok(!voyage.includes('/assets/apps/pipi-word-voyage/submission/20261023-'), `${lang}: replaced listing screenshots gone`);
+  assert.ok(voyage.includes(`${voyageListing.listingMedia.version} (${voyageListing.listingMedia.build})`), `${lang}: attached listing build identified`);
   for (const oldClaim of [
     '표준국어대사전을 바탕으로 검증한 낱말만', '발견한 모든 낱말', '통신은 광고 표시에만',
     '標準国語大辞典で検証した単語だけ', '発見したすべての単語', '通信は広告表示にのみ使用',

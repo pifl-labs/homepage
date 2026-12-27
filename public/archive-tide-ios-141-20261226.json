@@ -1,0 +1,20 @@
+{
+  "app": "pipi-tide",
+  "observedAt": "2026-12-26",
+  "scope": "Apple Lookup for the Korean App Store, read on 2026-12-26 at 13:30 KST. The JP and US lookups returned no result. The release notes are the same text as Google Play's Korean notes for 1.4.1, kept in archive-tide-android-141-20261225.json.",
+  "ios": {
+    "KR": {
+      "id": "pipi-tide-ios-141-20261226",
+      "appId": 6820126418,
+      "bundleId": "com.pifl.pipi.tide",
+      "name": "물시계 - 바닷길·갯벌 물때 타이머",
+      "version": "1.4.1",
+      "releaseTimestamp": "2026-12-25T20:14:43Z",
+      "dateKST": "2026-12-26",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6820126418&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "releaseNotes": "1.4.1 개선\n- 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 '만조에 잠길 수 있어요'라고 시각과 함께 알려 드려요\n- 그런 날과 겨우 잠기는 날에는 '건너가기 시작'의 나올 시각을 만조 전으로 앞당기고, 만조를 지나는 동안에는 새로 시작할 수 없어요\n- 나올 시각이 오늘이 아니면 날짜도 함께 보여 드려요\n- 예보로 계산한 주의라 표시가 없는 날에도 잠길 수 있어요. 공식 통제와 현장 안내를 먼저 따라 주세요",
+      "developerWebsite": "https://pifl-labs.com/ko/apps/pipi-tide/"
+    }
+  }
+}

@@ -11,13 +11,15 @@
 //      - 이전 방침 시행일: 2026-10-01
 //      - 변경 내용: 이번 PR 분만. 페이지에서 later 쪽 문단이 나온다.
 //
+// 2026-12-26 판: 스토어가 알려 주는 연령대의 확인 방법과 연령대에 따른 제한을 더했다(later 문단, 이전 시행일 2026-10-01).
+//
 // 게시가 늦어지면 두 줄을 실제 게시일(YYYY-MM-DD)로 바꾼다.
 //   - 아래 DRAW_PRIVACY_EFFECTIVE_DATE
 //   - tests/draw-privacy-transfer.test.mjs 의 CURRENT_EFFECTIVE_DATE 기대값
 // 이전 방침 시행일과 변경 내용 문단은 이 날짜로 자동으로 고른다. 두 경우 모두 테스트가 고정한다.
 // 이 PR 을 게시한 뒤 다음에 개정할 때는 아래 LIVE 두 값을 그 시점에 공개된 판으로 옮기고,
 // 페이지의 두 변경 내용 문단을 새로 쓴다.
-export const DRAW_PRIVACY_EFFECTIVE_DATE = '2026-10-01';
+export const DRAW_PRIVACY_EFFECTIVE_DATE = '2026-12-26';
 
 /** 지금 공개된 판(#69)의 시행일, 그리고 그 판이 맺음 조항에 적은 이전 방침 시행일. */
 export const DRAW_PRIVACY_LIVE_EFFECTIVE_DATE = '2026-10-01';

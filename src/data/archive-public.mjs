@@ -19,6 +19,9 @@ import legion105 from '../../public/archive-spinfantry-android-105-20261213.json
 
 import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' with {type:'json'};
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
+import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
+import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
+import bridge123 from '../../public/archive-bridge-123-20261226.json' with {type:'json'};
 
 import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
 import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
@@ -26,6 +29,7 @@ import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'js
 import dec19 from '../../public/archive-store-check-20261219.json' with {type:'json'};
 import dec20 from '../../public/archive-store-check-20261220.json' with {type:'json'};
 import draw140Evidence from '../../public/archive-draw-140-20261222.json' with {type:'json'};
+import draw142 from '../../public/archive-draw-android-142-20261226.json' with {type:'json'};
 import gathering100 from '../../public/archive-gathering-android-100-20261120.json' with {type:'json'};
 import dec23 from '../../public/archive-store-check-20261223.json' with {type:'json'};
 import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type:'json'};
@@ -36,9 +40,13 @@ import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import legion140 from '../../public/archive-legion-android-140-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import hello113 from '../../public/archive-hello-android-113-20261226.json' with {type:'json'};
+import hello112ios from '../../public/archive-hello-ios-112-20261226.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
 import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {type:'json'};
 import tide141 from '../../public/archive-tide-android-141-20261225.json' with {type:'json'};
+import tide141ios from '../../public/archive-tide-ios-141-20261226.json' with {type:'json'};
+import tide142 from '../../public/archive-tide-android-142-20261226.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -945,21 +953,33 @@ const lateDec24Events = Object.entries(lateDec24.releases).map(([id,r]) => {
  };
 });
 
-// KanaSprout 1.1.2 on Google Play: sounds only. Picture books exist in the Korean and Japanese editions, so English leaves them out.
-const hello112Event = (() => {
+// KanaSprout 1.1.2: sounds only. Both stores published the same notes; each record keeps its own date and source.
+// Picture books exist in the Korean and Japanese editions, so English leaves them out.
+const hello112Events = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hello112.releases), date=markets.KR.listingUpdated;
- return {
-  id,app,platform,version,kind:'released',source:'public-store',
-  url:markets.KR.url,date,observedAt:hello112.observedAt,region:archivedMarkets(markets),
-  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+ const ios=checkMarkets(hello112ios.ios);
+ const copy = {
   title:l('정답·오답 소리가 또렷해졌어요','正解・まちがいの音がはっきり聞こえます','Right-answer and wrong-answer sounds are easier to hear'),
   summary:l(
    '글자 발음보다 작아 잘 들리지 않던 정답·오답 소리를 또렷한 소리로 바꿨어요. 쓰기 연습에서 획을 맞게 그으면 톡 소리가 나고, 새 섬이 열릴 때와 그림책을 끝까지 읽었을 때는 전용 축하 소리가 들려요.',
    '文字の発音より小さく、聞き取りにくかった正解・まちがいの音を、はっきり聞こえる音に変えました。書く練習では、一画ずつ正しくなぞるたびに軽い音が鳴り、新しい島がひらいたときと絵本を最後まで読んだときには、専用のお祝いの音が鳴ります。',
    'The right-answer and wrong-answer sounds used to be much quieter than the spoken letters. Now they are easier to hear. In writing practice each correct stroke plays a light tap, and opening a new island has its own chime.',
   ),
-  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello112.observedAt,url:'/archive-hello-android-112-20261224.json'},
  };
+ return [
+  {
+   id,app,platform,version,kind:'released',source:'public-store',
+   url:markets.KR.url,date,observedAt:hello112.observedAt,region:archivedMarkets(markets),
+   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,...copy,
+   contentEvidence:{id,kind:'store-release-notes',checkedAt:hello112.observedAt,url:'/archive-hello-android-112-20261224.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+   url:ios.storeUrl,date:ios.dateKST,observedAt:hello112ios.observedAt,region:archivedMarkets(hello112ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:hello112ios.observedAt,url:'/archive-hello-ios-112-20261226.json'},
+  },
+ ];
 })();
 
 // Tidewalk 1.4.0: saved sea road visits. Both stores published the same notes; each record keeps its own date and source.
@@ -989,21 +1009,50 @@ const tide140Events = (() => {
  ];
 })();
 
-// Tidewalk 1.4.1 on Google Play: the high-tide caution. It can miss a flood, so the published limits stay in the summary.
-const tide141Event = (() => {
- const {app,observedAt,android:{KR:r}} = tide141;
+// Tidewalk 1.4.2 on Google Play. The late-reopening note shows only while a barely covering high tide keeps the road closed.
+// The age check turns ads off in protected cases; it never tailors them, so the copy must not say it adjusts ads.
+const tide142Event = (() => {
+ const {app,observedAt,android:{KR:r}} = tide142;
  return {
   id:r.id,app,platform:'android',kind:'released',source:'play-console',version:r.version,build:r.build,
   url:r.url,date:r.date,observedAt,region:'KR',storeUpdated:r.listingUpdated,
   publication:{date:r.date,basis:r.dateBasis},
+  title:l('겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요','わずかに水没した道は、遅く開く場合があると表示','A note that a barely covered road may reopen late'),
+  summary:l(
+   '겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요.',
+   'わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示しません。その他の地域では変わりません。',
+   'While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. In some regions, as the law requires, the app checks the age range your app store provides, on your device, and shows no ads if you are under 18 or your age range is unavailable. Nothing changes elsewhere.',
+  ),
+  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-142-20261226.json'},
+ };
+})();
+
+// Tidewalk 1.4.1: the high-tide caution. It can miss a flood, so the published limits stay in the summary.
+// Both stores published the same notes; each record keeps its own date and source.
+const tide141Events = (() => {
+ const android = tide141.android.KR, ios = tide141ios.ios.KR;
+ const copy = {
   title:l('바닷길이 잠길 높이에 가까운 만조에 주의를 띄워요','満潮が水没する高さに近い日に注意を表示','A caution when high tide comes close to flooding a sea road'),
   summary:l(
    '예보한 만조가 바닷길이 잠기는 높이에 조금 못 미치는 날에는 시각과 함께 주의가 떠요. 그런 날과 겨우 잠기는 날에는 ‘건너가기 시작’의 나올 시각을 만조 전으로 앞당기고, 나올 시각이 다른 날이면 날짜도 보여 줘요. 표시가 없는 날에도 잠길 수 있으니 공식 통제와 현장 안내를 먼저 따르세요.',
    '予報の満潮が、海の道が水没する高さにわずかに届かない日は、時刻とともに注意を表示します。そのような日と、わずかに水没する日は、「Start crossing」の戻る目安を満潮の前に早めます。戻る目安が別の日の場合は日付も表示します。表示がない日でも水没することがあります。公式の規制と現地の案内を優先してください。',
    'When the forecast high tide stops just short of flooding a sea road, the app shows a caution with the time. On those days, and when the tide only just covers the road, “Start crossing” sets your head-back time before that tide. Head-back times on another day now show the day. A road can flood without a caution, so follow official closures and local guidance first.',
   ),
-  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-141-20261225.json'},
  };
+ return [
+  {
+   id:android.id,app:tide141.app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt:tide141.observedAt,region:'KR',storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:'store-release-notes',checkedAt:tide141.observedAt,url:'/archive-tide-android-141-20261225.json'},
+  },
+  {
+   id:ios.id,app:tide141ios.app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt:tide141ios.observedAt,region:'KR',
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:tide141ios.observedAt,url:'/archive-tide-ios-141-20261226.json'},
+  },
+ ];
 })();
 
 // Fixes only: a letter kept when nothing was sent, reminders at the local time, a rewritten week arrives.
@@ -1073,14 +1122,130 @@ const legion130Event = (() => {
  };
 })();
 
+// Dialogos 1.1.5: the keyboard closes on send. Both stores published the same notes; each record keeps its own date and source.
+const dialogos115Events = (() => {
+ const {app,observedAt,ios:markets,android} = dialogos115, ios = checkMarkets(markets);
+ const region = archivedMarkets(markets), url = '/archive-dialogos-115-20261226.json';
+ const copy = {
+  title:l('보내면 키보드가 내려가 답이 바로 보여요','送るとキーボードが閉じ、答えがすぐ見えます','The keyboard closes so you can read the reply'),
+  summary:l(
+   '메시지를 보내거나 ▶를 누르면 화면 키보드가 내려가 철학자의 답과 그 아래 질문을 가리지 않아요. 1:1과 향연 모두 같고, 입력창을 한 번 누르면 답을 기다리는 동안 다음 말을 적을 수 있어요. 글씨를 크게 쓸 때 설정의 Dialogos Pro 카드 설명이 좁게 눌려 보이던 문제도 고쳤어요.',
+   'メッセージを送るか▶を押すと画面のキーボードが閉じ、哲学者の答えやその下の問いが隠れません。1対1でも饗宴でも同じで、入力欄を一度押せば、答えを待つあいだに次の言葉を書けます。文字を大きくしているとき、設定のDialogos Proカードの説明が細く詰まって見える問題も直しました。',
+   'Send a message or tap ▶ and the on-screen keyboard goes away, so it no longer covers the philosopher’s answer or the question below it, in one-to-one chats and in the Symposium. Tap the message box once to write your next thought while the reply comes. With large text, the description on the Dialogos Pro card in Settings is no longer squeezed into a narrow column.',
+  ),
+ };
+ return [
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region,
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url},
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.date,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+  },
+ ];
+})();
+
+// Hangul Voyage 1.5.2: unreadable saved data is no longer overwritten. Both stores published the same notes; each record keeps its own date and source.
+const voyage152Events = (() => {
+ const {app,observedAt,ios:markets,android} = voyage152, ios = checkMarkets(markets);
+ const region = archivedMarkets(markets), url = '/archive-voyage-152-20261226.json';
+ const copy = {
+  title:l('불러오지 못한 기록도 지우지 않고 지켜요','読み込めなかった記録も、消さずに残します','Saved progress is kept even when it can’t load'),
+  summary:l(
+   '기기에서 저장된 기록을 불러오지 못하는 일이 생겨도 섬 기록·코인·항해일지·연속 기록이 지워지지 않고, 이어서 놀 수 있어요. 코인을 드리지 못했으면 결과 화면에서 알려 드려요. 퍼즐을 켜 둔 채 자정이 지나면 오늘 남은 광고 힌트 수도 바로 바뀌어요.',
+   '端末に保存した記録を読み込めないことがあっても、島の記録・コイン・ことば日誌・連続記録が消えず、続けて遊べます。コインをお渡しできなかったときは結果画面でお知らせします。パズルを開いたまま深夜0時を過ぎても、広告ヒントの残り回数がすぐに更新されます。',
+   'If your device can’t load your saved data, your island progress, coins, Word Log, and streak are no longer overwritten, and you can keep playing. The results screen tells you if coins couldn’t be added. Your remaining ad hints for the day now update at midnight, even while a puzzle is open.',
+  ),
+ };
+ return [
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region,
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url},
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.date,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+  },
+ ];
+})();
+
+// Korean Bridge 1.2.3 on Google Play. The iOS record (2026-12-24) is in archive-late-releases-20261224.json and stays as it is;
+// the two share one card. Play Console gives the release day; the listing's own update day is two days earlier.
+const bridge123Event = (() => {
+ const {app,observedAt,android} = bridge123;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('하루 끝 ‘오늘의 한국어’와 질문의 뜻','一日の終わりの「今日の韓国語」と問題文の意味','Today’s Korean and question meanings'),
+  summary:l(
+   '오늘 활동을 마치면 그날 만난 한국어를 세 개까지 그림·소리와 함께 다시 보고, 하나를 집에서 써 봐요. 한국어로 묻는 수학·자연·감정 문제의 뜻을 도움말 언어로 볼 수 있어요. 한글 따라 쓰기 20자 중 14자의 획순을 바로잡았어요.',
+   '今日の活動を終えると、その日に出てきた韓国語を3つまで絵と音声で振り返り、1つをおうちで使ってみます。韓国語で出る算数・自然・気持ちの問題の意味を、案内の言語で読めます。ハングルのなぞり書き20文字のうち14文字の書き順を修正しました。',
+   'After the day’s activities, see up to three of its Korean phrases again with pictures and sound, and use one at home. Math, nature and feelings questions show their meaning in the help language. Stroke order corrected for 14 of the 20 Hangul letters to trace.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-bridge-123-20261226.json'},
+ };
+})();
+
+// Photo Outlines 1.4.2 on Google Play. Android 1.4.1 (2026-12-23) is in archive-late-releases-20261224.json.
+// The App Store still serves 1.4.0, so this record is Android only.
+const draw142Event = (() => {
+ const {app,observedAt,android} = draw142;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('변환권 구매 결과를 구매 창에서 바로 알려 줘요','変換チケットの購入結果を購入画面でお知らせ','Purchase results inside the purchase sheet'),
+  summary:l(
+   '변환권 지급 완료·결제 승인 대기·오류 안내가 구매 창 안에 바로 보여요. 결제 승인을 기다리는 중이면 승인되는 대로 자동으로 받을 수 있다고 알려 줘요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인해 광고와 AI 기능을 맞춰요.',
+   '変換チケットの受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します。承認を待っているときは、承認されしだい自動で受け取れることをお伝えします。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、広告とAI機能を調整します。',
+   'When you buy a conversion pack, confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-draw-android-142-20261226.json'},
+ };
+})();
+
+// KanaSprout 1.1.3 on Google Play: a store age range check where the law requires it; nothing in the lessons changes.
+// The App Store still serves 1.1.2, so this record is Android only.
+const hello113Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hello113.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hello113.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('일부 지역에서만 스토어로 연령대를 확인해요','一部の地域でのみ、ストアで年齢層を確認します','An age range check, only in regions that require it'),
+  summary:l(
+   '일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 다른 곳으로 보내지 않아요.',
+   '一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面は変わらず、確認した結果をアプリが外部に送ることはありません。',
+   "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere.",
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello113.observedAt,url:'/archive-hello-android-113-20261226.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ hello113Event,
+ draw142Event,
+ bridge123Event,
+ ...voyage152Events,
+ ...dialogos115Events,
  legion140Event,
  legion130Event,
  gathering133Event,
  gathering132Event,
- tide141Event,
+ tide142Event,
+ ...tide141Events,
  ...tide140Events,
- hello112Event,
+ ...hello112Events,
  ...lateDec24Events,
  ...dec24Events,
  ...bpEvents,
