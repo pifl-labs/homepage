@@ -882,9 +882,10 @@ const bridge: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
+  // Android 1.2.4: public/archive-bridge-android-124-20261227.json. iOS 1.2.3: public/archive-bridge-123-20261226.json; iOS 1.2.4 is not public yet.
   release: {
     ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },
-    android: { version: '1.2.3', updated: '2026-12-25', checkedAt: '2026-12-26' },
+    android: { version: '1.2.4', updated: '2026-12-26', checkedAt: '2026-12-27' },
     // 양 스토어 중 실제 최초 공개일은 확인되지 않아 since를 표시하지 않는다.
     checkedAt: '2026-11-02',
   },

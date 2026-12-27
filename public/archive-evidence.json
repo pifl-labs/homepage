@@ -1,7 +1,41 @@
 {
-  "checkedAt": "2026-12-26",
+  "checkedAt": "2026-12-27",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-bridge-android-124-20261226",
+      "app": "pipi-bridge",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.2.4",
+      "build": "33",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-27",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-26",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "게임 효과음과 소리 끔 수정",
+        "ja": "ゲームの効果音と、音オフの修正",
+        "en": "Sound effects and a sound-off fix"
+      },
+      "summary": {
+        "ko": "놀이 게임과 일부 연습, 마침 화면에 짧은 효과음을 넣었어요. 한국어 음성이 나오는 동안이나 틀렸을 때는 울리지 않아요. 소리를 꺼도 소리가 나던 게임 세 개를 고쳤고, 법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요.",
+        "ja": "「あそぶ」のゲームと一部の練習、終わったときの画面に短い効果音を追加しました。韓国語の音声が流れている間や間違えたときは鳴りません。音をオフにしても音が出ていた3つのゲームを直し、法令で確認が求められる一部の地域ではアプリストアが提供する年齢層を確認します。",
+        "en": "Short sound effects in Play games, some practices and the finish screens, never over the Korean voice or after a wrong answer. Three games that kept making sound with sound off are fixed, and in some regions, by law, the app checks the app store’s age range."
+      },
+      "contentEvidence": {
+        "id": "pipi-bridge-android-124-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-27",
+        "url": "/archive-bridge-android-124-20261227.json"
+      }
+    },
     {
       "id": "pipi-draw-android-142-20261226",
       "app": "pipi-draw",
