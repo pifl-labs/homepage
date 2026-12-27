@@ -42,11 +42,14 @@ test('the card says only what the store notes say, with their limits', () => {
   for (const [lang, terms] of Object.entries({
     ko: ['짧은 효과음', '일부 연습', '마침 화면', '한국어 음성이 나오는 동안이나', '틀렸을 때는 울리지 않아요', '소리를 꺼도', '법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요'],
     ja: ['一部の練習', '終わったときの画面', '韓国語の音声が流れている間', '間違えたとき', 'オフにしても', '法令で確認が求められる一部の地域で', 'アプリストアが提供する年齢層を確認'],
-    en: ['hort sound effects', 'Play games', 'some practice', 'the finish screens', 'over the Korean voice or after a wrong answer', 'with sound off', 'n some regions, by law, the app checks the app store’s age range'],
+    en: ['hort sound effects', 'some practice', 'the finish screens', 'over the Korean voice or after a wrong answer', 'with sound off', 'n some regions, by law, the app checks the app store’s age range'],
   })) for (const term of terms) {
     assert.ok(card.summary[lang].includes(term), `${lang} card: ${term}`);
     assert.ok(android.releaseNotes[lang].includes(term), `${lang} notes: ${term}`);
   }
+  // On a Google Play record, "Play games" would read as Google Play Games.
+  assert.ok(card.summary.en.includes('in the app’s games'));
+  assert.doesNotMatch(card.title.en + card.summary.en, /Play games/i);
   // The notes name the three games the card counts.
   for (const [lang, games] of Object.entries({ ko: ['메아리 북', '소리 우체국', '한글 소리 레일'], ja: ['まねっこドラム', 'ことばの郵便局', 'ハングル音レール'], en: ['Echo Drums', 'Sound Post Office', 'Hangul Sound Rail'] })) for (const g of games) assert.ok(android.releaseNotes[lang].includes(g), g);
 });

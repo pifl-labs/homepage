@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
-    "beforeSHA256": "444c673545d13bff07a0e93a90487586091ff38f4871ede37dabf9029a34edab",
-    "afterSHA256": "553f6b8b4d6ba3580c3f821af08cf521968b5148b1d0f2dcbf187136a1c65f0b",
+    "beforeSHA256": "f2af5df761fa8b2f3e4b05a705303dca248b2df7282f30110b32a093d78ba223",
+    "afterSHA256": "e61b2f7c14812c82101727c1e01df0ecdaaac73d126b8c7d7d9bd58a8ee28b32",
     "deltas": [
       {
         "old": "  // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.\n  release: {\n    ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },\n    android: { version: '1.2.3', updated: '2026-12-25', checkedAt: '2026-12-26' },",

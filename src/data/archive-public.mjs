@@ -40,6 +40,7 @@ import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type
 import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import hello113ios from '../../public/archive-hello-ios-113-20261227.json' with {type:'json'};
 import hello113 from '../../public/archive-hello-android-113-20261226.json' with {type:'json'};
 import hello112ios from '../../public/archive-hello-ios-112-20261226.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
@@ -1191,7 +1192,7 @@ const bridge124Event = (() => {
   summary:l(
    '놀이 게임과 일부 연습, 마침 화면에 짧은 효과음을 넣었어요. 한국어 음성이 나오는 동안이나 틀렸을 때는 울리지 않아요. 소리를 꺼도 소리가 나던 게임 세 개를 고쳤고, 법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요.',
    '「あそぶ」のゲームと一部の練習、終わったときの画面に短い効果音を追加しました。韓国語の音声が流れている間や間違えたときは鳴りません。音をオフにしても音が出ていた3つのゲームを直し、法令で確認が求められる一部の地域ではアプリストアが提供する年齢層を確認します。',
-   'Short sound effects in Play games, some practices and the finish screens, never over the Korean voice or after a wrong answer. Three games that kept making sound with sound off are fixed, and in some regions, by law, the app checks the app store’s age range.',
+   'Short sound effects in the app’s games, some practices and the finish screens, never over the Korean voice or after a wrong answer. Three games that kept making sound with sound off are fixed, and in some regions, by law, the app checks the app store’s age range.',
   ),
   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-bridge-android-124-20261227.json'},
  };
@@ -1215,27 +1216,38 @@ const draw142Event = (() => {
  };
 })();
 
-// KanaSprout 1.1.3 on Google Play: a store age range check where the law requires it; nothing in the lessons changes.
-// The App Store still serves 1.1.2, so this record is Android only.
-const hello113Event = (() => {
+// KanaSprout 1.1.3: a store age range check where the law requires it; nothing in the lessons changes.
+// Both stores published the same notes; each record keeps its own date and source.
+const hello113Events = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hello113.releases), date=markets.KR.listingUpdated;
- return {
-  id,app,platform,version,kind:'released',source:'public-store',
-  url:markets.KR.url,date,observedAt:hello113.observedAt,region:archivedMarkets(markets),
-  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+ const ios=checkMarkets(hello113ios.ios);
+ const copy = {
   title:l('일부 지역에서만 스토어로 연령대를 확인해요','一部の地域でのみ、ストアで年齢層を確認します','An age range check, only in regions that require it'),
   summary:l(
    '일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 다른 곳으로 보내지 않아요.',
    '一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面は変わらず、確認した結果をアプリが外部に送ることはありません。',
    "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere.",
   ),
-  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello113.observedAt,url:'/archive-hello-android-113-20261226.json'},
  };
+ return [
+  {
+   id,app,platform,version,kind:'released',source:'public-store',
+   url:markets.KR.url,date,observedAt:hello113.observedAt,region:archivedMarkets(markets),
+   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,...copy,
+   contentEvidence:{id,kind:'store-release-notes',checkedAt:hello113.observedAt,url:'/archive-hello-android-113-20261226.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+   url:ios.storeUrl,date:ios.dateKST,observedAt:hello113ios.observedAt,region:archivedMarkets(hello113ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:hello113ios.observedAt,url:'/archive-hello-ios-113-20261227.json'},
+  },
+ ];
 })();
 
 export const publicArchiveEvents = [
  bridge124Event,
- hello113Event,
+ ...hello113Events,
  draw142Event,
  bridge123Event,
  ...voyage152Events,

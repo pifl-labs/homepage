@@ -8,7 +8,7 @@ Google Play serves 1.2.4 (33) in KR, JP and US. Evidence: [the public listings a
 | App Store | 1.2.3 | 2026-12-24 | Apple Lookup KR, JP, US unchanged | Unchanged |
 
 - App page: the release line reads "iOS v1.2.3 · Android v1.2.4", and the structured data carries no shared version until both stores match. Source delta: [bridge-android124-source-deltas-20261227.json](bridge-android124-source-deltas-20261227.json).
-- Archive: one Android card, `pipi-bridge-android-124-20261226`. Its text is the homepage text of the app’s `docs/release/1.2.4.md`. The shared 1.2.3 card is unchanged.
+- Archive: one Android card, `pipi-bridge-android-124-20261226`. Its text is the homepage text of the app’s `docs/release/1.2.4.md`, except that the English card says “the app’s games”: on a Google Play record, “Play games” would read as Google Play Games. The shared 1.2.3 card is unchanged.
 
 Checked and left as they are:
 
