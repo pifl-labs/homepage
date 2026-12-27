@@ -136,8 +136,8 @@ test('Haru pages use the 1.2.0 names and drop Korean-only, Korean-storefront, ol
 
 test('privacy pages carry the verified facts in every locale', { skip }, () => {
   const retention = { ko: '<strong>2년</strong>', en: '<strong>2 years</strong>', ja: '<strong>2年</strong>' };
-  // 시행일 2026-12-27: 앱의 실제 동작과 다시 대조해 고친 날(처음 시행 2026-11-25 와 12-18·12-26 개정도 제15조에 남긴다).
-  const effective = { ko: '시행일: 2026년 12월 27일', en: 'Effective Date: December 27, 2026', ja: '施行日: 2026年12月27日' };
+  // 시행일 2027-01-14: 앱 1.6.0 에 맞춰 고친 날(처음 시행 2026-11-25 와 12-18·12-26·12-27 개정도 제15조에 남긴다).
+  const effective = { ko: '시행일: 2027년 1월 14일', en: 'Effective Date: January 14, 2027', ja: '施行日: 2027年1月14日' };
   const revised = { ko: '2026년 12월 18일 개정', en: 'Revised December 18, 2026', ja: '2026年12月18日改定' };
   const firstEffective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
   // 끄는 곳·복원 버튼은 그 언어판 화면 글자로 먼저 적는다(한국어판 글자는 아래 공통 검사가 본다).
@@ -182,6 +182,20 @@ test('privacy pages say what stays on the device, when records stop and when cop
     ko: ['스토어 평점 창', '평점 창을 요청한 적이 있는지', '마지막 묶음만 물었을 때는 어느 묶음이었는지 포함', '저장한 파일은 회사로 전송되지 않음', '두 때가 겹치면 한 번만', '다시 보내지 않고 바로 버립니다', '끄는 순간 이미 보내고 있던 기록은 전송될 수 있고', '통계가 끝나면 삭제하며, 늦어도 같은 2년 안에', '신속하고 공정한 절차에 따라', '<strong>2026년 12월 27일 개정</strong>'],
     en: ['Store rating prompt', 'whether the App has requested the rating prompt', 'only the last pack was offered, the answer includes which one', 'the saved files are never sent to us', 'only once if both apply at the same time', 'discarded right away and not sent again', 'Records already being sent at the moment you turn it off may still be delivered', 'deleted once the statistics are done, and in any case within the same 2 years', 'through prompt and fair procedures', '<strong>Revised December 27, 2026</strong>'],
     ja: ['ストアの評価画面', '評価画面を依頼したことがあるかどうか', '最後のパックだけをたずねた場合は、どちらだったかを含みます', '保存したファイルは当社に送信されません', '2つの時期が重なった場合は1回だけ', '送り直さずすぐに破棄します', 'オフにした時点ですでに送信中だった記録は届くことがあります', '統計が終わりしだい、遅くとも同じ2年以内に削除します', '迅速かつ公正な手続により', '<strong>2026年12月27日改定</strong>'],
+  };
+  for (const locale of LOCALES) {
+    const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");
+    for (const fact of facts[locale]) assert.ok(body.includes(fact), `${locale}: ${fact}`);
+  }
+});
+
+test('privacy pages describe app version 1.6.0 in every locale', { skip }, () => {
+  // haru main(1.6.0): 첫 이야기 단계 다섯(analytics_flow.gd STEPS)·그린 그림은 기기에만(save_store.gd papers)·껐다 켠 동안은 보내지 않음(analytics_age.gd restart)·
+  // 기한 지난 성인 결과와 승인 대기 결과(age_judge.gd). 1.5.1 에 남는 사람이 있어 버전을 함께 적는다.
+  const facts = {
+    ko: ['앱 1.6.0 버전부터는 같은 식탁에서 봄에 할 일을 골랐을 때', '고른 일정과 그린 그림은 보내지 않음', '손가락으로 그린 그림도 보내지 않음', '앱 1.5.1 버전까지는 꺼 둔 동안의 진행 가운데', '꺼 둔 동안의 진행은 보내지 않고', "앱 1.6.0 버전부터 더 따르지 않고 '확인되지 않음'으로", '1년 30일까지', '위의 결과를 얼마나 오래 따를지를 정하는 데만', '<strong>2027년 1월 14일 개정</strong>'],
+    en: ['From app version 1.6.0, also once each when you choose what to do in spring', 'the schedule you chose and what you drew are not sent', 'What you draw is never sent to us either', 'in app versions up to 1.5.1 some of what happened while it was off', 'nothing that happened while it was off is sent', 'from app version 1.6.0, it no longer follows a result of 18 or older', '1 year and 30 days', 'how long to keep following the result described above', '<strong>Revised January 14, 2027</strong>'],
+    ja: ['アプリのバージョン1.6.0からは、同じ食卓で春にすることを選んだとき', '選んだ予定と描いた絵は送りません', '指で描いた絵も送信しません', 'アプリのバージョン1.5.1までは、オフの間の進行のうち', 'オフの間の進行は送らず', '18歳以上という結果には、アプリのバージョン1.6.0からは従わず', '1年と30日まで', '上記の結果にいつまで従うかを決めるためだけに', '<strong>2027年1月14日改定</strong>'],
   };
   for (const locale of LOCALES) {
     const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");
