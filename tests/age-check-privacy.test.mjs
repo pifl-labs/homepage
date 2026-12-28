@@ -25,6 +25,8 @@ const apps = [
   { app: 'pipi-dday', version: '2.0.4' },
   { app: 'pipi-tide', version: '1.4.2', locales: ['en', 'ko'] },
   { app: 'pipi-word-voyage', after: '1.5.2', analytics: true, only: { ko: '광고를 보고 힌트를 열 수는 없으며', en: 'cannot reveal hints by watching an ad', ja: '広告を見てヒントを解放することはできません' } },
+  // 첫 공개본(1.0.0)부터 들어 있어 '어느 버전부터'를 적지 않는다.
+  { app: 'pipi-habit', first: true, analytics: true, only: { ko: 'Pro 이용자만 쓸 수 있습니다', en: 'available only to Pro users', ja: 'Proのユーザーのみ使えます' } },
   { app: 'pipi-spend', after: '1.0.0', analytics: true, only: { ko: 'Pro를 구매해야', en: 'only by buying Pro', ja: 'Proを購入した場合にのみ' } },
 ];
 const since = {
@@ -32,12 +34,12 @@ const since = {
   en: a => (a.version ? `app version ${a.version}` : `the update after app version ${a.after}`),
   ja: a => (a.version ? `バージョン${a.version}から` : `バージョン${a.after}の次のアップデートから`),
 };
-const analytics = { ko: /추적 허용 요청, [^.]*(?:사용 통계|이용 분석)/, en: /the tracking request and [^.]*(?:usage statistics|app analytics)/, ja: /トラッキング許可のリクエスト、[^。]*(?:利用統計|利用分析)/ };
+const analytics = { ko: /추적 허용 요청, [^.]*(?:사용 통계|이용 통계|이용 분석)/, en: /the tracking request and [^.]*(?:usage statistics|app analytics)/, ja: /トラッキング許可のリクエスト、[^。]*(?:利用統計|利用分析)/ };
 
 for (const a of apps) test(`${a.app}: every language states the store age check, what stays on the device and what is turned off`, () => {
   for (const [lang, path] of pages(a.app, a.locales)) {
     const text = read(path);
-    for (const phrase of [...stored[lang], ...limits[lang], since[lang](a), ...(a.only ? [a.only[lang]] : [])]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
+    for (const phrase of [...stored[lang], ...limits[lang], ...(a.first ? [] : [since[lang](a)]), ...(a.only ? [a.only[lang]] : [])]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
     // 변경 조항에도 같은 날짜가 있어 머리말 시행일은 따로 본다.
     assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), EFFECTIVE, `${path}: 머리말 시행일`);
     // 분석 도구가 없는 앱이 '분석을 끈다'고 쓰거나, 있는 앱이 빠뜨리면 안 된다.
