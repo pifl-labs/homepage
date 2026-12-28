@@ -60,6 +60,7 @@ import storeDec23 from '../../public/archive-store-releases-20261223.json' with 
 
 import dream101 from '../../public/archive-dream-android-101-20261223.json' with {type:'json'};
 import dream110 from '../../public/archive-dream-android-110-20261224.json' with {type:'json'};
+import dream111 from '../../public/archive-dream-android-111-20261228.json' with {type:'json'};
 
 import dec24 from '../../public/archive-store-check-20261224.json' with {type:'json'};
 import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
@@ -866,8 +867,17 @@ const dreamCopy = {
    'The dream symbol dictionary grew from 120 to 156. Make your own symbol for a word it doesn’t have and write what it means to you. Dreams you already saved are searched once for the new symbols.',
   ),
  },
+ // The store's age range where the law asks for it; screens and features are the same as 1.1.0.
+ 'pipi-dream-android-111-20261228': {
+  title:l('일부 지역에서 스토어의 연령대를 확인해요','一部の地域でストアの年齢層を確認します','Checks the store’s age range in some regions'),
+  summary:l(
+   '법이 요구하는 일부 지역에서 스토어가 알려 주는 연령대를 휴대폰 안에서 확인해요. 받은 값은 저장하지 않고, 확인 결과는 휴대폰에 남겨요. 앱은 둘 다 누구에게도 보내지 않아요. 화면과 기능은 모두 그대로예요.',
+   '法律で求められる一部の地域で、ストアが知らせる年齢層をスマホの中で確認します。受け取った値は保存せず、確認の結果はスマホに残します。アプリはどちらも誰にも送信しません。画面と機能はすべてこれまでどおりです。',
+   'In some regions where the law requires it, the app checks on your phone the age range your store provides. It doesn’t store that value; it keeps the result on your phone and sends neither to anyone. Every screen and feature stays the same.',
+  ),
+ },
 };
-const dreamEvents = [[dream110,'/archive-dream-android-110-20261224.json'],[dream101,'/archive-dream-android-101-20261223.json']].map(([store,file]) => {
+const dreamEvents = [[dream111,'/archive-dream-android-111-20261228.json'],[dream110,'/archive-dream-android-110-20261224.json'],[dream101,'/archive-dream-android-101-20261223.json']].map(([store,file]) => {
  const [[id,{app,platform,version,markets}]]=Object.entries(store.releases), date=markets.KR.listingUpdated;
  return {
   id,app,platform,version,kind:'released',source:'public-store',
