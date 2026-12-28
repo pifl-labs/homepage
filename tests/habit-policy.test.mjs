@@ -20,7 +20,7 @@ const alternates = html => Object.fromEntries(
   [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]),
 );
 const name = prefix => prefix || 'root';
-const EFFECTIVE = { ko: '2026년 10월 27일', en: 'October 27, 2026', ja: '2026年10月27日', '': 'October 27, 2026' };
+const EFFECTIVE = { ko: '2026년 12월 28일', en: 'December 28, 2026', ja: '2026年12月28日', '': 'December 28, 2026' };
 
 for (const locale of LOCALES) {
   test(`${locale}: own canonical, ko/en/ja hreflang and x-default /ko/`, { skip }, () => {
@@ -41,7 +41,7 @@ test('unprefixed path renders English with the /en/ canonical', { skip }, () => 
 test('effective date, obfuscated privacy email only, current company address', { skip }, () => {
   for (const prefix of PREFIXES) {
     const body = main(read(prefix));
-    assert.ok(body.includes(EFFECTIVE[prefix]), `${name(prefix)}: 시행일 2026-10-27`);
+    assert.ok(body.includes(EFFECTIVE[prefix]), `${name(prefix)}: 시행일 2026-12-28`);
     assert.doesNotMatch(body, /mailto:/i);
     assert.doesNotMatch(body, /andrew\.kim/i);
     assert.match(body, /data-email-user="privacy" data-email-domain="pifl-labs\.com"/);
