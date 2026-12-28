@@ -1090,9 +1090,9 @@ const spend101Event = (() => {
   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
   title:l('붙여 넣은 금액을 더 정확하게 읽어요','貼り付けた金額をより正確に読み取ります','Reads pasted amounts more accurately'),
   summary:l(
-   '천 단위 쉼표가 없거나 끝에 .00이 붙은 금액도 그대로 채워요. 저장을 연달아 눌러도 한 번만 기록하고, 반복 지출의 결제일을 바꿔도 그달 기록이 빠지지 않아요. 백업 복원과 되돌리기도 더 안정적이에요. 법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요.',
-   '桁区切りのない金額や、末尾に .00 が付いた金額もそのまま入力します。保存を続けて押しても記録は1件だけになり、定期支出の支払日を変えてもその月の記録が抜けません。バックアップの復元と取り消しも安定しました。法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。',
-   'Amounts without thousands separators or ending in .00 are filled in as they are. Tapping Save twice records an expense once, and changing the payment day of a recurring expense no longer skips a month. Backup restore and undo are more reliable. In some regions where the law requires it, the app checks the store’s age range on your device.',
+   '천 단위 쉼표가 없거나 끝에 .00이 붙은 금액도 그대로 채워요. 저장을 연달아 눌러도 한 번만 기록하고, 반복 지출의 결제일을 여러 번 바꿔도 아직 남은 그달 기록이 빠지지 않아요. 백업 복원과 되돌리기도 더 안정적이에요. 법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요.',
+   '桁区切りのない金額や、末尾に .00 が付いた金額もそのまま入力します。保存を続けて押しても記録は1件だけになり、定期支出の支払日を何度変えても、その月にまだ残っている記録が抜けません。バックアップの復元と取り消しも安定しました。法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。',
+   'Amounts without thousands separators or ending in .00 are filled in as they are. Tapping Save twice records an expense once, and changing a recurring expense’s payment day more than once no longer drops a record still due that month. Backup restore and undo are more reliable. In some regions where the law requires it, the app checks the age range from your app store on your device.',
   ),
   contentEvidence:{id,kind:'store-release-notes',checkedAt:spend101.observedAt,url:'/archive-spend-android-101-20261228.json'},
  };
