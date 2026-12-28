@@ -40,6 +40,7 @@ import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type
 import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
 import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
 import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
+import hanpok134 from '../../public/archive-hanpok-134-20261228.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import hello113ios from '../../public/archive-hello-ios-113-20261227.json' with {type:'json'};
@@ -1079,6 +1080,23 @@ const tide141Events = (() => {
  ];
 })();
 
+// The store's age range, and one thing no longer offered; nothing else changes on screen.
+const gathering134Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hanpok134.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hanpok134.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('스토어가 알려 주는 연령대를 확인해요','ストアが提供する年齢層を確認します','Checks the age range your store provides'),
+  summary:l(
+   '일부 지역의 법에 맞춘 확인이에요. 해당 지역에서만 스토어가 확인 창을 띄울 수 있고, 답과 상관없이 화면과 기능은 모두 그대로예요. 확인 결과는 휴대폰 안에만 남고 저희에게 보내지 않아요. 책가도의 와인은 이제 새로 고를 수 없지만, 이미 고른 날에는 그대로 남아요.',
+   '一部の地域の法律に合わせた確認です。該当する地域でのみストアが確認画面を表示することがあり、答えにかかわらず画面と機能はすべてこれまでどおりです。確認の結果は端末の中だけに残り、当社に送ることはありません。冊架図のワインは新しく選べなくなりましたが、すでに選んだ日にはそのまま残ります。',
+   'Some regions require this check by law. The store may show a prompt only in those regions, and whatever the answer, every screen and feature stays the same. The result stays on your phone and is never sent to us. The wine in the Chaekgado bookshelf style can no longer be picked, and days that already have it keep it.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok134.observedAt,url:'/archive-hanpok-134-20261228.json'},
+ };
+})();
+
 // Fixes only: a letter kept when nothing was sent, reminders at the local time, a rewritten week arrives.
 const gathering133Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hanpok133.releases), date=markets.KR.listingUpdated;
@@ -1324,6 +1342,7 @@ export const publicArchiveEvents = [
  ...voyage152Events,
  ...dialogos115Events,
  legion130Event,
+ gathering134Event,
  gathering133Event,
  gathering132Event,
  ...tide142Events,

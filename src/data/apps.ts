@@ -1685,9 +1685,9 @@ const gathering: AppMeta = {
   status: 'live',
   category: { ko: '라이프스타일 · 그림일기', ja: 'ライフスタイル · 絵日記', en: 'Lifestyle · Picture diary' },
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering' },
-  // Android only. 1.3.3: public/archive-hanpok-133-20261225.json; first production date: public/archive-gathering-android-100-20261120.json.
-  release: { android: { version: '1.3.3', updated: '2026-12-25', checkedAt: '2026-12-25' }, since: '2026-11-19', checkedAt: '2026-12-25' },
-  heroShot: 'postcard-130',
+  // Android only. 1.3.4: public/archive-hanpok-134-20261228.json; first production date: public/archive-gathering-android-100-20261120.json.
+  release: { android: { version: '1.3.4', updated: '2026-12-28', checkedAt: '2026-12-28' }, since: '2026-11-19', checkedAt: '2026-12-28' },
+  heroShot: 'postcard-134',
   catalogPreview: false,
   content: {
     ko: {
@@ -1700,11 +1700,11 @@ const gathering: AppMeta = {
       ctaSub: 'Google Play에서 무료로 받을 수 있어요. 한국어·영어·일본어를 지원해요.',
       downloadNote: '무료예요. 광고도, 인앱 결제도, 계정도 없어요. 인터넷 없이 쓰고, 쓴 내용은 저희에게 전송되지 않아요. Android 앱이에요.',
       shots: [
-        { file: 'postcard-130',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 가장 남기고 싶은 날은 크게 놓을 수 있어요.' },
+        { file: 'postcard-134',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 가장 남기고 싶은 날은 크게 놓을 수 있어요.' },
         { file: 'pick-130',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },
-        { file: 'worlds-130',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
+        { file: 'worlds-134',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
         { file: 'forms-130',     label: '그림체마다 다른 짜임',   desc: '타일은 벽으로, 책가도는 책장으로, 먹선 동물은 산길 행렬로. 고른 그림체에 따라 엽서가 통째로 달라져요.' },
-        { file: 'letter-130',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 다음 주의 나에게 보내도 되고, 이름과 한마디를 써서 다른 사람에게 보내도 돼요.' },
+        { file: 'letter-134',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 다음 주의 나에게 보내도 되고, 이름과 한마디를 써서 다른 사람에게 보내도 돼요.' },
         { file: 'gathering-130', label: '모임 한 폭',             desc: '송별회나 생일에 모인 사람들을 한 그림에 담아요.' },
       ],
       features: [
@@ -1724,11 +1724,11 @@ const gathering: AppMeta = {
       ctaSub: 'Google Playから無料で入手できます。日本語・英語・韓国語に対応しています。',
       downloadNote: '無料です。広告も、アプリ内課金も、アカウントもありません。オフラインで使えて、書いた内容が当社に送信されることはありません。Android用のアプリです。',
       shots: [
-        { file: 'postcard-130',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。いちばん残したい日は、大きく載せられます。' },
+        { file: 'postcard-134',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。いちばん残したい日は、大きく載せられます。' },
         { file: 'pick-130',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },
-        { file: 'worlds-130',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },
+        { file: 'worlds-134',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },
         { file: 'forms-130',     label: '画風ごとに違う組み立て',   desc: 'タイルは壁に、冊架図は本棚に、墨絵の動物は山道の行列に。選んだ画風で、はがき全体の姿が変わります。' },
-        { file: 'letter-130',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。来週の自分に宛てても、名前とひとことを書いて誰かに送っても。' },
+        { file: 'letter-134',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。来週の自分に宛てても、名前とひとことを書いて誰かに送っても。' },
         { file: 'gathering-130', label: '集いの一幅',               desc: '送別会や誕生日に集まった人たちを、一枚の絵に収めます。' },
       ],
       features: [
@@ -1748,11 +1748,11 @@ const gathering: AppMeta = {
       ctaSub: 'Free on Google Play, in English, Korean and Japanese.',
       downloadNote: 'Free, with no ads, no in-app purchases and no account. It works offline, and what you write is never sent to us. For Android.',
       shots: [
-        { file: 'postcard-130',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. Show the day you most want to keep large.' },
+        { file: 'postcard-134',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. Show the day you most want to keep large.' },
         { file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },
-        { file: 'worlds-130',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
+        { file: 'worlds-134',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
         { file: 'forms-130',     label: 'Each built its own way',    desc: 'A tiled wall, a bookcase, a procession of animals through the hills. The style you choose changes the whole card.' },
-        { file: 'letter-130',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write a name and a line and send it to someone.' },
+        { file: 'letter-134',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write a name and a line and send it to someone.' },
         { file: 'gathering-130', label: 'One picture for a group',   desc: 'For a farewell or a birthday, with a place in the picture for each person.' },
       ],
       features: [
