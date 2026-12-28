@@ -869,11 +869,11 @@ const dreamCopy = {
  },
  // The store's age range where the law asks for it; screens and features are the same as 1.1.0.
  'pipi-dream-android-111-20261228': {
-  title:l('일부 지역에서 스토어의 연령대를 확인해요','一部の地域でストアの年齢層を確認します','Checks the store’s age range in some regions'),
+  title:l('일부 지역에서 스토어가 알려 주는 연령대를 확인해요','一部の地域で、ストアが知らせる年齢層を確認します','Checks the age range your store provides in some regions'),
   summary:l(
    '법이 요구하는 일부 지역에서 스토어가 알려 주는 연령대를 휴대폰 안에서 확인해요. 받은 값은 저장하지 않고, 확인 결과는 휴대폰에 남겨요. 앱은 둘 다 누구에게도 보내지 않아요. 화면과 기능은 모두 그대로예요.',
    '法律で求められる一部の地域で、ストアが知らせる年齢層をスマホの中で確認します。受け取った値は保存せず、確認の結果はスマホに残します。アプリはどちらも誰にも送信しません。画面と機能はすべてこれまでどおりです。',
-   'In some regions where the law requires it, the app checks on your phone the age range your store provides. It doesn’t store that value; it keeps the result on your phone and sends neither to anyone. Every screen and feature stays the same.',
+   'In some regions where the law requires it, the app checks the age range your app store provides, on your phone. It doesn’t store that value; it keeps the result on your phone and sends neither to anyone. Every screen and feature stays the same.',
   ),
  },
 };
