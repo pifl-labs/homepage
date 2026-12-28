@@ -1,0 +1,40 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "3f404a85bf658fe2c080c0bfaf013ef9d54de1bf1f4965f27637d2cd35902bec",
+    "afterSHA256": "b9c3547082d25e2ae77712ac31f2f7ac878dc9544979788c6121064f36e033ef",
+    "deltas": [
+      {
+        "old": "// Android only. 1.3.3: public/archive-hanpok-133-20261225.json; first",
+        "new": "// Android only. 1.3.4: public/archive-hanpok-134-20261228.json; first"
+      },
+      {
+        "old": "release: { android: { version: '1.3.3', updated: '2026-12-25', checkedAt: '2026-12-25' }, since: '2026-11-19', checkedAt: '2026-12-25' },\n  heroShot: 'postcard-130',",
+        "new": "release: { android: { version: '1.3.4', updated: '2026-12-28', checkedAt: '2026-12-28' }, since: '2026-11-19', checkedAt: '2026-12-28' },\n  heroShot: 'postcard-130',"
+      },
+      {
+        "old": "{ file: 'worlds-130',    label: '아홉 가지 그림체',",
+        "new": "{ file: 'worlds-134',    label: '아홉 가지 그림체',"
+      },
+      {
+        "old": "{ file: 'worlds-130',    label: '九つの画風',",
+        "new": "{ file: 'worlds-134',    label: '九つの画風',"
+      },
+      {
+        "old": "{ file: 'worlds-130',    label: 'Nine styles',",
+        "new": "{ file: 'worlds-134',    label: 'Nine styles',"
+      },
+      {
+        "old": "{ file: 'letter-130',    label: '뒷면은 편지',",
+        "new": "{ file: 'letter-134',    label: '뒷면은 편지',"
+      },
+      {
+        "old": "{ file: 'letter-130',    label: '裏面は手紙',",
+        "new": "{ file: 'letter-134',    label: '裏面は手紙',"
+      },
+      {
+        "old": "{ file: 'letter-130',    label: 'A letter on the back',",
+        "new": "{ file: 'letter-134',    label: 'A letter on the back',"
+      }
+    ]
+  }
+}

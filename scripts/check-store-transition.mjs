@@ -56,9 +56,9 @@ const dec1Android = {'pipi-draw':exactPlayReceipt('archive-draw-android-128-2026
 // 2026-12-11: Photo Outlines Android 1.3.0 (65) supersedes its Dec 1 receipt.
 const playReceipts = {...dec1Android,'pipi-draw':exactPlayReceipt('archive-draw-android-130-20261211.json')};
 for (const [slug,row] of Object.entries(playReceipts)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
-// 2026-12-25: Hanpok (gathering-scroll) 1.3.3, public listing read in KR/JP/US.
-const hanpokStore = exactPlayReceipt('archive-hanpok-133-20261225.json');
-const hanpok133 = hanpokStore.releases['gathering-scroll-android-133-20261225'].markets.KR;
+// 2026-12-28: Hanpok (gathering-scroll) 1.3.4, public listing read in KR/JP/US.
+const hanpokStore = exactPlayReceipt('archive-hanpok-134-20261228.json');
+const hanpok134 = hanpokStore.releases['gathering-scroll-android-134-20261228'].markets.KR;
 // 2026-12-24: Yesternight 1.1.0, public listing read in KR/JP/US.
 const dreamStore = exactPlayReceipt('archive-dream-android-110-20261224.json');
 const dream110 = dreamStore.releases['pipi-dream-android-110-20261224'].markets.KR;
@@ -78,7 +78,7 @@ const draw142 = exactPlayReceipt('archive-draw-android-142-20261226.json');
 const bridge124 = exactPlayReceipt('archive-bridge-android-124-20261227.json');
 // 2026-12-28: Hangul Voyage Android 1.5.3 (41), Play production release plus the public listing in KR/JP/US. iOS stays at 1.5.2.
 const voyage153 = exactPlayReceipt('archive-voyage-android-153-20261228.json');
-const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello113,date:hello113.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok133,date:hanpok133.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage153.android,'pipi-bridge':bridge124.android,'pipi-log':log1016.android};
+const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':{...hello113,date:hello113.listingUpdated,checkedAt:helloStore.observedAt},'pipi-bp':bp113,'pipi-dream':{...dream110,date:dream110.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok134,date:hanpok134.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage153.android,'pipi-bridge':bridge124.android,'pipi-log':log1016.android};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
