@@ -12,13 +12,13 @@ const SITE = 'https://pifl-labs.com';
 const LOCALES = ['ko', 'en', 'ja'];
 const PREFIXES = [...LOCALES, ''];
 const EXTRA = [
-  { lang: 'de', id: 'de', title: 'Datenschutzerklärung — Spending Log: Expense Tracker', date: 'Gültig ab: 28. Dezember 2026', retention: '3 Jahre nach Abschluss Ihres Anliegens' },
-  { lang: 'fr', id: 'fr', title: 'Politique de confidentialité — Spending Log: Expense Tracker', date: 'Date d\'entrée en vigueur : 28 décembre 2026', retention: 'conservés 3 ans après le traitement de votre demande' },
-  { lang: 'es', id: 'es', title: 'Política de privacidad — Spending Log: Expense Tracker', date: 'Fecha de entrada en vigor: 28 de diciembre de 2026', retention: 'se conservan 3 años después de atender su solicitud' },
-  { lang: 'pt-BR', id: 'pt', title: 'Política de Privacidade — Spending Log: Expense Tracker', date: 'Data de vigência: 28 de dezembro de 2026', retention: 'mantidos por 3 anos após o tratamento da sua solicitação' },
-  { lang: 'it', id: 'it', title: 'Informativa sulla privacy — Spending Log: Expense Tracker', date: 'Data di entrata in vigore: 28 dicembre 2026', retention: 'conservate per 3 anni dopo la gestione della tua richiesta' },
-  { lang: 'zh-Hant', id: 'zh', title: '隱私權政策 — Spending Log: Expense Tracker', date: '生效日期：2026 年 12 月 28 日', retention: '在處理完你的請求後保存 3 年' },
-  { lang: 'id', id: 'id', title: 'Kebijakan Privasi — Spending Log: Expense Tracker', date: 'Tanggal berlaku: 28 Desember 2026', retention: 'disimpan selama 3 tahun setelah permintaan Anda selesai ditangani' },
+  { lang: 'de', id: 'de', title: 'Datenschutzerklärung — Spending Log: Expense Tracker', date: 'Gültig ab: 29. Dezember 2026', retention: '3 Jahre nach Abschluss Ihres Anliegens' },
+  { lang: 'fr', id: 'fr', title: 'Politique de confidentialité — Spending Log: Expense Tracker', date: 'Date d\'entrée en vigueur : 29 décembre 2026', retention: 'conservés 3 ans après le traitement de votre demande' },
+  { lang: 'es', id: 'es', title: 'Política de privacidad — Spending Log: Expense Tracker', date: 'Fecha de entrada en vigor: 29 de diciembre de 2026', retention: 'se conservan 3 años después de atender su solicitud' },
+  { lang: 'pt-BR', id: 'pt', title: 'Política de Privacidade — Spending Log: Expense Tracker', date: 'Data de vigência: 29 de dezembro de 2026', retention: 'mantidos por 3 anos após o tratamento da sua solicitação' },
+  { lang: 'it', id: 'it', title: 'Informativa sulla privacy — Spending Log: Expense Tracker', date: 'Data di entrata in vigore: 29 dicembre 2026', retention: 'conservate per 3 anni dopo la gestione della tua richiesta' },
+  { lang: 'zh-Hant', id: 'zh', title: '隱私權政策 — Spending Log: Expense Tracker', date: '生效日期：2026 年 12 月 29 日', retention: '在處理完你的請求後保存 3 年' },
+  { lang: 'id', id: 'id', title: 'Kebijakan Privasi — Spending Log: Expense Tracker', date: 'Tanggal berlaku: 29 Desember 2026', retention: 'disimpan selama 3 tahun setelah permintaan Anda selesai ditangani' },
 ];
 const file = prefix => new URL(`../dist/${prefix ? `${prefix}/` : ''}apps/pipi-spend/privacy/index.html`, import.meta.url);
 const skip = !existsSync(file('ko')) && 'dist/ 가 없습니다 — npm run build 뒤에 실행하세요';
@@ -38,7 +38,7 @@ const alternates = html => Object.fromEntries(
   [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]),
 );
 const name = prefix => prefix || 'root';
-const EFFECTIVE = { ko: '시행일: 2026년 12월 28일', en: 'Effective date: December 28, 2026', ja: '施行日：2026年12月28日', '': 'Effective date: December 28, 2026' };
+const EFFECTIVE = { ko: '시행일: 2026년 12월 29일', en: 'Effective date: December 29, 2026', ja: '施行日：2026年12月29日', '': 'Effective date: December 29, 2026' };
 const H1 = { ko: '개인정보 처리방침 — 가계부: 매일 지출 기록', en: 'Privacy Policy — Spending Log: Expense Tracker', ja: 'プライバシーポリシー — 家計簿：毎日の支出記録', '': 'Privacy Policy — Spending Log: Expense Tracker' };
 
 for (const locale of LOCALES) {
@@ -57,7 +57,7 @@ test('unprefixed path renders English with the /en/ canonical', { skip }, () => 
   assert.equal(alternates(html)['x-default'], url('ko'));
 });
 
-test('title, effective date 2026-12-28, obfuscated support email only, current company address', { skip }, () => {
+test('title, effective date 2026-12-29, obfuscated support email only, current company address', { skip }, () => {
   for (const prefix of PREFIXES) {
     const html = read(prefix);
     const head = hero(html);
@@ -184,4 +184,27 @@ test('the shared site footer does not link the app policy', { skip }, () => {
     assert.ok(footer.length > 0, `${locale}: footer 존재`);
     assert.ok(!footer.includes(`href="/${locale}/apps/pipi-spend/privacy/"`)&&!footer.includes('href="/apps/pipi-spend/privacy/"'), `${locale}: 공용 푸터에 앱 전용 법적 링크 없음`);
   }
+});
+
+// 앱 동작과 어긋났던 두 문장(2026-12-29 정정). 근거: pipi_spend backup_store.dart(되돌리면 직전 상태를 한 번 더 남기고 7일 뒤 만료),
+// ad_service.dart buildAdRequest(Android 는 비맞춤형을 지정하지 않음), 유럽·미국 동의 메시지 게시(2026-12-28).
+test('restore copy and personalized ads match how the app works, in all 10 languages', { skip }, () => {
+  const facts = {
+    ko: ['그것을 한 번 취소할 수 있도록', '7일이 지났거나', '그 밖의 지역의 Android에서는 따로 묻지 않고'],
+    en: ['cancel the undo once', 'After 7 days', 'On Android in other regions, ads may be personalized without asking you first'],
+    ja: ['一度だけ元に戻せるように', '7日が過ぎた場合', 'その他の地域のAndroidでは、事前に確認せずに'],
+    de: ['einmal umkehren', 'Nach 7 Tagen', 'ohne dass Sie vorher gefragt werden'],
+    fr: ['revenir une fois sur cette annulation', 'Au bout de 7 jours', 'sans que la question vous soit posée'],
+    es: ['anular ese paso una vez', 'Pasados 7 días', 'sin preguntarle antes'],
+    pt: ['reverter essa ação uma vez', 'Depois de 7 dias', 'sem que você seja consultado antes'],
+    it: ["revocare l'annullamento una volta", 'Dopo 7 giorni', 'senza che ti venga chiesto prima'],
+    zh: ['取消這次復原一次', '超過 7 天', '未事先詢問'],
+    id: ['satu kali', 'Setelah 7 hari', 'tanpa menanyakan kepada Anda terlebih dahulu'],
+  };
+  const stale = /되돌리기를 하면 지워집니다|이용자가 허용한 경우에만 맞춤형 광고가|deleted when you undo|personalized only where you have allowed it|取り消すと削除されます|お客様が許可した場合に限りパーソナライズ/;
+  const root = read('');
+  const text = { ko: main(read('ko')), en: main(read('en')), ja: main(read('ja')), ...Object.fromEntries(EXTRA.map(({ id }) => [id, section(root, id)])) };
+  for (const [lang, phrases] of Object.entries(facts)) for (const phrase of phrases) assert.ok(text[lang].replace(/&#39;/g, "'").includes(phrase), `${lang}: ${phrase}`);
+  for (const phrase of facts.en) assert.ok(englishCard(root).includes(phrase), `root(en): ${phrase}`);
+  for (const html of [text.ko, text.en, text.ja, englishCard(root)]) assert.doesNotMatch(html, stale);
 });

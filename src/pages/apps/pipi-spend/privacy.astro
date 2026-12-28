@@ -15,7 +15,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
         <div class="container">
             <a href="/" class="legal-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
             <h1><i class="fas fa-shield-alt"></i> <span class="text-gradient">Privacy Policy — Spending Log: Expense Tracker</span></h1>
-            <p class="legal-date">Effective date: December 28, 2026</p>
+            <p class="legal-date">Effective date: December 29, 2026</p>
         </div>
     </section>
 
@@ -75,8 +75,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>No</td>
                         </tr>
                         <tr>
-                            <td>Copy of your data from just before your last restore (only after you restore from a backup file)</td>
-                            <td>A file in the App's private storage on your device</td>
+                            <td>Copy of your data from just before your last restore or, if you undid it, just before the undo (only after you restore from a backup file)</td>
+                            <td>The App's private storage on your device</td>
                             <td>No</td>
                         </tr>
                         <tr>
@@ -94,9 +94,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Calculated on your device:</strong> "Usual for this time" suggestions, the work-hours view of your expenses, the regret ranking and the monthly receipt are worked out on your device from your own records.</li>
                     <li><strong>Export:</strong> when you export a CSV or PDF file, the file is created on your device. On Android you choose where to save it in the system "Save as" screen; on iOS you choose what to do with it in the share sheet. The App does not request storage permission. Once you save or send the file elsewhere, that destination's terms apply.</li>
                     <li><strong>Monthly receipt image:</strong> when you share it, the image is created on your device and passed to the share sheet, where you choose where it goes. You can hide amounts before sharing.</li>
-                    <li><strong>Backup file:</strong> only when you tap "Create backup file" does the App create a file (JSON) containing your records (expenses with their marks, held-back purchases, recurring expenses, categories, budgets) and your settings, including the hourly wage if you set one. Pro status and temporary unlocks are not included; to get Pro back, use "Restore purchases". You choose where the file is saved (Android: the system "Save as" screen; iOS: the share sheet), and it is never sent to us. The file is not encrypted, so keep it somewhere safe. "Restore from backup" reads only the file you pick and shows a preview before anything changes. Just before a restore is applied, the App keeps a copy of your previous data in its private storage on your device so that "Undo last restore" can bring it back; that copy is replaced at the next restore and deleted when you undo.</li>
+                    <li><strong>Backup file:</strong> only when you tap "Create backup file" does the App create a file (JSON) containing your records (expenses with their marks, held-back purchases, recurring expenses, categories, budgets) and your settings, including the hourly wage if you set one. Pro status and temporary unlocks are not included; to get Pro back, use "Restore purchases". You choose where the file is saved (Android: the system "Save as" screen; iOS: the share sheet), and it is never sent to us. The file is not encrypted, so keep it somewhere safe. "Restore from backup" reads only the file you pick and shows a preview before anything changes. Just before a restore is applied, the App keeps a copy of your previous data in its private storage on your device so that "Undo last restore" can bring it back; that copy is replaced at the next restore. If you undo, the data from just before the undo is kept instead, so that you can cancel the undo once; if you cancel it, the copy is deleted. After 7 days, or once your records or settings have changed since the restore or undo, the copy can no longer be used; it is deleted at the latest when you restart the App and view the backup items in Settings.</li>
                     <li><strong>Device backups:</strong> your operating system's own backup (iCloud device backup on iOS, Android Auto Backup to your Google account) may include the App's data. Apple or Google performs that backup under your account and their terms; we never receive it. You can manage backups in your device settings.</li>
-                    <li><strong>Deletion:</strong> deleting an entry in the App removes it from the device. Uninstalling the App deletes all App data on the device (copies in OS backups follow your backup settings).</li>
+                    <li><strong>Deletion:</strong> deleting an entry in the App removes it from the device (entries in the copy kept for a restore are deleted as described under "Backup file" above). Uninstalling the App deletes all App data on the device (copies in OS backups follow your backup settings).</li>
                 </ul>
 
                 <h2>4. Information processed by third-party services</h2>
@@ -105,7 +105,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>Information:</strong> advertising identifier (on iOS, the IDFA only if you allow tracking; on Android, the Android advertising ID), IP address, device and operating system information, and ad interaction data (for example, which ads were shown or tapped).</li>
                     <li><strong>Purposes:</strong> serving ads, measuring ads, and preventing fraud.</li>
-                    <li><strong>Personalized vs. non-personalized ads:</strong> ads are personalized only where you have allowed it (Section 6). Otherwise the App requests non-personalized ads, which are not based on your past behavior; Google still uses the information above to deliver and measure ads and to prevent fraud.</li>
+                    <li><strong>Personalized vs. non-personalized ads:</strong> on iOS, ads are personalized only if you allow tracking, and in the EEA, the UK and Switzerland only if you consent in Google's consent form (Section 6). On Android in other regions, ads may be personalized without asking you first; you can refuse as described in Section 7. When ads are not personalized, non-personalized ads are shown, which are not based on your past behavior; Google still uses the information above to deliver and measure ads and to prevent fraud. If you do not consent in the EEA, the UK or Switzerland, only limited ads, which use less information, or no ads may be shown.</li>
                     <li><strong>Where ads appear:</strong> a banner on the Home, Calendar and Stats screens, full-screen ads at most twice a day, and rewarded ads only when you choose to watch one.</li>
                 </ul>
                 <h3>4.2 Google Analytics for Firebase (app analytics) — Google LLC</h3>
@@ -286,7 +286,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>Your spending data is kept in the App's private storage on your device and is protected by your device's own security settings, such as the screen lock. Because we do not run a server that stores your spending data, it cannot be leaked from our side.</p>
 
                 <h2>16. Changes to this policy</h2>
-                <p>We may update this policy when the App or the law changes. We will post the new version with a new effective date, and if the changes are significant we will let you know in the App or by other appropriate means. This version is effective as of December 28, 2026 (changes: how the App checks the age range from your app store and what stays on your device added (Section 3); limits on ads and app analytics by age range added (Section 6); previous version effective October 27, 2026).</p>
+                <p>We may update this policy when the App or the law changes. We will post the new version with a new effective date, and if the changes are significant we will let you know in the App or by other appropriate means. This version is effective as of December 29, 2026 (changes: how the copy kept before a restore is handled (Section 3) and when ads are personalized (Section 4) corrected to match how the App works; previous version effective December 28, 2026).</p>
 
                 <h2>17. Contact</h2>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, Republic of Korea — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
@@ -307,7 +307,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
             <section id="de" lang="de" class="legal-card legal-lang" aria-label="Deutsch">
                 <h2 class="legal-lang-title">Datenschutzerklärung — Spending Log: Expense Tracker</h2>
-                <p class="legal-date">Gültig ab: 28. Dezember 2026</p>
+                <p class="legal-date">Gültig ab: 29. Dezember 2026</p>
                 <p>Die PiFl Labs Co., Ltd. („PiFl Labs“, „wir“, „uns“) stellt die mobile App „Spending Log: Expense Tracker“ (im deutschsprachigen Store: „Haushaltsbuch: Tagesausgaben“; im Folgenden „App“) für iOS und Android bereit. Diese Erklärung beschreibt, welche Informationen bei der Nutzung der App verarbeitet werden, warum, wer sie erhält und welche Wahlmöglichkeiten Sie haben.</p>
 
                 <h3>1. Zusammenfassung</h3>
@@ -360,8 +360,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>Nein</td>
                         </tr>
                         <tr>
-                            <td>Kopie Ihrer Daten von unmittelbar vor der letzten Wiederherstellung (nur nach einer Wiederherstellung aus einer Backup-Datei)</td>
-                            <td>Datei im privaten Speicher der App auf Ihrem Gerät</td>
+                            <td>Kopie Ihrer Daten von unmittelbar vor der letzten Wiederherstellung oder, falls Sie diese rückgängig gemacht haben, unmittelbar vor dem Rückgängigmachen (nur nach einer Wiederherstellung aus einer Backup-Datei)</td>
+                            <td>Privater Speicher der App auf Ihrem Gerät</td>
                             <td>Nein</td>
                         </tr>
                         <tr>
@@ -379,9 +379,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Auf Ihrem Gerät berechnet:</strong> Vorschläge unter „Typisch um diese Zeit“, die Umrechnung von Ausgaben in Arbeitszeit, die Rangliste der bereuten Ausgaben und der Monatsbeleg werden auf Ihrem Gerät aus Ihren eigenen Einträgen berechnet.</li>
                     <li><strong>Export:</strong> Wenn Sie eine CSV- oder PDF-Datei exportieren, wird die Datei auf Ihrem Gerät erstellt. Unter Android wählen Sie den Speicherort im Systemdialog „Speichern unter“; unter iOS entscheiden Sie im Teilen-Menü, was mit der Datei geschieht. Die App fordert keine Speicherberechtigung an. Sobald Sie die Datei an einem anderen Ort speichern oder versenden, gelten die Bedingungen dieses Ziels.</li>
                     <li><strong>Bild des Monatsbelegs:</strong> Wenn Sie es teilen, wird das Bild auf Ihrem Gerät erstellt und an das Teilen-Menü übergeben; das Ziel wählen Sie selbst. Beträge können Sie vor dem Teilen ausblenden.</li>
-                    <li><strong>Backup-Datei:</strong> Nur wenn Sie auf „Backup-Datei erstellen“ tippen, erstellt die App eine Datei (JSON) mit Ihren Einträgen (Ausgaben samt Markierungen, Einträge unter „Verzichtet“, wiederkehrende Ausgaben, Kategorien, Budgets) und Einstellungen, einschließlich des Stundenlohns, falls Sie einen eingegeben haben. Pro-Status und vorübergehende Freischaltungen sind nicht enthalten; Pro erhalten Sie über „Käufe wiederherstellen“ zurück. Den Speicherort wählen Sie selbst (Android: Systemdialog „Speichern unter“; iOS: Teilen-Menü), und die Datei wird nie an uns gesendet. Die Datei ist nicht verschlüsselt; bewahren Sie sie daher sicher auf. „Aus Backup wiederherstellen“ liest nur die Datei, die Sie auswählen, und zeigt vor jeder Änderung eine Vorschau. Unmittelbar bevor eine Wiederherstellung angewendet wird, legt die App eine Kopie Ihrer bisherigen Daten im privaten Speicher der App auf Ihrem Gerät ab, damit „Letzte Wiederherstellung rückgängig machen“ sie zurückholen kann; diese Kopie wird bei der nächsten Wiederherstellung ersetzt und beim Rückgängigmachen gelöscht.</li>
+                    <li><strong>Backup-Datei:</strong> Nur wenn Sie auf „Backup-Datei erstellen“ tippen, erstellt die App eine Datei (JSON) mit Ihren Einträgen (Ausgaben samt Markierungen, Einträge unter „Verzichtet“, wiederkehrende Ausgaben, Kategorien, Budgets) und Einstellungen, einschließlich des Stundenlohns, falls Sie einen eingegeben haben. Pro-Status und vorübergehende Freischaltungen sind nicht enthalten; Pro erhalten Sie über „Käufe wiederherstellen“ zurück. Den Speicherort wählen Sie selbst (Android: Systemdialog „Speichern unter“; iOS: Teilen-Menü), und die Datei wird nie an uns gesendet. Die Datei ist nicht verschlüsselt; bewahren Sie sie daher sicher auf. „Aus Backup wiederherstellen“ liest nur die Datei, die Sie auswählen, und zeigt vor jeder Änderung eine Vorschau. Unmittelbar bevor eine Wiederherstellung angewendet wird, legt die App eine Kopie Ihrer bisherigen Daten im privaten Speicher der App auf Ihrem Gerät ab, damit „Letzte Wiederherstellung rückgängig machen“ sie zurückholen kann; diese Kopie wird bei der nächsten Wiederherstellung ersetzt. Wenn Sie die Wiederherstellung rückgängig machen, bleibt stattdessen der Stand unmittelbar vor dem Rückgängigmachen erhalten, damit Sie diesen Schritt einmal umkehren können; kehren Sie ihn um, wird die Kopie gelöscht. Nach 7 Tagen oder sobald sich Ihre Einträge oder Einstellungen nach der Wiederherstellung oder dem Rückgängigmachen geändert haben, ist die Kopie nicht mehr verwendbar; sie wird spätestens gelöscht, wenn Sie die App neu starten und die Backup-Punkte in den Einstellungen ansehen.</li>
                     <li><strong>Gerätesicherungen:</strong> Die eigene Sicherung Ihres Betriebssystems (iCloud-Gerätebackup unter iOS, Android Auto Backup in Ihr Google-Konto) kann die Daten der App enthalten. Diese Sicherung führen Apple bzw. Google unter Ihrem Konto und nach deren Bedingungen durch; wir erhalten sie nie. Sicherungen verwalten Sie in den Einstellungen Ihres Geräts.</li>
-                    <li><strong>Löschung:</strong> Wenn Sie einen Eintrag in der App löschen, wird er vom Gerät entfernt. Wenn Sie die App deinstallieren, werden alle App-Daten auf dem Gerät gelöscht (Kopien in Betriebssystem-Sicherungen richten sich nach Ihren Sicherungseinstellungen).</li>
+                    <li><strong>Löschung:</strong> Wenn Sie einen Eintrag in der App löschen, wird er vom Gerät entfernt (Einträge in der für eine Wiederherstellung aufbewahrten Kopie werden wie oben unter „Backup-Datei“ beschrieben gelöscht). Wenn Sie die App deinstallieren, werden alle App-Daten auf dem Gerät gelöscht (Kopien in Betriebssystem-Sicherungen richten sich nach Ihren Sicherungseinstellungen).</li>
                 </ul>
 
                 <h3>4. Datenverarbeitung durch Drittanbieter</h3>
@@ -390,7 +390,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>Informationen:</strong> Werbe-ID (unter iOS die IDFA nur, wenn Sie Tracking erlauben; unter Android die Android-Werbe-ID), IP-Adresse, Geräte- und Betriebssysteminformationen sowie Daten zur Interaktion mit Anzeigen (zum Beispiel, welche Anzeigen angezeigt oder angetippt wurden).</li>
                     <li><strong>Zwecke:</strong> Ausspielung von Anzeigen, Messung von Anzeigen und Betrugsprävention.</li>
-                    <li><strong>Personalisierte und nicht personalisierte Anzeigen:</strong> Anzeigen werden nur personalisiert, wenn Sie dies erlaubt haben (Abschnitt 6). Andernfalls fordert die App nicht personalisierte Anzeigen an, die nicht auf Ihrem bisherigen Verhalten beruhen; Google verwendet die oben genannten Informationen dennoch, um Anzeigen auszuliefern und zu messen und Betrug zu verhindern.</li>
+                    <li><strong>Personalisierte und nicht personalisierte Anzeigen:</strong> Unter iOS werden Anzeigen nur personalisiert, wenn Sie Tracking erlauben, und im EWR, im Vereinigten Königreich und in der Schweiz nur, wenn Sie im Einwilligungsformular von Google einwilligen (Abschnitt 6). Unter Android können Anzeigen in anderen Regionen personalisiert sein, ohne dass Sie vorher gefragt werden; Sie können dies wie in Abschnitt 7 beschrieben ablehnen. Sind Anzeigen nicht personalisiert, werden nicht personalisierte Anzeigen gezeigt, die nicht auf Ihrem bisherigen Verhalten beruhen; Google verwendet die oben genannten Informationen dennoch, um Anzeigen auszuliefern und zu messen und Betrug zu verhindern. Wenn Sie im EWR, im Vereinigten Königreich oder in der Schweiz nicht einwilligen, werden möglicherweise nur eingeschränkte Anzeigen, die weniger Informationen verwenden, oder gar keine Anzeigen gezeigt.</li>
                     <li><strong>Wo Werbung erscheint:</strong> ein Banner auf den Bildschirmen Start, Kalender und Statistik, Vollbild-Anzeigen höchstens zweimal pro Tag und Anzeigen mit Belohnung nur, wenn Sie sich selbst dafür entscheiden.</li>
                 </ul>
                 <h4>4.2 Google Analytics for Firebase (App-Analyse) — Google LLC</h4>
@@ -571,7 +571,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>Ihre Ausgabendaten liegen im privaten Speicherbereich der App auf Ihrem Gerät und sind durch die Sicherheitseinstellungen Ihres Geräts geschützt, etwa die Displaysperre. Da wir keinen Server betreiben, der Ihre Ausgabendaten speichert, können sie auf unserer Seite nicht abhandenkommen.</p>
 
                 <h3>16. Änderungen dieser Erklärung</h3>
-                <p>Wir können diese Erklärung aktualisieren, wenn sich die App oder die Rechtslage ändert. Wir veröffentlichen die neue Fassung mit einem neuen Gültigkeitsdatum und informieren Sie bei wesentlichen Änderungen in der App oder auf andere geeignete Weise. Diese Fassung gilt ab dem 28. Dezember 2026 (Änderungen: Prüfung der vom Store mitgeteilten Altersspanne und auf Ihrem Gerät verbleibende Angaben ergänzt (Abschnitt 3); Einschränkung von Werbung und App-Analyse je nach Altersspanne ergänzt (Abschnitt 6); vorherige Fassung gültig ab 27. Oktober 2026).</p>
+                <p>Wir können diese Erklärung aktualisieren, wenn sich die App oder die Rechtslage ändert. Wir veröffentlichen die neue Fassung mit einem neuen Gültigkeitsdatum und informieren Sie bei wesentlichen Änderungen in der App oder auf andere geeignete Weise. Diese Fassung gilt ab dem 29. Dezember 2026 (Änderungen: Umgang mit der vor einer Wiederherstellung angelegten Kopie (Abschnitt 3) und Fälle, in denen Anzeigen personalisiert werden (Abschnitt 4), an das tatsächliche Verhalten der App angepasst; vorherige Fassung gültig ab 28. Dezember 2026).</p>
 
                 <h3>17. Kontakt</h3>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, Republik Korea — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
@@ -579,7 +579,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
             <section id="fr" lang="fr" class="legal-card legal-lang" aria-label="Français">
                 <h2 class="legal-lang-title">Politique de confidentialité — Spending Log: Expense Tracker</h2>
-                <p class="legal-date">Date d'entrée en vigueur : 28 décembre 2026</p>
+                <p class="legal-date">Date d'entrée en vigueur : 29 décembre 2026</p>
                 <p>PiFl Labs Co., Ltd. (« PiFl Labs », « nous ») propose l'application mobile « Spending Log: Expense Tracker » (nom sur le store en français : « Dépenses du jour : Carnet » ; ci-après l'« App ») pour iOS et Android. La présente politique explique quelles informations sont traitées lorsque vous utilisez l'App, pourquoi, qui les reçoit et quels choix s'offrent à vous.</p>
 
                 <h3>1. En bref</h3>
@@ -632,8 +632,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>Non</td>
                         </tr>
                         <tr>
-                            <td>Copie de vos données juste avant la dernière restauration (uniquement après une restauration depuis un fichier de sauvegarde)</td>
-                            <td>Fichier dans l'espace de stockage privé de l'App, sur votre appareil</td>
+                            <td>Copie de vos données juste avant la dernière restauration ou, si vous l'avez annulée, juste avant l'annulation (uniquement après une restauration depuis un fichier de sauvegarde)</td>
+                            <td>Espace de stockage privé de l'App, sur votre appareil</td>
                             <td>Non</td>
                         </tr>
                         <tr>
@@ -651,9 +651,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Calculé sur votre appareil :</strong> les suggestions « Habituel à cette heure », la conversion des dépenses en heures de travail, le classement des regrets et le ticket du mois sont calculés sur votre appareil à partir de vos propres données.</li>
                     <li><strong>Export :</strong> lorsque vous exportez un fichier CSV ou PDF, le fichier est créé sur votre appareil. Sur Android, vous choisissez l'emplacement dans l'écran système « Enregistrer sous » ; sur iOS, vous choisissez quoi en faire dans la feuille de partage. L'App ne demande pas d'autorisation de stockage. Dès que vous enregistrez ou envoyez le fichier ailleurs, les conditions de cette destination s'appliquent.</li>
                     <li><strong>Image du ticket du mois :</strong> lorsque vous la partagez, l'image est créée sur votre appareil puis transmise à la feuille de partage ; vous choisissez sa destination. Vous pouvez masquer les montants avant de la partager.</li>
-                    <li><strong>Fichier de sauvegarde :</strong> l'App crée un fichier (JSON) uniquement lorsque vous touchez « Créer un fichier de sauvegarde ». Il contient vos données (dépenses avec leurs mentions, achats évités, dépenses récurrentes, catégories, budgets) et vos réglages, y compris le salaire horaire si vous l'avez saisi. Le statut Pro et les déblocages temporaires n'y figurent pas ; pour retrouver Pro, utilisez « Restaurer les achats ». Vous choisissez où enregistrer le fichier (Android : écran système « Enregistrer sous » ; iOS : feuille de partage), et il ne nous est jamais envoyé. Le fichier n'est pas chiffré : conservez-le en lieu sûr. « Restaurer une sauvegarde » ne lit que le fichier que vous choisissez et affiche un aperçu avant toute modification. Juste avant d'appliquer une restauration, l'App conserve une copie de vos données précédentes dans son espace de stockage privé sur votre appareil, afin qu'« Annuler la dernière restauration » puisse les rétablir ; cette copie est remplacée à la restauration suivante et supprimée en cas d'annulation.</li>
+                    <li><strong>Fichier de sauvegarde :</strong> l'App crée un fichier (JSON) uniquement lorsque vous touchez « Créer un fichier de sauvegarde ». Il contient vos données (dépenses avec leurs mentions, achats évités, dépenses récurrentes, catégories, budgets) et vos réglages, y compris le salaire horaire si vous l'avez saisi. Le statut Pro et les déblocages temporaires n'y figurent pas ; pour retrouver Pro, utilisez « Restaurer les achats ». Vous choisissez où enregistrer le fichier (Android : écran système « Enregistrer sous » ; iOS : feuille de partage), et il ne nous est jamais envoyé. Le fichier n'est pas chiffré : conservez-le en lieu sûr. « Restaurer une sauvegarde » ne lit que le fichier que vous choisissez et affiche un aperçu avant toute modification. Juste avant d'appliquer une restauration, l'App conserve une copie de vos données précédentes dans son espace de stockage privé sur votre appareil, afin qu'« Annuler la dernière restauration » puisse les rétablir ; cette copie est remplacée à la restauration suivante. Si vous annulez la restauration, les données telles qu'elles étaient juste avant l'annulation sont conservées à sa place, afin que vous puissiez revenir une fois sur cette annulation ; si vous le faites, la copie est supprimée. Au bout de 7 jours, ou si vos données ou vos réglages ont changé après la restauration ou l'annulation, la copie n'est plus utilisable ; elle est supprimée au plus tard lorsque vous redémarrez l'App et affichez les options de sauvegarde dans les Réglages.</li>
                     <li><strong>Sauvegardes de l'appareil :</strong> la sauvegarde propre à votre système d'exploitation (sauvegarde iCloud de l'appareil sur iOS, Android Auto Backup vers votre compte Google) peut inclure les données de l'App. Apple ou Google effectue cette sauvegarde sous votre compte et selon ses propres conditions ; nous ne la recevons jamais. Vous pouvez gérer les sauvegardes dans les réglages de votre appareil.</li>
-                    <li><strong>Suppression :</strong> supprimer une dépense dans l'App l'efface de l'appareil. Désinstaller l'App supprime toutes ses données de l'appareil (les copies dans les sauvegardes du système suivent vos paramètres de sauvegarde).</li>
+                    <li><strong>Suppression :</strong> supprimer une dépense dans l'App l'efface de l'appareil (les données de la copie conservée lors d'une restauration sont supprimées comme indiqué ci-dessus sous « Fichier de sauvegarde »). Désinstaller l'App supprime toutes ses données de l'appareil (les copies dans les sauvegardes du système suivent vos paramètres de sauvegarde).</li>
                 </ul>
 
                 <h3>4. Données traitées par des services tiers</h3>
@@ -662,7 +662,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>Informations :</strong> identifiant publicitaire (sur iOS, l'IDFA uniquement si vous autorisez le suivi ; sur Android, l'identifiant publicitaire Android), adresse IP, informations sur l'appareil et le système d'exploitation, et données d'interaction avec les publicités (par exemple, quelles publicités ont été affichées ou touchées).</li>
                     <li><strong>Finalités :</strong> diffusion des publicités, mesure des publicités et prévention de la fraude.</li>
-                    <li><strong>Publicités personnalisées ou non :</strong> les publicités ne sont personnalisées que si vous l'avez autorisé (section 6). Sinon, l'App demande des publicités non personnalisées, qui ne reposent pas sur votre comportement passé ; Google utilise néanmoins les informations ci-dessus pour diffuser et mesurer les publicités et pour prévenir la fraude.</li>
+                    <li><strong>Publicités personnalisées ou non :</strong> sur iOS, les publicités ne sont personnalisées que si vous autorisez le suivi et, dans l'EEE, au Royaume-Uni et en Suisse, que si vous donnez votre consentement dans le formulaire de Google (section 6). Sur Android, dans les autres régions, les publicités peuvent être personnalisées sans que la question vous soit posée au préalable ; vous pouvez refuser comme indiqué à la section 7. Lorsque les publicités ne sont pas personnalisées, des publicités non personnalisées s'affichent ; elles ne reposent pas sur votre comportement passé ; Google utilise néanmoins les informations ci-dessus pour diffuser et mesurer les publicités et pour prévenir la fraude. Si vous ne donnez pas votre consentement dans l'EEE, au Royaume-Uni ou en Suisse, il se peut que seules des annonces limitées, qui utilisent moins d'informations, s'affichent, ou qu'aucune publicité ne s'affiche.</li>
                     <li><strong>Où apparaissent les publicités :</strong> une bannière sur les écrans Accueil, Calendrier et Stats, des publicités plein écran au maximum deux fois par jour, et des publicités avec récompense uniquement si vous choisissez d'en regarder une.</li>
                 </ul>
                 <h4>4.2 Google Analytics for Firebase (statistiques d'utilisation) — Google LLC</h4>
@@ -843,7 +843,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>Vos données de dépenses sont conservées dans l'espace de stockage privé de l'App sur votre appareil et protégées par les paramètres de sécurité de votre appareil, comme le verrouillage de l'écran. Comme nous n'exploitons aucun serveur qui stocke vos données de dépenses, elles ne peuvent pas fuiter de notre côté.</p>
 
                 <h3>16. Modifications de la présente politique</h3>
-                <p>Nous pouvons mettre à jour la présente politique lorsque l'App ou la loi évolue. Nous publierons la nouvelle version avec une nouvelle date d'entrée en vigueur et, si les changements sont importants, nous vous en informerons dans l'App ou par tout autre moyen approprié. Cette version entre en vigueur le 28 décembre 2026 (modifications : ajout de la vérification de la tranche d'âge fournie par le store et des informations qui restent sur votre appareil (section 3) ; ajout des limites applicables aux publicités et aux statistiques d'utilisation selon la tranche d'âge (section 6) ; version précédente en vigueur depuis le 27 octobre 2026).</p>
+                <p>Nous pouvons mettre à jour la présente politique lorsque l'App ou la loi évolue. Nous publierons la nouvelle version avec une nouvelle date d'entrée en vigueur et, si les changements sont importants, nous vous en informerons dans l'App ou par tout autre moyen approprié. Cette version entre en vigueur le 29 décembre 2026 (modifications : la gestion de la copie conservée avant une restauration (section 3) et les cas où les publicités sont personnalisées (section 4) ont été corrigés pour correspondre au fonctionnement réel de l'App ; version précédente en vigueur depuis le 28 décembre 2026).</p>
 
                 <h3>17. Contact</h3>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, République de Corée — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
@@ -851,7 +851,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
             <section id="es" lang="es" class="legal-card legal-lang" aria-label="Español">
                 <h2 class="legal-lang-title">Política de privacidad — Spending Log: Expense Tracker</h2>
-                <p class="legal-date">Fecha de entrada en vigor: 28 de diciembre de 2026</p>
+                <p class="legal-date">Fecha de entrada en vigor: 29 de diciembre de 2026</p>
                 <p>PiFl Labs Co., Ltd. («PiFl Labs», «nosotros») ofrece la aplicación móvil «Spending Log: Expense Tracker» (nombre en la tienda en español: «Gastos del día: Libreta»; en adelante, la «App») para iOS y Android. Esta política explica qué información se trata cuando usted utiliza la App, por qué, quién la recibe y qué opciones tiene.</p>
 
                 <h3>1. Resumen</h3>
@@ -904,8 +904,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>No</td>
                         </tr>
                         <tr>
-                            <td>Copia de sus datos justo antes de la última restauración (solo después de restaurar un archivo de copia de seguridad)</td>
-                            <td>Archivo en el almacenamiento privado de la App, en su dispositivo</td>
+                            <td>Copia de sus datos justo antes de la última restauración o, si la deshizo, justo antes de deshacerla (solo después de restaurar un archivo de copia de seguridad)</td>
+                            <td>Almacenamiento privado de la App, en su dispositivo</td>
                             <td>No</td>
                         </tr>
                         <tr>
@@ -923,9 +923,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Calculado en su dispositivo:</strong> las sugerencias de «Lo habitual a esta hora», la conversión de gastos a horas de trabajo, el ranking de arrepentimientos y el ticket del mes se calculan en su dispositivo a partir de sus propios registros.</li>
                     <li><strong>Exportación:</strong> cuando exporta un archivo CSV o PDF, el archivo se crea en su dispositivo. En Android, usted elige dónde guardarlo en la pantalla del sistema «Guardar como»; en iOS, decide qué hacer con él en la hoja para compartir. La App no solicita permiso de almacenamiento. Una vez que guarde o envíe el archivo a otro lugar, se aplicarán las condiciones de ese destino.</li>
                     <li><strong>Imagen del ticket del mes:</strong> al compartirla, la imagen se crea en su dispositivo y se pasa a la hoja para compartir; usted elige el destino. Puede ocultar los importes antes de compartirla.</li>
-                    <li><strong>Archivo de copia de seguridad:</strong> la App crea un archivo (JSON) solo cuando usted toca «Crear archivo de copia de seguridad». Contiene sus registros (gastos con sus marcas, compras a las que renunció, gastos recurrentes, categorías, presupuestos) y sus ajustes, incluido el salario por hora si lo indicó. El estado de Pro y los desbloqueos temporales no se incluyen; para recuperar Pro, use «Restaurar compras». Usted elige dónde se guarda el archivo (Android: pantalla del sistema «Guardar como»; iOS: hoja para compartir) y nunca se nos envía. El archivo no está cifrado, así que guárdelo en un lugar seguro. «Restaurar copia de seguridad» solo lee el archivo que usted elige y muestra una vista previa antes de cambiar nada. Justo antes de aplicar una restauración, la App guarda una copia de sus datos anteriores en su almacenamiento privado del dispositivo para que «Deshacer última restauración» pueda recuperarlos; esa copia se reemplaza en la siguiente restauración y se borra al deshacer.</li>
+                    <li><strong>Archivo de copia de seguridad:</strong> la App crea un archivo (JSON) solo cuando usted toca «Crear archivo de copia de seguridad». Contiene sus registros (gastos con sus marcas, compras a las que renunció, gastos recurrentes, categorías, presupuestos) y sus ajustes, incluido el salario por hora si lo indicó. El estado de Pro y los desbloqueos temporales no se incluyen; para recuperar Pro, use «Restaurar compras». Usted elige dónde se guarda el archivo (Android: pantalla del sistema «Guardar como»; iOS: hoja para compartir) y nunca se nos envía. El archivo no está cifrado, así que guárdelo en un lugar seguro. «Restaurar copia de seguridad» solo lee el archivo que usted elige y muestra una vista previa antes de cambiar nada. Justo antes de aplicar una restauración, la App guarda una copia de sus datos anteriores en su almacenamiento privado del dispositivo para que «Deshacer última restauración» pueda recuperarlos; esa copia se reemplaza en la siguiente restauración. Si deshace la restauración, se guardan en su lugar los datos de justo antes de deshacerla, para que pueda anular ese paso una vez; si lo anula, la copia se borra. Pasados 7 días, o si sus registros o ajustes han cambiado después de restaurar o deshacer, la copia ya no se puede usar; se borra, a más tardar, cuando reinicia la App y ve las opciones de copia de seguridad en Ajustes.</li>
                     <li><strong>Copias de seguridad del dispositivo:</strong> la copia de seguridad propia de su sistema operativo (copia de seguridad de iCloud del dispositivo en iOS, copia de seguridad automática de Android en su cuenta de Google) puede incluir los datos de la App. Apple o Google realizan esa copia con su cuenta y según sus propias condiciones; nosotros nunca la recibimos. Puede gestionar las copias de seguridad en los ajustes de su dispositivo.</li>
-                    <li><strong>Eliminación:</strong> al borrar un gasto en la App, se elimina del dispositivo. Al desinstalar la App, se eliminan todos sus datos del dispositivo (las copias en las copias de seguridad del sistema siguen la configuración de copias de seguridad que usted tenga).</li>
+                    <li><strong>Eliminación:</strong> al borrar un gasto en la App, se elimina del dispositivo (los registros de la copia guardada al restaurar se borran como se describe arriba en «Archivo de copia de seguridad»). Al desinstalar la App, se eliminan todos sus datos del dispositivo (las copias en las copias de seguridad del sistema siguen la configuración de copias de seguridad que usted tenga).</li>
                 </ul>
 
                 <h3>4. Información tratada por servicios de terceros</h3>
@@ -934,7 +934,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>Información:</strong> identificador de publicidad (en iOS, el IDFA solo si usted permite el rastreo; en Android, el ID de publicidad de Android), dirección IP, información del dispositivo y del sistema operativo, y datos de interacción con los anuncios (por ejemplo, qué anuncios se mostraron o se tocaron).</li>
                     <li><strong>Finalidades:</strong> mostrar anuncios, medir los anuncios y prevenir el fraude.</li>
-                    <li><strong>Anuncios personalizados y no personalizados:</strong> los anuncios solo se personalizan si usted lo ha permitido (sección 6). En caso contrario, la App solicita anuncios no personalizados, que no se basan en su comportamiento anterior; aun así, Google utiliza la información anterior para entregar y medir los anuncios y para prevenir el fraude.</li>
+                    <li><strong>Anuncios personalizados y no personalizados:</strong> en iOS, los anuncios solo se personalizan si usted permite el rastreo y, en el EEE, el Reino Unido y Suiza, solo si da su consentimiento en el formulario de Google (sección 6). En Android, en las demás regiones, los anuncios pueden personalizarse sin preguntarle antes; puede rechazarlo como se describe en la sección 7. Cuando los anuncios no se personalizan, se muestran anuncios no personalizados, que no se basan en su comportamiento anterior; aun así, Google utiliza la información anterior para entregar y medir los anuncios y para prevenir el fraude. Si no da su consentimiento en el EEE, el Reino Unido o Suiza, es posible que solo se muestren anuncios limitados, que usan menos información, o que no se muestre ninguno.</li>
                     <li><strong>Dónde aparecen los anuncios:</strong> un banner en las pantallas Inicio, Calendario y Estadísticas, anuncios a pantalla completa como máximo dos veces al día y anuncios con recompensa solo cuando usted decide ver uno.</li>
                 </ul>
                 <h4>4.2 Google Analytics for Firebase (análisis de la App) — Google LLC</h4>
@@ -1115,7 +1115,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>Sus datos de gastos se guardan en el almacenamiento privado de la App en su dispositivo y están protegidos por la configuración de seguridad de su dispositivo, como el bloqueo de pantalla. Como no operamos ningún servidor que almacene sus datos de gastos, no pueden filtrarse desde nuestro lado.</p>
 
                 <h3>16. Cambios en esta política</h3>
-                <p>Podemos actualizar esta política cuando cambien la App o la ley. Publicaremos la nueva versión con una nueva fecha de entrada en vigor y, si los cambios son importantes, se lo comunicaremos en la App o por otros medios adecuados. Esta versión entra en vigor el 28 de diciembre de 2026 (cambios: se añade la comprobación del rango de edad que facilita la tienda y la información que se queda en su dispositivo (sección 3); se añaden los límites a los anuncios y al análisis de la App según el rango de edad (sección 6); versión anterior en vigor desde el 27 de octubre de 2026).</p>
+                <p>Podemos actualizar esta política cuando cambien la App o la ley. Publicaremos la nueva versión con una nueva fecha de entrada en vigor y, si los cambios son importantes, se lo comunicaremos en la App o por otros medios adecuados. Esta versión entra en vigor el 29 de diciembre de 2026 (cambios: se corrige, conforme al funcionamiento real de la App, cómo se trata la copia que se guarda antes de una restauración (sección 3) y cuándo se personalizan los anuncios (sección 4); versión anterior en vigor desde el 28 de diciembre de 2026).</p>
 
                 <h3>17. Contacto</h3>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, República de Corea — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
@@ -1123,7 +1123,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
             <section id="pt" lang="pt-BR" class="legal-card legal-lang" aria-label="Português (Brasil)">
                 <h2 class="legal-lang-title">Política de Privacidade — Spending Log: Expense Tracker</h2>
-                <p class="legal-date">Data de vigência: 28 de dezembro de 2026</p>
+                <p class="legal-date">Data de vigência: 29 de dezembro de 2026</p>
                 <p>A PiFl Labs Co., Ltd. ("PiFl Labs", "nós") oferece o app para celular "Spending Log: Expense Tracker" (na loja brasileira, "Registro de gastos: Controle"; o "App") para iOS e Android. Esta política explica quais informações são tratadas quando você usa o App, por que, quem as recebe e quais escolhas você tem.</p>
 
                 <h3>1. Resumo</h3>
@@ -1176,8 +1176,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>Não</td>
                         </tr>
                         <tr>
-                            <td>Cópia dos seus dados de logo antes da última restauração (só depois de restaurar um arquivo de backup)</td>
-                            <td>Arquivo no armazenamento privado do App, no seu aparelho</td>
+                            <td>Cópia dos seus dados de logo antes da última restauração ou, se você a desfez, de logo antes de desfazê-la (só depois de restaurar um arquivo de backup)</td>
+                            <td>Armazenamento privado do App, no seu aparelho</td>
                             <td>Não</td>
                         </tr>
                         <tr>
@@ -1195,9 +1195,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Calculado no seu aparelho:</strong> as sugestões de "O de sempre neste horário", a conversão de gastos em horas de trabalho, o ranking de arrependimentos e o recibo do mês são calculados no seu aparelho a partir dos seus próprios registros.</li>
                     <li><strong>Exportação:</strong> quando você exporta um arquivo CSV ou PDF, o arquivo é criado no seu aparelho. No Android, você escolhe onde salvar na tela do sistema "Salvar como"; no iOS, você escolhe o que fazer com ele no menu de compartilhamento. O App não pede permissão de armazenamento. Depois que você salva ou envia o arquivo para outro lugar, valem os termos desse destino.</li>
                     <li><strong>Imagem do recibo do mês:</strong> quando você a compartilha, a imagem é criada no seu aparelho e passada ao menu de compartilhamento; você escolhe o destino. É possível ocultar os valores antes de compartilhar.</li>
-                    <li><strong>Arquivo de backup:</strong> o App só cria um arquivo (JSON) quando você toca em "Criar arquivo de backup". Ele contém seus registros (gastos com as marcações, compras de que você abriu mão, gastos recorrentes, categorias, orçamentos) e seus ajustes, incluindo o salário por hora, se você o informou. O status do Pro e os desbloqueios temporários não entram no arquivo; para recuperar o Pro, use "Restaurar compras". Você escolhe onde salvar o arquivo (Android: tela do sistema "Salvar como"; iOS: menu de compartilhamento), e ele nunca é enviado para nós. O arquivo não é criptografado, então guarde-o em um lugar seguro. "Restaurar backup" lê apenas o arquivo que você escolher e mostra uma prévia antes de mudar qualquer coisa. Logo antes de aplicar uma restauração, o App guarda uma cópia dos seus dados anteriores no armazenamento privado do App no seu aparelho, para que "Desfazer última restauração" possa trazê-los de volta; essa cópia é substituída na restauração seguinte e apagada quando você desfaz.</li>
+                    <li><strong>Arquivo de backup:</strong> o App só cria um arquivo (JSON) quando você toca em "Criar arquivo de backup". Ele contém seus registros (gastos com as marcações, compras de que você abriu mão, gastos recorrentes, categorias, orçamentos) e seus ajustes, incluindo o salário por hora, se você o informou. O status do Pro e os desbloqueios temporários não entram no arquivo; para recuperar o Pro, use "Restaurar compras". Você escolhe onde salvar o arquivo (Android: tela do sistema "Salvar como"; iOS: menu de compartilhamento), e ele nunca é enviado para nós. O arquivo não é criptografado, então guarde-o em um lugar seguro. "Restaurar backup" lê apenas o arquivo que você escolher e mostra uma prévia antes de mudar qualquer coisa. Logo antes de aplicar uma restauração, o App guarda uma cópia dos seus dados anteriores no armazenamento privado do App no seu aparelho, para que "Desfazer última restauração" possa trazê-los de volta; essa cópia é substituída na restauração seguinte. Se você desfizer a restauração, os dados de logo antes de desfazer ficam guardados no lugar da cópia anterior, para que você possa reverter essa ação uma vez; se reverter, a cópia é apagada. Depois de 7 dias, ou se seus registros ou ajustes mudarem após restaurar ou desfazer, a cópia não pode mais ser usada; ela é apagada, no mais tardar, quando você reinicia o App e vê as opções de backup em Ajustes.</li>
                     <li><strong>Backups do aparelho:</strong> o backup do próprio sistema operacional (backup do aparelho no iCloud, no iOS; Backup automático do Android na sua Conta do Google) pode incluir os dados do App. A Apple ou o Google faz esse backup na sua conta e sob os termos deles; nós nunca o recebemos. Você pode gerenciar os backups nas configurações do aparelho.</li>
-                    <li><strong>Exclusão:</strong> ao apagar um registro no App, ele é removido do aparelho. Ao desinstalar o App, todos os dados do App no aparelho são apagados (cópias em backups do sistema seguem as suas configurações de backup).</li>
+                    <li><strong>Exclusão:</strong> ao apagar um registro no App, ele é removido do aparelho (os registros da cópia guardada na restauração são apagados como descrito acima em "Arquivo de backup"). Ao desinstalar o App, todos os dados do App no aparelho são apagados (cópias em backups do sistema seguem as suas configurações de backup).</li>
                 </ul>
 
                 <h3>4. Informações tratadas por serviços de terceiros</h3>
@@ -1206,7 +1206,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>Informações:</strong> identificador de publicidade (no iOS, o IDFA somente se você permitir o rastreamento; no Android, o ID de publicidade do Android), endereço IP, informações do aparelho e do sistema operacional e dados de interação com anúncios (por exemplo, quais anúncios foram exibidos ou tocados).</li>
                     <li><strong>Finalidades:</strong> exibir anúncios, medir anúncios e prevenir fraudes.</li>
-                    <li><strong>Anúncios personalizados e não personalizados:</strong> os anúncios só são personalizados quando você permite (Seção 6). Caso contrário, o App solicita anúncios não personalizados, que não se baseiam no seu comportamento anterior; mesmo assim, o Google usa as informações acima para entregar e medir anúncios e para prevenir fraudes.</li>
+                    <li><strong>Anúncios personalizados e não personalizados:</strong> no iOS, os anúncios só são personalizados se você permitir o rastreamento e, no EEE, no Reino Unido e na Suíça, somente se você consentir no formulário do Google (Seção 6). No Android, nas demais regiões, os anúncios podem ser personalizados sem que você seja consultado antes; você pode recusar como descrito na Seção 7. Quando os anúncios não são personalizados, são exibidos anúncios não personalizados, que não se baseiam no seu comportamento anterior; mesmo assim, o Google usa as informações acima para entregar e medir anúncios e para prevenir fraudes. Se você não consentir no EEE, no Reino Unido ou na Suíça, podem ser exibidos apenas anúncios limitados, que usam menos informações, ou nenhum anúncio.</li>
                     <li><strong>Onde aparecem anúncios:</strong> um banner nas telas Início, Calendário e Estatísticas, anúncios em tela cheia no máximo duas vezes por dia e anúncios premiados somente quando você escolhe assistir a um.</li>
                 </ul>
                 <h4>4.2 Google Analytics for Firebase (análise de uso do app) — Google LLC</h4>
@@ -1387,7 +1387,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>Os dados dos seus gastos ficam no armazenamento privado do App no seu aparelho e são protegidos pelas configurações de segurança do próprio aparelho, como o bloqueio de tela. Como não mantemos um servidor que armazene os dados dos seus gastos, eles não podem vazar do nosso lado.</p>
 
                 <h3>16. Alterações nesta política</h3>
-                <p>Podemos atualizar esta política quando o App ou a lei mudarem. Publicaremos a nova versão com uma nova data de vigência e, se as mudanças forem significativas, avisaremos você no App ou por outro meio adequado. Esta versão vale a partir de 28 de dezembro de 2026 (alterações: inclusão da verificação da faixa etária informada pela loja e das informações que ficam no seu aparelho (Seção 3); inclusão dos limites para anúncios e análise de uso conforme a faixa etária (Seção 6); versão anterior em vigor desde 27 de outubro de 2026).</p>
+                <p>Podemos atualizar esta política quando o App ou a lei mudarem. Publicaremos a nova versão com uma nova data de vigência e, se as mudanças forem significativas, avisaremos você no App ou por outro meio adequado. Esta versão vale a partir de 29 de dezembro de 2026 (alterações: correção, conforme o funcionamento real do App, de como é tratada a cópia guardada antes de uma restauração (Seção 3) e de quando os anúncios são personalizados (Seção 4); versão anterior em vigor desde 28 de dezembro de 2026).</p>
 
                 <h3>17. Contato</h3>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, República da Coreia — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
@@ -1395,7 +1395,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
             <section id="it" lang="it" class="legal-card legal-lang" aria-label="Italiano">
                 <h2 class="legal-lang-title">Informativa sulla privacy — Spending Log: Expense Tracker</h2>
-                <p class="legal-date">Data di entrata in vigore: 28 dicembre 2026</p>
+                <p class="legal-date">Data di entrata in vigore: 29 dicembre 2026</p>
                 <p>PiFl Labs Co., Ltd. ("PiFl Labs", "noi") offre l'app per dispositivi mobili "Spending Log: Expense Tracker" (nello store italiano "Diario spese: Budget di casa"; l'"App") per iOS e Android. Questa informativa spiega quali informazioni vengono trattate quando usi l'App, perché, chi le riceve e quali scelte hai.</p>
 
                 <h3>1. In sintesi</h3>
@@ -1448,8 +1448,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>No</td>
                         </tr>
                         <tr>
-                            <td>Copia dei tuoi dati subito prima dell'ultimo ripristino (solo dopo un ripristino da file di backup)</td>
-                            <td>File nello spazio di archiviazione privato dell'App sul tuo dispositivo</td>
+                            <td>Copia dei tuoi dati subito prima dell'ultimo ripristino o, se lo hai annullato, subito prima dell'annullamento (solo dopo un ripristino da file di backup)</td>
+                            <td>Spazio di archiviazione privato dell'App sul tuo dispositivo</td>
                             <td>No</td>
                         </tr>
                         <tr>
@@ -1467,9 +1467,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Calcolato sul tuo dispositivo:</strong> i suggerimenti «Il solito a quest'ora», la conversione delle spese in ore di lavoro, la classifica dei rimpianti e lo scontrino del mese vengono calcolati sul tuo dispositivo a partire dalle tue registrazioni.</li>
                     <li><strong>Esportazione:</strong> quando esporti un file CSV o PDF, il file viene creato sul tuo dispositivo. Su Android scegli dove salvarlo nella schermata di sistema "Salva con nome"; su iOS scegli cosa farne nel menu di condivisione. L'App non chiede l'autorizzazione di archiviazione. Una volta che salvi o invii il file altrove, valgono i termini di quella destinazione.</li>
                     <li><strong>Immagine dello scontrino del mese:</strong> quando la condividi, l'immagine viene creata sul tuo dispositivo e passata al menu di condivisione; scegli tu la destinazione. Puoi nascondere gli importi prima di condividerla.</li>
-                    <li><strong>File di backup:</strong> l'App crea un file (JSON) solo quando tocchi «Crea file di backup». Contiene le tue registrazioni (spese con i relativi segni, acquisti a cui hai rinunciato, spese ricorrenti, categorie, budget) e le impostazioni, inclusa la paga oraria se l'hai inserita. Lo stato Pro e gli sblocchi temporanei non sono inclusi; per riavere Pro usa «Ripristina acquisti». Scegli tu dove salvare il file (Android: schermata di sistema "Salva con nome"; iOS: menu di condivisione) e non ci viene mai inviato. Il file non è crittografato, quindi conservalo in un posto sicuro. «Ripristina da backup» legge solo il file che scegli e mostra un'anteprima prima di cambiare qualsiasi cosa. Subito prima di applicare un ripristino, l'App conserva una copia dei dati precedenti nel proprio spazio di archiviazione privato sul tuo dispositivo, così «Annulla ultimo ripristino» può riportarli indietro; questa copia viene sostituita al ripristino successivo e cancellata quando annulli.</li>
+                    <li><strong>File di backup:</strong> l'App crea un file (JSON) solo quando tocchi «Crea file di backup». Contiene le tue registrazioni (spese con i relativi segni, acquisti a cui hai rinunciato, spese ricorrenti, categorie, budget) e le impostazioni, inclusa la paga oraria se l'hai inserita. Lo stato Pro e gli sblocchi temporanei non sono inclusi; per riavere Pro usa «Ripristina acquisti». Scegli tu dove salvare il file (Android: schermata di sistema "Salva con nome"; iOS: menu di condivisione) e non ci viene mai inviato. Il file non è crittografato, quindi conservalo in un posto sicuro. «Ripristina da backup» legge solo il file che scegli e mostra un'anteprima prima di cambiare qualsiasi cosa. Subito prima di applicare un ripristino, l'App conserva una copia dei dati precedenti nel proprio spazio di archiviazione privato sul tuo dispositivo, così «Annulla ultimo ripristino» può riportarli indietro; questa copia viene sostituita al ripristino successivo. Se annulli il ripristino, al suo posto vengono conservati i dati di subito prima dell'annullamento, così puoi revocare l'annullamento una volta; se lo revochi, la copia viene cancellata. Dopo 7 giorni, o se le tue registrazioni o impostazioni cambiano dopo il ripristino o l'annullamento, la copia non è più utilizzabile; viene cancellata al più tardi quando riavvii l'App e visualizzi le voci di backup in Impostazioni.</li>
                     <li><strong>Backup del dispositivo:</strong> il backup del sistema operativo stesso (backup del dispositivo su iCloud su iOS, Backup automatico di Android sul tuo Account Google) può includere i dati dell'App. Apple o Google eseguono quel backup nel tuo account e secondo i propri termini; noi non lo riceviamo mai. Puoi gestire i backup nelle impostazioni del dispositivo.</li>
-                    <li><strong>Cancellazione:</strong> se elimini una voce nell'App, viene rimossa dal dispositivo. Disinstallando l'App si cancellano tutti i dati dell'App sul dispositivo (le copie nei backup del sistema seguono le tue impostazioni di backup).</li>
+                    <li><strong>Cancellazione:</strong> se elimini una voce nell'App, viene rimossa dal dispositivo (le voci nella copia conservata per un ripristino vengono cancellate come descritto sopra in «File di backup»). Disinstallando l'App si cancellano tutti i dati dell'App sul dispositivo (le copie nei backup del sistema seguono le tue impostazioni di backup).</li>
                 </ul>
 
                 <h3>4. Informazioni trattate da servizi di terzi</h3>
@@ -1478,7 +1478,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>Informazioni:</strong> identificatore pubblicitario (su iOS l'IDFA solo se consenti il tracciamento; su Android l'ID pubblicità di Android), indirizzo IP, informazioni sul dispositivo e sul sistema operativo e dati di interazione con gli annunci (ad esempio quali annunci sono stati mostrati o toccati).</li>
                     <li><strong>Finalità:</strong> pubblicare annunci, misurare gli annunci e prevenire le frodi.</li>
-                    <li><strong>Annunci personalizzati e non personalizzati:</strong> gli annunci sono personalizzati solo se lo hai consentito (Sezione 6). Altrimenti l'App richiede annunci non personalizzati, che non si basano sul tuo comportamento passato; Google usa comunque le informazioni sopra indicate per pubblicare e misurare gli annunci e per prevenire le frodi.</li>
+                    <li><strong>Annunci personalizzati e non personalizzati:</strong> su iOS gli annunci sono personalizzati solo se consenti il tracciamento e, nel SEE, nel Regno Unito e in Svizzera, solo se dai il consenso nel modulo di Google (Sezione 6). Su Android, nelle altre aree, gli annunci possono essere personalizzati senza che ti venga chiesto prima; puoi rifiutare come descritto nella Sezione 7. Quando gli annunci non sono personalizzati, vengono mostrati annunci non personalizzati, che non si basano sul tuo comportamento passato; Google usa comunque le informazioni sopra indicate per pubblicare e misurare gli annunci e per prevenire le frodi. Se non dai il consenso nel SEE, nel Regno Unito o in Svizzera, potrebbero essere mostrati solo annunci con limitazioni, che usano meno informazioni, oppure nessun annuncio.</li>
                     <li><strong>Dove compaiono gli annunci:</strong> un banner nelle schermate Home, Calendario e Statistiche, annunci a schermo intero al massimo due volte al giorno e annunci con premio solo quando scegli di guardarne uno.</li>
                 </ul>
                 <h4>4.2 Google Analytics for Firebase (analisi dell'app) — Google LLC</h4>
@@ -1659,7 +1659,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>I dati delle tue spese sono conservati nello spazio di archiviazione privato dell'App sul tuo dispositivo e sono protetti dalle impostazioni di sicurezza del dispositivo stesso, come il blocco schermo. Poiché non gestiamo un server che conservi i dati delle tue spese, questi non possono essere divulgati dalla nostra parte.</p>
 
                 <h3>16. Modifiche a questa informativa</h3>
-                <p>Potremmo aggiornare questa informativa quando cambiano l'App o la legge. Pubblicheremo la nuova versione con una nuova data di entrata in vigore e, se le modifiche sono rilevanti, te lo comunicheremo nell'App o con altri mezzi adeguati. Questa versione è in vigore dal 28 dicembre 2026 (modifiche: aggiunte la verifica della fascia d'età fornita dallo store e le informazioni che restano sul tuo dispositivo (Sezione 3); aggiunti i limiti ad annunci e analisi dell'app in base alla fascia d'età (Sezione 6); versione precedente in vigore dal 27 ottobre 2026).</p>
+                <p>Potremmo aggiornare questa informativa quando cambiano l'App o la legge. Pubblicheremo la nuova versione con una nuova data di entrata in vigore e, se le modifiche sono rilevanti, te lo comunicheremo nell'App o con altri mezzi adeguati. Questa versione è in vigore dal 29 dicembre 2026 (modifiche: corretti, in base al funzionamento effettivo dell'App, la gestione della copia conservata prima di un ripristino (Sezione 3) e i casi in cui gli annunci sono personalizzati (Sezione 4); versione precedente in vigore dal 28 dicembre 2026).</p>
 
                 <h3>17. Contatti</h3>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, Repubblica di Corea — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
@@ -1667,7 +1667,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
             <section id="zh" lang="zh-Hant" class="legal-card legal-lang" aria-label="繁體中文">
                 <h2 class="legal-lang-title">隱私權政策 — Spending Log: Expense Tracker</h2>
-                <p class="legal-date">生效日期：2026 年 12 月 28 日</p>
+                <p class="legal-date">生效日期：2026 年 12 月 29 日</p>
                 <p>PiFl Labs Co., Ltd.（以下稱「PiFl Labs」或「我們」）提供適用於 iOS 與 Android 的行動 App「Spending Log: Expense Tracker」（台灣商店名稱為「記帳：每日支出紀錄」，以下稱「本 App」）。本政策說明你使用本 App 時會處理哪些資訊、處理的原因、由誰接收，以及你可以做的選擇。</p>
 
                 <h3>1. 摘要</h3>
@@ -1720,8 +1720,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>否</td>
                         </tr>
                         <tr>
-                            <td>上次還原前一刻的資料副本（僅在你從備份檔還原後）</td>
-                            <td>你裝置上本 App 專用儲存空間中的檔案</td>
+                            <td>上次還原前一刻（如果你已復原該次還原，則為復原前一刻）的資料副本（僅在你從備份檔還原後）</td>
+                            <td>你裝置上本 App 專用的儲存空間</td>
                             <td>否</td>
                         </tr>
                         <tr>
@@ -1739,9 +1739,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>在裝置上計算：</strong> 「這個時段常記」建議、支出換算成工作時數、最後悔的支出排行，以及月底收據，都是根據你自己的紀錄在裝置上計算。</li>
                     <li><strong>匯出：</strong> 匯出 CSV 或 PDF 檔時，檔案會在你的裝置上產生。在 Android 上，你可以在系統的「另存新檔」畫面選擇儲存位置；在 iOS 上，你可以在分享選單中決定如何處理。本 App 不會要求儲存空間權限。檔案儲存或傳送到其他地方後，即適用該處的條款。</li>
                     <li><strong>月底收據圖片：</strong> 分享時，圖片會在你的裝置上產生並交給分享選單，由你決定傳送到哪裡。分享前可以隱藏金額。</li>
-                    <li><strong>備份檔：</strong> 只有在你點按「建立備份檔」時，本 App 才會建立一個檔案（JSON），內含你的紀錄（含標記的支出、忍住沒花的紀錄、定期支出、分類、預算）和設定（若有輸入，也包括時薪）。Pro 狀態和暫時解鎖不會包含在內；要找回 Pro，請使用「恢復購買」。檔案存放位置由你選擇（Android：系統的「另存新檔」畫面；iOS：分享選單），絕不會傳送給我們。檔案沒有加密，請存放在安全的地方。「從備份還原」只會讀取你選擇的檔案，並在變更前先顯示預覽。套用還原前一刻，本 App 會把你原本的資料副本保留在裝置上本 App 專用的儲存空間，讓「復原上次還原」可以恢復；這份副本會在下次還原時被取代，並在你復原後刪除。</li>
+                    <li><strong>備份檔：</strong> 只有在你點按「建立備份檔」時，本 App 才會建立一個檔案（JSON），內含你的紀錄（含標記的支出、忍住沒花的紀錄、定期支出、分類、預算）和設定（若有輸入，也包括時薪）。Pro 狀態和暫時解鎖不會包含在內；要找回 Pro，請使用「恢復購買」。檔案存放位置由你選擇（Android：系統的「另存新檔」畫面；iOS：分享選單），絕不會傳送給我們。檔案沒有加密，請存放在安全的地方。「從備份還原」只會讀取你選擇的檔案，並在變更前先顯示預覽。套用還原前一刻，本 App 會把你原本的資料副本保留在裝置上本 App 專用的儲存空間，讓「復原上次還原」可以恢復；這份副本會在下次還原時被取代。如果你復原了上次還原，則會改為保留復原前一刻的資料，讓你可以取消這次復原一次；取消後副本就會刪除。超過 7 天，或還原、復原之後紀錄或設定有所變動時，副本將無法再使用；最遲會在你重新啟動本 App 並查看「設定」中的備份項目時刪除。</li>
                     <li><strong>裝置備份：</strong> 作業系統本身的備份（iOS 的 iCloud 裝置備份、Android 備份到你 Google 帳戶的自動備份）可能包含本 App 的資料。這些備份由 Apple 或 Google 依你的帳戶及其條款進行，我們絕不會收到。你可以在裝置設定中管理備份。</li>
-                    <li><strong>刪除：</strong> 在本 App 中刪除一筆紀錄，就會從裝置上移除。解除安裝本 App 會刪除裝置上本 App 的所有資料（作業系統備份中的副本依你的備份設定處理）。</li>
+                    <li><strong>刪除：</strong> 在本 App 中刪除一筆紀錄，就會從裝置上移除（還原時保留的副本中的紀錄，會依上方「備份檔」所述的時間刪除）。解除安裝本 App 會刪除裝置上本 App 的所有資料（作業系統備份中的副本依你的備份設定處理）。</li>
                 </ul>
 
                 <h3>4. 由第三方服務處理的資訊</h3>
@@ -1750,7 +1750,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>資訊：</strong> 廣告識別碼（iOS 上的 IDFA 僅在你允許追蹤時提供；Android 上為 Android 廣告 ID）、IP 位址、裝置和作業系統資訊，以及廣告互動資料（例如顯示或點選了哪些廣告）。</li>
                     <li><strong>目的：</strong> 放送廣告、評估廣告成效及防範詐欺。</li>
-                    <li><strong>個人化與非個人化廣告：</strong> 只有在你允許時才會顯示個人化廣告（第 6 節）。否則本 App 只會請求非個人化廣告，這類廣告不以你過去的行為為依據；但 Google 仍會使用上述資訊來放送和評估廣告，並防範詐欺。</li>
+                    <li><strong>個人化與非個人化廣告：</strong> 在 iOS 上，只有在你允許追蹤時才會顯示個人化廣告；在歐洲經濟區（EEA）、英國和瑞士，只有在你於 Google 的同意表單中同意時才會顯示（第 6 節）。在其他地區的 Android 上，可能會在未事先詢問的情況下顯示個人化廣告，你可以依第 7 節的方法拒絕。未顯示個人化廣告時，會顯示非個人化廣告，這類廣告不以你過去的行為為依據；但 Google 仍會使用上述資訊來放送和評估廣告，並防範詐欺。如果你在 EEA、英國或瑞士不同意，可能只會顯示使用較少資訊的受限廣告，或不顯示廣告。</li>
                     <li><strong>廣告出現的位置：</strong> 首頁、日曆、統計畫面底部的橫幅廣告，每天最多 2 次的全螢幕廣告，以及只在你選擇觀看時才會播放的獎勵廣告。</li>
                 </ul>
                 <h4>4.2 Google Analytics for Firebase（App 使用分析）— Google LLC</h4>
@@ -1931,7 +1931,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>你的支出資料存放在你裝置上本 App 的私人儲存空間，並受到裝置本身安全設定（例如螢幕鎖定）的保護。由於我們沒有經營儲存你支出資料的伺服器，這些資料不可能從我們這端外洩。</p>
 
                 <h3>16. 本政策的變更</h3>
-                <p>當本 App 或法律有所變動時，我們可能會更新本政策。新版本會附上新的生效日期公告；如有重大變更，我們會在本 App 中或以其他適當方式通知你。此版本自 2026 年 12 月 28 日起生效（變更內容：新增商店所提供年齡範圍的確認方式與留在你裝置上的資訊（第 3 節）；新增依年齡範圍對廣告和使用分析的限制（第 6 節）；前一版本自 2026 年 10 月 27 日起生效）。</p>
+                <p>當本 App 或法律有所變動時，我們可能會更新本政策。新版本會附上新的生效日期公告；如有重大變更，我們會在本 App 中或以其他適當方式通知你。此版本自 2026 年 12 月 29 日起生效（變更內容：依本 App 的實際運作方式，修正還原前副本的保存方式（第 3 節）與顯示個人化廣告的情況（第 4 節）；前一版本自 2026 年 12 月 28 日起生效）。</p>
 
                 <h3>17. 聯絡我們</h3>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, Republic of Korea — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
@@ -1939,7 +1939,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
             <section id="id" lang="id" class="legal-card legal-lang" aria-label="Bahasa Indonesia">
                 <h2 class="legal-lang-title">Kebijakan Privasi — Spending Log: Expense Tracker</h2>
-                <p class="legal-date">Tanggal berlaku: 28 Desember 2026</p>
+                <p class="legal-date">Tanggal berlaku: 29 Desember 2026</p>
                 <p>PiFl Labs Co., Ltd. ("PiFl Labs", "kami") menyediakan aplikasi seluler "Spending Log: Expense Tracker" (di toko aplikasi Indonesia bernama "Pengeluaran: Catatan Harian"; "Aplikasi") untuk iOS dan Android. Kebijakan ini menjelaskan informasi apa yang diproses saat Anda menggunakan Aplikasi, alasannya, siapa yang menerimanya, dan pilihan yang Anda miliki.</p>
 
                 <h3>1. Ringkasan</h3>
@@ -1992,8 +1992,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>Tidak</td>
                         </tr>
                         <tr>
-                            <td>Salinan data Anda tepat sebelum pemulihan terakhir (hanya setelah Anda memulihkan dari file cadangan)</td>
-                            <td>File di penyimpanan pribadi Aplikasi pada perangkat Anda</td>
+                            <td>Salinan data Anda tepat sebelum pemulihan terakhir atau, jika Anda membatalkannya, tepat sebelum pembatalan (hanya setelah Anda memulihkan dari file cadangan)</td>
+                            <td>Penyimpanan pribadi Aplikasi pada perangkat Anda</td>
                             <td>Tidak</td>
                         </tr>
                         <tr>
@@ -2011,9 +2011,9 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Dihitung di perangkat Anda:</strong> saran "Biasanya di jam ini", konversi pengeluaran ke jam kerja, peringkat pengeluaran yang disesali, dan struk bulanan dihitung di perangkat Anda dari catatan Anda sendiri.</li>
                     <li><strong>Ekspor:</strong> saat Anda mengekspor file CSV atau PDF, file dibuat di perangkat Anda. Di Android, Anda memilih lokasi penyimpanan di layar sistem "Simpan sebagai"; di iOS, Anda memilih tindakan untuk file tersebut di menu berbagi. Aplikasi tidak meminta izin penyimpanan. Setelah Anda menyimpan atau mengirim file ke tempat lain, ketentuan tempat tujuan tersebut yang berlaku.</li>
                     <li><strong>Gambar struk bulanan:</strong> saat Anda membagikannya, gambar dibuat di perangkat Anda lalu diteruskan ke menu berbagi; Anda yang memilih tujuannya. Anda dapat menyembunyikan nominal sebelum membagikannya.</li>
-                    <li><strong>File cadangan:</strong> Aplikasi membuat file (JSON) hanya saat Anda mengetuk "Buat file cadangan". File berisi catatan Anda (pengeluaran beserta tandanya, catatan batal belanja, pengeluaran rutin, kategori, anggaran) dan pengaturan, termasuk upah per jam jika Anda mengisinya. Status Pro dan buka kunci sementara tidak disertakan; untuk mendapatkan Pro kembali, gunakan "Pulihkan pembelian". Anda yang memilih lokasi penyimpanan file (Android: layar sistem "Simpan sebagai"; iOS: menu berbagi), dan file tidak pernah dikirim kepada kami. File tidak dienkripsi, jadi simpanlah di tempat yang aman. "Pulihkan dari cadangan" hanya membaca file yang Anda pilih dan menampilkan pratinjau sebelum mengubah apa pun. Tepat sebelum pemulihan diterapkan, Aplikasi menyimpan salinan data Anda sebelumnya di penyimpanan pribadi Aplikasi pada perangkat Anda agar "Batalkan pemulihan terakhir" dapat mengembalikannya; salinan ini diganti pada pemulihan berikutnya dan dihapus saat Anda membatalkan.</li>
+                    <li><strong>File cadangan:</strong> Aplikasi membuat file (JSON) hanya saat Anda mengetuk "Buat file cadangan". File berisi catatan Anda (pengeluaran beserta tandanya, catatan batal belanja, pengeluaran rutin, kategori, anggaran) dan pengaturan, termasuk upah per jam jika Anda mengisinya. Status Pro dan buka kunci sementara tidak disertakan; untuk mendapatkan Pro kembali, gunakan "Pulihkan pembelian". Anda yang memilih lokasi penyimpanan file (Android: layar sistem "Simpan sebagai"; iOS: menu berbagi), dan file tidak pernah dikirim kepada kami. File tidak dienkripsi, jadi simpanlah di tempat yang aman. "Pulihkan dari cadangan" hanya membaca file yang Anda pilih dan menampilkan pratinjau sebelum mengubah apa pun. Tepat sebelum pemulihan diterapkan, Aplikasi menyimpan salinan data Anda sebelumnya di penyimpanan pribadi Aplikasi pada perangkat Anda agar "Batalkan pemulihan terakhir" dapat mengembalikannya; salinan ini diganti pada pemulihan berikutnya. Jika Anda membatalkan pemulihan, data tepat sebelum pembatalan disimpan sebagai gantinya agar Anda dapat mengurungkan pembatalan itu satu kali; jika diurungkan, salinan dihapus. Setelah 7 hari, atau jika catatan atau pengaturan Anda berubah setelah pemulihan atau pembatalan, salinan tidak dapat digunakan lagi; salinan dihapus paling lambat saat Anda memulai ulang Aplikasi dan melihat item cadangan di Pengaturan.</li>
                     <li><strong>Cadangan perangkat:</strong> cadangan bawaan sistem operasi (cadangan perangkat iCloud di iOS, Pencadangan Otomatis Android ke Akun Google Anda) dapat mencakup data Aplikasi. Apple atau Google melakukan pencadangan tersebut di akun Anda dan berdasarkan ketentuan mereka; kami tidak pernah menerimanya. Anda dapat mengelola cadangan di pengaturan perangkat.</li>
-                    <li><strong>Penghapusan:</strong> menghapus satu catatan di Aplikasi akan menghapusnya dari perangkat. Meng-uninstal Aplikasi akan menghapus semua data Aplikasi di perangkat (salinan di cadangan sistem mengikuti pengaturan cadangan Anda).</li>
+                    <li><strong>Penghapusan:</strong> menghapus satu catatan di Aplikasi akan menghapusnya dari perangkat (catatan dalam salinan yang disimpan saat pemulihan dihapus seperti dijelaskan di atas pada "File cadangan"). Meng-uninstal Aplikasi akan menghapus semua data Aplikasi di perangkat (salinan di cadangan sistem mengikuti pengaturan cadangan Anda).</li>
                 </ul>
 
                 <h3>4. Informasi yang diproses oleh layanan pihak ketiga</h3>
@@ -2022,7 +2022,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <ul>
                     <li><strong>Informasi:</strong> pengenal iklan (di iOS, IDFA hanya jika Anda mengizinkan pelacakan; di Android, ID iklan Android), alamat IP, informasi perangkat dan sistem operasi, serta data interaksi iklan (misalnya iklan mana yang ditampilkan atau diketuk).</li>
                     <li><strong>Tujuan:</strong> menayangkan iklan, mengukur iklan, dan mencegah penipuan.</li>
-                    <li><strong>Iklan yang dipersonalisasi dan tidak dipersonalisasi:</strong> iklan hanya dipersonalisasi jika Anda mengizinkannya (Bagian 6). Jika tidak, Aplikasi meminta iklan yang tidak dipersonalisasi, yang tidak didasarkan pada perilaku Anda sebelumnya; Google tetap menggunakan informasi di atas untuk menayangkan dan mengukur iklan serta mencegah penipuan.</li>
+                    <li><strong>Iklan yang dipersonalisasi dan tidak dipersonalisasi:</strong> di iOS, iklan hanya dipersonalisasi jika Anda mengizinkan pelacakan, dan di EEA, Inggris, serta Swiss hanya jika Anda memberikan persetujuan di formulir Google (Bagian 6). Di Android di wilayah lain, iklan dapat dipersonalisasi tanpa menanyakan kepada Anda terlebih dahulu; Anda dapat menolaknya seperti dijelaskan di Bagian 7. Jika tidak dipersonalisasi, yang ditampilkan adalah iklan yang tidak dipersonalisasi, yang tidak didasarkan pada perilaku Anda sebelumnya; Google tetap menggunakan informasi di atas untuk menayangkan dan mengukur iklan serta mencegah penipuan. Jika Anda tidak memberikan persetujuan di EEA, Inggris, atau Swiss, mungkin hanya iklan terbatas yang menggunakan lebih sedikit informasi yang ditampilkan, atau tidak ada iklan sama sekali.</li>
                     <li><strong>Tempat iklan muncul:</strong> banner di layar Beranda, Kalender, dan Statistik, iklan layar penuh paling banyak dua kali sehari, dan iklan berhadiah hanya jika Anda memilih untuk menontonnya.</li>
                 </ul>
                 <h4>4.2 Google Analytics for Firebase (analitik aplikasi) — Google LLC</h4>
@@ -2203,7 +2203,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>Data pengeluaran Anda disimpan di penyimpanan pribadi Aplikasi di perangkat Anda dan dilindungi oleh pengaturan keamanan perangkat itu sendiri, seperti kunci layar. Karena kami tidak menjalankan server yang menyimpan data pengeluaran Anda, data tersebut tidak mungkin bocor dari pihak kami.</p>
 
                 <h3>16. Perubahan kebijakan ini</h3>
-                <p>Kami dapat memperbarui kebijakan ini jika Aplikasi atau hukum berubah. Kami akan memublikasikan versi baru dengan tanggal berlaku baru, dan jika perubahannya signifikan, kami akan memberi tahu Anda di Aplikasi atau melalui cara lain yang sesuai. Versi ini berlaku mulai 28 Desember 2026 (perubahan: penambahan pemeriksaan rentang usia yang diberikan toko aplikasi dan informasi yang tetap berada di perangkat Anda (Bagian 3); penambahan batasan iklan dan analitik aplikasi berdasarkan rentang usia (Bagian 6); versi sebelumnya berlaku sejak 27 Oktober 2026).</p>
+                <p>Kami dapat memperbarui kebijakan ini jika Aplikasi atau hukum berubah. Kami akan memublikasikan versi baru dengan tanggal berlaku baru, dan jika perubahannya signifikan, kami akan memberi tahu Anda di Aplikasi atau melalui cara lain yang sesuai. Versi ini berlaku mulai 29 Desember 2026 (perubahan: pengelolaan salinan sebelum pemulihan (Bagian 3) dan kapan iklan dipersonalisasi (Bagian 4) diperbaiki agar sesuai dengan cara kerja Aplikasi; versi sebelumnya berlaku sejak 28 Desember 2026).</p>
 
                 <h3>17. Kontak</h3>
                 <p>PiFl Labs Co., Ltd. — 59 Jukseongseo-gil, Jeju, Republik Korea — <a href="#" data-email-user="support" data-email-domain="pifl-labs.com"><span class="email-text">support (at) pifl-labs.com</span></a></p>
