@@ -81,7 +81,7 @@ test('pipi-sky: every language states the age check, what stays on the device an
 const hanpok = {
   ko: {
     row: ['연령대(일부 지역)',
-      '스토어가 알려 주는 연령대. 스토어가 준 값은 저장하지 않으며, 기기에는 앱이 분류한 연령 구분(성인, 13~17세, 13세 미만, 확인되지 않음), 앱의 중대한 변경에 대해 Google Play가 보호자의 승인 대기나 거절을 알렸는지 여부, 다시 확인할 수 있는 시각만 남음',
+      '스토어가 알려 주는 연령대. 스토어가 준 값은 저장하지 않으며, 기기에는 앱이 분류한 연령 구분(성인, 13~17세, 13세 미만, 확인되지 않음), 보호자 승인 표시(18세 미만으로 분류되고, Google Play가 앱의 중대한 변경에 대해 보호자의 승인 대기나 거절을 알린 경우에만 켜짐), 다시 확인할 수 있는 시각만 남음',
       '법이 요구하는 일부 지역에서만 앱이 기기 안에서 확인함(앱 버전 1.3.4부터). 회사 서버, 광고사, 분석 도구를 비롯해 누구에게도 보내지 않으며, 확인 결과로 달라지는 화면이나 기능은 없음'],
     kept: "연령대 확인 결과: 이용자가 앱을 삭제할 때까지. 그 전이라도 연령대 확인이 필요한 지역이 아닌 것이 확인되면 앱이 지웁니다. '확인되지 않음'은 바로, 연령 구분은 스토어에서 받은 지 12개월이 지난 뒤에 지웁니다. 다시 확인할 때 공유를 거절했다면 그보다 늦게 지울 수 있습니다.",
     records: "한 폭과 엽서 기록: 이용자가 해당 한 폭이나 엽서의 기록을 지우거나 앱을 삭제할 때까지. '1년 뒤 다시 받기'를 위해 남긴 사본은 제8조를 따릅니다.",
@@ -98,7 +98,7 @@ const hanpok = {
   },
   en: {
     row: ['Age range (some regions)',
-      "The age range that the store provides. The App does not store the value the store gives. Only the age category assigned by the App (adult, 13 to 17, under 13, or not confirmed), whether Google Play reported that a guardian's approval of a significant change to the App is pending or declined, and the time from which it may check again stay on your device",
+      "The age range that the store provides. The App does not store the value the store gives. Only the age category assigned by the App (adult, 13 to 17, under 13, or not confirmed), a guardian approval flag (turned on only if you are categorized as under 18 and Google Play reports that a guardian's approval of a significant change to the App is pending or declined), and the time from which it may check again stay on your device",
       'Checked by the App on your device, only in some regions where the law requires it (from app version 1.3.4). Not sent to anyone, including our servers, advertisers or analytics tools; no screen or feature changes with the result'],
     kept: 'Result of the age range check: until you uninstall the App. The App removes it earlier once it learns that you are not in a region where the check is required: "not confirmed" at once, and an age category after 12 months have passed since the store gave it, or later if you declined to share when the App checked again.',
     records: "Your scrolls and week cards: until you delete the scroll or a card's day, or uninstall the App. The copy kept when you ask for a postcard again in a year follows Section 8.",
@@ -109,13 +109,13 @@ const hanpok = {
     network: 'The App does not use the network at all.',
     store: 'When the App asks whether you are in a region where the age range check is required, however, Google Play or iOS on your device may connect to the internet on its own to find the answer.',
     ask: 'The store\'s age range prompt: this is not a permission, but in some regions where the law requires it, the store may ask whether to share your age range with the App (from app version 1.3.4). Every feature stays available without sharing it.',
-    gone: 'On your device: deleting a saved scroll, or emptying a card\'s day, removes it from the App\'s saved files immediately. If you asked for a postcard again in a year, a separate copy is kept for it. If you edit a day and choose to use the change, only that day changes in the copy. If that would leave the copy with no days, the App asks once more, then deletes the request and the copy. Canceling the request deletes the copy. Once it has come back, the copy stays until you delete it or the next one arrives. Emptying every day of the card deletes the copies too. Pictures made for sharing and the temporary copy of a records file are removed as described in section 2. Pictures and records files you saved or sent elsewhere stay where you put them, for you to delete. Uninstalling the App removes all App data from the device. For copies in device backups, see section 3.',
+    gone: 'On your device: deleting a saved scroll, or emptying a card\'s day, removes it from the App\'s saved files immediately. If you asked for a postcard again in a year, a separate copy is kept for it. If you edit a day and choose to use the change, only that day changes in the copy. If that would leave the copy with no days, the App deletes the request and the copy only if you confirm again. Canceling the request deletes the copy. Once it has come back, the copy stays until you delete it or the next one arrives. Emptying every day of the card deletes the copies too. Pictures made for sharing and the temporary copy of a records file are removed as described in section 2. Pictures and records files you saved or sent elsewhere stay where you put them, for you to delete. Uninstalling the App removes all App data from the device. For copies in device backups, see section 3.',
     own: 'Information that Apple and Google handle on their own (such as downloads, your age range and crash reports you agree to share) is governed by their privacy policies.',
     head: 'Effective Date: December 28, 2026', since: 'effective as of December 28, 2026', change: 'updated December 28, 2026 for the age range check',
   },
   ja: {
     row: ['年齢層(一部の地域)',
-      'ストアが提供する年齢層。ストアから受け取った値は保存せず、端末に残るのは、本アプリが判定した年齢区分(成人、13〜17歳、13歳未満、未確認)、本アプリの重要な変更について保護者の承認待ちまたは拒否をGoogle Playが知らせたかどうか、再び確認できるようになる時刻のみ',
+      'ストアが提供する年齢層。ストアから受け取った値は保存せず、端末に残るのは、本アプリが判定した年齢区分(成人、13〜17歳、13歳未満、未確認)、保護者の承認に関する表示(18歳未満と判定され、本アプリの重要な変更について保護者の承認待ちまたは拒否をGoogle Playが知らせた場合にのみオンになる)、再び確認できるようになる時刻のみ',
       '法律で求められる一部の地域でのみ、本アプリが端末内で確認する(アプリのバージョン1.3.4から)。当社のサーバー、広告会社、分析ツールを含め、誰にも送信しない。確認の結果によって画面や機能が変わることはない'],
     kept: '年齢層の確認結果：本アプリを削除するまで。それより前でも、年齢層の確認が必要な地域ではないとわかると、本アプリが消去します。「未確認」はすぐに、年齢の区分はストアから受け取って12か月が過ぎた後に消去します。再び確認したときに共有を断った場合は、それより遅くなることがあります。',
     records: '一幅と絵はがきの記録：利用者がその一幅や絵はがきの記録を削除するか、本アプリを削除するまで。一年後にもう一度受け取るために残したコピーは第8条に従います。',
