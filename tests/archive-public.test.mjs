@@ -315,6 +315,28 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.storeUpdated,android.listingUpdated);
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-log-1016-20261228.json') {
+   // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
+   const proof=JSON.parse(read('public/archive-log-1016-20261228.json')),{ios,android}=proof;
+   assert.equal(e.observedAt,proof.observedAt);assert.equal(e.version,'1.0.16');
+   for(const [C,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    assert.deepEqual([ios[C].version,ios[C].releaseTimestamp,ios[C].dateKST,ios[C].bundleId,ios[C].appId],['1.0.16','2026-12-25T20:15:16Z','2026-12-26','com.pifl.pipi.log',6770272665]);
+    assert.match(ios[C].observedAt,/^2026-12-28T\d\d:\d\d:\d\dZ$/);
+    assert.equal(ios[C].releaseNotes,android.releaseNotes[lang]);
+    const m=android.publicListing.markets[C];
+    assert.deepEqual([m.version,m.name,m.releaseNotesLanguage],[android.version,ios[C].name,lang]);
+   }
+   if(e.platform==='ios') {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[ios.KR.id,'pipi-log','public-store',undefined,ios.KR.storeUrl,'KR · JP · US']);
+    assert.equal(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(ios.KR.releaseTimestamp)),ios.KR.dateKST);
+    assert.deepEqual(e.publication,{date:ios.KR.dateKST,basis:'ios-released-kst',timestamp:ios.KR.releaseTimestamp});
+   } else {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[android.id,'pipi-log','play-console','31',android.url,'KR · JP · US']);
+    assert.deepEqual(android.playConsole,{track:'production',status:'Available on Google Play',rolloutPercent:100,publishedKST:'2026-12-25 09:04',versionCodes:['31']});
+    assert.deepEqual(e.publication,{date:android.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   }
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-voyage-152-20261226.json') {
    // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
    const proof=JSON.parse(read('public/archive-voyage-152-20261226.json')),{ios,android}=proof;
