@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// 스토어 연령대 확인을 적은 방침 5개(단어장·디데이·물시계·한글 항해·가계부).
+// 스토어 연령대 확인을 적은 방침 6개(단어장·디데이·물시계·한글 항해·가계부, 끝의 기분 한 칸).
 // 기준: 모노레포 docs/compliance/US-AGE-SIGNALS-SPEC.md §7-7. 기기에 남는 것은 {mode, changeLocked, recheckAt} 이고 스토어가 준 값은 남지 않는다.
 const source = path => readFileSync(new URL(`../src/pages/${path}/privacy.astro`, import.meta.url), 'utf8');
 const read = path => source(path).replace(/<[^>]+>/g, '');
@@ -59,5 +59,21 @@ test('pipi-spend: the 7 extra languages carry the same row, limit and version', 
   for (const [id, list] of Object.entries(phrases)) {
     const sec = html.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
     for (const phrase of [...list, '1.0.0', '26.2', 'Pro']) assert.ok(sec.includes(phrase), `${id}: ${phrase}`);
+  }
+});
+
+// 기분 한 칸은 광고·추적·통계가 없어 확인 결과로 달라지는 것이 없다. 다른 앱의 '켜지 않습니다' 제한을 옮겨 적으면 사실과 달라진다.
+// 확인 결과는 앱의 '모든 데이터 삭제'로 지워지지 않는다(pipi-log docs/release/_app-facts.md).
+const log = {
+  ko: ['그 밖의 지역에서는 연령대를 요청하지 않습니다', '확인 결과와 관계없이 앱의 모든 기능을 똑같이 쓸 수 있습니다', '이 확인은 법을 지키는 데만 씁니다', "앱의 '모든 데이터 삭제'로는 지워지지 않습니다", '2026년 12월 28일 스토어가 알려 주는'],
+  en: ['In other regions, the App does not request it', 'Every feature of the App works the same, whatever the result', 'used only to comply with the law', '“Delete all data” in the App does not remove it', 'On December 28, 2026, we added'],
+  ja: ['それ以外の地域では年齢層を要求しません', '確認の結果にかかわらず、アプリのすべての機能を同じように使えます', '法律を守るためだけに使います', 'アプリの「すべてのデータを削除」では消去されません', '2026年12月28日、ストアが知らせる'],
+};
+test('pipi-log: every language states the store age check and that nothing in the app changes with it', () => {
+  for (const [lang, path] of pages('pipi-log')) {
+    const text = read(path);
+    for (const phrase of [...stored[lang], ...log[lang], since[lang]({ after: '1.0.16' })]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
+    assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), EFFECTIVE, `${path}: 머리말 수정일`);
+    assert.ok(!text.includes(limits[lang][0]) && !analytics[lang].test(text), `${path}: 이 앱에 없는 광고·통계 제한`);
   }
 });
