@@ -1,0 +1,38 @@
+{
+  "app": "pipi-hello",
+  "observedAt": "2026-12-28",
+  "scope": "KanaSprout 1.1.4 on the App Store, read from Apple Lookup for KR, JP and US on 2026-12-28 at 16:04 KST. Google Play still served 1.1.3 at the same time. Lookup does not show a build number.",
+  "ios": {
+    "KR": {
+      "id": "pipi-hello-ios-114-20261228",
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "말놀이 새싹: 어린이 일본어",
+      "version": "1.1.4",
+      "releaseTimestamp": "2026-12-28T06:55:06Z",
+      "dateKST": "2026-12-28",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%A7%90%EB%86%80%EC%9D%B4-%EC%83%88%EC%8B%B9-%EC%96%B4%EB%A6%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%96%B4/id6777299814",
+      "releaseNotes": "구매 복원 결과를 더 정확하게 알려 드려요. 스토어에서 이용권을 확인했을 때만 복원됐다고 안내하고, 스토어의 답을 받지 못했을 때는 잠시 후 다시 시도하도록 알려 드려요. 이용 중인 이용권은 그대로예요. 처음 언어를 고를 때 홈 화면이 다른 언어로 열릴 수 있던 문제도 고쳤어요. 법에 따라 연령대를 확인하는 일부 지역에서는 확인 방식을 다듬었어요. 학습 내용은 지금과 같아요."
+    },
+    "JP": {
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "ハングルの芽：子どもの韓国語",
+      "version": "1.1.4",
+      "releaseTimestamp": "2026-12-28T06:55:06Z",
+      "dateKST": "2026-12-28",
+      "storeUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E3%81%AE%E8%8A%BD-%E5%AD%90%E3%81%A9%E3%82%82%E3%81%AE%E9%9F%93%E5%9B%BD%E8%AA%9E/id6777299814",
+      "releaseNotes": "「購入を復元」の結果を、より正確にお知らせするようになりました。ストアで購入を確認できたときだけ「復元しました」とお伝えし、ストアから回答を得られなかったときは、しばらくしてからもう一度お試しいただくようご案内します。ご利用中のプランはそのままお使いいただけます。最初にことばを選んだとき、ホームが別の言語で開くことがある問題も直しました。法律にもとづいて年齢層を確認する一部の地域では、確認のしかたを見直しました。学習の内容はこれまでと変わりません。"
+    },
+    "US": {
+      "appId": 6777299814,
+      "bundleId": "com.pifl.pipi.hello",
+      "name": "KanaSprout: Japanese for Kids",
+      "version": "1.1.4",
+      "releaseTimestamp": "2026-12-28T06:55:06Z",
+      "dateKST": "2026-12-28",
+      "storeUrl": "https://apps.apple.com/us/app/kanasprout-japanese-for-kids/id6777299814",
+      "releaseNotes": "Restore Purchases now gives a more accurate answer. It says your purchase was restored only when the app store confirms it, and asks you to try again later when it can't check. The plan you are using is not affected. We also fixed a case where the home screen could open in a different language from the one you first chose. In regions where the law requires an age range check, we refined how it works. The lessons are the same."
+    }
+  }
+}

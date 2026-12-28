@@ -41,11 +41,11 @@ const voyage152=JSON.parse(readFileSync(new URL('../public/archive-voyage-152-20
 const voyageListing=JSON.parse(readFileSync(new URL('../docs/release/voyage-152-listing-media-20261226.json',import.meta.url),'utf8'));
 // 2026-12-26: Korean Bridge 1.2.3 (32); its Apple Lookup in KR/JP/US is the current iOS version.
 const bridge123=JSON.parse(readFileSync(new URL('../public/archive-bridge-123-20261226.json',import.meta.url),'utf8'));
-// 2026-12-27: KanaSprout iOS 1.1.3 (Apple Lookup, KR/JP/US).
-const hello113ios=JSON.parse(readFileSync(new URL('../public/archive-hello-ios-113-20261227.json',import.meta.url),'utf8'));
+// 2026-12-28: KanaSprout iOS 1.1.4 (Apple Lookup, KR/JP/US).
+const hello114ios=JSON.parse(readFileSync(new URL('../public/archive-hello-ios-114-20261228.json',import.meta.url),'utf8'));
 // 2026-12-28: Mood Tile 1.0.16 (31) on both stores (Apple Lookup in KR/JP/US, Play production release).
 const log1016=JSON.parse(readFileSync(new URL('../public/archive-log-1016-20261228.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-log'?log1016.ios.KR:slug==='pipi-hello'?hello113ios.ios.KR:slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide142ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+const recentIOS=slug=>slug==='pipi-log'?log1016.ios.KR:slug==='pipi-hello'?hello114ios.ios.KR:slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide142ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -99,7 +99,7 @@ const playDay = (slug) => androidRecord(slug).updated.match(/\d+/g).map((s,i)=>i
 const latestDay = (slug) => [iosDay(slug), playDay(slug),...(marketFor(slug)?Object.values(marketFor(slug)).map(r=>r.dateKST):[])].sort().at(-1);
 const { liveApps, formatDate } = await import('../src/data/apps.ts');
 // Expected observation days come from the receipt, so a wrong checkedAt in apps.ts cannot set its own expectation.
-const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, hello113ios.observedAt, tide142ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
+const observationDates = [receipt.map(a=>a.observedAt).sort()[0], latest.observedAt, recent.observedAt, dec24Store.observedAt, newestIOS.observedAt, tideStore.observedAt, hello114ios.observedAt, tide142ios.observedAt, draw140.observedAt, draw126.checkedAt, marketUpdates.observedAt, sky100.checkedAt, haru100.checkedAt, haruStore.observedAt, ...Object.values(playReceipts).map(r=>r.checkedAt), ...Object.values(newestPlay).map(r=>r.checkedAt)].sort();
 const observationRange = [observationDates[0], observationDates.at(-1)].filter((d, i, all) => i === 0 || d !== all[0]);
 const versionToken = (prefix, version) => new RegExp(`(?:^|[^\\w.])${prefix}v${version.replace(/\./g, '\\.')}(?![\\w.])`);
 function expectVersionLabel(html, slug, where) {

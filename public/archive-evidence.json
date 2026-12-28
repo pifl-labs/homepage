@@ -71,6 +71,39 @@
       }
     },
     {
+      "id": "pipi-hello-ios-114-20261228",
+      "app": "pipi-hello",
+      "platform": "ios",
+      "version": "1.1.4",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%A7%90%EB%86%80%EC%9D%B4-%EC%83%88%EC%8B%B9-%EC%96%B4%EB%A6%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%96%B4/id6777299814",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-28",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-28T06:55:06Z"
+      },
+      "title": {
+        "ko": "구매 복원 결과를 더 정확하게 알려 줘요",
+        "ja": "「購入を復元」の結果を、より正確にお知らせします",
+        "en": "Restore Purchases gives a more accurate answer"
+      },
+      "summary": {
+        "ko": "구매 복원을 누르면 스토어에서 이용권을 확인했을 때만 복원됐다고 안내하고, 스토어의 답을 받지 못했을 때는 잠시 후 다시 시도하도록 알려 줘요. 처음 언어를 고를 때 홈 화면이 다른 언어로 열릴 수 있던 문제도 고쳤어요. 법에 따라 연령대를 확인하는 일부 지역에서는 확인 방식을 다듬었어요.",
+        "ja": "ストアで購入を確認できたときだけ「復元しました」とお伝えし、ストアから回答を得られなかったときは、しばらくしてからもう一度お試しいただくようご案内します。最初にことばを選んだとき、ホームが別の言語で開くことがある問題も直しました。法律にもとづいて年齢層を確認する一部の地域では、確認のしかたを見直しました。",
+        "en": "Restore Purchases says your purchase was restored only when the app store confirms it, and asks you to try again later when it can't check. We also fixed a case where the home screen could open in a different language from the one you first chose. In regions where the law requires an age range check, we refined how it works."
+      },
+      "contentEvidence": {
+        "id": "pipi-hello-ios-114-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-28",
+        "url": "/archive-hello-ios-114-20261228.json"
+      }
+    },
+    {
       "id": "pipi-spend-android-101-20261228",
       "app": "pipi-spend",
       "platform": "android",
