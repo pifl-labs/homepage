@@ -794,7 +794,7 @@ const wordVoyage: AppMeta = {
   release: {
     ios: { version: '1.5.2', updated: '2026-12-25', checkedAt: '2026-12-26' },
     // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.
-    android: { version: '1.5.2', updated: '2026-12-24', checkedAt: '2026-12-26' },
+    android: { version: '1.5.3', updated: '2026-12-28', checkedAt: '2026-12-28' },
     since: '2026-07-13',
     checkedAt: '2026-11-02',
   },
