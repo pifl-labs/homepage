@@ -31,7 +31,7 @@ interface Props { lang?: Lang; homeHref?: string }
 //   한국어 판(ko) 본문은 2026-12-18 이벤트 목록 정정(위) 말고는 그대로다.
 // - 2026-12-26 시행(haru release/1.5.1 f9532be3 확인): 스토어 연령대 확인(앱 1.5.1부터)을 제1·2·3·8조에 더함.
 // - 2026-12-27 시행(같은 커밋을 codex 가 다시 대조): 기기에 남는 안내 기록·평점 창·통계용 사본·끌 때의 예외를 더함.
-// - 2027-01-14 시행(haru main 1.6.0): 첫 이야기 단계 plan·send·paper_hand·paper_skip·paper_back(app/analytics_flow.gd STEPS),
+// - 2026-12-28 시행(haru main 1.6.0): 첫 이야기 단계 plan·send·paper_hand·paper_skip·paper_back(app/analytics_flow.gd STEPS),
 //   손가락으로 그린 그림은 판과 앨범 파일에만 남음(core/papers.gd·save_store.gd papers), 껐다 켠 동안은 보내지 않음(analytics_age.gd restart),
 //   기한 지난 성인 결과와 승인 대기 결과(core/age_judge.gd expired_adult·_is_followed, 거절 뒤 30일 쉼). 앱을 처음 올리기 전에 공개한다.
 //   규칙 = 설계서 §13.12, core/age_judge.gd·age_record.gd(기기에 남는 것 {mode, recheckAt, changeLocked, changeId}, 지금 changeId 는 늘 비어 있음),
@@ -56,21 +56,21 @@ const chrome = {
     docDesc: '회원가입·광고·추적이 없는 육성 시뮬레이션 게임 하루의 계절의 개인정보처리방침입니다. 진행은 기기에만 저장하고, 설정에서 끌 수 있는 익명 플레이 기록만 회사 서버로 보냅니다.',
     back: '홈으로 돌아가기',
     titleTail: '개인정보처리방침',
-    date: '시행일: 2027년 1월 14일',
+    date: '시행일: 2026년 12월 28일',
   },
   en: {
     docTitle: 'Haru Seasons Privacy Policy - PiFl Labs',
     docDesc: 'Privacy policy for Haru Seasons, a life-sim game with no sign-up, ads or tracking. Progress stays on your device; only anonymous play records, which you can turn off, are sent to our server.',
     back: 'Back to Home',
     titleTail: 'Privacy Policy',
-    date: 'Effective Date: January 14, 2027',
+    date: 'Effective Date: December 28, 2026',
   },
   ja: {
     docTitle: 'ハルの季節 プライバシーポリシー - PiFl Labs',
     docDesc: '会員登録・広告・トラッキングのない育成シミュレーションゲーム「ハルの季節」のプライバシーポリシーです。進行状況は端末にだけ保存し、設定でオフにできる匿名のプレイ記録だけを当社サーバーに送ります。',
     back: 'ホームに戻る',
     titleTail: 'プライバシーポリシー',
-    date: '施行日: 2027年1月14日',
+    date: '施行日: 2026年12月28日',
   },
 }[lang];
 ---
@@ -316,9 +316,9 @@ const chrome = {
         </ul>
 
         <h2>제15조 (개인정보 처리방침 변경)</h2>
-        <p>이 개인정보 처리방침은 2027년 1월 14일부터 적용됩니다(처음 시행: 2026년 11월 25일). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+        <p>이 개인정보 처리방침은 2026년 12월 28일부터 적용됩니다(처음 시행: 2026년 11월 25일). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
         <ul>
-          <li><strong>2027년 1월 14일 개정</strong>: 앱 1.6.0 버전에 맞춰, 첫 이야기 단계에 더해지는 항목, 손가락으로 그린 그림이 기기에만 남는다는 점, 플레이 기록을 다시 켤 때와 전에 확인한 연령대 결과를 따르는 기간의 바뀐 동작을 적었습니다(제2조). 새로 모으는 정보의 종류는 없습니다.</li>
+          <li><strong>2026년 12월 28일 개정</strong>: 앱 1.6.0 버전에 맞춰, 첫 이야기 단계에 더해지는 항목, 손가락으로 그린 그림이 기기에만 남는다는 점, 플레이 기록을 다시 켤 때와 전에 확인한 연령대 결과를 따르는 기간의 바뀐 동작을 적었습니다(제2조). 새로 모으는 정보의 종류는 없습니다.</li>
           <li><strong>2026년 12월 27일 개정</strong>: 앱의 실제 동작과 다시 대조해, 기기에 남는 안내 기록과 선택, 스토어 평점 창, 추가 그림 받기 결과의 자세한 내용, 거부된 기록의 처리, 플레이 기록을 끌 때와 다시 켤 때의 예외, 통계용 사본의 삭제 시점을 더했습니다(제2조·제3조). 앱이 새로 모으는 정보는 없습니다.</li>
           <li><strong>2026년 12월 26일 개정</strong>: 앱이 스토어가 알려 주는 연령대를 어떻게 확인하는지, 무엇을 기기에만 남기는지, 어떤 경우에 플레이 기록을 보내지 않는지를 추가했습니다. 연령대는 회사로 전송되지 않습니다(제1조·제2조·제3조·제8조). 익명 플레이 기록의 이벤트 목록에 빠져 있던 편지 알림과 첫 이야기 단계 일부를 채워 앱이 실제로 보내는 것과 맞췄습니다(제2조).</li>
           <li><strong>2026년 12월 18일 개정</strong>: 익명 플레이 기록의 이벤트 목록을 앱이 실제로 보내는 것과 맞게 고쳤습니다(첫 실행 영상·첫 이야기 단계 추가, 보내지 않는 결제 완료 삭제, 보내는 때 보충).</li>
@@ -550,9 +550,9 @@ const chrome = {
         </ul>
 
         <h2>15. Changes to this Policy</h2>
-        <p>This Privacy Policy is effective from January 14, 2027 (first effective November 25, 2026). Any changes will be announced on this page.</p>
+        <p>This Privacy Policy is effective from December 28, 2026 (first effective November 25, 2026). Any changes will be announced on this page.</p>
         <ul>
-          <li><strong>Revised January 14, 2027</strong>: Updated for app version 1.6.0: the first-story steps it adds, that what you draw stays on your device, and how the App now behaves when play records are turned back on and how long an earlier age range result is followed (Section 2). No new type of information is collected.</li>
+          <li><strong>Revised December 28, 2026</strong>: Updated for app version 1.6.0: the first-story steps it adds, that what you draw stays on your device, and how the App now behaves when play records are turned back on and how long an earlier age range result is followed (Section 2). No new type of information is collected.</li>
           <li><strong>Revised December 27, 2026</strong>: After checking this policy against the App again, added the guide records and choices kept on your device, the store rating prompt, details of the artwork download results, what happens to rejected records, the exceptions when you turn play records off and on again, and when copies made for statistics are deleted (Sections 2 and 3). The App does not collect anything new.</li>
           <li><strong>Revised December 26, 2026</strong>: Added how the App checks the age range provided by your app store, what stays only on your device, and when play records are not sent. The age range is never sent to us (Sections 1, 2, 3 and 8). Added the letter notification event and some first-story steps that were missing, so that the list of anonymous play-record events matches what the App actually sends (Section 2).</li>
           <li><strong>Revised December 18, 2026</strong>: Corrected the list of anonymous play-record events to match what the App actually sends (first-launch video and first-story steps added; purchase completion, which is not sent, removed; sending times completed).</li>
@@ -784,9 +784,9 @@ const chrome = {
         </ul>
 
         <h2>第15条 (改定)</h2>
-        <p>本プライバシーポリシーは、2027年1月14日から施行します（初回施行日: 2026年11月25日）。変更がある場合は、本ページを通じてお知らせします。</p>
+        <p>本プライバシーポリシーは、2026年12月28日から施行します（初回施行日: 2026年11月25日）。変更がある場合は、本ページを通じてお知らせします。</p>
         <ul>
-          <li><strong>2027年1月14日改定</strong>: アプリのバージョン1.6.0に合わせて、最初の物語の段階に加わる項目、指で描いた絵が端末にだけ残ること、プレイ記録を再びオンにしたときの動作と、以前の年齢層の結果に従う期間の変更を記載しました（第2条）。新しく集める情報の種類はありません。</li>
+          <li><strong>2026年12月28日改定</strong>: アプリのバージョン1.6.0に合わせて、最初の物語の段階に加わる項目、指で描いた絵が端末にだけ残ること、プレイ記録を再びオンにしたときの動作と、以前の年齢層の結果に従う期間の変更を記載しました（第2条）。新しく集める情報の種類はありません。</li>
           <li><strong>2026年12月27日改定</strong>: アプリの実際の動作と改めて照らし合わせ、端末に残る案内の記録と選択、ストアの評価画面、追加の絵のダウンロード結果の詳細、拒否された記録の扱い、プレイ記録をオフにしたときと再びオンにしたときの例外、統計用コピーの削除時期を加えました（第2条・第3条）。アプリが新たに集める情報はありません。</li>
           <li><strong>2026年12月26日改定</strong>: ストアが提供する年齢層の確認方法、端末にだけ残る情報、プレイ記録を送らない場合についての説明を追加しました。年齢層が当社に送信されることはありません（第1条・第2条・第3条・第8条）。匿名のプレイ記録のイベント一覧から抜けていた手紙の通知と、最初の物語の段階の一部を加え、アプリが実際に送るものに合わせました（第2条）。</li>
           <li><strong>2026年12月18日改定</strong>: 匿名のプレイ記録のイベント一覧を、アプリが実際に送るものに合わせて改めました（最初の動画・最初の物語の段階を追加、送っていない購入完了を削除、送信のタイミングを補足）。</li>

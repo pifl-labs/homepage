@@ -136,8 +136,8 @@ test('Haru pages use the 1.2.0 names and drop Korean-only, Korean-storefront, ol
 
 test('privacy pages carry the verified facts in every locale', { skip }, () => {
   const retention = { ko: '<strong>2년</strong>', en: '<strong>2 years</strong>', ja: '<strong>2年</strong>' };
-  // 시행일 2027-01-14: 앱 1.6.0 에 맞춰 고친 날(처음 시행 2026-11-25 와 12-18·12-26·12-27 개정도 제15조에 남긴다).
-  const effective = { ko: '시행일: 2027년 1월 14일', en: 'Effective Date: January 14, 2027', ja: '施行日: 2027年1月14日' };
+  // 시행일 2026-12-28: 앱 1.6.0 에 맞춰 고친 날(처음 시행 2026-11-25 와 12-18·12-26·12-27 개정도 제15조에 남긴다).
+  const effective = { ko: '시행일: 2026년 12월 28일', en: 'Effective Date: December 28, 2026', ja: '施行日: 2026年12月28日' };
   const revised = { ko: '2026년 12월 18일 개정', en: 'Revised December 18, 2026', ja: '2026年12月18日改定' };
   const firstEffective = { ko: '2026년 11월 25일', en: 'November 25, 2026', ja: '2026年11月25日' };
   // 끄는 곳·복원 버튼은 그 언어판 화면 글자로 먼저 적는다(한국어판 글자는 아래 공통 검사가 본다).
@@ -193,9 +193,9 @@ test('privacy pages describe app version 1.6.0 in every locale', { skip }, () =>
   // haru main(1.6.0): 첫 이야기 단계 다섯(analytics_flow.gd STEPS)·그린 그림은 기기에만(save_store.gd papers)·껐다 켠 동안은 보내지 않음(analytics_age.gd restart)·
   // 기한 지난 성인 결과와 승인 대기 결과(age_judge.gd). 1.5.1 에 남는 사람이 있어 버전을 함께 적는다.
   const facts = {
-    ko: ['앱 1.6.0 버전부터는 같은 식탁에서 봄에 할 일을 골랐을 때', '고른 일정과 그린 그림은 보내지 않음', '손가락으로 그린 그림도 보내지 않음', '앱 1.5.1 버전까지는 꺼 둔 동안의 진행 가운데', '꺼 둔 동안의 진행은 보내지 않고', "앱 1.6.0 버전부터 더 따르지 않고 '확인되지 않음'으로", '1년 30일까지', '위의 결과를 얼마나 오래 따를지를 정하는 데만', '<strong>2027년 1월 14일 개정</strong>'],
-    en: ['From app version 1.6.0, also once each when you choose what to do in spring', 'the schedule you chose and what you drew are not sent', 'What you draw is never sent to us either', 'in app versions up to 1.5.1 some of what happened while it was off', 'nothing that happened while it was off is sent', 'from app version 1.6.0, it no longer follows a result of 18 or older', '1 year and 30 days', 'how long to keep following the result described above', '<strong>Revised January 14, 2027</strong>'],
-    ja: ['アプリのバージョン1.6.0からは、同じ食卓で春にすることを選んだとき', '選んだ予定と描いた絵は送りません', '指で描いた絵も送信しません', 'アプリのバージョン1.5.1までは、オフの間の進行のうち', 'オフの間の進行は送らず', '18歳以上という結果には、アプリのバージョン1.6.0からは従わず', '1年と30日まで', '上記の結果にいつまで従うかを決めるためだけに', '<strong>2027年1月14日改定</strong>'],
+    ko: ['앱 1.6.0 버전부터는 같은 식탁에서 봄에 할 일을 골랐을 때', '고른 일정과 그린 그림은 보내지 않음', '손가락으로 그린 그림도 보내지 않음', '앱 1.5.1 버전까지는 꺼 둔 동안의 진행 가운데', '꺼 둔 동안의 진행은 보내지 않고', "앱 1.6.0 버전부터 더 따르지 않고 '확인되지 않음'으로", '1년 30일까지', '위의 결과를 얼마나 오래 따를지를 정하는 데만', '<strong>2026년 12월 28일 개정</strong>'],
+    en: ['From app version 1.6.0, also once each when you choose what to do in spring', 'the schedule you chose and what you drew are not sent', 'What you draw is never sent to us either', 'in app versions up to 1.5.1 some of what happened while it was off', 'nothing that happened while it was off is sent', 'from app version 1.6.0, it no longer follows a result of 18 or older', '1 year and 30 days', 'how long to keep following the result described above', '<strong>Revised December 28, 2026</strong>'],
+    ja: ['アプリのバージョン1.6.0からは、同じ食卓で春にすることを選んだとき', '選んだ予定と描いた絵は送りません', '指で描いた絵も送信しません', 'アプリのバージョン1.5.1までは、オフの間の進行のうち', 'オフの間の進行は送らず', '18歳以上という結果には、アプリのバージョン1.6.0からは従わず', '1年と30日まで', '上記の結果にいつまで従うかを決めるためだけに', '<strong>2026年12月28日改定</strong>'],
   };
   for (const locale of LOCALES) {
     const body = main(read(locale, 'privacy')).replaceAll('&#39;', "'");
