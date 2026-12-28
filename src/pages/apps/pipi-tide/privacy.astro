@@ -4,8 +4,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 ---
 <BaseLayout
   lang="en"
-  title={"Tide Friend Privacy Policy - PiFl Labs"}
-  description={"PiFl Labs Co., Ltd. Tide Friend (물때친구) app privacy policy — Korean tide tables, sun/moon times and marine weather. No account, location processed on-device, AdMob ads."}
+  title={"Tidewalk Privacy Policy - PiFl Labs"}
+  description={"PiFl Labs Co., Ltd. Tidewalk (물시계, formerly Tide Friend) app privacy policy — Korean tide tables, sun/moon times and marine weather. No account, location processed on-device, AdMob ads."}
   canonical="https://pifl-labs.com/en/apps/pipi-tide/privacy/"
   alternates={[{"hreflang":"en","href":"https://pifl-labs.com/en/apps/pipi-tide/privacy/"},{"hreflang":"ko","href":"https://pifl-labs.com/ko/apps/pipi-tide/privacy/"},{"hreflang":"x-default","href":"https://pifl-labs.com/ko/apps/pipi-tide/privacy/"}]}
   extraCss={["/styles.css"]}
@@ -13,21 +13,21 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 <section class="legal-hero">
         <div class="container">
             <a href="/" class="legal-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
-            <h1><i class="fas fa-shield-alt" aria-hidden="true"></i> <span class="text-gradient">Tide Friend Privacy Policy</span></h1>
-            <p class="legal-date">Effective Date: October 13, 2026</p>
+            <h1><i class="fas fa-shield-alt" aria-hidden="true"></i> <span class="text-gradient">Tidewalk Privacy Policy</span></h1>
+            <p class="legal-date">Effective Date: December 28, 2026</p>
         </div>
     </section>
 
     <main class="legal-page">
         <div class="container">
             <div class="legal-card">
-                <p>PiFl Labs Co., Ltd. ("Company", "we", "us") is committed to protecting your personal data. This Privacy Policy explains how information is handled when you use the mobile application <strong>Tide Friend</strong> (물때친구) — tide tables, sunrise/sunset and marine weather for tide stations along the Korean coast ("App"). For matters not covered here, our <a href="/privacy">general Privacy Policy</a> applies.</p>
+                <p>PiFl Labs Co., Ltd. ("Company", "we", "us") is committed to protecting your personal data. This Privacy Policy explains how information is handled when you use the mobile application <strong>Tidewalk</strong> (물시계; formerly Tide Friend) — tide tables, sunrise/sunset and marine weather for tide stations along the Korean coast ("App"). For matters not covered here, our <a href="/privacy">general Privacy Policy</a> applies.</p>
 
                 <p>The App has <strong>no account or login</strong> and no user-generated content. The tide, astronomical and weather data it shows are public data from the Korea Hydrographic and Oceanographic Agency, the Korea Meteorological Administration and the Korea Astronomy and Space Science Institute, processed on our servers, and contain no personal data. <strong>Your location is used only on your device to pick the nearest tide station and to calculate tide heights at your position; it is never sent to or stored on our servers.</strong></p>
 
                 <h2>1. Purpose of Processing</h2>
                 <ul>
-                    <li><strong>App functionality</strong>: Showing tide, sun/moon, weather and marine activity index information per station, selecting the nearest station and calculating tide heights at your position, remembering your last and favorite stations, scheduling tide alarms, and the home screen widget</li>
+                    <li><strong>App functionality</strong>: Showing tide, sun/moon, weather and marine activity index information per station, selecting the nearest station and calculating tide heights at your position, remembering your last and favorite stations and saved sea road visits, counting down to your head-back time, scheduling tide alarms, and the home screen widget</li>
                     <li><strong>Advertising</strong>: Banner ad serving and relevance via Google AdMob</li>
                     <li><strong>Customer support</strong>: Receiving and responding to email inquiries</li>
                 </ul>
@@ -55,13 +55,18 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>Collected automatically by the Google AdMob SDK (on iOS only after tracking consent)</td>
                         </tr>
                         <tr>
+                            <td>Age range (some regions)</td>
+                            <td>The age range that Google Play or the App Store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian approval is pending, and the time of the next check stay on your device, and they are not sent to our servers, advertisers or analytics tools. They are removed when you delete the App, but like other app data they may be included in your device’s own backups (such as iCloud Backup)</td>
+                            <td>Checked by the app on your device in some regions where the law requires it (from app version 1.4.2)</td>
+                        </tr>
+                        <tr>
                             <td>Service access logs</td>
                             <td>Request IP address, requested station code and date</td>
                             <td>Processed transiently as server access logs when the App reads our public-data cache (Firebase)</td>
                         </tr>
                         <tr>
                             <td>App settings</td>
-                            <td>Last selected station, favorite stations, chosen sea activities, tide alarm, tide-day counting and location-based tide settings, cached tide data for the widget</td>
+                            <td>Last selected station, favorite stations, chosen sea activities, tide alarm, tide-day counting and location-based tide settings, the countdown in progress (place and times), saved sea road visits (place and date), records used only to time rating requests (first and last day of use, number of days used, date and number of requests), cached tide data for the widget</td>
                             <td>Stored locally on the device (no external transmission)</td>
                         </tr>
                         <tr>
@@ -118,12 +123,13 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>EEA/UK users</strong>: The Google User Messaging Platform consent form lets you choose whether ad data may be processed.</li>
                 </ul>
                 <p>See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> for details on how Google AdMob processes data.</p>
+                <p>Starting with app version 1.4.2, in some regions where the law requires it, the App checks on your device the age range that Google Play or the App Store provides. The store may ask whether to share your age range with the App. You can use the basic features of the App, such as viewing tide tables, without sharing it. In those regions, if you are <strong>under 18, or the store did not provide the age range</strong>, Google AdMob ads and the tracking request stay off, and are turned off if they were already on. In this case, the descriptions of automatic ad collection in other sections do not apply. This check is used only to comply with the law. However, if the App cannot tell whether you are in one of these regions because your device or app store does not support this check (for example, iOS versions earlier than 26.2) or does not respond, this limit may not apply.</p>
 
                 <h2>7. App Permissions</h2>
-                <p>The App may request the following permissions. All are optional; if you deny them you can still choose a station manually and see all information (without notification permission, only tide alarms are unavailable).</p>
+                <p>The App may request the following permissions. All are optional; if you deny them you can still choose a station manually and see all information (without notification permission, only tide alarms and countdown alerts are unavailable).</p>
                 <ul>
                     <li><strong>Location (While Using the App)</strong>: Picks the nearest tide station automatically, sorts the station list by distance and calculates tide heights at your position on the device (for reference). Background location is never requested.</li>
-                    <li><strong>Notifications</strong>: Requested only when you turn on a tide alarm (before low tide, when the tide starts coming in, weekend tide summary) in Settings. Alarms are scheduled on the device; no push server is used and no information is sent to our servers for them.</li>
+                    <li><strong>Notifications</strong>: Requested only when you turn on a tide alarm (before low tide, when the tide starts coming in, weekend tide summary) in Settings or start a head-back countdown. Alarms are scheduled on the device; no push server is used and no information is sent to our servers for them.</li>
                     <li><strong>App Tracking Transparency (iOS)</strong>: Consent for ad relevance.</li>
                 </ul>
                 <p>The App does not request camera, microphone, contacts or photo library permissions.</p>
@@ -194,7 +200,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>If you are in the EEA or the UK, you have the rights of access, rectification, erasure, restriction, portability and objection under the GDPR. Ad-related processing is based on your consent given through the consent form (Section 6) and can be withdrawn at any time in the ad settings of your device.</p>
 
                 <h2>15. Changes to this Policy</h2>
-                <p>This Privacy Policy is effective from October 13, 2026. Compared with the previous version (effective October 5, 2026), it adds the notification permission, location-based tide heights and the settings stored on the device. Changes will be announced on this page.</p>
+                <p>This Privacy Policy is effective as of December 28, 2026 (changes: how the App checks the age range from your app store and what stays on your device added (Section 2); limits on ads by age range added (Section 6); previous version effective December 24, 2026). Changes will be announced on this page.</p>
             </div>
         </div>
     </main>

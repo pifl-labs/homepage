@@ -1,0 +1,47 @@
+{
+  "id": "dialogos-android-114-20261215",
+  "kind": "store-release-notes",
+  "checkedAt": "2026-12-15",
+  "platform": "android",
+  "version": "1.1.4",
+  "build": "24",
+  "date": "2026-12-11",
+  "dateBasis": "play-console-published",
+  "playConsole": {
+    "track": "production",
+    "status": "Available on Google Play",
+    "publishedKST": "2026-12-11 08:01",
+    "versionCodes": [
+      "24"
+    ]
+  },
+  "releaseNotes": {
+    "ko": "· 새 기능 '계속 듣기'(▶). 입력창이 비어 있을 때 ▶를 누르면, 아무것도 적지 않아도 철학자가 이어서 말해요. 대화창에 따로 말이 남지 않고, 한 번에 대화 1회로 세요.\n· 1:1에서 원전 구절을 인용한 답 뒤에 ▶를 누르면, 철학자가 그 구절을 되짚어 줘요. 어디서 나온 말인지, 왜 그렇게 생각했는지, 어디서 오해되기 쉬운지.\n· 향연의 '한마디 더 듣기'가 입력창의 ▶로 바뀌었어요. 다른 철학자가 생각을 하나 보태고, 당신에게 묻지는 않아요.\n· 입력창을 다듬었어요. 둥근 입력칸과, 글줄에 맞춘 조금 작은 버튼.",
+    "ja": "・新機能「続きを聞く」(▶)。入力欄が空のとき▶を押すと、何も書かなくても哲学者が話を続けます。トークに余計な言葉は残りません(1回の会話として数えます)。\n・1対1では、原典の一節を引いた答えのあとに▶を押すと、哲学者がその一節を振り返ります。どこから来た言葉か、なぜそう考えたか、どこで誤解されやすいか。\n・饗宴の「もう一言聞く」が入力欄の▶になりました。もう一人の哲学者が考えを一つ加え、あなたに問いかけはしません。\n・入力欄を整えました。角の丸い入力欄と、文字の行にそろう小さめのボタン。",
+    "en": "• New: Keep listening (▶). With the message box empty, tap ▶ and the philosopher goes on without you typing. Nothing extra appears in the chat; a tap counts as one message.\n• In a one-to-one chat, after a reply quoting a passage, ▶ revisits it: its source, the reasoning behind it, and where it is easily misread.\n• In the Symposium, \"Hear one more\" is now ▶: the other philosopher adds a thought and asks you nothing.\n• A refined message box: rounded, with a smaller button in line with your text."
+  },
+  "publicListing": {
+    "observedAt": "2026-12-15T01:34:03Z",
+    "markets": {
+      "KR": {
+        "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR",
+        "version": "1.1.4",
+        "updated": "2026. 12. 11.",
+        "releaseNotesLanguage": "ko"
+      },
+      "JP": {
+        "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ja&gl=JP",
+        "version": "1.1.4",
+        "updated": "2026/12/11",
+        "releaseNotesLanguage": "ja"
+      },
+      "US": {
+        "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=en&gl=US",
+        "version": "1.1.4",
+        "updated": "Dec 11, 2026",
+        "releaseNotesLanguage": "en"
+      }
+    }
+  },
+  "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus"
+}

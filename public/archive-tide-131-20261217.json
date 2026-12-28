@@ -1,0 +1,43 @@
+{
+  "app": "pipi-tide",
+  "observedAt": "2026-12-17",
+  "ios": {
+    "KR": {
+      "appId": 6820126418,
+      "bundleId": "com.pifl.pipi.tide",
+      "name": "물시계 - 바닷길·갯벌 물때 타이머",
+      "version": "1.3.1",
+      "releaseTimestamp": "2026-12-16T19:16:41Z",
+      "dateKST": "2026-12-17",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6820126418&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
+      "releaseNotes": "1.3.1 개선\n- 멀리 이동한 뒤 '내 위치로'를 누르면 거리와 가까운 순서가 새 위치 기준으로 바뀌어요\n- 홈 화면 위젯이 자정이 지난 뒤 전날 물때를 보여 주던 문제를 고쳤어요\n- 연결이 잠시 끊겨도 켜 둔 물때 알림이 지워지지 않아요\n- 개인정보·광고 동의 처리 개선, 안정성 업데이트",
+      "developerWebsite": "https://pifl-labs.com/ko/apps/pipi-tide/"
+    }
+  },
+  "android": {
+    "KR": {
+      "id": "pipi-tide-android-131-20261217",
+      "platform": "android",
+      "kind": "store-release-notes",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "packageId": "com.pifl.pipi.tide",
+      "name": "물시계 - 바닷길·갯벌 물때 타이머",
+      "version": "1.3.1",
+      "build": "18",
+      "checkedAt": "2026-12-17",
+      "date": "2026-12-17",
+      "dateBasis": "play-console-published",
+      "listingUpdated": "2026-12-17",
+      "releaseNotes": "1.3.1 개선\n- 멀리 이동한 뒤 '내 위치로'를 누르면 거리와 가까운 순서가 새 위치 기준으로 바뀌어요\n- 관측소를 바꾼 뒤 홈 화면 위젯에 이전 관측소 물때가 남던 문제를 고쳤어요\n- 연결이 잠시 끊겨도 켜 둔 물때 알림이 지워지지 않아요\n- 개인정보·광고 동의 처리 개선, 안정성 업데이트",
+      "playConsole": {
+        "track": "production",
+        "status": "Available on Google Play",
+        "publishedKST": "2026-12-17 00:49",
+        "versionCodes": [
+          "18"
+        ]
+      }
+    }
+  }
+}

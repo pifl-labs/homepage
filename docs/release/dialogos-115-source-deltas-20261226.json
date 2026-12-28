@@ -1,0 +1,22 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "fa186196c1be7e574283120c057e85c6116e99a40d2c06a59d4ccf4f0c81b3f3",
+    "afterSHA256": "9dc8e4aa74ed5fcdaf0f8e6b20bbe4c90168a7346cdbbdc3d2bdea05f4f9375b",
+    "deltas": [
+      {
+        "old": "    ios: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-12' },\n    android: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-15' },\n    checkedAt: '2026-11-02',\n  },\n  heroShot: 'home-20261116',",
+        "new": "    ios: { version: '1.1.5', updated: '2026-12-25', checkedAt: '2026-12-26' },\n    android: { version: '1.1.5', updated: '2026-12-24', checkedAt: '2026-12-26' },\n    checkedAt: '2026-11-02',\n  },\n  heroShot: 'home-20261116',"
+      }
+    ]
+  },
+  "src/components/AppLanding.astro": {
+    "beforeSHA256": "7a71b03f21220410adcb6ac93d6a2bc0483d7dad761d3ddd5746cbb29b5dd278",
+    "afterSHA256": "dbb41eecb83dc257d96433597eda10583d8570319c2295540d27e7943c5c25a5",
+    "deltas": [
+      {
+        "old": "          {slug === \"pipi-draw\" && <p>{({ ko: `예시 도안입니다. 등록정보에는 이전 화면이 남아 있어 ${submitted.version.split(\" \")[0]}의 모든 화면 변경을 보여주지는 않습니다.`, ja: `サンプル図案です。登録情報に以前の画面が残っており、${submitted.version.split(\" \")[0]}のすべての画面変更を示すものではありません。`, en: `Sample page shown. The listing still contains earlier screens and does not show every interface change in ${submitted.version.split(\" \")[0]}.` })[lang]}</p>}\n          {slug === \"dialogos\" && submitted.version === \"1.1.4 (24)\" && <p>{({ ko: '등록정보에는 1.1.1 화면이 그대로 있어 1.1.4에서 바뀐 입력창(▶ 계속 듣기)은 보이지 않습니다.', ja: '登録情報には1.1.1の画面が残っており、1.1.4で変わった入力欄（▶ 続きを聞く）は表示されていません。', en: 'The listing still shows the 1.1.1 screens, so the 1.1.4 message box (▶ Keep listening) is not shown.' })[lang]}</p>}",
+        "new": "          {slug === \"pipi-draw\" && <p>{({ ko: `예시 도안입니다. 등록정보에는 이전 화면이 남아 있어 ${submitted.version.split(\" \")[0]}의 모든 화면 변경을 보여주지는 않습니다.`, ja: `サンプル図案です。登録情報に以前の画面が残っており、${submitted.version.split(\" \")[0]}のすべての画面変更を示すものではありません。`, en: `Sample page shown. The listing still contains earlier screens and does not show every interface change in ${submitted.version.split(\" \")[0]}.` })[lang]}</p>}"
+      }
+    ]
+  }
+}

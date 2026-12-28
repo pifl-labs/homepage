@@ -1,0 +1,24 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "83b99015741daaa17019e40f5483fd0806bc74ae8a1abc1ee4adbd102677ef1b",
+    "afterSHA256": "8e4f0c7c35c815e078325dc8dee1f82590ccd00a6599f3454569cec65995b09f",
+    "deltas": [
+      {
+        "old": "  \"stores\": {\n    \"android\": \"https://play.google.com/store/apps/details?id=com.pifl.pipi.sky\"\n  },\n  \"release\": {\n    \"android\": {\n",
+        "new": "  \"stores\": {\n    \"ios\": \"https://apps.apple.com/app/id6797726159\",\n    \"android\": \"https://play.google.com/store/apps/details?id=com.pifl.pipi.sky\"\n  },\n  // iOS 1.0.0: Apple Lookup KR/JP/US 2026-12-07 (public/archive-sky-ios-100-20261207.json).\n  // updated is the KST day of currentVersionReleaseDate; Android keeps its own 2026-11 observation.\n  \"release\": {\n    \"ios\": {\n      \"version\": \"1.0.0\",\n      \"updated\": \"2026-12-07\",\n      \"checkedAt\": \"2026-12-07\"\n    },\n    \"android\": {\n"
+      },
+      {
+        "old": "마음에 드는 길목을 기기에 남길 수 있어요. Android에서 이용할 수 있어요.\",\n      \"featuresTitle\": \"하늘을 둘러보는 방법\",\n      \"ctaTitle\": \"Android에서 하늘을 만나세요\",\n",
+        "new": "마음에 드는 길목을 기기에 남길 수 있어요. iOS · Android에서 이용할 수 있어요.\",\n      \"featuresTitle\": \"하늘을 둘러보는 방법\",\n      \"ctaTitle\": \"공식 스토어에서 만나세요\",\n"
+      },
+      {
+        "old": "気になる場所を端末に記録できます。Androidで公開中です。\",\n      \"featuresTitle\": \"空の楽しみ方\",\n      \"ctaTitle\": \"Androidで空を眺めよう\",\n",
+        "new": "気になる場所を端末に記録できます。iOS・Androidで公開中です。\",\n      \"featuresTitle\": \"空の楽しみ方\",\n      \"ctaTitle\": \"公式ストアで入手\",\n"
+      },
+      {
+        "old": "then save a waypoint on your device. Available on Android.\",\n      \"featuresTitle\": \"Ways to explore the sky\",\n      \"ctaTitle\": \"Explore the sky on Android\",\n",
+        "new": "then save a waypoint on your device. Available on iOS and Android.\",\n      \"featuresTitle\": \"Ways to explore the sky\",\n      \"ctaTitle\": \"Find it on the official stores\",\n"
+      }
+    ]
+  }
+}

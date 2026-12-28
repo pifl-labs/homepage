@@ -1,0 +1,169 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+// Focus 1.2.5: in EN and JA the store description uses a longer name than
+// the item in Settings. Keep both names visible. The web timer is independent.
+const guide = {
+  ko: {
+    title: '한 문단에 5분',
+    task: '미뤄 둔 글에서 한 문단을 골라요. 5분 동안 읽고 기억에 남은 내용을 한 줄로 적어 보세요.',
+    link: '5분 웹 타이머 열기',
+    note: '05:00이 보이면 직접 시작하세요. 웹 기록은 앱과 별개예요.',
+    topics: [
+      {
+        title: '앱에서도 5분만 해 볼 수 있나요?',
+        steps: [
+          '‘설정’에서 ‘집중 시간 (분)’을 5로 맞추고, 항해 화면에서 ‘항해 시작’을 누르세요.',
+          '타이머는 5분이든 25분이든 무료예요. 집중 중에는 광고가 없지만 항해가 끝나면 나올 수 있어요.',
+        ],
+      },
+      {
+        title: '광고를 없애려면 어떻게 하나요?',
+        steps: [
+          '‘설정’의 ‘인앱 결제’에서 ‘평생 선장 라이선스’를 찾으세요.',
+          '광고만 없애는 일회성 구매예요. 구독료는 없어요. 구매하려면 스토어에서 먼저 금액을 확인하세요.',
+        ],
+      },
+      {
+        title: '이미 결제했는데 광고가 보여요',
+        steps: [
+          '다시 결제하지 마세요. 처음 결제한 스토어에서 같은 계정을 쓰는지 확인하세요.',
+          '앱 ‘설정’에서 ‘구매 복원’을 누르세요. 광고 제거 여부만 확인하며 항해 기록은 복구하지 않아요.',
+        ],
+      },
+    ],
+  },
+  ja: {
+    title: '5分で一段落',
+    task: '読みかけの|本を開いて、|タイマーを|スタート。|一段落だけ|読んで、|印象に残った|ことを|一行で|書いてみましょう。',
+    link: '5分のWebタイマーを開く',
+    note: '05:00の|表示を確認して|始めてください。|Webとアプリの|記録は別です。',
+    topics: [
+      {
+        title: 'アプリでも5分から始められますか？',
+        steps: [
+          '「設定」で|集中時間（分）を|5に合わせ、|航海画面で|「出航」を|タップします。',
+          '5分でも|25分でも|タイマーは|無料です。|集中中に|広告は出ませんが、|航海の後に|表示される|ことがあります。',
+        ],
+      },
+      {
+        title: '広告を消すには？',
+        steps: [
+          '「設定」から|「アプリ内課金」を|開きます。|アプリでの|表示名は|永久キャプテン。|ストアの|説明にある|「永久船長|ライセンス」と|同じ商品です。',
+          '広告を消すための|買い切り商品です。|購入は任意です。|金額は|購入前に|ストアで|ご確認ください。',
+        ],
+      },
+      {
+        title: '購入後も広告が出るときは？',
+        steps: [
+          '再購入せず、|購入時と同じ|ストアと|アカウントを|お使いか|ご確認ください。',
+          'アプリの|「設定」で|「購入を復元」を|タップします。|広告非表示の|購入を確認する|機能で、|航海の記録は|復元されません。',
+        ],
+      },
+    ],
+  },
+  en: {
+    title: 'One paragraph in five minutes',
+    task: 'Open a book you’ve been meaning to finish. Start the timer, read one paragraph and jot down one thought in your own words.',
+    link: 'Try five minutes online',
+    note: 'Start when you see 05:00. Web sessions stay separate from the app.',
+    topics: [
+      {
+        title: 'Can I start with five minutes in the app?',
+        steps: [
+          'Open ‘Settings’. Set ‘Focus Time (min)’ to 5, then return to the voyage screen and tap ‘Set Sail’.',
+          'Whether you pick 5 minutes or 25, the timer is free. Ads can appear after a voyage, but never during your focus time.',
+        ],
+      },
+      {
+        title: 'How do I remove ads?',
+        steps: [
+          'In ‘Settings’, look under ‘In-App Purchases’ for ‘Captain for Life’. The store description calls it the ‘Lifetime Captain License’.',
+          'Pay once to remove ads. There’s no subscription, and the purchase is optional. Check the price in your store first.',
+        ],
+      },
+      {
+        title: 'I paid but still see ads. What now?',
+        steps: [
+          'Don’t buy it again. Check that you’re using the same store and account you used for the purchase.',
+          'Open ‘Settings’ in the app and tap ‘Restore Purchases’. This checks for ad removal, not your voyage history.',
+        ],
+      },
+    ],
+  },
+}[lang];
+---
+<section class="container focus-start" aria-labelledby="focus-start" data-focus-start>
+  <div class="start-grid">
+    <header>
+      <h2 id="focus-start">{guide.title}</h2>
+      <p>{guide.task.split('|').map(phrase => <span>{phrase}</span>)}</p>
+      <a data-five href={`https://pipi-worlds.com/${lang}/pomodoro/?focus=5`} hreflang={lang}>
+        {guide.link}
+      </a>
+      <p class="note">{guide.note.split('|').map(phrase => <span>{phrase}</span>)}</p>
+    </header>
+    <div class="topics">
+      {guide.topics.map(({ title, steps }) => (
+        <details>
+          <summary>{title}</summary>
+          {steps.map(step => <p>{lang === 'ja'
+            ? step.split('|').map(phrase => <span>{phrase}</span>)
+            : step.split(/‘([^’]+)’/u).map((part, i) => i % 2 ? <strong>{part}</strong> : part)
+          }</p>)}
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .focus-start { padding-inline: max(12px, var(--page-gutter)); }
+  .start-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+    border-block: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+    line-height: 1.65;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .start-grid :lang(ko) { word-break: keep-all; }
+  .start-grid :lang(ja) { line-break: strict; word-break: auto-phrase; }
+  span:lang(ja) { display: inline-block; max-width: 100%; }
+  h2 {
+    margin-block: .25rem .6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    color: var(--text-primary);
+    line-height: 1.3;
+    text-wrap: balance;
+    scroll-margin-top: 7rem;
+  }
+  .note { font-size: .94rem; }
+  a, summary {
+    min-height: 44px;
+    padding-block: .6rem;
+    color: var(--text-primary);
+    font-weight: 700;
+    text-wrap: balance;
+    cursor: pointer;
+    scroll-margin-block: 7rem 4rem;
+    text-underline-offset: .25em;
+  }
+  a { display: inline-block; max-width: 100%; text-decoration: underline; }
+  a:hover { text-decoration-thickness: 2px; }
+  summary:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+  .topics { min-width: 0; }
+  details + details { border-top: 1px solid var(--border-default); }
+  details p { margin-block: .2rem .9rem; }
+  strong:lang(ko) { display: inline-block; max-width: 100%; }
+  summary::marker { color: var(--accent-highlight); }
+  strong { color: var(--text-primary); }
+  @media (max-width: 850px) { .start-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

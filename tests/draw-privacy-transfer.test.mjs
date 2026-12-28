@@ -10,7 +10,7 @@ const read = locale => readRepo(pagePath(locale));
 
 // 이번 판의 게시일. 게시가 한국시간 10월 1일을 넘기면 src/data/pipi-draw-privacy.mjs 의
 // DRAW_PRIVACY_EFFECTIVE_DATE 와 함께 이 값을 실제 게시일로 바꾼다(이전 시행일·변경 내용 문단은 자동으로 바뀐다).
-const CURRENT_EFFECTIVE_DATE = '2026-10-01';
+const CURRENT_EFFECTIVE_DATE = '2026-12-26';
 
 const entities = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
 const text = html => entities(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -159,18 +159,14 @@ const CHANGE_NOTES = {
   ko: {
     sameDay: ['AI 사진 변환 제공자에 OpenAI 추가', '모든 이전받는 자의 국외 이전 세부', '변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가',
       '분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정', '앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제'],
-    later: ['Google Gemini 연결 방식(Gemini API) 정정', 'Google(Firebase·Gemini API·AdMob·Google Play)과 Apple의 국외 이전 세부',
-      '변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가', '분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정',
-      '앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제'],
+    later: ['스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보(제2조)', '연령대에 따른 광고·분석·AI·변환권 구매 제한(제13조) 추가'],
     onlySameDay: 'OpenAI 추가',
     hardcodedDates: /2026년 10월 1일|2026년 6월 4일/,
   },
   ja: {
     sameDay: ['AI写真変換の提供者にOpenAIを追加', 'すべての移転先について国外移転の詳細', '変換ジョブの記録とAI結果の報告記録の項目・保有期間を追加',
       '分析・エラー・広告情報の自動収集を明記し写真の送信サイズを訂正', '本アプリで提供していないポイントパック・プレミアムサブスクリプションの課金の記載を削除'],
-    later: ['Google Geminiの接続方式(Gemini API)を訂正', 'Google(Firebase・Gemini API・AdMob・Google Play)とAppleへの国外移転の詳細',
-      '変換ジョブの記録とAI結果の報告記録の項目・保有期間を追加', '分析・エラー・広告情報の自動収集を明記し写真の送信サイズを訂正',
-      '本アプリで提供していないポイントパック・プレミアムサブスクリプションの課金の記載を削除'],
+    later: ['ストアが知らせる年齢層の確認方法と端末に残る情報(第2条)', '年齢層に応じた広告・分析・AI・変換チケット購入の制限(第13条)を追加'],
     onlySameDay: 'OpenAIを追加',
     hardcodedDates: /2026年10月1日|2026年6月4日/,
   },
@@ -178,10 +174,7 @@ const CHANGE_NOTES = {
     sameDay: ['OpenAI added as an AI photo conversion provider', 'added for every recipient', 'conversion job records and AI result reports added with their retention',
       'automatic collection of analytics, error, and ad data stated and photo upload sizes corrected',
       'point pack and premium subscription purchases, which the App does not offer, removed'],
-    later: ['Google Gemini connection method (Gemini API) corrected', 'added for Google (Firebase, Gemini API, AdMob, Google Play) and Apple',
-      'conversion job records and AI result reports added with their retention',
-      'automatic collection of analytics, error, and ad data stated and photo upload sizes corrected',
-      'point pack and premium subscription purchases, which the App does not offer, removed'],
+    later: ['how the App checks the age range from your app store and what stays on your device added (Section 2)', 'limits on ads, analytics, AI and conversion pack purchases by age range added (Section 13)'],
     onlySameDay: 'OpenAI added',
     hardcodedDates: /October 1, 2026|June 4, 2026/,
   },
@@ -329,6 +322,20 @@ for (const [locale, lang] of PAGES) {
     assert.doesNotMatch(purposes, R.offOffers, 'no point packs or premium subscription in the purposes');
 
     assert.ok(blockOf(page, lang, 'Google LLC (Firebase)').text.includes(R.firebase), 'Firebase transfer items');
+  });
+}
+
+// 앱은 스토어가 준 값은 저장하지 않지만 판정 구분(성인·13~17세·13세 미만·확인되지 않음)은 기기에 남긴다(pipi-draw#424).
+const AGE_NOTES = {
+  ko: ['스토어가 준 값은 저장하지 않으며, 기기에는 앱이 따를 구분(성인, 13~17세, 13세 미만, 확인되지 않음), 보호자 승인 대기 여부, 다음 확인 시각만 남습니다', '앱 버전 1.4.2부터', '대상 지역인지 알 수 없으면, 아래 제한이 적용되지 않을 수 있습니다', '만 18세 미만이거나 스토어가 연령대를 알려 주지 않은 경우', '이미 켜져 있었다면 끕니다', '만 13세 미만인 경우', '변환권을 판매하지 않습니다'],
+  ja: ['端末に残るのは、アプリが従う区分（成人、13〜17歳、13歳未満、未確認）、保護者の承認待ちかどうか、次に確認する時刻だけです', 'アプリのバージョン1.4.2から', '以下の制限が適用されないことがあります', '満18歳未満、またはストアが年齢層を知らせなかった場合', 'すでに有効だった場合は停止します', '満13歳未満の場合', '変換チケットを販売しません'],
+  en: ['Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian approval is pending, and the time of the next check stay on your device', 'app version 1.4.2', 'the limits below may not apply', 'Under 18, or the store did not provide the age range', 'turned off if they were already on', 'Under 13', 'conversion packs are not sold'],
+};
+for (const [dir, lang] of [['ko/', 'ko'], ['ja/', 'ja'], ['en/', 'en'], ['', 'en']]) {
+  test(`Draw ${dir || 'root'} policy: what the age range check keeps on the device is stated as it is`, () => {
+    const page = readFileSync(new URL(`../src/pages/${dir}apps/pipi-draw/privacy.astro`, import.meta.url), 'utf8');
+    for (const note of AGE_NOTES[lang]) assert.ok(page.includes(note), note);
+    assert.doesNotMatch(page, /연령대[는를]? 저장하(?:지|거나)|年齢層[はを]?保存し|age range is not stored/i);
   });
 }
 

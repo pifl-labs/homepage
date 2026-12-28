@@ -1,0 +1,83 @@
+{
+  "observedAt": "2026-12-15",
+  "slug": "dialogos",
+  "appStoreConnectRead": true,
+  "note": "Dialogos 1.1.4 (24) is public on the App Store (KR, JP, US) and on Google Play. App Store Connect was read with the read-only API: version 1.1.4 is READY_FOR_DISTRIBUTION with build 24, and its en-US iPhone 6.9\" listing carries the same four images as the 1.1.1 (21) set — each sourceFileChecksum equals the md5 recorded for store_assets/screenshots/20261119/ios/en in dialogos-111-listing-media-20261119.json. No new iOS screenshots were submitted with 1.1.4, so the submission WebP files stay; only the version, the review state and the asset URLs change.",
+  "source": "https://appstoreconnect.apple.com/apps/6780508628/distribution/ios/version/deliverable",
+  "publicLookup": {
+    "url": "https://itunes.apple.com/lookup?bundleId=com.pifl.pipi.thus&country={kr,us,jp}",
+    "checkedAt": "2026-12-15",
+    "results": {
+      "KR": {
+        "trackId": 6780508628,
+        "version": "1.1.4",
+        "currentVersionReleaseDate": "2026-12-11T14:36:16Z"
+      },
+      "US": {
+        "trackId": 6780508628,
+        "version": "1.1.4",
+        "currentVersionReleaseDate": "2026-12-11T14:36:16Z"
+      },
+      "JP": {
+        "trackId": 6780508628,
+        "version": "1.1.4",
+        "currentVersionReleaseDate": "2026-12-11T14:36:16Z"
+      }
+    }
+  },
+  "googlePlay": {
+    "checkedAt": "2026-12-15",
+    "playConsoleProduction": {
+      "version": "1.1.4",
+      "versionCodes": [
+        "24"
+      ],
+      "status": "Available on Google Play",
+      "publishedKST": "2026-12-11 08:01"
+    },
+    "publicListing": {
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=en_US&gl=US",
+      "version": "1.1.4",
+      "updated": "Dec 11, 2026"
+    }
+  },
+  "listingMedia": {
+    "version": "1.1.4",
+    "build": "24",
+    "state": "READY_FOR_DISTRIBUTION",
+    "language": "en-US",
+    "displayType": "APP_IPHONE_67",
+    "shotSources": [
+      "https://is1-ssl.mzstatic.com/image/thumb/meOr_mMdT-K1e0CH8bs0CQ/331x720bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/JD8MXyfiStgml1Uzpiti9w/331x720bb.png",
+      "https://is1-ssl.mzstatic.com/image/thumb/y3CHo56OJmnAXYno2IpxvA/331x720bb.png"
+    ],
+    "screenshots": [
+      {
+        "fileName": "iphone_0_home.png",
+        "sourceFileChecksum": "d5f909ef14c0bed40962f0c0dc21583d",
+        "sameFileAs": "store_assets/screenshots/20261119/ios/en/01_home.png",
+        "assetToken": "meOr_mMdT-K1e0CH8bs0CQ"
+      },
+      {
+        "fileName": "iphone_1_chat_marcus.png",
+        "sourceFileChecksum": "11daa7f65b4868e02986e78fb5ac046a",
+        "sameFileAs": "store_assets/screenshots/20261119/ios/en/02_chat_marcus.png",
+        "assetToken": "JD8MXyfiStgml1Uzpiti9w"
+      },
+      {
+        "fileName": "iphone_2_symposium.png",
+        "sourceFileChecksum": "3d9df56e84b0624f520eb1a9e1822645",
+        "sameFileAs": "store_assets/screenshots/20261119/ios/en/03_symposium.png",
+        "assetToken": "y3CHo56OJmnAXYno2IpxvA"
+      },
+      {
+        "fileName": "iphone_3_mentor_sheet.png",
+        "sourceFileChecksum": "e9145a673d40975a412e2e6204a4d52c",
+        "sameFileAs": "store_assets/screenshots/20261119/ios/en/04_mentor_sheet.png",
+        "assetToken": "bMZ02dkUziVaBo4WGc5eKA"
+      }
+    ],
+    "shotSourceNote": "App Store Connect asset URLs of the 1.1.4 en-US iPhone 6.9\" listing (first three), from imageAsset.templateUrl at 331x720 PNG."
+  }
+}

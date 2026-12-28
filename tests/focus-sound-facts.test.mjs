@@ -1,3 +1,4 @@
+import {currentIOS,currentAndroid,dec24Store} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,12 +6,15 @@ import {runInNewContext} from 'node:vm';
 const source = readFileSync(new URL('../src/data/apps.ts', import.meta.url),'utf8');
 const focusText = source.slice(source.indexOf('const focus: AppMeta = '), source.indexOf('\nconst hello: AppMeta'));
 const focus = runInNewContext(focusText.replace('const focus: AppMeta = ','const focus = ')+'\nfocus');
-test('Focus release label follows KR/JP/US public iOS1.1.0 and UTC release date',()=>{
- assert.equal(focus.release.ios.version,'1.2.0');
- assert.equal(focus.release.ios.updated,'2026-10-19');
- assert.equal(focus.release.ios.checkedAt,'2026-10-23');
- assert.equal(focus.release.checkedAt,'2026-09-30');
- assert.equal(focus.release.android,undefined,'do not infer an Android release');
+test('Focus release label follows the current KR/JP/US public release and UTC release date',()=>{
+ const a=JSON.parse(readFileSync(new URL('../docs/release/homepage-app-audit-20261102.json', import.meta.url), 'utf8')).apps.find(x=>x.slug==='pipi-focus');
+ assert.equal(focus.release.ios.version,currentIOS('pipi-focus').version);
+ assert.equal(focus.release.ios.updated,currentIOS('pipi-focus').currentVersionReleaseDate.slice(0,10));
+ assert.equal(focus.release.ios.checkedAt,dec24Store.observedAt);
+ assert.equal(focus.release.checkedAt,'2026-11-02');
+ // Android comes from its own public listing and production track, never from iOS.
+ assert.deepEqual(a.playProduction.map(r=>r.name),[a.android.en.version]);
+ assert.equal(focus.release.android.version,currentAndroid('pipi-focus').version);
 });
 test('English differentiated feature describes current public iOS1.1.0 Cabin Radio',()=>{
  const cards=focus.content.en.features;
@@ -39,7 +43,7 @@ test('KO/JA sound cards explain public iOS1.1.0 layering without Android parity 
 test('KO/JA existing availability CTA and three earlier feature icons remain',()=>{
  assert.equal(focus.content.ko.ctaSub,'iOS · Android에서 무료로.');
  assert.equal(focus.content.ja.ctaSub,'iOS · Android で無料。');
- for(const lang of ['ko','ja'])assert.equal(focus.content[lang].features.slice(0,3).map(x=>x.icon).join(','),'fa-ban,fa-wifi,fa-gem');
+ for(const lang of ['ko','ja'])assert.equal(focus.content[lang].features.slice(0,3).map(x=>x.icon).join(','),'fa-ban,fa-wifi,fa-ship');
 });
 
 test('Korean sound wrap protection is scoped to the Focus sound card only',()=>{

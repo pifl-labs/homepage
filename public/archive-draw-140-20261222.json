@@ -1,0 +1,90 @@
+{
+  "app": "pipi-draw",
+  "observedAt": "2026-12-22",
+  "ios": {
+    "KR": {
+      "appId": 6779071131,
+      "bundleId": "com.pifl.pipi.draw",
+      "name": "밑그림: 사진으로 만드는 색칠공부",
+      "version": "1.4.0",
+      "releaseTimestamp": "2026-12-21T20:31:27Z",
+      "dateKST": "2026-12-22",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6779071131&country=kr",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%B0%91%EA%B7%B8%EB%A6%BC-%EC%82%AC%EC%A7%84%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%83%89%EC%B9%A0%EA%B3%B5%EB%B6%80/id6779071131",
+      "releaseNotes": "새로 나온 '그림체 바꾸기'!\n\n• 사진이나 글로 만든 AI 밑그림을 순정만화 · 애니 · 민화 문양 · 픽셀 게임 등 30가지 그림체로 다시 그려 새 밑그림을 만들어요\n• 그림체 고르기는 무료, 다시 그릴 때 AI 변환 1회를 써요. 칠한 그림은 그대로 두고 처음 밑그림을 새로 그려요(칠한 색은 따라가지 않아요)\n• 결과 화면 · 내 그림 · 최근 작업 · 변환 기록 · AI 스케치 메뉴에서 시작해요\n• AI 스케치를 '밑그림 만들기·바꾸기' · '다른 그림 만들기' · 'AI 횟수 없이' 세 묶음으로 정리했어요. '내가 말한 그림'은 이제 '글로 밑그림'이에요\n• '사진 속 모습' · '새 장면'은 사진보다 먼저 골라요. 새 장면은 사진에 주인공이 될 사람이나 동물이 없으면 횟수를 쓰기 전에 알려 줘요\n• 변환 기록의 색칠 전 그림은 최근 30일 · 20장만 보여요\n• 견본 그림을 강아지 한 마리 · 아이 한 명으로 맞추고, 낱말 중간에서 줄이 바뀌던 문제를 고쳤어요"
+    },
+    "JP": {
+      "appId": 6779071131,
+      "bundleId": "com.pifl.pipi.draw",
+      "name": "下絵づくり：写真をぬりえに変換",
+      "version": "1.4.0",
+      "releaseTimestamp": "2026-12-21T20:31:27Z",
+      "dateKST": "2026-12-22",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6779071131&country=jp",
+      "storeUrl": "https://apps.apple.com/jp/app/%E4%B8%8B%E7%B5%B5%E3%81%A5%E3%81%8F%E3%82%8A-%E5%86%99%E7%9C%9F%E3%82%92%E3%81%AC%E3%82%8A%E3%81%88%E3%81%AB%E5%A4%89%E6%8F%9B/id6779071131",
+      "releaseNotes": "新登場！「絵柄を変える」\n\n• 写真やことばでつくったAI下絵を、少女マンガ・アニメ・民画の文様・ドット絵ゲームなど30種の絵柄から選んで描き直し、新しい下絵にします\n• 絵柄をえらぶのは無料、描き直すときにAI変換を1回使います。ぬった絵はそのまま残し、もとの下絵を新しく描き直します（ぬった色は引き継がれません）\n• 結果画面・「わたしの絵」・ホームの「最近の作業」・「変換の記録」・AIスケッチのメニューから始められます\n• AIスケッチ画面を「下絵をつくる・変える」「ほかの絵をつくる」「AIの回数を使わない」の3つにまとめました。「ことばで描く絵」は「ことばで下絵」になりました\n• 「写真のまま」「新しい場面」は写真を選ぶ前に選びます。新しい場面は、写真に主役になる人や動物がいないとき、回数を使う前にお知らせします\n• 「変換の記録」のぬる前の絵は、案内どおり最近30日・20枚だけ表示します\n• 見本の絵を1匹の犬・1人の子どもにそろえ、大きな文字で案内文が単語の途中で折り返さないようにしました"
+    },
+    "US": {
+      "appId": 6779071131,
+      "bundleId": "com.pifl.pipi.draw",
+      "name": "Photo Outlines: Coloring Book",
+      "version": "1.4.0",
+      "releaseTimestamp": "2026-12-21T20:31:27Z",
+      "dateKST": "2026-12-22",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6779071131&country=us",
+      "storeUrl": "https://apps.apple.com/us/app/photo-outlines-coloring-book/id6779071131",
+      "releaseNotes": "Redraw AI coloring pages in 30 styles!\n\n• \"Change style\" redraws an AI page from a photo or words in styles like Anime, Korean Folk Patterns or Pixel Game\n• Browsing is free; a redraw uses 1 AI conversion. A colored picture is kept and its original page is redrawn (colors don't carry over)\n• Find it on results, My Art, Conversion history and AI Sketch\n• AI Sketch is now three groups; \"Draw what I say\" is \"Page from Words\"\n• New scene checks for a person or animal before using a conversion"
+    }
+  },
+  "android": {
+    "id": "pipi-draw-android-140-20261222",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-22",
+    "platform": "android",
+    "version": "1.4.0",
+    "build": "72",
+    "date": "2026-12-21",
+    "dateBasis": "play-console-published",
+    "listingUpdated": "2026-12-21",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw",
+    "playConsole": {
+      "track": "production",
+      "status": "Available on Google Play",
+      "publishedKST": "2026-12-21 17:28",
+      "versionCodes": [
+        "72"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "새로 나온 '그림체 바꾸기'!\n\n• 사진이나 글로 만든 AI 밑그림을 순정만화 · 애니 · 민화 문양 · 픽셀 게임 등 30가지 그림체로 다시 그려 새 밑그림을 만들어요\n• 그림체 고르기는 무료, 다시 그릴 때 AI 변환 1회를 써요. 칠한 그림은 그대로 두고 처음 밑그림을 새로 그려요(칠한 색은 따라가지 않아요)\n• 결과 화면 · 내 그림 · 최근 작업 · 변환 기록 · AI 스케치 메뉴에서 시작해요\n• AI 스케치를 '밑그림 만들기·바꾸기' · '다른 그림 만들기' · 'AI 횟수 없이' 세 묶음으로 정리했어요. '내가 말한 그림'은 이제 '글로 밑그림'이에요\n• '사진 속 모습' · '새 장면'은 사진보다 먼저 골라요. 새 장면은 사진에 주인공이 될 사람이나 동물이 없으면 횟수를 쓰기 전에 알려 줘요\n• 변환 기록의 색칠 전 그림은 최근 30일 · 20장만 보여요\n• 견본 그림을 강아지 한 마리 · 아이 한 명으로 맞추고, 낱말 중간에서 줄이 바뀌던 문제를 고쳤어요",
+      "ja": "新登場！「絵柄を変える」\n\n• 写真やことばでつくったAI下絵を、少女マンガ・アニメ・民画の文様・ドット絵ゲームなど30種の絵柄から選んで描き直し、新しい下絵にします\n• 絵柄をえらぶのは無料、描き直すときにAI変換を1回使います。ぬった絵はそのまま残し、もとの下絵を新しく描き直します（ぬった色は引き継がれません）\n• 結果画面・「わたしの絵」・ホームの「最近の作業」・「変換の記録」・AIスケッチのメニューから始められます\n• AIスケッチ画面を「下絵をつくる・変える」「ほかの絵をつくる」「AIの回数を使わない」の3つにまとめました。「ことばで描く絵」は「ことばで下絵」になりました\n• 「写真のまま」「新しい場面」は写真を選ぶ前に選びます。新しい場面は、写真に主役になる人や動物がいないとき、回数を使う前にお知らせします\n• 「変換の記録」のぬる前の絵は、案内どおり最近30日・20枚だけ表示します\n• 見本の絵を1匹の犬・1人の子どもにそろえ、大きな文字で案内文が単語の途中で折り返さないようにしました",
+      "en": "Redraw AI coloring pages in 30 styles!\n\n• \"Change style\" redraws an AI page from a photo or words in styles like Anime, Korean Folk Patterns or Pixel Game\n• Browsing is free; a redraw uses 1 AI conversion. A colored picture is kept and its original page is redrawn (colors don't carry over)\n• Find it on results, My Art, Conversion history and AI Sketch\n• AI Sketch is now three groups; \"Draw what I say\" is \"Page from Words\"\n• New scene checks for a person or animal before using a conversion"
+    },
+    "publicListing": {
+      "observedAt": "2026-12-22T14:49:59Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=ko&gl=KR",
+          "name": "밑그림: AI 색칠도안 생성기",
+          "version": "1.4.0",
+          "updated": "2026. 12. 21.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=ja&gl=JP",
+          "name": "下絵づくり：AIぬりえジェネレーター",
+          "version": "1.4.0",
+          "updated": "2026/12/21",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=en&gl=US",
+          "name": "Photo Outlines: Coloring Book",
+          "version": "1.4.0",
+          "updated": "Dec 21, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  }
+}

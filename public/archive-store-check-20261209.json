@@ -1,0 +1,336 @@
+{
+  "observedAt": "2026-12-09",
+  "ios": {
+    "pipi-sky": {
+      "markets": {
+        "KR": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=kr",
+          "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159",
+          "version": "1.0.1",
+          "releaseTimestamp": "2026-12-08T21:38:08Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "버튼이 높이 슬라이더를 가리지 않아요. 자리가 좁으면 ‘구름 위를 날기’가 화면 위쪽에 비행기 아이콘으로 보여요.\n가로 화면에선 홈 버튼을, 작은 화면에선 음악 버튼을 더 쉽게 누를 수 있어요.\n음악을 가져오거나 지울 때 저장에 실패하면 기존 재생 목록을 그대로 두고 알려 드려요.\n하늘 화면의 안내 글자가 더 또렷해졌어요.\n위젯·일몰 알림·우주 전망대의 설명을 실제 동작에 맞게 고쳤어요.\n처음 위치 권한을 요청할 때는 대략적인 위치가 기본이에요."
+        },
+        "JP": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=jp",
+          "storeUrl": "https://apps.apple.com/jp/app/skylayer-%E9%9B%B2%E3%81%AE%E5%B1%A4%E3%81%8B%E3%82%89%E5%AE%87%E5%AE%99%E3%81%B8/id6797726159",
+          "version": "1.0.1",
+          "releaseTimestamp": "2026-12-08T21:38:08Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "高度スライダーにボタンが重ならないようにしました。画面が狭いときは「雲の上を飛ぶ」が上部に飛行機のアイコンで表示されます。\n横画面ではホームのボタンを、小さな画面では音楽の操作ボタンを押しやすくしました。\n曲の追加や削除を保存できないときは、元の再生リストを残してお知らせします。\n画面に出る案内の文字を読みやすくしました。\nウィジェットや日没の通知、宇宙展望台の説明を、実際の動作に合わせて見直しました。\n初めて位置情報の利用を許可する画面では、おおよその位置が初期設定です。"
+        },
+        "US": {
+          "appId": 6797726159,
+          "bundleId": "com.pifl.pipi.sky",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=us",
+          "storeUrl": "https://apps.apple.com/us/app/skylayer-clouds-to-space/id6797726159",
+          "version": "1.0.1",
+          "releaseTimestamp": "2026-12-08T21:38:08Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "Buttons no longer block the height slider. When space is tight, “Fly over the clouds” appears as a plane icon at the top.\nHome buttons are easier to tap in landscape, and music is easier to control on small screens.\nIf we can’t save a change when you add or remove a track, we keep your playlist as it was and let you know.\nTips on the sky screen are easier to read.\nDescriptions for widgets, sunset alerts, and the space observatory now match how they work.\nApproximate location is the default the first time the app asks for location access."
+        }
+      }
+    },
+    "dialogos": {
+      "markets": {
+        "KR": {
+          "appId": 6780508628,
+          "bundleId": "com.pifl.pipi.thus",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=kr",
+          "storeUrl": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628",
+          "version": "1.1.3",
+          "releaseTimestamp": "2026-12-09T04:03:07Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "· 새로 설치하면 기기 언어(한국어·일본어·영어)로 시작해요.\n· 세로가 짧은 화면이나 접는 기기에서도 입력창·보내기 버튼이 가려지지 않아요.\n· 같은 질문이 두 번 보내지던 드문 문제와, 무료 횟수가 새로 채워진 뒤에도 보내기가 막히던 문제를 고쳤어요.\n· 향연에서 화면 낭독이 말풍선마다 누구의 말인지 읽어 줘요.\n· 철학자 생몰 연대 표기, 동의 화면·상담 창구 안내 등 여러 곳의 문구와 줄바꿈을 다듬었어요."
+        },
+        "JP": {
+          "appId": 6780508628,
+          "bundleId": "com.pifl.pipi.thus",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=jp",
+          "storeUrl": "https://apps.apple.com/jp/app/dialogos-%E8%B3%A2%E8%80%85%E3%81%A8%E3%81%AE%E5%AF%BE%E8%A9%B1/id6780508628",
+          "version": "1.1.3",
+          "releaseTimestamp": "2026-12-09T04:03:07Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "・新しくインストールすると、端末の言語(日本語・韓国語・英語)で始まるようになりました。\n・縦が短い画面や折りたたみ端末でも、入力欄・送信ボタンが隠れないようにしました。\n・同じ質問が二度送られることがある問題と、無料回数が新しくなった後も送信できないことがある問題を修正しました。\n・饗宴では読み上げ機能が、吹き出しごとに誰の言葉かを読み上げます。\n・哲学者の生没年の表記、同意画面や相談窓口の案内など、いくつかの文言と改行を整えました。"
+        },
+        "US": {
+          "appId": 6780508628,
+          "bundleId": "com.pifl.pipi.thus",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=us",
+          "storeUrl": "https://apps.apple.com/us/app/dialogos-stoic-dialogues/id6780508628",
+          "version": "1.1.3",
+          "releaseTimestamp": "2026-12-09T04:03:07Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "• A fresh install now opens in your device's language (Korean, Japanese or English).\n• On short or folding screens, the message box and send button are no longer cut off.\n• Fixed a rare double send of the same question, and a case where sending stayed blocked after your free messages renewed.\n• In the Symposium, screen readers now say who is speaking on each reply.\n• Clearer wording and line breaks in several places, including the consent screen and helpline cards."
+        }
+      }
+    },
+    "pipi-focus": {
+      "markets": {
+        "KR": {
+          "appId": 6762258878,
+          "bundleId": "com.pifl.pipi.focus",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=kr",
+          "storeUrl": "https://apps.apple.com/kr/app/%EC%A7%91%EC%A4%91%ED%95%AD%ED%95%B4-%ED%8F%AC%EB%AA%A8%EB%8F%84%EB%A1%9C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6762258878",
+          "version": "1.2.5",
+          "releaseTimestamp": "2026-12-09T04:16:18Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "처음 시작한 날도, 잠깐 멈춘 날도 다시 항해하기 쉬워졌어요.\n- 난파 화면에서 '새 항해'를 누르면 바로 출항해요. 난파해도 세션 진척(예: 세션 2 / 4)은 처음으로 돌아가지 않아요\n- 첫 항해 전에는 지도에 빈 항해도와 '첫 항해를 시작하세요' 버튼이 보이고, 온보딩 첫 장에서 집중 타이머를 켜면 항해가 시작된다고 알려 드려요\n- 처음 12번의 항해를 마칠 때까지는 전면 광고가 더 드물게 나와요\n- 아직 못 찾은 보물을 누르면 보물이 나오는 규칙과 출현율을 보여 드리고, 조건을 채운 의상에는 '다음 완주 때 지급' 배지를 달았어요. 잠긴 섬의 해금 조건도 잘 보이게 했어요\n- 앱을 보는 중에 휴식이 끝나면 알림 배너가 화면을 가리지 않고, 알림이 오지 않을 때 설정 앱에서 켜는 방법을 정확히 안내해요\n- 항해 화면의 진척 표시를 '세션 1 / 4'로 바꾸고, 창 크기가 바뀌어도 시트와 배너가 잘리지 않게 했어요\n- 글자 대비, 낱말 중간 줄바꿈, 화면 읽기 안내를 다듬었어요\n항해 기록과 구매 내역은 그대로 유지됩니다."
+        },
+        "JP": {
+          "appId": 6762258878,
+          "bundleId": "com.pifl.pipi.focus",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=jp",
+          "storeUrl": "https://apps.apple.com/jp/app/%E9%9B%86%E4%B8%AD%E8%88%AA%E6%B5%B7-%E3%83%9D%E3%83%A2%E3%83%89%E3%83%BC%E3%83%AD%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC/id6762258878",
+          "version": "1.2.5",
+          "releaseTimestamp": "2026-12-09T04:16:18Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "はじめての日も、少し休んだ日も、また航海に出やすくなりました。\n- 難破画面で「新しい航海」をタップするとすぐに出航します。難破してもセッションの進み具合（例：セッション 2 / 4）は最初に戻りません\n- 最初の航海の前は、地図に空の航海図と「最初の航海に出ましょう」ボタンが表示され、オンボーディングの1枚目で集中タイマーをつけると航海が始まることをお知らせします\n- 最初の12回の航海を終えるまでは、全画面広告の表示回数が少なくなります\n- 未発見の宝物をタップすると宝物が出るルールと出現率を表示し、条件を満たした衣装には「次の完走で獲得」バッジを付けました。鍵付きの島の解放条件も見やすくしました\n- アプリを使っている間に休憩が終わっても通知バナーが画面を隠さず、通知が届かないときは設定アプリでオンにする方法を正しくご案内します\n- 航海画面の進み具合の表示を「セッション 1 / 4」にし、画面サイズが変わってもシートやバナーが切れないようにしました\n- 文字のコントラスト、単語の途中での改行、読み上げの案内を改善しました\n航海の記録や購入内容はそのまま引き継がれます。"
+        },
+        "US": {
+          "appId": 6762258878,
+          "bundleId": "com.pifl.pipi.focus",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=us",
+          "storeUrl": "https://apps.apple.com/us/app/pomodoro-at-sea-focus-timer/id6762258878",
+          "version": "1.2.5",
+          "releaseTimestamp": "2026-12-09T04:16:18Z",
+          "dateKST": "2026-12-09",
+          "releaseNotes": "Easier to set sail, on your very first voyage or right after a shipwreck.\n- Tap \"New Voyage\" after a shipwreck to set sail right away. A shipwreck no longer resets your session progress (for example, Session 2 / 4)\n- Before your first voyage, the Map shows an empty sea chart with a \"Start your first voyage\" button, and the first onboarding page explains that starting the focus timer sets sail\n- Full-screen ads now appear less often until you've finished 12 voyages\n- Tapping undiscovered treasure explains how treasure is earned and how often it appears, outfits that met their goal show \"Unlocks next voyage\", and locked island requirements are easier to read\n- If a break ends while you're using the app, the notification banner no longer covers the screen, and the tip for turning notifications back on now points to the right place in the Settings app\n- Session progress on the Voyage screen now reads \"Session 1 / 4\", and sheets and banners are no longer cut off when the window size changes\n- Better text contrast, cleaner line breaks in Korean and Japanese text, and clearer screen reader labels\nYour voyage history and purchases are kept."
+        }
+      }
+    },
+    "pipi-bridge": {
+      "markets": {
+        "KR": {
+          "appId": 6801205183,
+          "bundleId": "com.pifl.pipi.bridge",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=kr",
+          "storeUrl": "https://apps.apple.com/kr/app/korean-bridge-%EC%96%B4%EB%A6%B0%EC%9D%B4-%ED%95%9C%EA%B5%AD%EC%96%B4-%ED%95%9C%EA%B8%80-%EC%88%98%ED%95%99/id6801205183",
+          "version": "1.2.2",
+          "releaseTimestamp": "2026-11-23T05:48:28Z",
+          "dateKST": "2026-11-23",
+          "releaseNotes": "보호자·선생님 안내 문구를 5개 언어로 다듬었습니다. 진도 초기화 안내에는 지워지는 기록(끝낸 활동, 배움 단계, 이야기와 연습, 보상, 진행 표시)을 모두 적고 설정은 그대로라고 밝혔으며, '다루는 것'에 모든 배움 영역을 넣었습니다. 도서관·진행자 안내·요약 화면의 용어도 하나로 맞췄습니다."
+        },
+        "JP": {
+          "appId": 6801205183,
+          "bundleId": "com.pifl.pipi.bridge",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=jp",
+          "storeUrl": "https://apps.apple.com/jp/app/korean-bridge-%E5%AD%90%E3%81%A9%E3%82%82%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB-%E7%AE%97%E6%95%B0/id6801205183",
+          "version": "1.2.2",
+          "releaseTimestamp": "2026-11-23T05:48:28Z",
+          "dateKST": "2026-11-23",
+          "releaseNotes": "保護者・先生向けの案内文を5つの言語で見直しました。日本語では「共有セッション」「テーマ番号」「家庭学習の記録」「保護者・先生の確認」などの用語を統一し、図書館・教室の活動、進行役ガイド、進行役向けのまとめの言い回しを自然にしました。安全の案内も、本当に困ったときや緊急のときはすぐ大人に助けを求めることがはっきり伝わる表現に改めました。進み具合をリセットするときの確認画面には、消える記録（終えた活動・学びの段階・おはなしと練習・ごほうび・実施済みの印）をすべて示し、設定は残ることも明記しました。「教育内容の一覧」の「扱う内容」には、すべての分野を載せました。子ども向けの学習内容、データの扱い、アクセス許可に変更はありません。"
+        },
+        "US": {
+          "appId": 6801205183,
+          "bundleId": "com.pifl.pipi.bridge",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=us",
+          "storeUrl": "https://apps.apple.com/us/app/korean-bridge-hangul-for-kids/id6801205183",
+          "version": "1.2.2",
+          "releaseTimestamp": "2026-11-23T05:48:28Z",
+          "dateKST": "2026-11-23",
+          "releaseNotes": "Clearer help for parents and teachers in all five help languages. The learning stages now read Introduced, Growing and Solid; the reset message lists everything it erases (completed activities, learning stages, stories and practice, rewards and covered marks) and says settings stay; What it covers lists every learning area; and screen and button names match across the library, guide and summary screens."
+        }
+      }
+    },
+    "pipi-draw": {
+      "markets": {
+        "KR": {
+          "appId": 6779071131,
+          "bundleId": "com.pifl.pipi.draw",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=kr",
+          "storeUrl": "https://apps.apple.com/kr/app/%EB%B0%91%EA%B7%B8%EB%A6%BC-%EC%82%AC%EC%A7%84%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%83%89%EC%B9%A0%EA%B3%B5%EB%B6%80/id6779071131",
+          "version": "1.2.8",
+          "releaseTimestamp": "2026-12-01T19:15:45Z",
+          "dateKST": "2026-12-02",
+          "releaseNotes": "보안을 강화했어요. 서버와 주고받는 연결을 최신 보안 기준으로 바꾸고, 앱 기반을 새로 다듬었어요. 화면과 사용 방법은 그대로예요."
+        },
+        "JP": {
+          "appId": 6779071131,
+          "bundleId": "com.pifl.pipi.draw",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=jp",
+          "storeUrl": "https://apps.apple.com/jp/app/%E4%B8%8B%E7%B5%B5%E3%81%A5%E3%81%8F%E3%82%8A-%E5%86%99%E7%9C%9F%E3%82%92%E3%81%AC%E3%82%8A%E3%81%88%E3%81%AB%E5%A4%89%E6%8F%9B/id6779071131",
+          "version": "1.2.8",
+          "releaseTimestamp": "2026-12-01T19:15:45Z",
+          "dateKST": "2026-12-02",
+          "releaseNotes": "セキュリティを強化しました。サーバーとの通信を最新のセキュリティ基準に合わせ、アプリの土台を新しくしました。画面や使い方は変わりません。"
+        },
+        "US": {
+          "appId": 6779071131,
+          "bundleId": "com.pifl.pipi.draw",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=us",
+          "storeUrl": "https://apps.apple.com/us/app/photo-outlines-coloring-book/id6779071131",
+          "version": "1.2.8",
+          "releaseTimestamp": "2026-12-01T19:15:45Z",
+          "dateKST": "2026-12-02",
+          "releaseNotes": "Security update: connections to our servers now follow the latest security standards, and the app's foundation has been refreshed. Screens and how you use the app stay the same."
+        }
+      }
+    },
+    "haru": {
+      "markets": {
+        "KR": {
+          "appId": 6832961707,
+          "bundleId": "com.pifl.pipi.haru",
+          "sourceUrl": "https://itunes.apple.com/lookup?id=1893574694&entity=software&limit=100&country=kr",
+          "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88/id6832961707",
+          "version": "1.0.1",
+          "releaseTimestamp": "2026-12-08T14:09:58Z",
+          "dateKST": "2026-12-08",
+          "releaseNotes": "앱 크기를 줄였어요. 인물과 소품 그림을 가볍게 담아 더 빨리 내려받을 수 있어요."
+        }
+      }
+    }
+  },
+  "android": {
+    "pipi-bridge": {
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.bridge",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&gl=KR&hl=ko",
+          "version": "1.2.2",
+          "releaseNotes": "보호자·선생님 안내 문구를 5개 언어로 다듬었습니다. 진도 초기화 안내에는 지워지는 기록(끝낸 활동, 배움 단계, 이야기와 연습, 보상, 진행 표시)을 모두 적고 설정은 그대로라고 밝혔으며, '다루는 것'에 모든 배움 영역을 넣었습니다. 도서관·진행자 안내·요약 화면의 용어도 하나로 맞췄습니다.",
+          "listingUpdated": "2026-12-02"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.bridge",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&gl=JP&hl=ja",
+          "version": "1.2.2",
+          "releaseNotes": "保護者・先生向けの案内文を5つの言語で見直しました。日本語では「共有セッション」「テーマ番号」「家庭学習の記録」「保護者・先生の確認」などの用語を統一し、図書館・教室の活動、進行役ガイド、進行役向けのまとめの言い回しを自然にしました。安全の案内も、本当に困ったときや緊急のときはすぐ大人に助けを求めることがはっきり伝わる表現に改めました。進み具合をリセットするときの確認画面には、消える記録（終えた活動・学びの段階・おはなしと練習・ごほうび・実施済みの印）をすべて示し、設定は残ることも明記しました。「教育内容の一覧」の「扱う内容」には、すべての分野を載せました。子ども向けの学習内容、データの扱い、アクセス許可に変更はありません。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.bridge",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&gl=US&hl=en",
+          "version": "1.2.2",
+          "releaseNotes": "Clearer help for parents and teachers in all five help languages. The learning stages now read Introduced, Growing and Solid; the reset message lists everything it erases (completed activities, learning stages, stories and practice, rewards and covered marks) and says settings stay; What it covers lists every learning area; and screen and button names match across the library, guide and summary screens."
+        }
+      },
+      "production": {
+        "date": "2026-12-07",
+        "build": "31",
+        "displayedTime": "5:20 PM",
+        "basis": "Play Console Production > Releases: available on Google Play. Calendar date as displayed by Play Console; no time-zone conversion."
+      }
+    },
+    "pipi-focus": {
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.focus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&gl=KR&hl=ko",
+          "version": "1.2.5",
+          "releaseNotes": "처음 시작한 날도, 잠깐 멈춘 날도 다시 항해하기 쉬워졌어요.\n난파 화면에서 '새 항해'를 누르면 바로 출항하고, 난파해도 세션 진척은 처음으로 돌아가지 않아요.\n첫 항해 전 지도에는 빈 항해도와 '첫 항해를 시작하세요' 버튼이 생겼어요.\n처음 12번의 항해를 마칠 때까지는 전면 광고가 더 드물게 나와요.\n못 찾은 보물을 누르면 보물이 나오는 규칙을, 조건을 채운 의상에는 '다음 완주 때 지급' 배지를 보여 드려요.\n폴더블과 창 크기 변화, 글자 대비, 줄바꿈, 화면 읽기도 다듬었어요.",
+          "listingUpdated": "2026-12-08"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.focus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&gl=JP&hl=ja",
+          "version": "1.2.5",
+          "releaseNotes": "はじめての日も、少し休んだ日も、また航海に出やすくなりました。\n難破画面で「新しい航海」をタップするとすぐに出航し、難破してもセッションの進み具合は最初に戻りません。\n最初の航海の前は、地図に空の航海図と「最初の航海に出ましょう」ボタンが表示されます。\n最初の12回の航海を終えるまでは、全画面広告の表示回数が少なくなります。\n未発見の宝物をタップすると宝物が出るルールを、条件を満たした衣装には「次の完走で獲得」バッジを表示します。\n折りたたみ端末や画面サイズの変化、文字のコントラスト、改行、読み上げも改善しました。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.focus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&gl=US&hl=en",
+          "version": "1.2.5",
+          "releaseNotes": "Easier to set sail, on day one or right after a shipwreck.\n\"New Voyage\" after a shipwreck sets sail right away, and a shipwreck keeps your session progress.\nNew captains see an empty sea chart on the Map with a \"Start your first voyage\" button.\nFull-screen ads appear less often until you finish 12 voyages.\nUndiscovered treasure explains how it's earned; outfits that met their goal show \"Unlocks next voyage\".\nPlus: foldable and window size fixes, contrast, line breaks and screen reader labels."
+        }
+      },
+      "production": {
+        "date": "2026-12-09",
+        "build": "56",
+        "displayedTime": "12:31 AM",
+        "basis": "Play Console Production > Releases: available on Google Play. Calendar date as displayed by Play Console; no time-zone conversion."
+      }
+    },
+    "pipi-sky": {
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.sky",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+          "version": "1.0.1",
+          "releaseNotes": "• 버튼이 높이 슬라이더를 가리지 않아요. 자리가 좁으면 ‘구름 위를 날기’가 화면 위쪽에 비행기 아이콘으로 보여요.\n• 가로 화면에선 홈 버튼을, 작은 화면에선 음악 버튼을 더 쉽게 누를 수 있어요.\n• 음악을 가져오거나 지울 때 저장에 실패하면 기존 재생 목록을 그대로 두고 알려 드려요.\n• 하늘 화면의 안내 글자가 더 또렷해졌어요.\n• 위젯·일몰 알림·우주 전망대의 설명을 실제 동작에 맞게 고쳤어요.",
+          "listingUpdated": "2026-12-08"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.sky",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=JP&hl=ja",
+          "version": "1.0.1",
+          "releaseNotes": "• 高度スライダーにボタンが重ならないようにしました。画面が狭いときは「雲の上を飛ぶ」が上部に飛行機のアイコンで表示されます。\n• 横画面ではホームのボタンを、小さな画面では音楽の操作ボタンを押しやすくしました。\n• 曲の追加や削除を保存できないときは、元の再生リストを残してお知らせします。\n• 画面に出る案内の文字を読みやすくしました。\n• ウィジェットや日没の通知、宇宙展望台の説明を、実際の動作に合わせて見直しました。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.sky",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=US&hl=en",
+          "version": "1.0.1",
+          "releaseNotes": "• Buttons no longer block the height slider. When space is tight, “Fly over the clouds” appears as a plane icon at the top.\n• Home buttons are easier to tap in landscape, and music is easier to control on small screens.\n• If we can’t save a change when you add or remove a track, we keep your playlist as it was and let you know.\n• Tips on the sky screen are easier to read.\n• Descriptions for widgets, sunset alerts, and the space observatory now match how they work."
+        }
+      },
+      "production": {
+        "date": "2026-12-08",
+        "build": "58",
+        "displayedTime": "10:12 PM",
+        "basis": "Play Console Production > Releases: available on Google Play. Calendar date as displayed by Play Console; no time-zone conversion."
+      }
+    },
+    "dialogos": {
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.thus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=KR&hl=ko",
+          "version": "1.1.3",
+          "releaseNotes": "· 새로 설치하면 기기 언어(한국어·일본어·영어)로 시작해요.\n· 세로가 짧은 화면이나 접는 기기에서도 입력창·보내기 버튼이 가려지지 않아요.\n· 같은 질문이 두 번 보내지던 드문 문제와, 무료 횟수가 새로 채워진 뒤에도 보내기가 막히던 문제를 고쳤어요.\n· 향연에서 화면 낭독이 말풍선마다 누구의 말인지 읽어 줘요.\n· 철학자 생몰 연대 표기, 동의 화면·상담 창구 안내 등 여러 곳의 문구와 줄바꿈을 다듬었어요.",
+          "listingUpdated": "2026-12-09"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.thus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=JP&hl=ja",
+          "version": "1.1.3",
+          "releaseNotes": "・新しくインストールすると、端末の言語(日本語・韓国語・英語)で始まるようになりました。\n・縦が短い画面や折りたたみ端末でも、入力欄・送信ボタンが隠れないようにしました。\n・同じ質問が二度送られることがある問題と、無料回数が新しくなった後も送信できないことがある問題を修正しました。\n・饗宴では読み上げ機能が、吹き出しごとに誰の言葉かを読み上げます。\n・哲学者の生没年の表記、同意画面や相談窓口の案内など、いくつかの文言と改行を整えました。"
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.thus",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=US&hl=en",
+          "version": "1.1.3",
+          "releaseNotes": "• A fresh install now opens in your device's language (Korean, Japanese or English).\n• On short or folding screens, the message box and send button are no longer cut off.\n• Fixed a rare double send of the same question, and a case where sending stayed blocked after your free messages renewed.\n• In the Symposium, screen readers now say who is speaking on each reply.\n• Clearer wording and line breaks in several places, including the consent screen and helpline cards."
+        }
+      },
+      "production": {
+        "date": "2026-12-09",
+        "build": "23",
+        "displayedTime": "12:32 AM",
+        "basis": "Play Console Production > Releases: available on Google Play. Calendar date as displayed by Play Console; no time-zone conversion."
+      }
+    },
+    "pipi-legion": {
+      "markets": {
+        "KR": {
+          "packageId": "com.pifl.pipi.legion",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "version": "1.0.0",
+          "releaseNotes": "물레 군단을 소개해요. 룬 물레를 돌려 병사를 부르고 12웨이브를 막는 픽셀 로그라이크 디펜스예요. 무료로 이야기의 엔딩을 보고, 오늘의 판과 주간 도전도 즐겨 보세요.",
+          "listingUpdated": "2026-12-08"
+        },
+        "JP": {
+          "packageId": "com.pifl.pipi.legion",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "version": "1.0.0",
+          "releaseNotes": "Meet Spinfantry, a pixel roguelike defense game. Spin the rune wheel, build your army and hold the gate through 12 waves. Reach the story ending for free, or try Today's Game and the weekly Challenge."
+        },
+        "US": {
+          "packageId": "com.pifl.pipi.legion",
+          "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "version": "1.0.0",
+          "releaseNotes": "Meet Spinfantry, a pixel roguelike defense game. Spin the rune wheel, build your army and hold the gate through 12 waves. Reach the story ending for free, or try Today's Game and the weekly Challenge."
+        }
+      },
+      "production": {
+        "date": "2026-12-08",
+        "build": "12",
+        "displayedTime": "6:29 AM",
+        "basis": "Play Console Production > Releases: available on Google Play. Calendar date as displayed by Play Console; no time-zone conversion."
+      }
+    }
+  }
+}

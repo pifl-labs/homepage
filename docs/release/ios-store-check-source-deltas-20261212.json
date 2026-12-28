@@ -1,0 +1,32 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "af2dbb5b2e029f5dd3ddd7dc7b23aca66b4a7023654016bad98fc87479a113e9",
+    "afterSHA256": "8a11648d7edcf807c485649c0684d58e932c9ed1b3dce3bf3817352783b83f92",
+    "deltas": [
+      {
+        "old": "    ios: { version: '1.2.8', updated: '2026-12-02', checkedAt: '2026-12-09' },\n    // 2026-12-11: Android 1.3.0 (65) available in Play production; KO/JA/EN listings show 1.3.0. iOS 1.3.0 is still in review.",
+        "new": "    ios: { version: '1.3.0', updated: '2026-12-12', checkedAt: '2026-12-12' },\n    // iOS release date is in KST; Google Play keeps its separate production date."
+      },
+      {
+        "old": "만화 한 편에 AI 변환 1회를 쓰며, 현재 Android에서 이용할 수 있어요.",
+        "new": "만화 한 편에 AI 변환 1회를 써요. iOS와 Android에서 이용할 수 있어요."
+      },
+      {
+        "old": "現在はAndroidで利用できます。",
+        "new": "iOSとAndroidで利用できます。"
+      },
+      {
+        "old": "        { icon: 'fa-table-cells-large',   title: 'AI 4-Panel Comics', desc: 'Make a four-panel comic starring the person in your photo, or a child from the story. Choose from 6 comic styles and 8 stories or write your own, with AI lines, your own lines or no text. Each comic uses 1 AI conversion. Currently available on Android.' },",
+        "new": "        { icon: 'fa-table-cells-large',   title: 'AI 4-Panel Comics', desc: 'Make a four-panel comic starring the person in your photo, or a child from the story. Choose from 6 comic styles and 8 stories or write your own, with AI lines, your own lines or no text. Each comic uses 1 AI conversion. Available on iOS and Android.' },"
+      },
+      {
+        "old": "    ios: { version: '1.1.3', updated: '2026-12-09', checkedAt: '2026-12-09' },",
+        "new": "    ios: { version: '1.1.4', updated: '2026-12-11', checkedAt: '2026-12-12' },"
+      },
+      {
+        "old": "    ios: { version: '1.0.1', updated: '2026-12-08', checkedAt: '2026-12-09' },",
+        "new": "    ios: { version: '1.0.4', updated: '2026-12-12', checkedAt: '2026-12-12' },"
+      }
+    ]
+  }
+}

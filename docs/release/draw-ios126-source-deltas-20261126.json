@@ -1,0 +1,24 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "ed37680ffd41051196ff3bd023deef1d78eff9e555b560f544aab42db83f3d09",
+    "afterSHA256": "e12f3980bccf0360d25fc53cca8709526ad133ef9722556b3d3f2aa49e5308a1",
+    "deltas": [
+      {
+        "old": "    // updated는 iOS 공식 출시 시각의 UTC 날짜, Android는 Google Play 표시 날짜.\n    ios: { version: '1.2.5', updated: '2026-11-16', checkedAt: '2026-11-17' },\n",
+        "new": "    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 표시 날짜.\n    ios: { version: '1.2.6', updated: '2026-11-26', checkedAt: '2026-11-26' },\n"
+      },
+      {
+        "old": "        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요.' },\n",
+        "new": "        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. iOS에서는 내가 그린 그림을 조각 퍼즐로 즐길 수 있어요.' },\n"
+      },
+      {
+        "old": "        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。' },\n",
+        "new": "        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。iOSでは、描いた絵をジグソーパズルにして遊べます。' },\n"
+      },
+      {
+        "old": "        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color.' },\n",
+        "new": "        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. On iOS, turn your artwork into a jigsaw puzzle.' },\n"
+      }
+    ]
+  }
+}

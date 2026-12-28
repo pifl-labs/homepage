@@ -1,0 +1,39 @@
+{
+  "id": "pipi-draw-android-130-20261211",
+  "kind": "store-release-notes",
+  "checkedAt": "2026-12-11",
+  "platform": "android",
+  "version": "1.3.0",
+  "build": "65",
+  "date": "2026-12-11",
+  "dateBasis": "play-console-published",
+  "releaseNotes": {
+    "ko": "새로 나온 AI 네컷 만화!\n\n• 사진 속 주인공이 네 칸 만화의 주인공이 돼요. 사진이 없으면 이야기 속 아이가 주인공이에요\n• 이야기 8가지 중에서 고르거나 한두 문장으로 직접 써요\n• 만화체 6가지: 컬러 만화 · 흑백 만화 · 코믹스 · 또렷한 선 · 그림책 만화 · 색칠 만화\n• 대사는 AI 대사 · 직접 쓰기 · 대사 없이 중에서 골라요. 다 만든 뒤에도 제목과 대사를 고칠 수 있어요\n• 만화 한 편에 AI 변환 1회를 써요\n• AI 스케치 화면의 선택지가 그림 카드로 바뀌었어요",
+    "ja": "新登場！AI 4コマまんが\n\n• 写真の主人公が4コマまんがの主人公に。写真がなければ、おはなしの中の子が主人公です\n• おはなしは8つから選ぶか、1〜2文で自分で書けます\n• マンガの絵柄は6つ：カラーまんが・白黒マンガ・アメコミ・くっきり線・えほんマンガ・ぬりえマンガ\n• セリフは「AIのセリフ」「自分で書く」「セリフなし」から選べます。できあがった後も、タイトルとセリフを直せます\n• マンガ1作でAI変換を1回使います\n• AIスケッチ画面の選択肢が、絵のカードになりました",
+    "en": "New: AI 4-Panel Comics!\n\n• The person in your photo stars in a four-panel comic. No photo? A child from the story takes the lead\n• Pick one of 8 stories or write your own in a sentence or two\n• 6 comic styles: Color Comic, Manga, Comic Book, Clear Line, Storybook Comic and Color-In Comic\n• Lines: \"AI lines\", \"Write my own\" or \"No text\". You can edit the title and lines even after the comic is done\n• Each comic uses 1 AI conversion\n• Choices on the AI Sketch screen are now picture cards"
+  },
+  "publicListing": {
+    "observedAt": "2026-12-11T04:21:58Z",
+    "markets": {
+      "KR": {
+        "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=ko&gl=KR",
+        "version": "1.3.0",
+        "updated": "2026. 12. 11.",
+        "releaseNotesLanguage": "ko"
+      },
+      "JP": {
+        "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=ja&gl=JP",
+        "version": "1.3.0",
+        "updated": "2026/12/11",
+        "releaseNotesLanguage": "ja"
+      },
+      "US": {
+        "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=en&gl=US",
+        "version": "1.3.0",
+        "updated": "Dec 11, 2026",
+        "releaseNotesLanguage": "en"
+      }
+    }
+  },
+  "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw"
+}

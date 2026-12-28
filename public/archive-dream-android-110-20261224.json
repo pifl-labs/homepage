@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-12-24",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-24 at 07:19 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-dream-android-110-20261224": {
+      "app": "pipi-dream",
+      "platform": "android",
+      "version": "1.1.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=KR&hl=ko",
+          "name": "간밤: 말로 남기는 꿈 일기",
+          "version": "1.1.0",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "· 꿈 상징 사전이 120개에서 156개로 늘었어요. 기차, 문, 음식, 연인, 아이들, 숨기 같은 말도 찾아 붙여요.\n· 사전에 없는 말은 '내 상징'으로 만들고, 나에게 어떤 뜻인지 적어 둘 수 있어요. 그 뒤로 쓰는 꿈에서 저절로 찾아요.\n· 이미 남긴 꿈에서도 새 상징을 한 번 다시 찾아 붙여요. 직접 더하거나 뺀 상징은 그대로예요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=JP&hl=ja",
+          "name": "ゆうべ：話して残す夢日記",
+          "version": "1.1.0",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "・シンボル辞典が120個から156個に増えました。電車、ドア、食べ物、恋人、子ども、隠れることなども見つけます。\n・辞典にない言葉は「自分のシンボル」にして、自分にとっての意味を書いておけます。そのあとに書く夢から自動で見つけます。\n・これまでの夢からも、新しいシンボルを一度だけ探し直します。自分で追加したシンボルは残り、外したシンボルが付き直すことはありません。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=US&hl=en",
+          "name": "Yesternight: Dream Journal",
+          "version": "1.1.0",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "• The symbol dictionary grew from 120 to 156. It now finds trains, doors, food, romantic partners, children, hiding and more.\n• Make your own symbol for a word that isn't in the dictionary and write what it means to you. The app finds it in the dreams you write from then on.\n• Dreams you've already saved are searched once for the new symbols. Symbols you added or removed yourself stay as they are."
+        }
+      }
+    }
+  }
+}

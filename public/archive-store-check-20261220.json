@@ -1,0 +1,160 @@
+{
+  "observedAt": "2026-12-20",
+  "scope": "Public Korean, Japanese and US storefront version evidence. Android dates are the Korean Play listing update date, not rollout timestamps. No binary or approval inferred. Notes are paraphrased.",
+  "releases": {
+    "haru-ios-122-20261220": {
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.2.2",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+          "version": "1.2.2",
+          "source": "apple-version-history",
+          "releaseTimestamp": "2026-12-19T20:10:32Z",
+          "dateKST": "2026-12-20"
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%AB%E3%81%AE%E5%AD%A3%E7%AF%80-%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E8%82%B2%E6%88%90%E3%82%B2%E3%83%BC%E3%83%A0/id6832961707",
+          "version": "1.2.2",
+          "source": "apple-version-history",
+          "releaseTimestamp": "2026-12-19T20:10:32Z",
+          "dateKST": "2026-12-20"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/haru-seasons-cozy-life-sim/id6832961707",
+          "version": "1.2.2",
+          "source": "apple-version-history",
+          "releaseTimestamp": "2026-12-19T20:10:32Z",
+          "dateKST": "2026-12-20"
+        }
+      },
+      "notesSummary": "하루의 소원에 쓰이는 영어 표현을 더 자연스럽게 다듬음."
+    },
+    "haru-android-125-20261220": {
+      "app": "haru",
+      "platform": "android",
+      "version": "1.2.5",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+          "version": "1.2.5",
+          "listingUpdated": "2026-12-20",
+          "source": "play-public-listing"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ja",
+          "version": "1.2.5",
+          "source": "play-public-listing"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=en",
+          "version": "1.2.5",
+          "source": "play-public-listing"
+        }
+      },
+      "notesSummary": "9세 이후의 계절 문장 92줄과 쉬거나 놀거나 지친 날의 문장 45줄을 추가. 축제 결과, 일정 안내와 작은 화면 표시 개선."
+    },
+    "pipi-word-voyage-ios-151-20261220": {
+      "app": "pipi-word-voyage",
+      "platform": "ios",
+      "version": "1.5.1",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+          "version": "1.5.1",
+          "source": "apple-version-history",
+          "releaseTimestamp": "2026-12-20T02:18:42Z",
+          "dateKST": "2026-12-20"
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E8%88%AA%E6%B5%B7-%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%81%AE%E5%8D%98%E8%AA%9E%E3%83%91%E3%82%BA%E3%83%AB-%E3%82%B2%E3%83%BC%E3%83%A0/id6788949612",
+          "version": "1.5.1",
+          "source": "apple-version-history",
+          "releaseTimestamp": "2026-12-20T02:18:42Z",
+          "dateKST": "2026-12-20"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/hangul-voyage-korean-word-game/id6788949612",
+          "version": "1.5.1",
+          "source": "apple-version-history",
+          "releaseTimestamp": "2026-12-20T02:18:42Z",
+          "dateKST": "2026-12-20"
+        }
+      },
+      "notesSummary": "작은 화면 결과를 한 줄로 접고 펼침. 지도 로딩 재시도와 자정 무렵 도전장 날짜 오류 수정."
+    },
+    "pipi-word-voyage-android-151-20261220": {
+      "app": "pipi-word-voyage",
+      "platform": "android",
+      "version": "1.5.1",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&gl=KR&hl=ko",
+          "version": "1.5.1",
+          "listingUpdated": "2026-12-20",
+          "source": "play-public-listing"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&gl=JP&hl=ja",
+          "version": "1.5.1",
+          "source": "play-public-listing"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&gl=US&hl=en",
+          "version": "1.5.1",
+          "source": "play-public-listing"
+        }
+      },
+      "notesSummary": "작은 화면 결과를 한 줄로 접고 펼침. 지도 로딩 재시도와 자정 무렵 도전장 날짜 오류 수정."
+    },
+    "pipi-sky-android-115-20261220": {
+      "app": "pipi-sky",
+      "platform": "android",
+      "version": "1.1.5",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+          "version": "1.1.5",
+          "listingUpdated": "2026-12-19",
+          "source": "play-public-listing"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=JP&hl=ja",
+          "version": "1.1.5",
+          "source": "play-public-listing"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=US&hl=en",
+          "version": "1.1.5",
+          "source": "play-public-listing"
+        }
+      },
+      "notesSummary": "밤하늘의 유성을 1초 미만으로 스치는 작은 빛점과 가늘게 사라지는 꼬리로 개선."
+    },
+    "pipi-legion-android-1020-20261220": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.0.20",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "version": "1.0.20",
+          "listingUpdated": "2026-12-19",
+          "source": "play-public-listing"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "version": "1.0.20",
+          "source": "play-public-listing"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "version": "1.0.20",
+          "source": "play-public-listing"
+        }
+      },
+      "notesSummary": "할멈이 새 병종 카드를 추천. 장터에서 보물부터 보여 주고 선물 화면 머리글을 정리."
+    }
+  }
+}

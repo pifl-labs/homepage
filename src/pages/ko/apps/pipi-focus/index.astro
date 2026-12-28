@@ -1,4 +1,8 @@
 ---
 import AppLanding from '../../../../components/AppLanding.astro';
+import FocusStart from '../../../../components/FocusStart.astro';
+import { apps } from '../../../../data/apps';
 ---
-<AppLanding lang="ko" slug="pipi-focus" />
+<AppLanding lang="ko" slug="pipi-focus">
+  {apps['pipi-focus'].status === 'live' && <FocusStart slot="before-showcase" lang="ko" />}
+</AppLanding>

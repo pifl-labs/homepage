@@ -1,0 +1,113 @@
+---
+// The older fragment remains a valid entry point, but only the next exam is offered.
+---
+<section class="app-section" id="suneung-2028" aria-labelledby="suneung-title">
+  <div class="container" id="suneung-2027">
+    <div class="suneung-card">
+      <div class="suneung-event">
+        <h2 id="suneung-title">2028학년도 수능 날짜</h2>
+        <p class="suneung-date"><time datetime="2027-11-18">2027년 <span>11월 18일</span> 목요일</time></p>
+        <p>달력에 넣을 때는 학년도보다 한 해 앞선 <strong>2027년</strong>을 선택하세요.</p>
+        <div class="suneung-actions">
+          <a class="btn btn-primary" href="/assets/calendars/2028-suneung-date-ko.ics" type="text/calendar" download="2028-suneung-date-ko.ics">달력 파일 받기</a>
+          <a class="suneung-link" href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=103512&amp;lev=0&amp;m=020402&amp;s=moe">교육부 원문 확인</a>
+        </div>
+        <p class="suneung-note">시험일 하루만 담은 무료 ICS 파일이에요. 앱 설치 없이 받을 수 있고, 별도 알림은 넣지 않았어요.</p>
+      </div>
+      <div class="suneung-app-note">
+        <h3>수능까지 며칠 남았을까?</h3>
+        <p>그날까지 앱에 시험 날짜를 직접 넣어 보세요. 홈 화면 위젯에서 남은 날을 볼 수 있어요.</p>
+        <p>날짜 5개까지 무료예요. Pro를 한 번 결제하면 광고 없이 날짜를 원하는 만큼 추가할 수 있어요. 구독은 아닙니다.</p>
+        <a class="suneung-link" href="/ko/apps/pipi-dday/#main">맨 위에서 앱 선택하기</a>
+      </div>
+      <div class="suneung-foot">
+        <p>지난 시험: 2027학년도 수능은 2026년 11월 19일에 끝났어요.</p>
+        <p>교육부와 무관한 PiFl Labs의 안내입니다. 입실 시각과 준비물은 공식 공지에서 확인하세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #suneung-2027 { scroll-margin-top: 3rem; }
+  .suneung-date span { display: inline-block; }
+  .suneung-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .suneung-card h2,
+  .suneung-card h3 {
+    font: 700 1.125rem/1.45 var(--font-display);
+    text-wrap: balance;
+    margin-bottom: .55rem;
+  }
+  .suneung-card p { color: var(--text-secondary); text-wrap: pretty; }
+  .suneung-card .suneung-date {
+    margin-bottom: .75rem;
+    color: var(--text-primary);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .suneung-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    margin-block: 1rem;
+  }
+  .suneung-card a {
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .suneung-card a:focus-visible {
+    outline: 3px solid var(--text-primary);
+    outline-offset: 3px;
+  }
+  .suneung-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .suneung-link:hover { text-decoration-thickness: 2px; }
+  .suneung-app-note {
+    padding: clamp(.875rem, 2.5vw, 1.5rem);
+    background: var(--bg-base);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+  }
+  .suneung-app-note p + p, .suneung-app-note a { margin-top: .75rem; }
+  .suneung-foot, .suneung-note { font-size: .875rem; }
+  .suneung-foot {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border-default);
+    padding-top: 1rem;
+  }
+  .suneung-foot p + p { margin-top: .25rem; }
+  @media (max-width: 960px) {
+    .suneung-card { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 540px) {
+    .suneung-actions { flex-direction: column; align-items: stretch; }
+    .suneung-actions .btn { padding: .75rem; justify-content: center; }
+  }
+</style>

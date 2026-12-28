@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-23",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-23 at 00:14 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "gathering-scroll-android-110-20261223": {
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.1.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+          "name": "한 폭: 그림일기 엽서",
+          "version": "1.1.0",
+          "listingUpdated": "2026-12-22",
+          "source": "play-public-listing",
+          "releaseNotes": "매일 쓰는 앱이 되었어요. 내 일주일을 그림엽서로 만드는 그림일기예요.\n· 하루에 기분 하나와 물건 하나, 주가 끝나면 엽서 한 장\n· 바탕까지 서로 다른 아홉 가지 엽서\n· 뒷면은 그 주에 쓴 한 줄들로 된 편지. 나에게도, 이름을 써서 다른 사람에게도\n· 원하면 매일 알림\n모임 한 폭은 옆 탭에 그대로 있어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=JP&hl=ja",
+          "name": "一幅 — 絵日記はがき",
+          "version": "1.1.0",
+          "listingUpdated": "2026-12-22",
+          "source": "play-public-listing",
+          "releaseNotes": "毎日使えるアプリになりました。一週間を絵はがきにする絵日記です。\n・一日に気分ひとつと物ひとつ、週の終わりに絵はがきが一枚\n・下地まで違う九つの絵はがき\n・裏面はその週のひと言を並べた手紙。自分にも、名前を書いて誰かにも\n・お好みで毎日のお知らせ\n「集いの一幅」は隣のタブにそのままあります。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=US&hl=en",
+          "name": "Hanpok: Picture Diary Postcard",
+          "version": "1.1.0",
+          "listingUpdated": "2026-12-22",
+          "source": "play-public-listing",
+          "releaseNotes": "A new app for every day: a picture diary that turns your week into a postcard.\n• One mood and one thing a day, and a postcard when the week ends\n• Nine styles, each on its own material\n• Your lines as a letter on the back, to yourself or to someone you name\n• A daily reminder, if you want one\nThe gathering scroll is still here, in its own tab."
+        }
+      },
+      "notesSummary": "하루에 기분 하나와 물건 하나를 고르면 한 주가 끝날 때 그림엽서 한 장. 엽서 아홉 가지, 뒷면 편지, 선택형 매일 알림. 모임 한 폭은 옆 탭에 유지."
+    }
+  }
+}

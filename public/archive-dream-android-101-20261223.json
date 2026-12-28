@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-12-23",
+  "scope": "Public Google Play listing of one app read in Korea on 2026-12-23 at 22:34 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number.",
+  "releases": {
+    "pipi-dream-android-101-20261223": {
+      "app": "pipi-dream",
+      "platform": "android",
+      "version": "1.0.1",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=KR&hl=ko",
+          "name": "간밤: 말로 남기는 꿈 일기",
+          "version": "1.0.1",
+          "listingUpdated": "2026-12-23",
+          "source": "play-public-listing",
+          "releaseNotes": "· '글로 쓰기' 단추를 '꿈 남기기' 바로 위로 옮겨 찾기 쉬워졌어요.\n· 붙은 상징이 없는 꿈에도 비슷한 상징을 골라 풀이를 볼 수 있어요.\n· 저장과 되살리기를 더 튼튼하게 고쳐 녹음과 꿈 글을 잃을 일이 줄었어요.\n· 일본어와 영어 사전 표현을 다듬었어요."
+        }
+      }
+    }
+  }
+}

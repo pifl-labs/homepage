@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "010ed4edd505292d8170f4cbddf7ada1f394c93ece153c86a20c76625c5677d5",
+    "afterSHA256": "890e4842f3577089acb2bc20fa02dd8be1eb2b3d64b8b1f2ac504f72b4b5fe6c",
+    "deltas": [
+      {
+        "old": "    // iOS는 공개 시각의 한국 날짜, Android는 Google Play 프로덕션 게시일. See public/archive-draw-140-20261222.json.\n    ios: { version: '1.4.0', updated: '2026-12-22', checkedAt: '2026-12-22' },\n    android: { version: '1.4.0', updated: '2026-12-21', checkedAt: '2026-12-22' },",
+        "new": "    // iOS는 공개 시각의 한국 날짜(public/archive-draw-140-20261222.json), Android는 Google Play 프로덕션 게시일(public/archive-draw-android-142-20261226.json).\n    ios: { version: '1.4.0', updated: '2026-12-22', checkedAt: '2026-12-22' },\n    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },"
+      }
+    ]
+  }
+}

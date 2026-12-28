@@ -1,0 +1,24 @@
+{
+  "src/components/AppLanding.astro": {
+    "beforeSHA256": "5ec648ae3e59c086776b200aad13d8c82cc62c3978db729711a3c1f3df8b71b7",
+    "afterSHA256": "b54a89121c2bf3bdfe412146180a0d9c83697d7a04ff9ff213e849d4d991a38f",
+    "deltas": [
+      {
+        "old": "import { submissionMedia, submissionCopy } from \"../data/app-submission-media\";\n",
+        "new": "import { submissionMedia, submissionCopy, shotSrc, mediaDetail } from \"../data/app-submission-media\";\n"
+      },
+      {
+        "old": "const shots = submitted ? submitted.shots.map(s => ({ src: s.src, label",
+        "new": "const shots = submitted ? submitted.shots.map(s => ({ src: shotSrc(s, lang), label"
+      },
+      {
+        "old": "const heroSrc = submitted ? submitted.shots[submitted.previewIndex].src : ",
+        "new": "const heroSrc = submitted ? shotSrc(submitted.shots[submitted.previewIndex], lang) : "
+      },
+      {
+        "old": "          <p>{mediaCopy.detail}</p>\n",
+        "new": "          <p>{mediaDetail(submitted, lang)}</p>\n"
+      }
+    ]
+  }
+}

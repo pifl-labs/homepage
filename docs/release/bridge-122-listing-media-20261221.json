@@ -1,0 +1,228 @@
+{
+  "observedAt": "2026-12-21",
+  "slug": "pipi-bridge",
+  "appStoreConnectRead": false,
+  "note": "App Store Connect was not read for this record, so there are no asset URLs or sourceFileChecksum values here. The images are the committed App Store screenshots of the 1.2.2 (31) release in the pipi-bridge repository, pinned to the release commit. Each app page shows the screenshots of its own listing language (ko, ja, en-US).",
+  "appRepository": {
+    "screenshotCommit": "d4956618b9eb73d78e7ed13da0caea5230d57b5f",
+    "releaseRecord": "docs/release/1.2.2.md at pipi-bridge 48c796f: `upload_screenshots`, then `submit_review version:1.2.2 build:31` (2026-11-22); App Store 1.2.2 public since 2026-11-23T05:48:28Z (iTunes lookup, US); Google Play 1.2.2 public, confirmed 2026-12-07.",
+    "screenshotCheck": "tools/check_store_assets.py at the release commit: PASS (122 fingerprinted images, 10 localized copies, current source fingerprint). ios/fastlane/screenshots is unchanged between the release commit and 48c796f."
+  },
+  "publicStoreCheck": "public/archive-store-check-20261209.json",
+  "listingMedia": {
+    "version": "1.2.2",
+    "build": "31",
+    "pending": false,
+    "languages": [
+      "ko",
+      "ja",
+      "en-US"
+    ],
+    "shotSources": [
+      {
+        "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_01_onboarding.png",
+        "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_01_onboarding.png",
+        "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_01_onboarding.png"
+      },
+      {
+        "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_02_home.png",
+        "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_02_home.png",
+        "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_02_home.png"
+      },
+      {
+        "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_03_learn.png",
+        "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_03_learn.png",
+        "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_03_learn.png"
+      },
+      {
+        "ko": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ko/iphone_06_library.png",
+        "ja": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/ja/iphone_06_library.png",
+        "en": "https://github.com/pifl-labs/pipi-bridge/blob/d4956618b9eb73d78e7ed13da0caea5230d57b5f/ios/fastlane/screenshots/en-US/iphone_06_library.png"
+      }
+    ]
+  },
+  "conversion": "Pillow: RGB, LANCZOS resize to 540 px wide, WebP quality 84, method 6.",
+  "derived": {
+    "/assets/apps/pipi-bridge/submission/20261122-ko-1.webp": {
+      "from": "ios/fastlane/screenshots/ko/iphone_01_onboarding.png",
+      "fromSHA256": "4504e2528e1d3922d576c1ed3dc6e10670f1da1eb99c5f1491273edef3228ae5",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 28948,
+      "sha256": "842492ae93c5414d372808e2d4022c36017247072b65b72f834d4fefcc9a428a"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-ja-1.webp": {
+      "from": "ios/fastlane/screenshots/ja/iphone_01_onboarding.png",
+      "fromSHA256": "b2f47763b9562c9481323910e29f256f4628715d2abeda52596cf7c6ebaff2ba",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 37390,
+      "sha256": "51ec785fba23180a2b9d115ed4dbcc3ea521073945d44d50090d418258d166df"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-en-1.webp": {
+      "from": "ios/fastlane/screenshots/en-US/iphone_01_onboarding.png",
+      "fromSHA256": "d78717911d3742434450c897cd91c88743b4b28c56a3fe7900918ac5a6269d16",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 34184,
+      "sha256": "8047df22ccd10de7e1fc3108fb5e5ef1f978aa73db6c32021e1dd3f06dce5154"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-ko-2.webp": {
+      "from": "ios/fastlane/screenshots/ko/iphone_02_home.png",
+      "fromSHA256": "d4368e56351fe1d2b4fe00d31e644bb35d716a1af1b0322fdc8b279d0dfec663",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 20018,
+      "sha256": "b336a226dcd646c3475bf873af855d6fd63cd8bd14e2a1aedc6e09a1ce7079bc"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-ja-2.webp": {
+      "from": "ios/fastlane/screenshots/ja/iphone_02_home.png",
+      "fromSHA256": "671098f93b0d99b6b23fb5b7ed6745a9d64300886556e1855f7978cccbc83470",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 23486,
+      "sha256": "25cde15223782cf24a97a30becbb3a646d17ab3f258ae041f7836e08de93bea8"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-en-2.webp": {
+      "from": "ios/fastlane/screenshots/en-US/iphone_02_home.png",
+      "fromSHA256": "4a8eead0ea7b356e493b93e7f218b572e484c0da43c3308fb7e7390deabccd76",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 21886,
+      "sha256": "a5f81fd200c7953c63975a44909b48e9a1969d20c0338e315b645bda184a8e92"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-ko-3.webp": {
+      "from": "ios/fastlane/screenshots/ko/iphone_03_learn.png",
+      "fromSHA256": "b679c19c4429498a0efb03e1ae09c59176fcb7f47ca5f37fc73548a63835add8",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 35158,
+      "sha256": "a0a78bec078a467346ac86c245dd0ee415f726ddc98b017f68350dad1ea4108b"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-ja-3.webp": {
+      "from": "ios/fastlane/screenshots/ja/iphone_03_learn.png",
+      "fromSHA256": "166e44f8ea3ba98c0a69dccca916f6b7d30426587a2064d8cc72a26192ceba28",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 41050,
+      "sha256": "2c8a0c789a6d393228cbe6df2b172b5c5a712e70e1a17d6478521ceb5e846ebb"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-en-3.webp": {
+      "from": "ios/fastlane/screenshots/en-US/iphone_03_learn.png",
+      "fromSHA256": "543c369f99db159782ca0760adc4a61012239b2448d6453c2f1b22998552a322",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 40336,
+      "sha256": "a92b2d9d19c2e571f63267a95896379532816bc3aeb91df8d88d6b9e3fb90bb7"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-ko-4.webp": {
+      "from": "ios/fastlane/screenshots/ko/iphone_06_library.png",
+      "fromSHA256": "85dc0c592cd899a5548294bd3dcbaae93fed14c26dfe65181c30d7d90e844678",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 46956,
+      "sha256": "b2e0a48e009c6f4828be416b3517bf4f88825743386ef98c2311ece5c68d450a"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-ja-4.webp": {
+      "from": "ios/fastlane/screenshots/ja/iphone_06_library.png",
+      "fromSHA256": "8b7bdb00fa3ade4a51759ff8c1d2810a3c4f432a0171bbbdb4b602bdaa26432f",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 57212,
+      "sha256": "9204e2436e89f85105c3df4d8dbfd99221c69244f679d670bbb7391b52f80bdf"
+    },
+    "/assets/apps/pipi-bridge/submission/20261122-en-4.webp": {
+      "from": "ios/fastlane/screenshots/en-US/iphone_06_library.png",
+      "fromSHA256": "d63942baaaf77ae29ceac31087cb532832d32408ab592242c11b3def7fafd7f0",
+      "fromSize": [
+        1320,
+        2868
+      ],
+      "size": [
+        540,
+        1173
+      ],
+      "bytes": 57016,
+      "sha256": "1b5ed09d1c004cf4ed1c173154f4352d2ef045dd705546fbbf39543d39b32e1d"
+    }
+  },
+  "retired": {
+    "files": {
+      "/assets/apps/pipi-bridge/submission/20261023-2.webp": {
+        "bytes": 12734,
+        "sha256": "831007e79f1c0fa0f8f0cfc540cc5ff86fbcdc432208dc7990a46fc84de5bdd6"
+      },
+      "/assets/apps/pipi-bridge/submission/20261023-3.webp": {
+        "bytes": 24400,
+        "sha256": "96cbbe859f41504f1ddc632f7875c3858b3a5969b881838cc853405dce0ea879"
+      }
+    },
+    "reason": "1.0.2 (23) listing images no page uses any more. 20261023-1.webp stays: the release archive shows it as the 1.0.2 screen."
+  }
+}

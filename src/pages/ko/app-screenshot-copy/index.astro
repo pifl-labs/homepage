@@ -1,0 +1,77 @@
+---
+import BookLesson from '../../../components/BookLesson.astro';
+---
+<BookLesson topic="copy">
+  <p slot="intro">가게 문을 열기 전, 첫&nbsp;손님이 몇&nbsp;시에 오는지 궁금합니다. 아래 가상 앱의 예약 목록을 첫&nbsp;장에 넣는다면 어떤 문장을 붙이겠어요?</p>
+  <div class="exercise">
+    <figure>
+      <figcaption>오늘 예약</figcaption>
+      <div><time>14:30</time><span>기본 커트</span></div>
+      <div><time>16:00</time><span>염색</span></div>
+      <div><time>17:30</time><span>앞머리 커트</span></div>
+    </figure>
+    <div class="choices">
+      <h2>한&nbsp;줄씩 펼쳐서 비교하세요</h2>
+      <details>
+        <summary>똑똑한 예약 관리</summary>
+        <p>무엇이 똑똑한지 이 화면만으로는 알기 어렵습니다. ‘예약 관리’ 대신 손님이 오기 전에 확인할 내용을 적어 보세요.</p>
+      </details>
+      <details>
+        <summary>오늘 첫&nbsp;예약이 몇&nbsp;시인지 확인하세요</summary>
+        <p>이 장면에 맞는 문장입니다. 목록 제목은 오늘 예약이고 첫&nbsp;줄에 14:30이 보입니다. 이 화면만 봐도 언제 첫&nbsp;손님이 올지 알 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>자동 알림으로 빈자리 줄이기</summary>
+        <p>목록에 알림을 보냈다는 표시는 없습니다. 알림 전송 기록을 보여 줘도 빈자리가 줄었다는 효과까지 입증할 수는 없습니다.</p>
+      </details>
+    </div>
+  </div>
+  <section>
+    <h2>내 화면에 대입하기</h2>
+    <p>스크린샷을 줄여 놓고 첫&nbsp;문장을 가리세요. 지금 이 화면에서 직접 짚을 수 있는 단어나 숫자 두&nbsp;개를 찾습니다.</p>
+    <p>예를 들어 지출 앱에 ‘이번 주’와 ‘교통비’가 함께 보인다면 “이번 주 교통비는 얼마일까요?”라고 물을 수 있습니다. 금액이 보이지 않는다면 다른 화면을 고르세요.</p>
+    <p>첫&nbsp;장에서 예약 시간을 확인했다면 다음 질문은 “시간을 바꾸려면?”일 수 있습니다. 그때 예약 상세 화면으로 넘어가세요. 첫&nbsp;장에 두&nbsp;가지 일을 다 담을 필요는 없습니다.</p>
+    <a class="practice-file" href="/assets/printables/screenshot-copy-ko.txt" download>첫&nbsp;문장 연습장 무료로 받기 (TXT)</a>
+    <p>연습장에 가상의 예시와 빈칸이 있습니다. 실제 고객 이름이나 전화번호는 넣지 마세요.</p>
+  </section>
+</BookLesson>
+
+<style>
+  .exercise { display: flex; align-items: center; flex-wrap: wrap; gap: 1.8rem; margin-top: 2rem; }
+  figure {
+    flex: 1 1 15rem;
+    min-width: 0;
+    padding: 1rem;
+    border-radius: 1.1rem;
+    color: #102f34;
+    background: #e0f6ed;
+    box-shadow: var(--shadow-sm);
+  }
+  figcaption { font-size: 1.25em; font-weight: 800; margin-bottom: .9rem; }
+  figure div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15em .9em;
+    padding: .75em;
+    margin-top: .5rem;
+    color: #133740;
+    background: #fff;
+    border-radius: .6rem;
+    font-weight: 600;
+  }
+  time { font-weight: 800; font-variant-numeric: tabular-nums; }
+  figure div:first-of-type { background: #0a5153; color: #fff; }
+  .choices { flex: 1.4 1 19rem; min-width: 0; }
+  .choices h2 { font-size: 1.15em; }
+  details { border-bottom: 1px solid var(--border-strong); }
+  summary { padding-block: .8em; cursor: pointer; }
+  summary::marker { color: var(--accent-highlight); }
+  summary:hover { text-decoration: underline; }
+  details p { padding-top: .5em; padding-bottom: 1em; }
+  .practice-file + p { margin-top: .35em; }
+  @media (max-width: 400px) {
+    figure { padding: .8rem; }
+    figure div { padding: .55em; }
+  }
+</style>

@@ -1,0 +1,49 @@
+{
+  "id": "haru-store-20261217",
+  "kind": "store-check",
+  "observedAt": "2026-12-17",
+  "ios": {
+    "KR": {
+      "appId": 6832961707,
+      "bundleId": "com.pifl.pipi.haru",
+      "name": "하루의 계절: 육성 시뮬레이션",
+      "version": "1.1.1",
+      "releaseTimestamp": "2026-12-16T19:50:26Z",
+      "dateKST": "2026-12-17",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software",
+      "observedAt": "2026-12-16T23:20:59Z"
+    }
+  },
+  "android": {
+    "KR": {
+      "packageId": "com.pifl.pipi.haru",
+      "name": "하루의 계절: 육성 시뮬레이션",
+      "version": "1.1.1",
+      "listingUpdated": "2026-12-17",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "httpStatus": 200,
+      "observedAt": "2026-12-17T08:47:55Z",
+      "sourceBodySHA256": "6b7910f30b94e41a86710ef48cb6f0d3f3892132f2711c3420761ef100b8aef3"
+    },
+    "JP": {
+      "packageId": "com.pifl.pipi.haru",
+      "name": "하루의 계절: 육성 시뮬레이션",
+      "version": "1.1.1",
+      "listingUpdated": "2026-12-17",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ko",
+      "httpStatus": 200,
+      "observedAt": "2026-12-17T08:47:56Z",
+      "sourceBodySHA256": "6d68822c07f1b0f217b42719d3b0749774dc7ab2e2e626e5ce2341dd8d678b30"
+    },
+    "US": {
+      "packageId": "com.pifl.pipi.haru",
+      "name": "하루의 계절: 육성 시뮬레이션",
+      "version": "1.1.1",
+      "listingUpdated": "2026-12-17",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=ko",
+      "httpStatus": 200,
+      "observedAt": "2026-12-17T08:47:56Z",
+      "sourceBodySHA256": "1f87ee389992055f5ccecdd87a9a42582d3d41ed8e5d4c785a8e724ca5bf22cd"
+    }
+  }
+}

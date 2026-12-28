@@ -1,0 +1,322 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+// pipi-legion 슬러그는 2026-11-19부터 「물레 군단 / Spinfantry」(번들 com.pifl.pipi.legion)를 가리킨다.
+// 폐기된 해전 게임 '피피 군단전기 / PiPi Legion Chronicle'의 흔적이 남으면 스토어가 링크하는 방침이
+// 다른 앱을 설명하게 된다(Apple 5.1.1(i), 게임 저장소 정책 검토 B1).
+// 빌드 결과(dist/)를 검사한다. npm run build 뒤에 실행하며, dist/ 가 없으면 건너뛴다.
+const SITE = 'https://pifl-labs.com';
+const LOCALES = ['ko', 'en', 'ja'];
+const POLICY_PAGES = ['privacy', 'support'];
+const file = (prefix, page) => new URL(`../dist/${prefix ? `${prefix}/` : ''}apps/pipi-legion/${page ? `${page}/` : ''}index.html`, import.meta.url);
+const skip = !existsSync(file('ko', 'privacy')) && 'dist/ 가 없습니다 — npm run build 뒤에 실행하세요';
+const read = (prefix, page) => readFileSync(file(prefix, page), 'utf8');
+const url = (locale, page) => `${SITE}/${locale}/apps/pipi-legion/${page}/`;
+const canonical = html => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+const alternates = html => Object.fromEntries(
+  [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]),
+);
+const main = html => html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+const head = html => [html.match(/<title>([^<]*)<\/title>/)?.[1], html.match(/<meta name="description" content="([^"]*)"/)?.[1]].join('\n');
+const text = html => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
+
+// 각 페이지: [prefix, page] — page '' 는 랜딩.
+const ALL = [
+  ...LOCALES.flatMap(l => ['', ...POLICY_PAGES].map(p => [l, p])),
+  ...POLICY_PAGES.map(p => ['', p]),
+];
+const nameFor = prefix => (prefix === 'ko' ? '물레 군단' : 'Spinfantry');
+
+// 게임 저장소 test/l10n/arb_support.dart 의 금칙어·가챠 인접어(부분 문자열, 대소문자 무시) + 일본어 대응어.
+const BANNED = [
+  '베팅', '배팅', '배당', '배율', '잭팟', '대박', '카지노', '도박', '슬롯', '릴', '칩', '코인', '뽑기', '777', '올인', '더블업',
+  'bet', 'wager', 'payout', 'jackpot', 'casino', 'gambling', 'slot', 'reel', 'nudge', 'coin',
+  '뽑아', '뽑는', '뽑았', '뽑으', '가챠', 'gacha', 'pull',
+  'ガチャ', 'スロット', 'カジノ', 'ジャックポット', 'コイン', 'ギャンブル', '賭', 'リール', 'ベット',
+];
+// tool/check_store_site.py 의 RETIRED + 해전 게임 어휘.
+const RETIRED_ANYWHERE = /군단전기|Legion Chronicle|ピピ軍団戦記|함대 전투|fleet battle/i;
+const RETIRED_IN_BODY = /함대|기함|해상|나포|fleet|naval|flagship|broadside|艦隊|海戦|旗艦/i;
+// 게임 저장소 store_metadata_test.dart: 스토어 문구는 어린이를 겨냥하지 않는다(방침의 법정 고지 절은 예외).
+const CHILD_TARGETING = /어린이|키즈|초등|유아|\bkids?\b|\bchild(ren)?\b|\btoddlers?\b|\bpreschool|子ども|子供|キッズ/i;
+
+for (const [prefix, page] of ALL) {
+  const label = `${prefix || '(unprefixed)'} ${page || 'landing'}`;
+
+  test(`${label}: names this game and carries no trace of the retired naval game`, { skip }, () => {
+    const html = read(prefix, page);
+    assert.ok(html.includes(nameFor(prefix)), `does not name ${nameFor(prefix)}`);
+    assert.doesNotMatch(html, RETIRED_ANYWHERE);
+    assert.doesNotMatch(text(main(html)), RETIRED_IN_BODY);
+  });
+
+  test(`${label}: no banned or gacha-adjacent word in the title, description or body`, { skip }, () => {
+    const html = read(prefix, page);
+    const visible = `${head(html)}\n${text(main(html))}`.toLowerCase();
+    assert.deepEqual(BANNED.filter(w => visible.includes(w.toLowerCase())), []);
+  });
+
+  test(`${label}: emails stay obfuscated and the support address is present`, { skip }, () => {
+    const html = read(prefix, page);
+    assert.doesNotMatch(html, /mailto:/i);
+    assert.match(main(html), /data-email-user="support" data-email-domain="pifl-labs\.com"/);
+  });
+
+  test(`${label}: CEO-only values are visibly marked, never silent`, { skip }, () => {
+    const body = main(read(prefix, page));
+    const marks = [...body.matchAll(/<mark class="ceo-fill"[^>]*>([^<]*)<\/mark>/g)].map(m => m[1]);
+    const placeholders = [...text(body).matchAll(/\((대표 확인|CEO to confirm)[^)]*\)/g)].map(m => m[0]);
+    assert.deepEqual(placeholders, marks, 'every placeholder sits in <mark class="ceo-fill">');
+  });
+}
+
+for (const [prefix, page] of ALL.filter(([, p]) => p !== 'privacy')) {
+  test(`${prefix || '(unprefixed)'} ${page || 'landing'}: copy does not target children`, { skip }, () => {
+    assert.doesNotMatch(text(main(read(prefix, page))), CHILD_TARGETING);
+  });
+}
+
+for (const page of POLICY_PAGES) {
+  for (const locale of LOCALES) {
+    test(`${locale} ${page}: own canonical, ko/en/ja hreflang and x-default /ko/`, { skip }, () => {
+      const html = read(locale, page);
+      assert.match(html, new RegExp(`<html lang="${locale}"`));
+      assert.equal(canonical(html), url(locale, page));
+      assert.deepEqual(alternates(html), { en: url('en', page), ko: url('ko', page), ja: url('ja', page), 'x-default': url('ko', page) });
+    });
+  }
+  test(`unprefixed ${page} renders English with the /en/ canonical`, { skip }, () => {
+    const html = read('', page);
+    assert.match(html, /<html lang="en"/);
+    assert.equal(canonical(html), url('en', page));
+  });
+}
+
+test('each store-linked policy URL serves its own language body', { skip }, () => {
+  assert.match(read('ko', 'privacy'), /<h1[^>]*>[\s\S]*?물레 군단 개인정보처리방침[\s\S]*?<\/h1>/);
+  assert.doesNotMatch(main(read('ko', 'privacy')), /Spinfantry Privacy Policy|The short version/);
+  assert.match(read('en', 'privacy'), /<h1[^>]*>[\s\S]*?Spinfantry Privacy Policy[\s\S]*?<\/h1>/);
+  assert.doesNotMatch(main(read('en', 'privacy')), /개인정보처리방침|한눈에 보기/);
+  // 게임은 일본어도 지원한다(1.0.8부터). 방침은 일본어 요약 + 영어 정문.
+  const ja = main(read('ja', 'privacy'));
+  assert.match(ja, /日本語・韓国語・英語で遊べます/);
+  assert.match(ja, /<article[^>]*lang="en"[\s\S]*Spinfantry Privacy Policy/);
+});
+
+// 2026-12-07 대표 결정: 출시판(1.0)은 정식판 1회 구매와 선택형 순위표를 켜고 광고는 없다(게임 저장소 build10-spec §3·§5).
+test('the release policy states the Full Version purchase plainly and the stores handle payment', { skip }, () => {
+  const ko = text(main(read('ko', 'privacy')));
+  const en = text(main(read('en', 'privacy')));
+  assert.match(ko, /4\. 인앱 구매/);
+  assert.doesNotMatch(ko, /제공하는 경우/);
+  assert.match(ko, /결제는 Apple\(App Store\) 또는 Google\(Google Play\)이 직접 처리/);
+  assert.match(en, /4\. In-app purchase/);
+  assert.doesNotMatch(en, /where offered/);
+  assert.match(text(main(read('ko', ''))), /정식판\(1회 구매\)은 선택/);
+  assert.match(text(main(read('en', ''))), /Full Version is optional/);
+  for (const prefix of LOCALES) assert.doesNotMatch(text(main(read(prefix, ''))), /인앱 구매 없음|No in-app purchases|課金なし/);
+});
+
+test('leaderboards are disclosed as opt-in, platform-run, and never routed through us', { skip }, () => {
+  const ko = text(main(read('ko', 'privacy'))).replace(/\s+/g, ' ');
+  const en = text(main(read('en', 'privacy'))).replace(/\s+/g, ' ');
+  assert.match(ko, /순위표마다 점수를 게시할지\s+이용자가 따로 고르며/);
+  assert.match(ko, /Game Center/);
+  assert.match(ko, /Google Play 게임즈 서비스/);
+  assert.match(ko, /회사 서버를 거치지 않습니다/);
+  assert.match(en, /You choose separately for each one/);
+  assert.match(en, /does not pass through our servers/);
+  // 순위표가 생겼으니 '인터넷에 연결하지 않음'·'데이터 수집 없음'을 단정하면 안 된다(Play 데이터 보안과 어긋남).
+  for (const prefix of LOCALES) {
+    for (const page of ['', 'privacy']) {
+      const body = `${head(read(prefix, page))}\n${text(main(read(prefix, page)))}`;
+      assert.doesNotMatch(body, /인터넷에 연결하지 않아요|does not connect to the internet|インターネットに接続しません|데이터 수집(이)? 없|no data collection|データ収集な/i, `${prefix} ${page || 'landing'}`);
+    }
+  }
+});
+
+test('email support discloses Google Workspace as processor and overseas transfer', { skip }, () => {
+  assert.match(text(main(read('ko', 'privacy'))), /Google LLC \(Google Workspace\)[\s\S]*이전 국가: 미국/);
+  assert.match(text(main(read('en', 'privacy'))), /Google LLC \(Google Workspace\)[\s\S]*Country: United States/);
+  // 법 제28조의8 고지 항목: 이전받는 자의 연락처와 거부 방법(하루의 계절·스도쿠와 같은 항목).
+  assert.match(text(main(read('ko', 'privacy'))), /1600 Amphitheatre Parkway[\s\S]*이전 거부 방법과 효과/);
+  assert.match(text(main(read('en', 'privacy'))), /1600 Amphitheatre Parkway[\s\S]*How to refuse a transfer/);
+});
+
+// 빌드 10: 앱은 시작 때 로그인을 부르지 않지만 Play Games 가 자동 인증할 수 있다(게임 저장소 feat/b10-platform 093f6b1).
+test('internet use names Android Play Games auto sign-in, and "no collection" is scoped to the app', { skip }, () => {
+  const ko = text(main(read('ko', 'privacy'))).replace(/\s+/g, ' ');
+  const en = text(main(read('en', 'privacy'))).replace(/\s+/g, ' ');
+  assert.match(ko, /앱이 인터넷을 쓰는 때는 순위표 게시·조회와 Android의 Google Play 게임즈 자동 로그인/);
+  assert.match(ko, /게시를 고르지 않아도[^.]*자동으로 로그인될 수 있습니다/);
+  assert.match(en, /internet to post and view leaderboards and for Google Play Games' automatic sign-in on Android/);
+  assert.doesNotMatch(ko, /인터넷을 쓰는 때는[^.]*뿐입니다/);
+  assert.doesNotMatch(en, /uses the internet only/);
+  assert.match(ko, /회사는 앱을 통해 이름/);
+  assert.match(en, /location through the app/);
+});
+
+test('the published policy has its effective date and no CEO placeholder left', { skip }, () => {
+  for (const prefix of ['ko', 'en', 'ja', '']) {
+    const html = read(prefix, 'privacy');
+    assert.doesNotMatch(html, /<mark class="ceo-fill"/, `${prefix || '(unprefixed)'} privacy`);
+    assert.doesNotMatch(text(html), /대표 확인|CEO to confirm/);
+  }
+  assert.match(text(read('ko', 'privacy')), /시행일: 2026년 12월 25일/);
+  assert.match(text(read('en', 'privacy')), /Effective: December 25, 2026/);
+});
+
+test('the landing promotes the Android release only', { skip }, () => {
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    assert.doesNotMatch(html, /href="https:\/\/apps\.apple\.com\//);
+    assert.match(html, /data-store-link="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.pifl\.pipi\.legion"/);
+    assert.match(html, /"operatingSystem":"Android"/);
+    assert.match(html, /"applicationCategory":"GameApplication"/);
+  }
+});
+
+// 1.0.8 부터 게임에 일본어가 있다. 앱 소개와 지원 페이지는 세 언어를 말하고, 한국어·영어뿐이라는 옛 문장은 남지 않는다.
+test('the landing and support pages name all three game languages', { skip }, () => {
+  assert.match(text(main(read('ko', ''))), /한국어·영어·일본어를 지원/);
+  assert.match(text(main(read('en', ''))), /In English, Korean and Japanese/);
+  assert.match(text(main(read('ja', ''))), /日本語・英語・韓国語に対応/);
+  assert.match(text(main(read('ja', 'support'))), /日本語・英語・韓国語で遊べます/);
+  for (const page of ['', 'support']) {
+    const html = read('ja', page);
+    assert.doesNotMatch(`${head(html)}\n${text(main(html))}`, /韓国語と英語|韓国語・英語対応|日本語表示はありません/, page || 'landing');
+  }
+});
+
+// 휴대폰 폭에서 일본어 제목이 「城門を / 守る」로 갈라지지 않게 한 덩어리로 둔다.
+test('the Japanese title keeps 城門を守る in one piece', { skip }, () => {
+  assert.match(read('ja', '').match(/<h1[\s\S]*?<\/h1>/)[0], /<span class="ja-reading-unit"[^>]*>城門を守る<\/span>/);
+});
+
+// iPhone 판은 아직 공개되지 않았다. 앱 소개는 날짜도 예고도 하지 않는다.
+test('the landing says nothing about an iPhone version', { skip }, () => {
+  for (const prefix of LOCALES) assert.doesNotMatch(`${head(read(prefix, ''))}\n${text(main(read(prefix, '')))}`, /iPhone|iPad|iOS|App Store|아이폰|アイフォン/i, prefix);
+});
+
+test('the landing shows the eight store screens in store order, in its own language, and shares the first one', { skip }, () => {
+  const order = ['wheat', 'ending', 'pillar', 'battle', 'loot', 'snow', 'map', 'shop'];
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    const shots = [...html.matchAll(/<img class="app-shot-img" src="([^"]+)" alt="([^"]+)"/g)];
+    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-130.webp`), prefix);
+    for (const [, src, alt] of shots) {
+      assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
+      assert.ok(alt.startsWith(`${nameFor(prefix)} — `) && alt.length > nameFor(prefix).length + 3, `${prefix} ${src}: described`);
+    }
+    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/wheat-130\\.webp"`));
+  }
+});
+
+// 1.3.0: 앞줄이 전선을 지키고, 물레는 네 가지이고, 눈 덮인 고개는 정식판 3장부터 나온다. 세 언어가 같은 사실을 말해야 한다.
+test('the landing tells the 1.3.0 facts the same way in all three languages', { skip }, () => {
+  const facts = {
+    ko: [/앞줄이 나가 전선을 지켜요/, /적은 웨이브마다 다르게 와요/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
+    en: [/A front line that holds/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
+    ja: [/前列が前線を守る/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
+  };
+  for (const prefix of LOCALES) {
+    const body = text(main(read(prefix, '')));
+    for (const fact of facts[prefix]) assert.match(body, fact, prefix);
+    assert.doesNotMatch(body, /6~8장|Chapters 6–8|第6〜8章/, `${prefix}: the yeti starts at Chapter 3`);
+    assert.equal([...read(prefix, '').matchAll(/<article\b[^>]*class="app-feature\b/g)].length, 6, prefix);
+  }
+});
+
+// 지원 페이지는 지금 앱의 버튼 이름을 쓴다. 1.0 의 주머니 버튼은 「물레 보기」, 위협 1은 「2장」, 유물은 「보물」이 됐다.
+test('the support page describes the current app, not version 1.0', { skip }, () => {
+  assert.match(text(main(read('ko', 'support'))), /물레 보기/);
+  assert.match(text(read('ko', 'support')), /물레 군단 1\.3 기준/);
+  assert.doesNotMatch(text(read('ko', 'support')), /1\.0 기준|주머니|위협|유물|룬 바퀴/);
+  for (const prefix of ['en', 'ja', '']) {
+    const html = text(read(prefix, 'support'));
+    assert.match(html, /For Spinfantry 1\.3/, prefix);
+    assert.match(html, /Wheel view/, prefix);
+    assert.doesNotMatch(html, /For Spinfantry 1\.0|\bbag\b|Threat|relic|rune wheels/i, prefix);
+  }
+});
+
+test('the home page no longer announces the retired game as coming', { skip }, () => {
+  for (const prefix of LOCALES) {
+    const html = readFileSync(new URL(`../dist/${prefix}/index.html`, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /군단전기|Legion Chronicle|軍団戦記/, prefix);
+  }
+});
+
+test('the archive has one card for Android 1.3.0, dated by the public listing, and none for iOS', async () => {
+  const { publicArchiveEvents } = await import('../src/data/archive-public.mjs');
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
+  const { markets } = releases['pipi-legion-android-130-20261225'];
+  const cards = publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.version === '1.3.0');
+  assert.equal(cards.length, 1);
+  assert.deepEqual([cards[0].platform, cards[0].date, cards[0].region, cards[0].observedAt], ['android', markets.KR.listingUpdated, 'KR · JP · US', observedAt]);
+  assert.deepEqual(Object.values(markets).map(m => [m.version, m.httpStatus, m.releaseNotes.length > 0]), [['1.3.0', 200, true], ['1.3.0', 200, true], ['1.3.0', 200, true]]);
+  const copy = JSON.stringify([cards[0].title, cards[0].summary]).toLowerCase();
+  assert.deepEqual(BANNED.filter(w => copy.includes(w.toLowerCase())), []);
+  assert.equal(publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.platform === 'ios').length, 0);
+});
+
+test('the landing title and description say what the game is and that a browser demo exists', { skip }, () => {
+  const words = { ko: [/물레/, /로그라이크 디펜스 게임/, /브라우저/], en: [/wheel/, /roguelike defense game/, /in your browser/], ja: [/糸車/, /ローグライクディフェンス/, /ブラウザ/] };
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    for (const word of words[prefix]) assert.match(head(html), word, prefix);
+    assert.match(html.match(/<title>([^<]*)<\/title>/)[1], words[prefix][1], `${prefix}: title`);
+  }
+});
+
+// 홈 카드는 분류(apps.ts)와 소개 문장(app-catalog.ts)이 따로 있다. 둘이 다른 장르나 옛 이름을 말하지 않게 한다.
+test('the home card uses one genre and the same word for the wheel as the landing', { skip }, () => {
+  const words = { ko: [/로그라이크 디펜스/, /물레를 돌려/], en: [/Roguelike defense/, /wheel/], ja: [/ローグライクディフェンス/, /糸車を回して/] };
+  for (const prefix of LOCALES) {
+    const html = readFileSync(new URL(`../dist/${prefix}/index.html`, import.meta.url), 'utf8');
+    const cards = [...html.matchAll(/<article\b[^>]*class="fleet-card"[\s\S]*?<\/article>/g)].map(m => m[0]).filter(c => c.includes(`href="/${prefix}/apps/pipi-legion/"`));
+    assert.equal(cards.length, 1, prefix);
+    const card = text(cards[0]);
+    for (const word of words[prefix]) assert.match(card, word, prefix);
+    assert.doesNotMatch(card, /로그라이트|roguelite|ローグライト|룬 물레|ルーンの輪/i, prefix);
+    assert.deepEqual(BANNED.filter(w => card.toLowerCase().includes(w.toLowerCase())), [], prefix);
+  }
+});
+
+test('the Japanese intro never breaks a line inside ばあちゃん', { skip }, () => {
+  const lede = read('ja', '').match(/<p class="app-hero-lede"[^>]*>([\s\S]*?)<\/p>/)[1];
+  assert.match(lede, /ボクスン<span class="ja-reading-unit"[^>]*>ばあちゃん<\/span>と一緒に/);
+});
+
+test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-130-20261225.json', import.meta.url), 'utf8'));
+  const android = releases['pipi-legion-android-130-20261225'].markets;
+  const { apps } = await import('../src/data/apps.ts');
+  assert.deepEqual(Object.keys(android), ['KR', 'JP', 'US']);
+  for (const row of Object.values(android)) {
+    assert.equal(new URL(row.url).searchParams.get('id'), 'com.pifl.pipi.legion');
+    assert.deepEqual(apps['pipi-legion'].release.android, { version: row.version, updated: row.listingUpdated, checkedAt: observedAt });
+  }
+  for (const prefix of LOCALES) {
+    const html = read(prefix, '');
+    assert.ok(html.includes(`Android v${android.KR.version}`), prefix);
+    assert.ok(html.includes(`"dateModified":"${android.KR.listingUpdated}"`), prefix);
+  }
+});
+
+test('legion policy URLs are no longer redirected to the Korean page', () => {
+  const redirects = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
+  assert.doesNotMatch(redirects, /pipi-legion/);
+});
+
+test('apps.ts names the game per language', async () => {
+  const { apps, appName } = await import('../src/data/apps.ts');
+  const legion = apps['pipi-legion'];
+  assert.equal(appName(legion, 'ko'), '물레 군단');
+  assert.equal(appName(legion, 'en'), 'Spinfantry');
+  assert.equal(appName(legion, 'ja'), 'Spinfantry');
+  assert.equal(legion.status, 'live');
+  assert.deepEqual(legion.stores,{android:'https://play.google.com/store/apps/details?id=com.pifl.pipi.legion'});
+  assert.equal(legion.previousName, undefined, 'a different product, not a rename');
+});

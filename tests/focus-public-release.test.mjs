@@ -1,7 +1,9 @@
+import {currentIOS,currentAndroid,expectedRelease,refreshReceipt,historyLatest,dec24Store,draw126,playReceipts,marketUpdates,sky100,haru100,haruStore,draw140,draw142Store,hanpok120Store,hanpok130Store,hanpok131Store,hanpok132Store,hanpok133Store,tide142Store,tide142IOSStore,laterStore,newestIOS} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { liveApps, latestUpdate } from '../src/data/apps.ts';
 
 const receipt = JSON.parse(readFileSync(new URL('../docs/release/public-facts-20261016-focus.json', import.meta.url), 'utf8'));
 const source = readFileSync(new URL('../src/data/apps.ts', import.meta.url), 'utf8');
@@ -9,7 +11,8 @@ const start = source.indexOf('const focus: AppMeta = ');
 const end = source.indexOf('\nconst hello: AppMeta', start);
 assert.ok(start >= 0 && end > start);
 const focus = runInNewContext(source.slice(start, end).replace('const focus: AppMeta = ', 'const focus = ') + '\nfocus');
-const expected = JSON.parse(readFileSync(new URL('../docs/release/homepage-app-audit-20261023.json', import.meta.url), 'utf8')).find(a => a.slug === 'pipi-focus').ios.ko;
+const current = JSON.parse(readFileSync(new URL('../docs/release/homepage-app-audit-20261102.json', import.meta.url), 'utf8')).apps.find(a => a.slug === 'pipi-focus');
+const expected = currentIOS('pipi-focus');
 
 test('the public receipt identifies the same current Focus iOS release in KR, JP and US', () => {
   assert.deepEqual(Object.keys(receipt.lookup).sort(), ['jp', 'kr', 'us']);
@@ -35,13 +38,18 @@ test('the update day remains the official UTC release day, not the KST observati
   assert.notEqual(receipt.updatedUTC, receipt.observedKSTDay);
 });
 
-test('only the freshly checked iOS platform gets the new dated observation', () => {
-  assert.equal(focus.release.ios.checkedAt, '2026-10-23');
-  assert.equal(focus.release.checkedAt, receipt.previousCommonObservationPreserved);
+test('both platforms carry the latest public recheck while retaining the shared history', () => {
+  for (const c of ['KR','JP','US']) for (const p of ['ios','android']) assert.equal(dec24Store[p]['pipi-focus'].markets[c].version, expected.version);
+  // Every app in this receipt has one version per store across the three markets.
+  for (const p of ['ios','android']) for (const [slug,a] of Object.entries(dec24Store[p])) assert.deepEqual([Object.keys(a.markets).length, new Set(Object.values(a.markets).map(m=>m.version)).size], [3, 1], `${slug} ${p}`);
+  assert.equal(focus.release.ios.checkedAt, dec24Store.observedAt);
+  assert.equal(focus.release.android.checkedAt, dec24Store.observedAt);
+  assert.equal(focus.release.checkedAt, '2026-11-02');
 });
 
-test('an iOS update neither fabricates Android parity nor changes the first launch or destinations', () => {
-  assert.equal(focus.release.android, undefined);
+test('Android parity comes from the public Play listing and production track, without changing the first launch or destinations', () => {
+  assert.equal(focus.release.android.version, currentAndroid('pipi-focus').version);
+  assert.deepEqual(current.playProduction.map(r => r.name), [current.android.en.version]);
   assert.equal(focus.release.since, undefined, 'review/submission date must not masquerade as first release');
   assert.equal(focus.stores.ios, 'https://apps.apple.com/app/pipi-focus-pirate-pomodoro/id6762258878');
   assert.equal(focus.stores.android, 'https://play.google.com/store/apps/details?id=com.pifl.pipi.focus');
@@ -50,26 +58,32 @@ test('an iOS update neither fabricates Android parity nor changes the first laun
 for (const lang of ['ko', 'ja', 'en']) {
   const detail = new URL(`../dist/${lang}/apps/pipi-focus/index.html`, import.meta.url);
   const home = new URL(`../dist/${lang}/index.html`, import.meta.url);
-  test(`${lang}: built landing, catalog and fleet use the verified iOS-only version and date`, { skip: !existsSync(detail) || !existsSync(home) }, () => {
+  test(`${lang}: built landing, catalog and fleet use the verified shared version and date`, { skip: !existsSync(detail) || !existsSync(home) }, () => {
     const html = readFileSync(detail, 'utf8');
     const catalog = readFileSync(home, 'utf8');
     const release = html.match(/class="app-rel-line"[^>]*>(.*?)<\/p>/s)?.[1];
-    assert.ok(release?.includes('iOS v1.2.0'));
-    assert.ok(release.includes('datetime="2026-10-19"'));
-    assert.doesNotMatch(release, /Android v|v1\.0\.16/);
+    assert.ok(release?.includes(`v${expected.version}`));
+    assert.ok(release.includes(`datetime="${expected.currentVersionReleaseDate.slice(0,10)}"`));
+    assert.doesNotMatch(release, /iOS v|Android v|v1\.2\.0|v1\.0\.16/);
     const schemas = value => [...value.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
     const app = schemas(html).find(s => s['@type'] === 'SoftwareApplication');
     const item = schemas(catalog).find(s => s['@type'] === 'ItemList').itemListElement.map(e => e.item).find(i => i.url.endsWith('/pipi-focus/'));
     for (const data of [app, item]) {
-      assert.equal(data.dateModified, '2026-10-19');
-      assert.equal(data.softwareVersion, undefined, 'no unverified shared iOS/Android version');
+      assert.equal(data.dateModified, expected.currentVersionReleaseDate.slice(0,10));
+      assert.equal(data.softwareVersion, expected.version, 'both stores verified at the same version');
     }
-    const rows = [...catalog.matchAll(/<li class="fleet-row">(.*?)<\/li>/gs)].map(m => m[1]);
+    // 2026-11-19: release dates live on each home card (curated order), not in a separate newest-first list.
+    const rows = [...catalog.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(.*?)<\/article>/gs)].map(m => m[1]);
     const focusRow = rows.find(row => row.includes(`href="/${lang}/apps/pipi-focus/"`));
-    assert.ok(rows[0].includes('2026-10-22'), 'latest verified update sorts first');
-    assert.ok(focusRow.includes('v1.2.0') && focusRow.includes('datetime="2026-10-19"'));
+    const observedDates = rows.flatMap(row=>[...row.matchAll(/datetime="([^"]+)"/g)].map(m=>m[1]));
+    const kst = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+    const iosDates = [...historyLatest.ios.map(row=>row.currentVersionReleaseDate),draw126.markets.KR.releaseTimestamp,sky100.markets.KR.releaseTimestamp,haru100.markets.KR.releaseTimestamp].map(ts=>kst.format(new Date(ts)));
+    const currentMarketDates=Object.values(marketUpdates.apps).flatMap(app=>Object.values(app.markets).map(r=>r.dateKST));
+    const latest = [...Object.values({...laterStore.ios,...newestIOS.ios,...dec24Store.ios}).map(r=>r.markets.KR.dateKST),...currentMarketDates,...iosDates,...Object.values(playReceipts).map(r=>r.date),haruStore.ios.KR.dateKST,haruStore.android.KR.listingUpdated,draw140.ios.KR.dateKST,draw140.android.date,draw142Store.android.date,tide142IOSStore.ios.KR.dateKST,tide142Store.android.KR.date,...Object.values({...hanpok120Store.releases,...hanpok130Store.releases,...hanpok131Store.releases,...hanpok132Store.releases,...hanpok133Store.releases}).map(r=>r.markets.KR.listingUpdated)].sort().at(-1);
+    assert.equal([...observedDates].sort().at(-1), latest, 'latest independently observed app update is shown on its card');
+    assert.match(focusRow, /iOS v1\.3\.0.*datetime="2026-12-23".*Android v1\.3\.0.*datetime="2026-12-23"/s);
     const observation = catalog.match(/class="fleet-note"[^>]*>(.*?)<\/p>/s)?.[1];
-    assert.ok(observation?.includes('datetime="2026-09-21"') && observation.includes('datetime="2026-10-23"'));
+    assert.ok(observation?.includes('datetime="2026-11-02"'));
   });
 }
 
@@ -81,7 +95,7 @@ for (const lang of ['ko', 'ja', 'en']) {
     assert.doesNotMatch(release, /app-rel-since-group|2026-05-15/, 'unverified first launch is omitted');
     const otherRoot = new URL(`../dist/${lang}/apps/`, import.meta.url);
     for (const entry of readdirSync(otherRoot, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name === 'pipi-focus') continue;
+      if (!entry.isDirectory() || ['pipi-focus','pipi-legion'].includes(entry.name)) continue;
       const file = new URL(`${entry.name}/index.html`, otherRoot);
       if (!existsSync(file)) continue;
       assert.doesNotMatch(readFileSync(file, 'utf8'), /app-rel-since-group/, `${entry.name} retains its existing release markup`);

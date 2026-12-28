@@ -1,0 +1,88 @@
+{
+  "observedAt": "2026-12-12",
+  "source": "Apple Search API storefront lookup",
+  "ios": {
+    "pipi-draw": {
+      "markets": {
+        "KR": {
+          "appId": 6779071131,
+          "bundleId": "com.pifl.pipi.draw",
+          "version": "1.3.0",
+          "storeUrl": "https://apps.apple.com/kr/app/%EB%B0%91%EA%B7%B8%EB%A6%BC-%EC%82%AC%EC%A7%84%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%83%89%EC%B9%A0%EA%B3%B5%EB%B6%80/id6779071131",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6779071131&country=kr&entity=software",
+          "releaseTimestamp": "2026-12-11T16:35:32Z",
+          "dateKST": "2026-12-12",
+          "releaseNotes": "새로 나온 AI 네컷 만화!\n\n• 사진 속 주인공이 네 칸 만화의 주인공이 돼요. 사진이 없으면 이야기 속 아이가 주인공이에요\n• 이야기 8가지 중에서 고르거나 한두 문장으로 직접 써요\n• 만화체 6가지: 컬러 만화 · 흑백 만화 · 코믹스 · 또렷한 선 · 그림책 만화 · 색칠 만화\n• 대사는 AI 대사 · 직접 쓰기 · 대사 없이 중에서 골라요. 다 만든 뒤에도 제목과 대사를 고칠 수 있어요\n• 만화 한 편에 AI 변환 1회를 써요\n• AI 스케치 화면의 선택지가 그림 카드로 바뀌었어요"
+        },
+        "JP": {
+          "appId": 6779071131,
+          "bundleId": "com.pifl.pipi.draw",
+          "version": "1.3.0",
+          "storeUrl": "https://apps.apple.com/jp/app/%E4%B8%8B%E7%B5%B5%E3%81%A5%E3%81%8F%E3%82%8A-%E5%86%99%E7%9C%9F%E3%82%92%E3%81%AC%E3%82%8A%E3%81%88%E3%81%AB%E5%A4%89%E6%8F%9B/id6779071131",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6779071131&country=jp&entity=software",
+          "releaseTimestamp": "2026-12-11T16:35:32Z",
+          "dateKST": "2026-12-12",
+          "releaseNotes": "新登場！AI 4コマまんが\n\n• 写真の主人公が4コマまんがの主人公に。写真がなければ、おはなしの中の子が主人公です\n• おはなしは8つから選ぶか、1〜2文で自分で書けます\n• マンガの絵柄は6つ：カラーまんが・白黒マンガ・アメコミ・くっきり線・えほんマンガ・ぬりえマンガ\n• セリフは「AIのセリフ」「自分で書く」「セリフなし」から選べます。できあがった後も、タイトルとセリフを直せます\n• マンガ1作でAI変換を1回使います\n• AIスケッチ画面の選択肢が、絵のカードになりました"
+        },
+        "US": {
+          "appId": 6779071131,
+          "bundleId": "com.pifl.pipi.draw",
+          "version": "1.3.0",
+          "storeUrl": "https://apps.apple.com/us/app/photo-outlines-coloring-book/id6779071131",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6779071131&country=us&entity=software",
+          "releaseTimestamp": "2026-12-11T16:35:32Z",
+          "dateKST": "2026-12-12",
+          "releaseNotes": "New: AI 4-Panel Comics!\n\n• The person in your photo stars in a four-panel comic. No photo? A child from the story takes the lead\n• Pick one of 8 stories or write your own in a sentence or two\n• 6 comic styles: Color Comic, Manga, Comic Book, Clear Line, Storybook Comic and Color-In Comic\n• Lines: \"AI lines\", \"Write my own\" or \"No text\". You can edit the title and lines even after the comic is done\n• Each comic uses 1 AI conversion\n• Choices on the AI Sketch screen are now picture cards"
+        }
+      }
+    },
+    "dialogos": {
+      "markets": {
+        "KR": {
+          "appId": 6780508628,
+          "bundleId": "com.pifl.pipi.thus",
+          "version": "1.1.4",
+          "storeUrl": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6780508628&country=kr&entity=software",
+          "releaseTimestamp": "2026-12-11T14:36:16Z",
+          "dateKST": "2026-12-11",
+          "releaseNotes": "· 새 기능 '계속 듣기'(▶). 입력창이 비어 있을 때 ▶를 누르면, 아무것도 적지 않아도 철학자가 이어서 말해요. 대화창에 따로 말이 남지 않고, 한 번에 대화 1회로 세요.\n· 1:1에서 원전 구절을 인용한 답 뒤에 ▶를 누르면, 철학자가 그 구절을 되짚어 줘요. 어디서 나온 말인지, 왜 그렇게 생각했는지, 어디서 오해되기 쉬운지.\n· 향연의 '한마디 더 듣기'가 입력창의 ▶로 바뀌었어요. 다른 철학자가 생각을 하나 보태고, 당신에게 묻지는 않아요.\n· 입력창을 다듬었어요. 둥근 입력칸과, 글줄에 맞춘 조금 작은 버튼."
+        },
+        "JP": {
+          "appId": 6780508628,
+          "bundleId": "com.pifl.pipi.thus",
+          "version": "1.1.4",
+          "storeUrl": "https://apps.apple.com/jp/app/dialogos-%E8%B3%A2%E8%80%85%E3%81%A8%E3%81%AE%E5%AF%BE%E8%A9%B1/id6780508628",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6780508628&country=jp&entity=software",
+          "releaseTimestamp": "2026-12-11T14:36:16Z",
+          "dateKST": "2026-12-11",
+          "releaseNotes": "・新機能「続きを聞く」(▶)。入力欄が空のとき▶を押すと、何も書かなくても哲学者が話を続けます。トークに余計な言葉は残りません(1回の会話として数えます)。\n・1対1では、原典の一節を引いた答えのあとに▶を押すと、哲学者がその一節を振り返ります。どこから来た言葉か、なぜそう考えたか、どこで誤解されやすいか。\n・饗宴の「もう一言聞く」が入力欄の▶になりました。もう一人の哲学者が考えを一つ加え、あなたに問いかけはしません。\n・入力欄を整えました。角の丸い入力欄と、文字の行にそろう小さめのボタン。"
+        },
+        "US": {
+          "appId": 6780508628,
+          "bundleId": "com.pifl.pipi.thus",
+          "version": "1.1.4",
+          "storeUrl": "https://apps.apple.com/us/app/dialogos-stoic-dialogues/id6780508628",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6780508628&country=us&entity=software",
+          "releaseTimestamp": "2026-12-11T14:36:16Z",
+          "dateKST": "2026-12-11",
+          "releaseNotes": "• New: Keep listening (▶). With the message box empty, tap ▶ and the philosopher goes on without you typing. Nothing extra appears in the chat; a tap counts as one message.\n• In a one-to-one chat, after a reply quoting a passage, ▶ revisits it: its source, the reasoning behind it, and where it is easily misread.\n• In the Symposium, \"Hear one more\" is now ▶: the other philosopher adds a thought and asks you nothing.\n• A refined message box: rounded, with a smaller button in line with your text."
+        }
+      }
+    },
+    "haru": {
+      "markets": {
+        "KR": {
+          "appId": 6832961707,
+          "bundleId": "com.pifl.pipi.haru",
+          "version": "1.0.4",
+          "storeUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88/id6832961707",
+          "lookupUrl": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software",
+          "releaseTimestamp": "2026-12-12T03:43:10Z",
+          "dateKST": "2026-12-12",
+          "releaseNotes": "선물하기·일정·옷장·기록 화면을 다시 정리했어요. 같은 목록의 카드는 크기를 맞추고, 누를 수 있는 버튼은 한눈에 알아보이게 바꿨어요.\n용돈을 쓰기 전에는 남는 용돈과 다음 수업비를 한 번 더 확인할 수 있어요.\n부엌 일과 봉투 장면에서 하루가 쟁반과 봉투를 직접 들고, 6살 하루의 장면 모습이 집 화면과 같은 비율로 보여요."
+        }
+      }
+    }
+  }
+}

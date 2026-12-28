@@ -1,7 +1,7 @@
 ---
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { liveAppCount } from '../data/apps';
+import { verifiedPublicAppCount } from '../data/public-portfolio';
 import type { Lang } from '../i18n/ui';
 
 // 기본 OG 카드(1200×630). 앱 랜딩은 세로 스크린샷을 넘기므로 크기 메타를 붙이지 않는다.
@@ -16,26 +16,34 @@ interface Props {
   keywords?: string;
   alternates: Alternate[];
   ogImage?: string;
+  /** 자료 전용 1200×630 표지. 앱의 세로 스크린샷은 기존 ogImage 사용. */
+  wideCard?: { url: string; alt: string };
   extraCss?: string[];
   /** 색인 제외 페이지용 — 예: 'noindex,follow'. astro.config 사이트맵 필터와 짝으로 관리한다. */
   robots?: string;
+  /** 단일 언어 페이지의 언어 전환 대상(Nav 로 전달). 미지정이면 경로 접두만 바꾸는 기존 동작. */
+  langHrefs?: Partial<Record<Lang, string>>;
 }
 
 const {
   lang, title, description, canonical, alternates,
   keywords = 'PiFl Labs, Flutter, App Development, Cross-platform, iOS, Android, Software Development',
+  wideCard,
   ogImage = DEFAULT_OG,
   extraCss = [],
   robots,
+  langHrefs,
 } = Astro.props;
 
+const imageUrl = wideCard?.url ?? ogImage;
+const isWideImage = wideCard != null || ogImage === DEFAULT_OG;
 const ogLocale = lang === 'ko' ? 'ko_KR' : lang === 'ja' ? 'ja_JP' : 'en_US';
-// Organization 설명 — 언어별 + 라이브 앱 수는 apps.ts 에서 파생(수동 숫자 금지).
+// Company-public roster and curated website appList are deliberately separate.
 const orgDescription = lang === 'ko'
-  ? `사람 하나와 앵무새 하나의 Flutter 스튜디오. 앱 ${liveAppCount}개가 iOS · Android에서 항해 중입니다.`
+  ? `사람 하나와 앵무새 하나의 Flutter 스튜디오. 공개 스토어에서 앱 ${verifiedPublicAppCount}개를 선보입니다. 지원 플랫폼과 제공 지역은 앱마다 다릅니다.`
   : lang === 'ja'
-    ? `人ひとり、オウム一羽のFlutterスタジオ。${liveAppCount}つのアプリが iOS · Android で公開中です。`
-    : `A one-human, one-parrot Flutter studio already at sea, with ${liveAppCount} apps shipping on iOS and Android.`;
+    ? `人ひとり、オウム一羽のFlutterスタジオ。公開アプリ${verifiedPublicAppCount}本。対応プラットフォームや提供地域はアプリごとに異なります。`
+    : `A one-human, one-parrot Flutter studio with ${verifiedPublicAppCount} released apps. Platforms and regional availability vary by app.`;
 const skipLabel = lang === 'ko' ? '본문으로 건너뛰기' : lang === 'ja' ? '本文へスキップ' : 'Skip to content';
 const fontCss = lang === 'ja' ? '/fonts-pretendard-jp.css' : '/fonts-pretendard-kren.css';
 const preloadFont = lang === 'ja' ? '/fonts/PretendardJPVariable.woff2' : '/fonts/PretendardVariable.woff2';
@@ -61,20 +69,22 @@ const preloadFont = lang === 'ja' ? '/fonts/PretendardJPVariable.woff2' : '/font
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} />
-{ogImage === DEFAULT_OG && (
+<meta property="og:image" content={imageUrl} />
+{isWideImage && (
   <>
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    {wideCard && <meta property="og:image:alt" content={wideCard.alt} />}
   </>
 )}
 <meta property="og:site_name" content="PiFl Labs" />
 <meta property="og:locale" content={ogLocale} />
 
-<meta name="twitter:card" content={ogImage === DEFAULT_OG ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:card" content={isWideImage ? 'summary_large_image' : 'summary'} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image" content={imageUrl} />
+{wideCard && <meta name="twitter:image:alt" content={wideCard.alt} />}
 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -91,7 +101,7 @@ const preloadFont = lang === 'ja' ? '/fonts/PretendardJPVariable.woff2' : '/font
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700&family=Caveat:wght@500;700&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Shippori+Mincho:wght@400;700;800&family=Yomogi&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="/colors_and_type.css" />
-<link rel="stylesheet" href="/styles-stickerbook.css" />
+<link rel="stylesheet" href="/styles-stickerbook.css?v=bdf6efed627c" />
 {extraCss.map((href) => (<link rel="stylesheet" href={href} />))}
 
 <script type="application/ld+json" set:html={JSON.stringify({
@@ -117,10 +127,10 @@ const preloadFont = lang === 'ja' ? '/fonts/PretendardJPVariable.woff2' : '/font
 </head>
 <body>
 <a class="skip-link" href="#main">{skipLabel}</a>
-<Nav lang={lang} />
+<Nav lang={lang} langHrefs={langHrefs} />
 <slot />
 <Footer lang={lang} />
-<script is:inline src="/script.js"></script>
-<script is:inline type="module" src="/store-links.js"></script>
+<script is:inline src="/script.js?v=f021e6652d8e"></script>
+<script is:inline type="module" src="/store-links.js?v=5e9b9e604426"></script>
 </body>
 </html>

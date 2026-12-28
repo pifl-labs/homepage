@@ -1,4 +1,7 @@
 ---
 import AppLanding from '../../../../components/AppLanding.astro';
+import HelloLetterMatch from '../../../../components/HelloLetterMatch.astro';
 ---
-<AppLanding lang="ja" slug="pipi-hello" />
+<AppLanding lang="ja" slug="pipi-hello">
+  <HelloLetterMatch slot="before-showcase" lang="ja" />
+</AppLanding>

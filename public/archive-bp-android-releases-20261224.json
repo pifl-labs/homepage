@@ -1,0 +1,97 @@
+{
+  "observedAt": "2026-12-24",
+  "scope": "Three Google Play releases of one Android app. Each date is the day the Play Console production release history shows the version was published (KST). Each version was also seen on the public Google Play listing in Korea, Japan and the US at the time given. Release notes are the ones sent to Google Play; for 1.1.3 they match the public listing in all three languages.",
+  "releases": {
+    "pipi-bp-android-113-20261224": {
+      "app": "pipi-bp",
+      "platform": "android",
+      "version": "1.1.3",
+      "build": "7",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&hl=ko&gl=KR",
+      "date": "2026-12-24",
+      "dateBasis": "play-console-published",
+      "checkedAt": "2026-12-24",
+      "playConsole": {
+        "track": "production",
+        "publishedKST": "2026-12-24 01:50",
+        "versionCodes": [
+          "7"
+        ]
+      },
+      "publicListing": {
+        "observedKST": "2026-12-24 12:07",
+        "versions": {
+          "KR": "1.1.3",
+          "JP": "1.1.3",
+          "US": "1.1.3"
+        }
+      },
+      "releaseNotes": {
+        "ko": "1.1.3 개선 사항\n• 헬스 커넥트: 앱을 다시 설치해도 예전에 저장한 기록이 새 기록으로 바뀌지 않아요. 이제부터 적는 기록은 실제로 저장됐을 때만 ‘헬스 커넥트에 저장됨’이 표시돼요.\n• 맥박 칸이 빈칸으로 시작해서 지난 맥박이 실수로 저장되지 않아요.\n• 기록을 저장하지 못하면 알려 주고, 입력한 내용은 그대로 남겨 둬요.\n\n참고용 기록이며 의료 조언이 아닙니다.",
+        "ja": "バージョン1.1.3の改善\n• ヘルスコネクト：アプリを再インストールしても、以前に保存した記録が新しい記録に置き換わらなくなりました。これから記録する分は、実際に保存されたときだけ「ヘルスコネクトに保存済み」と表示されます。\n• 脈拍の欄は空欄から始まるため、前回の脈拍を誤って保存することがなくなりました。\n• 記録を保存できなかったときはお知らせし、入力した内容はそのまま残ります。\n\n参考用の記録です。医療上の助言ではありません。",
+        "en": "New in 1.1.3\n• Health Connect: reinstalling the app no longer replaces readings you saved there earlier. For new readings, “Saved to Health Connect” appears only once they are really there.\n• The pulse field now starts empty, so an old pulse isn’t saved by mistake.\n• If a reading can’t be saved, the app tells you and keeps what you entered.\n\nFor reference only. Not medical advice."
+      },
+      "listingUpdated": "2026-12-24"
+    },
+    "pipi-bp-android-112-20261224": {
+      "app": "pipi-bp",
+      "platform": "android",
+      "version": "1.1.2",
+      "build": "6",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&hl=ko&gl=KR",
+      "date": "2026-12-23",
+      "dateBasis": "play-console-published",
+      "checkedAt": "2026-12-24",
+      "playConsole": {
+        "track": "production",
+        "publishedKST": "2026-12-23 15:40",
+        "versionCodes": [
+          "6"
+        ]
+      },
+      "publicListing": {
+        "observedKST": "2026-12-23 21:22",
+        "versions": {
+          "KR": "1.1.2",
+          "JP": "1.1.2",
+          "US": "1.1.2"
+        }
+      },
+      "releaseNotes": {
+        "ko": "1.1.2 개선 사항\n• 헬스 커넥트(Health Connect) 연결: 설정에서 켜면 내 기록을 헬스 커넥트에 저장하고, 혈압계 앱이 헬스 커넥트에 넣은 혈압도 내 기록과 함께 볼 수 있어요. 가족 기록은 보내지 않아요.\n• 결제 도중 앱이 꺼져도 Pro 구매가 더 확실하게 반영돼요.\n\n참고용 기록이며 의료 조언이 아닙니다.",
+        "ja": "バージョン1.1.2の改善\n• ヘルスコネクト連携：設定でオンにすると、自分の記録をヘルスコネクトに保存し、血圧計のアプリがヘルスコネクトに保存した血圧も自分の記録と一緒に表示できます。家族の記録は送りません。\n• 決済中にアプリが閉じても、Proの購入がより確実に反映されるようになりました。\n\n参考用の記録です。医療上の助言ではありません。",
+        "en": "New in 1.1.2\n• Health Connect: turn it on in Settings to save your own readings to Health Connect. Blood pressure that your monitor's app saved there can also appear next to your readings (not available in the EU/EEA, the UK or Switzerland). Family members' readings are never shared.\n• Pro purchases are confirmed more reliably, even if the app was closed during payment.\n\nFor reference only. Not medical advice."
+      }
+    },
+    "pipi-bp-android-111-20261224": {
+      "app": "pipi-bp",
+      "platform": "android",
+      "version": "1.1.1",
+      "build": "5",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&hl=ko&gl=KR",
+      "date": "2026-12-21",
+      "dateBasis": "play-console-published",
+      "checkedAt": "2026-12-24",
+      "playConsole": {
+        "track": "production",
+        "publishedKST": "2026-12-21 06:42",
+        "versionCodes": [
+          "5"
+        ]
+      },
+      "publicListing": {
+        "observedKST": "2026-12-23 08:09",
+        "versions": {
+          "KR": "1.1.1",
+          "JP": "1.1.1",
+          "US": "1.1.1"
+        }
+      },
+      "releaseNotes": {
+        "ko": "1.1.1 개선 사항\n• 서머타임을 쓰는 지역에서 시간이 바뀐 뒤 최근 평균·그래프·위젯과 알림 시각이 하루나 한 시간 어긋나던 문제를 고쳤어요.\n• 줄바꿈이 많은 메모가 있으면 PDF가 만들어지지 않던 문제를 고쳤어요.\n• 입력란에 들어간 메모가 너무 길다며 저장되지 않던 경우(일부 이모지 등)를 고쳤어요.\n• 앱을 처음 열기 전에도 안드로이드 '오늘 기록' 위젯의 아침·저녁이 기기 언어로 보여요.\n\n참고용 기록이며 의료 조언이 아닙니다.",
+        "ja": "バージョン1.1.1の改善\n• サマータイムのある地域で、時刻の切り替え後に最近の平均・グラフ・ウィジェット・リマインダーの時刻が1日または1時間ずれる問題を修正しました。\n• 改行の多いメモがあるとPDFを作成できない問題を修正しました。\n• 入力欄に入ったメモが長すぎるとして保存できないことがある問題（一部の絵文字や濁点付きの文字など）を修正しました。\n• アプリを初めて開く前でも、Androidの「今日の記録」ウィジェットの朝・夜を端末の言語で表示します。\n\n参考用の記録です。医療上の助言ではありません。",
+        "en": "New in 1.1.1\n• Daylight saving time: averages, charts, widget and reminders no longer shift by a day or an hour after the clock change.\n• CSV opens in separate columns in Excel where a decimal comma is used.\n• PDF: words are no longer split mid-word, offline PDFs show dashes and quotes, and notes with many line breaks no longer block it.\n• Fixes for note length and the Android widget's language.\n\nFor reference only. Not medical advice."
+      }
+    }
+  }
+}

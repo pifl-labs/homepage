@@ -1,0 +1,35 @@
+{
+  "id": "haru-android-10-20261213",
+  "kind": "store-check",
+  "checkedAt": "2026-12-13",
+  "summaryBasis": "Public Google Play listing description for the initial version. The date is a public availability observation, not the listing update date or a device-install timestamp.",
+  "markets": {
+    "KR": {
+      "packageId": "com.pifl.pipi.haru",
+      "version": "1.0",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "httpStatus": 200,
+      "listingUpdated": "2026-12-07",
+      "observedAt": "2026-12-13T05:40:03Z",
+      "sourceBodySHA256": "e761e2491847c6396bca9ac65825d08b900f9c2c801dc5d1ccd1f83bdf1a29ee"
+    },
+    "JP": {
+      "packageId": "com.pifl.pipi.haru",
+      "version": "1.0",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ko",
+      "httpStatus": 200,
+      "listingUpdated": "2026-12-07",
+      "observedAt": "2026-12-13T05:40:04Z",
+      "sourceBodySHA256": "97ccf7d4474dfee9e9f7f8c592b5cc95b1bff600af9f5ca685e514fca144f688"
+    },
+    "US": {
+      "packageId": "com.pifl.pipi.haru",
+      "version": "1.0",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=ko",
+      "httpStatus": 200,
+      "listingUpdated": "2026-12-07",
+      "observedAt": "2026-12-13T05:40:04Z",
+      "sourceBodySHA256": "1c73c9604efe32cff53c0a337193dbd5fce41990b39fcbc6162d826d4ee02240"
+    }
+  }
+}

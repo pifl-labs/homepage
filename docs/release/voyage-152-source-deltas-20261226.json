@@ -1,0 +1,32 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "ab25e5bf5de283d4c8de28567f08cd714afd28eff088fc30c7329e8f18eda233",
+    "afterSHA256": "3c2ec179a351302923fcedcae0ec9223e1d1aedd58af6693e74727de42e41af0",
+    "deltas": [
+      {
+        "old": "// 한국어 퍼즐, ko/ja/en UI. 양 스토어의 로케일별 공개 표시명은 2026-09-24 확인.\n",
+        "new": "// 한국어 퍼즐, ko/ja/en UI. 양 스토어의 로케일별 공개 표시명은 2026-12-26 확인(public/archive-voyage-152-20261226.json).\n"
+      },
+      {
+        "old": "  name: 'Hangul Voyage: Korean Puzzle',\n  nameByLang: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル' },\n  previousName: 'PiPi Word Voyage',\n  storeNames: {\n    ios: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル', en: 'Hangul Voyage: Korean Puzzle' },\n    android: { ko: '낱말항해: 한글 단어 퍼즐', ja: 'ハングル航海：韓国語の単語パズル', en: 'Hangul Voyage: Korean Puzzle' },\n  },",
+        "new": "  name: 'Hangul Voyage—Korean Word Game',\n  nameByLang: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム' },\n  previousName: 'PiPi Word Voyage',\n  storeNames: {\n    ios: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム', en: 'Hangul Voyage—Korean Word Game' },\n    android: { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム', en: 'Hangul Voyage—Korean Word Game' },\n  },"
+      },
+      {
+        "old": "    ios: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },\n    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.4.2', updated: '2026-11-16', checkedAt: '2026-11-17' },",
+        "new": "    ios: { version: '1.5.2', updated: '2026-12-25', checkedAt: '2026-12-26' },\n    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.5.2', updated: '2026-12-24', checkedAt: '2026-12-26' },"
+      },
+      {
+        "old": "desc: '하루 한 판, 연속 항해 기록이 매일의 동기를 만듭니다.'",
+        "new": "desc: '하루 한 판, 연속 항해 기록이 매일의 동기를 만듭니다. 퍼즐을 마치면 친구에게 도전장을 보내 같은 퍼즐로 기록을 겨룰 수 있고, 계정이나 서버는 필요 없습니다.'"
+      },
+      {
+        "old": "desc: '一日一回のパズルで、連続記録を伸ばせます。'",
+        "new": "desc: '一日一回のパズルで、連続記録を伸ばせます。解き終えたら友だちに挑戦状を送り、同じパズルで記録を競えます。アカウントもサーバーも不要です。'"
+      },
+      {
+        "old": "desc: 'One puzzle a day builds a voyage streak that keeps you coming back.'",
+        "new": "desc: 'One puzzle a day builds a voyage streak that keeps you coming back. When you finish, challenge a friend to beat your record on the same puzzle. No account or server needed.'"
+      }
+    ]
+  }
+}

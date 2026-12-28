@@ -1,0 +1,100 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "633c75675b457facc5ab6a100fd28a17cba71f896610de794bef343c35e6a16d",
+    "afterSHA256": "b4f440c01dcf3cddb03c55a67da7a527d79300321c87acb808c435ef9ccc5d82",
+    "deltas": [
+      {
+        "old": "// Android only. 1.2.0: public/archive-hanpok-120-20261223.json; first",
+        "new": "// Android only. 1.3.0: public/archive-hanpok-130-20261224.json; first"
+      },
+      {
+        "old": "release: { android: { version: '1.2.0', updated: '2026-12-23', checkedAt: '2026-12-23' }, since: '2026-11-19', checkedAt: '2026-12-23' },\n  heroShot: 'postcard-120',",
+        "new": "release: { android: { version: '1.3.0', updated: '2026-12-24', checkedAt: '2026-12-24' }, since: '2026-11-19', checkedAt: '2026-12-24' },\n  heroShot: 'postcard-130',"
+      },
+      {
+        "old": "{ file: 'postcard-120',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 퀼트 엽서에서는 가장 남기고 싶은 날을 큰 조각에 놓을 수 있어요.' },",
+        "new": "{ file: 'postcard-130',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 가장 남기고 싶은 날은 크게 놓을 수 있어요.' },"
+      },
+      {
+        "old": "{ file: 'pick-120',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },",
+        "new": "{ file: 'pick-130',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },"
+      },
+      {
+        "old": "{ file: 'worlds-120',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },",
+        "new": "{ file: 'worlds-130',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },\n        { file: 'forms-130',     label: '그림체마다 다른 짜임',   desc: '타일은 벽으로, 책가도는 책장으로, 먹선 동물은 산길 행렬로. 고른 그림체에 따라 엽서가 통째로 달라져요.' },"
+      },
+      {
+        "old": "{ file: 'letter-120',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 받는 사람 칸에는 다음 주의 나도, 다른 사람 이름도 쓸 수 있어요.' },",
+        "new": "{ file: 'letter-130',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 다음 주의 나에게 보내도 되고, 이름과 한마디를 써서 다른 사람에게 보내도 돼요.' },"
+      },
+      {
+        "old": "{ file: 'gathering-120', label: '모임 한 폭',             desc: '송별회나 생일에 모인 사람들을 한 그림에 담아요.' },",
+        "new": "{ file: 'gathering-130', label: '모임 한 폭',             desc: '송별회나 생일에 모인 사람들을 한 그림에 담아요.' },"
+      },
+      {
+        "old": "비워 둬도 엽서는 도착해요. 원하면 매일 알림을 켤 수 있어요.'",
+        "new": "비워 둬도 엽서는 도착해요. 알림은 매일 받거나, 엽서가 도착할 때만 받을 수 있어요.'"
+      },
+      {
+        "old": "기기 백업을 켜 두었다면 백업에 담길 수 있어요. 그림은 미리",
+        "new": "기기 백업을 켜 두었다면 백업에 담길 수 있어요. 휴대폰을 바꿀 때는 기록을 파일 하나로 저장해 새 휴대폰으로 옮겨요. 그림은 미리"
+      },
+      {
+        "old": "{ file: 'postcard-120',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。キルトの絵はがきなら、いちばん残したい日を大きく載せられます。' },",
+        "new": "{ file: 'postcard-130',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。いちばん残したい日は、大きく載せられます。' },"
+      },
+      {
+        "old": "{ file: 'pick-120',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },",
+        "new": "{ file: 'pick-130',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },"
+      },
+      {
+        "old": "{ file: 'worlds-120',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },",
+        "new": "{ file: 'worlds-130',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },\n        { file: 'forms-130',     label: '画風ごとに違う組み立て',   desc: 'タイルは壁に、冊架図は本棚に、墨絵の動物は山道の行列に。選んだ画風で、はがき全体の姿が変わります。' },"
+      },
+      {
+        "old": "{ file: 'letter-120',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。宛名は来週の自分でも、ほかの誰かでも。' },",
+        "new": "{ file: 'letter-130',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。来週の自分に宛てても、名前とひとことを書いて誰かに送っても。' },"
+      },
+      {
+        "old": "{ file: 'gathering-120', label: '集いの一幅',               desc: '送別会や誕生日に集まった人たちを、一枚の絵に収めます。' },",
+        "new": "{ file: 'gathering-130', label: '集いの一幅',               desc: '送別会や誕生日に集まった人たちを、一枚の絵に収めます。' },"
+      },
+      {
+        "old": "それでも絵はがきは届きます。お好みで毎日のお知らせも。'",
+        "new": "それでも絵はがきは届きます。お知らせは毎日でも、絵はがきが届いたときだけでも。'"
+      },
+      {
+        "old": "そこに含まれることがあります。絵はあらかじめ",
+        "new": "そこに含まれることがあります。機種変更のときは、記録をファイル一つに保存して新しい端末に移せます。絵はあらかじめ"
+      },
+      {
+        "old": "{ file: 'postcard-120',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. On a quilt postcard, you can put the day you most want to keep on the large block.' },",
+        "new": "{ file: 'postcard-130',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. Show the day you most want to keep large.' },"
+      },
+      {
+        "old": "{ file: 'pick-120',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },",
+        "new": "{ file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },"
+      },
+      {
+        "old": "{ file: 'worlds-120',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },",
+        "new": "{ file: 'worlds-130',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },\n        { file: 'forms-130',     label: 'Each built its own way',    desc: 'A tiled wall, a bookcase, a procession of animals through the hills. The style you choose changes the whole card.' },"
+      },
+      {
+        "old": "{ file: 'letter-120',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write someone else’s name.' },",
+        "new": "{ file: 'letter-130',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write a name and a line and send it to someone.' },"
+      },
+      {
+        "old": "{ file: 'gathering-120', label: 'One picture for a group',   desc: 'For a farewell or a birthday, with a place in the picture for each person.' },",
+        "new": "{ file: 'gathering-130', label: 'One picture for a group',   desc: 'For a farewell or a birthday, with a place in the picture for each person.' },"
+      },
+      {
+        "old": "the postcard still comes. Turn on a daily reminder if you want one.'",
+        "new": "the postcard still comes. Get a reminder every day, or only when a postcard arrives.'"
+      },
+      {
+        "old": "Your own device backup may include them. The art was",
+        "new": "Your own device backup may include them. Changing phones? Save everything to one file and bring it to the new one. The art was"
+      }
+    ]
+  }
+}

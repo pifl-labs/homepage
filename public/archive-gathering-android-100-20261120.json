@@ -1,0 +1,28 @@
+{
+  "id": "gathering-scroll-android-100-20261120",
+  "kind": "store-release-notes",
+  "checkedAt": "2026-11-20",
+  "platform": "android",
+  "version": "1.0.0",
+  "build": "5",
+  "date": "2026-11-19",
+  "dateBasis": "play-console-published",
+  "dateNote": "Production release date shown in Google Play Console for 1.0.0 (5). The time zone of the displayed clock time was not stated, so only the calendar date is used. The public listing showed an earlier update date, kept below.",
+  "releaseNotes": {
+    "ko": "모임 한 폭을 소개합니다. 아홉 가지 화풍으로 모임 사람 모두를 그림 한 폭에 담고, 사람마다 번호 매긴 한 부씩 나눠 가지세요. 홈의 '예시 보기'로 완성본부터 볼 수 있어요.",
+    "ja": "集いの一幅へようこそ。九つの画風で集まった全員を一枚の絵にし、ひとりずつ番号入りの一部を渡せます。ホームの「見本を見る」から完成した一幅をご覧ください。",
+    "en": "Welcome to Gathering Scroll. Make one keepsake picture for the whole group in nine art traditions, and give everyone their own numbered copy. Tap \"See an example\" to start with a finished scroll."
+  },
+  "publicListing": {
+    "observedAt": "2026-11-19T23:37:04Z",
+    "markets": {
+      "KR": {
+        "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&hl=ko&gl=KR",
+        "name": "모임 한 폭",
+        "version": "1.0.0",
+        "listingUpdated": "2026-11-16"
+      }
+    }
+  },
+  "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering"
+}

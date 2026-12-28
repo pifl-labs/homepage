@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-24",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-24 at 07:59 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "gathering-scroll-android-130-20261224": {
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.3.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+          "name": "한 폭: 그림일기 엽서",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "아홉 가지 엽서가 저마다 다른 모습이 되었어요.\n· 책가도는 책장으로, 타일은 타일 벽으로, 문장 두루마리는 방패로. 새로 시작하는 주부터 바뀌고, 이미 만든 엽서는 그대로예요.\n· 남기고 싶은 하루를 이제 모든 그림체에서 크게 놓을 수 있어요.\n· 엽서를 보낼 때 받는 사람에게 한마디를 적을 수 있어요.\n· 기록을 파일 하나로 저장해 새 휴대폰으로 옮길 수 있어요.\n· 매일 말고, 엽서가 도착할 때만 알림을 받을 수도 있어요.\n· 쓰다 만 모임 한 폭이 사라지지 않아요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=JP&hl=ja",
+          "name": "一幅 — 絵日記はがき",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "九つの絵はがきが、それぞれ違う姿になりました。\n・本棚、タイルの壁、並んだ盾。新しく始める週から変わり、これまでの絵はがきはそのままです。\n・残したい一日を、すべての画風で大きく載せられます。\n・絵はがきを送るとき、相手へのひとことを書けます。\n・記録をファイル一つに保存して、新しい端末に移せます。\n・毎日ではなく、絵はがきが届いたときだけのお知らせも選べます。\n・書きかけの集いの一幅が消えなくなりました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=US&hl=en",
+          "name": "Hanpok: Picture Diary Postcard",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-24",
+          "source": "play-public-listing",
+          "releaseNotes": "Nine postcards, now each built its own way.\n• A bookcase, a tiled wall, a row of shields: new weeks get the new cards, and the ones you have made stay as they are.\n• Show one day large, now in every style.\n• Add a line for the person you send a postcard to.\n• Save your postcards and scrolls to one file and move them to a new phone.\n• Get a reminder only when a postcard arrives, if every day is too much.\n• A half-written gathering scroll is kept."
+        }
+      },
+      "notesSummary": "아홉 그림체가 저마다 다른 짜임의 엽서가 됨. 새로 시작하는 주부터이고 이미 만든 엽서는 그대로. 하루를 모든 그림체에서 크게 놓기, 받는 사람에게 한마디, 기록을 파일 하나로 저장해 새 휴대폰으로 옮기기, 엽서가 도착할 때만 받는 알림, 쓰다 만 모임 한 폭 보존."
+    }
+  }
+}

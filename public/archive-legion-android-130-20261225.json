@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-25",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-25 at 08:49 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-legion-android-130-20261225": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.3.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "name": "물레 군단: 로그라이크 디펜스",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-24T23:49:56Z",
+          "sourceBodySHA256": "4172d5666f79f8b1b98dad3480a85271375f027dab1fb7d6e22550e29fc5e960",
+          "releaseNotes": "앞줄 부대가 이제 전선까지 걸어 나가요. 나란히 줄을 서서 바로 앞의 적과 맞붙고, 싸움이 끝날 때까지 줄을 지켜요. 적도 웨이브마다 다르게 쳐들어와요. 옆으로 몰려오는 쥐 떼, 벽처럼 다가오는 꽃게, 마지막에 나타나는 유령까지, 기다리는 모양을 보면 어떻게 올지 미리 알 수 있어요. 물레 고르기 화면도 새로 그렸어요. 네 물레의 생김새와 재미, 시작 병사를 한눈에 견줘 보세요. 웨이브가 바뀌어 오늘의 판과 주간 도전 기록은 새로 시작해요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "name": "Spinfantry: ローグライクディフェンス",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-24T23:49:56Z",
+          "sourceBodySHA256": "6a09f1326819418b858e7a10b308a649656fce0cf0890e00f4ae75b9a8bbac80",
+          "releaseNotes": "前列の部隊が、前線まで歩いて出るようになりました。横一列にならび、目の前の敵と最後まで戦います。敵の攻め方もウェーブごとに変わりました。片側から押しよせるネズミ、壁のように進む赤ガニ、最後に現れる幽霊。待っている形を見れば、どう来るかがわかります。「糸車を選ぶ」画面も描き直し、4つの糸車の楽しみ方と開始時の兵士を見くらべられます。ウェーブが変わったため、「今日のラン」と週間チャレンジの記録は新しく始まります。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "name": "Spinfantry: Roguelike Defense",
+          "version": "1.3.0",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-24T23:49:57Z",
+          "sourceBodySHA256": "deca9644ef22afbf1e8d3b72633b7ed37e2177f78da60eba5b59647cedb408aa",
+          "releaseNotes": "Your front squads now march out and hold a real battle line, face to face with the foes until the fight is over. Every wave comes in its own way: rats rush one side, crabs advance as a wall, ghosts show up last. Watch how they line up and you can tell what is coming. The Choose a Wheel screen is redrawn, so you can compare all four wheels and the soldiers they start with. Today's Game and the Weekly Challenge start new records."
+        }
+      },
+      "notesSummary": "앞줄 부대가 전선까지 나가 나란히 서서 싸움이 끝날 때까지 줄을 지킴. 적이 웨이브마다 다르게 쳐들어오고, 기다리는 모양으로 미리 알 수 있음. 물레 고르기 화면을 새로 그려 네 물레와 시작 병사를 견줌. 오늘의 판과 주간 도전 기록은 새로 시작."
+    }
+  }
+}

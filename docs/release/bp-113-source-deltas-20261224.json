@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "65a1153504b82f657baf7bbd728a53e41064e268d1f909b30a5dd18222382048",
+    "afterSHA256": "056ea9a3bc14d5eff4a9ae3a0166ca8ebbdff1dd884ae3fbb0e0e785c133af5d",
+    "deltas": [
+      {
+        "old": "  \"release\": {\n    \"android\": {\n      \"version\": \"1.0.0\",\n      \"updated\": \"2026-10-27\",\n      \"checkedAt\": \"2026-11-17\"\n    },\n    \"checkedAt\": \"2026-11-16\"\n  },\n  \"catalogPreview\": false,\n  \"content\": {\n    \"ko\": {\n      \"tagline\": \"혈압계 수치를 내 손으로 기록\",",
+        "new": "  // Android only. 1.1.3: public/archive-bp-android-releases-20261224.json\n  \"release\": {\n    \"android\": {\n      \"version\": \"1.1.3\",\n      \"updated\": \"2026-12-24\",\n      \"checkedAt\": \"2026-12-24\"\n    },\n    \"checkedAt\": \"2026-12-24\"\n  },\n  \"catalogPreview\": false,\n  \"content\": {\n    \"ko\": {\n      \"tagline\": \"혈압계 수치를 내 손으로 기록\","
+      }
+    ]
+  }
+}
