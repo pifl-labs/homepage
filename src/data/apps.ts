@@ -1616,8 +1616,8 @@ const dream: AppMeta = {
   category: { ko: '라이프스타일 · 꿈 일기', ja: 'ライフスタイル · 夢日記', en: 'Lifestyle · Dream journal' },
   schemaCategory: 'LifestyleApplication',
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.dream' },
-  // Android only. 1.1.0: public/archive-dream-android-110-20261224.json
-  release: { android: { version: '1.1.0', updated: '2026-12-24', checkedAt: '2026-12-24' }, checkedAt: '2026-12-24' },
+  // Android only. 1.1.1: public/archive-dream-android-111-20261228.json
+  release: { android: { version: '1.1.1', updated: '2026-12-28', checkedAt: '2026-12-28' }, checkedAt: '2026-12-28' },
   catalogPreview: false,
   content: {
     ko: {

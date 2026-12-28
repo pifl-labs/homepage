@@ -1,0 +1,37 @@
+{
+  "observedAt": "2026-12-28",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-28 at 15:54 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-dream-android-111-20261228": {
+      "app": "pipi-dream",
+      "platform": "android",
+      "version": "1.1.1",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=KR&hl=ko",
+          "name": "간밤: 말로 남기는 꿈 일기",
+          "version": "1.1.1",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "· 이제 법이 요구하는 일부 지역에서는 Google Play가 알려 주는 연령대를 앱이 폰 안에서 확인해요. 받은 값은 저장하지 않고, 확인 결과(성인, 13~17세 같은 연령 구분 등)를 폰에 남겨요. 앱은 둘 다 누구에게도 보내지 않아요.\n· 확인 결과와 관계없이 모든 기능을 똑같이 쓸 수 있어요. 이번 판에서 화면과 기능은 그대로예요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=JP&hl=ja",
+          "name": "ゆうべ：話して残す夢日記",
+          "version": "1.1.1",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "・法律で求められる一部の地域では、Google Playが知らせる年齢層を、アプリがスマホの中で確認するようになりました。受け取った値は保存せず、確認の結果（成人、13〜17歳といった年齢区分など）をスマホに残します。アプリはどちらも誰にも送信しません。\n・確認の結果にかかわらず、すべての機能を同じように使えます。今回、画面と機能に変更はありません。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&gl=US&hl=en",
+          "name": "Yesternight: Dream Journal",
+          "version": "1.1.1",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "• In some regions where the law requires it, the app now checks on your phone the age range that Google Play provides. It doesn't store that value. It keeps the result of the check on your phone, such as an age category (adult, 13 to 17), and doesn't send either one to anyone.\n• Every feature works the same whatever the result. Screens and features are unchanged in this version."
+        }
+      }
+    }
+  }
+}
