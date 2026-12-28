@@ -1013,14 +1013,15 @@ const tide140Events = (() => {
 
 // Tidewalk 1.4.2. The late-reopening note shows only while a barely covering high tide keeps the road closed.
 // The age check turns ads off in protected cases; it never tailors them, so the copy must not say it adjusts ads.
+// The unsupported-device sentence is ours, from the privacy policy (Section 6). The store notes do not have it; see cardClarification in both receipts.
 // Both stores share the sea-road notes. The tracking request exists only on iOS, so each platform keeps its own card.
 const tide142Events = (() => {
  const android = tide142.android.KR, ios = tide142ios.ios.KR;
  const title = l('겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요','わずかに水没した道は、遅く開く場合があると表示','A note that a barely covered road may reopen late');
  const summary = age => l(
-  '겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. '+age.ko+' 그 밖의 지역에서는 달라지는 것이 없어요.',
-  'わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。'+age.ja+'その他の地域では変わりません。',
-  'While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. '+age.en+' Nothing changes elsewhere.',
+  '겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. '+age.ko+' 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요. 그 밖의 지역에서는 달라지는 것이 없어요.',
+  'わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。'+age.ja+'年齢確認に対応していない端末では、この制限が適用されないことがあります。その他の地域では変わりません。',
+  'While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. '+age.en+' This limit may not apply on devices that do not support age checks. Nothing changes elsewhere.',
  );
  return [
   {
