@@ -34,8 +34,11 @@ test('printing help names the real menu, both choices, what is free and what is 
   const src = component().replaceAll('|', '');
   for (const word of [
     '만든 도안을 종이에 인쇄할 수 있나요?', '⋮ 메뉴에서 ‘인쇄’', '빈 도안 (색칠 전)', '색칠한 그림', '같은 그림 네 개(2×2)', 'PDF로 저장', '60장 중 12장 무료, 나머지는 유료 도안팩', '‘색칠한 그림’으로만',
+    '‘빈 도안 (색칠 전)’과 ‘색칠한 그림’ 중에서', 'A4나 US 레터', '인쇄 기능은 무료이고 AI 변환 횟수를 쓰지 않아요',
     'つくった図案を紙に印刷できますか？', '「⋮」メニューから「印刷」', 'ぬりえ下絵（色ぬり前）', '色をぬった絵', '同じ絵を4つ（2×2）', '60枚中12枚は無料、ほかは有料の図案パック',
+    'PDFで保存', '「色をぬった絵」だけ', 'A4かUSレター', '印刷機能は無料で、AI変換の回数も使いません',
     'Can I print my coloring page?', 'Tap ⋮ at the top right and choose “Print”', 'Blank coloring page', 'Colored picture', 'four copies (2×2)', '12 are free, 48 come in paid packs',
+    'save it as a PDF', 'only offer “Colored picture”', 'A4 or US Letter', 'Printing is free and uses no AI conversions',
   ]) assert.ok(src.includes(word), word);
   // The app prints one page at a time; it does not bind several pages into a coloring book.
   assert.doesNotMatch(src, /색칠책|ぬりえブック|coloring book/i);
