@@ -233,10 +233,12 @@ test('the landing tells the 1.5.0 facts the same way in all three languages', { 
   const facts = {
     ko: [/무엇을 얻는지 큰 버튼이 말해 줘요/, /내가 고른 영웅 한 명을 할멈이 선물해요/, /‘다시!’ 한 번이면 새 판이 시작돼요/, /민병이 친구가 되어 주고/, /영웅도 운에 맡기지 않아요/, /줄지어 서서 한꺼번에 공격해요/, /우리 줄 한가운데로 뛰어들어 내리쳐요/, /이기면 다음 규칙과 병사를 미리/, /적은 웨이브마다 다르게 오고/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
     en: [/the big button says what it brings/, /Granny gives you one of your choice/, /one tap on Again! starts a new run/, /The Militia joins you after your first loss/, /two gifts are not left to chance/, /stand in ranks behind them and attack together/, /leap into your line and slam down/, /see the next rule and soldier/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
-    ja: [/何が手に入るかを大きなボタンが教えてくれます/, /選んだ英雄を1人、\s*ばあちゃん\s*が贈ってくれます/, /「もう一度！」ですぐに新しいランが始まります/, /初めて負けると民兵が仲間になり/, /英雄も、運まかせではありません/, /弓兵と魔法使いが列を組んでいっせいに攻撃します/, /前列のまん中に飛びこんで打ちおろします/, /次のルールと兵士が見られます/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
+    ja: [/何が手に入るかを大きなボタンが教えてくれます/, /選んだ英雄を1人、ばあちゃんが贈ってくれます/, /「もう一度！」ですぐに新しいランが始まります/, /初めて負けると民兵が仲間になり/, /英雄も、運まかせではありません/, /弓兵と魔法使いが列を組んでいっせいに攻撃します/, /前列のまん中に飛びこんで打ちおろします/, /次のルールと兵士が見られます/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
   };
   for (const prefix of LOCALES) {
-    const body = text(main(read(prefix, '')));
+    // 일본어는 갈라지지 않게 묶은 말(ja-reading-unit) 앞뒤에 빈칸이 생기므로 빈칸 없이 견준다.
+    const seen = text(main(read(prefix, '')));
+    const body = prefix === 'ja' ? seen.replace(/\s+/g, '') : seen;
     for (const fact of facts[prefix]) assert.match(body, fact, prefix);
     assert.doesNotMatch(body, /6~8장|Chapters 6–8|第6〜8章/, `${prefix}: the yeti starts at Chapter 3`);
     assert.equal([...read(prefix, '').matchAll(/<article\b[^>]*class="app-feature\b/g)].length, 6, prefix);
@@ -259,11 +261,11 @@ test('the support page describes the current app, not version 1.0', { skip }, ()
 // 1.5.0 부터 정해진 결과는 연습 스핀 4번만이 아니다. 영웅 선물 두 가지와 마지막 북을 지원 페이지가 숨기지 않아야 한다.
 test('the support page names every certain result and the last drum of 1.5.0', { skip }, () => {
   const ko = text(main(read('ko', 'support')));
-  for (const fact of [/꼭 오는 영웅 선물도 두 가지/, /마지막 북/, /성문 체력이 10으로/, /6장부터는 없어요/, /하던 판이 있어요/]) assert.match(ko, fact);
+  for (const fact of [/꼭 오는 영웅 선물도 두 가지/, /일반 판에서 처음 지면 민병이 친구로/, /마지막 북/, /성문 체력이 10으로/, /6장부터는 없어요/, /하던 판이 있어요/]) assert.match(ko, fact);
   assert.doesNotMatch(ko, /연습 스핀 4번만/);
   for (const prefix of ['en', 'ja', '']) {
     const html = text(main(read(prefix, 'support')));
-    for (const fact of [/Two hero gifts are certain/, /Last Drum/, /back at 10 health/, /not from Chapter 6 on/, /A game is waiting/]) assert.match(html, fact, prefix);
+    for (const fact of [/Two hero gifts are certain/, /your first loss in a Campaign run/, /Last Drum/, /back at 10 health/, /not from Chapter 6 on/, /A game is waiting/]) assert.match(html, fact, prefix);
     assert.doesNotMatch(html, /Only the 4 practice spins/, prefix);
   }
 });
@@ -315,13 +317,19 @@ test('the home card uses one genre and the same word for the wheel as the landin
   }
 });
 
-test('the Japanese intro never breaks a line inside ばあちゃん', { skip }, () => {
+test('the Japanese intro, captions and cards keep ばあちゃん, 魔法使い and numbered chapters whole, with their particle', { skip }, () => {
   const lede = read('ja', '').match(/<p class="app-hero-lede"[^>]*>([\s\S]*?)<\/p>/)[1];
-  assert.match(lede, /ボクスン<span class="ja-reading-unit"[^>]*>ばあちゃん<\/span>と一緒に/);
-  // 그림 설명과 기능 카드도 같다(320·390px에서 「ば / あちゃん」으로 갈라졌다).
-  const blocks = [...read('ja', '').matchAll(/<div class="app-shot-(?:label|desc)"[^>]*>[\s\S]*?<\/div>|<article\b[^>]*class="app-feature\b[\s\S]*?<\/article>/g)].map(m => m[0]).filter(b => b.includes('ばあちゃん'));
-  assert.ok(blocks.length >= 5, `${blocks.length} blocks name her`);
-  for (const b of blocks) assert.equal(b.split('ばあちゃん').length, b.split(/<span class="ja-reading-unit"[^>]*>ばあちゃん<\/span>/).length, b);
+  assert.match(lede, /ボクスン<span class="ja-reading-unit"[^>]*>ばあちゃんと<\/span>一緒に/);
+  assert.match(lede, /<span class="ja-reading-unit"[^>]*>のみこんだ<\/span>/);
+  // 그림 설명과 기능 카드도 같다. 「ば / あちゃん」(320·390px), 「魔法 / 使い」(1440px에서도), 「第 / 1章」, 「くい / 止め」로 갈라졌다.
+  // 조사까지 한 덩어리여야 「第1章 / を」처럼 조사가 줄 머리에 오지 않는다.
+  const body = [...read('ja', '').matchAll(/<div class="app-shot-(?:label|desc)"[^>]*>[\s\S]*?<\/div>|<article\b[^>]*class="app-feature\b[\s\S]*?<\/article>/g)].map(m => m[0]).join('');
+  const units = [...body.matchAll(/<span class="ja-reading-unit"[^>]*>([^<]*)<\/span>/g)].map(m => m[1]);
+  for (const [word, unit] of [['ばあちゃん', /^ばあちゃん[がのと]$/], ['魔法使い', /^魔法使い[がと]$/], ['第1章', /^第1章[のを]$/], ['第1ウェーブ', /^第1ウェーブの$/], ['くい止め', /^くい止め$/]]) {
+    const count = body.split(word).length - 1;
+    assert.ok(count > 0, word);
+    assert.equal(units.filter(u => unit.test(u)).length, count, word);
+  }
 });
 
 test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
