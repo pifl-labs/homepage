@@ -4,11 +4,14 @@ import {readFileSync,existsSync} from 'node:fs';
 import {appList,apps,liveAppCount} from '../src/data/apps.ts';
 import {archiveJourneys} from '../src/data/archive-journeys.mjs';
 const evidence=JSON.parse(readFileSync('docs/release/spend-android-public-20261105.json','utf8'));
+// The version and date on the page come from the newest public receipt (1.0.1, 2026-12-28).
+const receipt=JSON.parse(readFileSync('public/archive-spend-android-101-20261228.json','utf8'));
+const now=receipt.releases['pipi-spend-android-101-20261228'].markets.KR;
 test('Spend joins the original fourteen without inventing an iOS launch or binary version',()=>{
  assert.equal(appList.filter(a=>a.stores.android).length,19);assert.equal(liveAppCount,19);
  assert.equal(appList.find(a=>a.slug==='pipi-spend'),apps['pipi-spend']);
  const app=apps['pipi-spend'];assert.equal(app.status,'live');assert.deepEqual(app.stores,{android:'https://play.google.com/store/apps/details?id=com.pifl.pipi.spend'});
- assert.deepEqual(app.release,{android:{version:'1.0.0',updated:'2026-10-28',checkedAt:'2026-11-17'},checkedAt:'2026-11-16'});assert.equal(app.catalogPreview,false);assert.equal(app.heroShot,undefined);
+ assert.deepEqual(app.release,{android:{version:now.version,updated:now.listingUpdated,checkedAt:receipt.observedAt},checkedAt:receipt.observedAt});assert.equal(app.catalogPreview,false);assert.equal(app.heroShot,undefined);
  assert.deepEqual(appList.filter(a=>a.status==='soon').map(a=>a.slug),[]);
 });
 test('all three source markets verify package, actual name, developer and Android',()=>{
@@ -20,7 +23,7 @@ test('Spend history limit is explicit; no fabricated version stages',()=>{
 });
 for(const lang of ['en','ko','ja'])test(`${lang}: truthful landing, existing privacy route and home install entry`,()=>{
  const app=readFileSync(`dist/${lang}/apps/pipi-spend/index.html`,'utf8');const home=readFileSync(`dist/${lang}/index.html`,'utf8');
- assert.match(app,/"operatingSystem":"Android"/);assert.match(app,/"dateModified":"2026-10-28"/);assert.match(app,/Android v1\.0\.0/);assert.match(app,/"applicationCategory":"FinanceApplication"/);
+ assert.match(app,/"operatingSystem":"Android"/);assert.ok(app.includes(`"dateModified":"${now.listingUpdated}"`));assert.ok(app.includes(`Android v${now.version}<`));assert.match(app,/"applicationCategory":"FinanceApplication"/);
  assert.doesNotMatch(app,/"softwareVersion"|"datePublished"|class="app-shots-scroll"/);
  assert.match(app,/data-store-link="https:\/\/play.google.com\/store\/apps\/details\?id=com.pifl.pipi.spend"/);
  const main=app.match(/<main[\s\S]*?<\/main>/)[0];assert.doesNotMatch(main,/apps.apple.com|store-badge--soon/);

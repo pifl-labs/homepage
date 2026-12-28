@@ -4,7 +4,8 @@ import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 
-// Control names follow the published 1.4.0 app. The free allowance and the
+// Control names follow the published 1.4.0 app.
+// The print steps were checked in the published Android 1.4.2. The free allowance and the
 // purchased-credit counter in Settings are independent.
 // In Japanese steps, | marks a phrase boundary, not a forced line break.
 const guide = {
@@ -18,6 +19,14 @@ const guide = {
           '‘AI 스케치’에서 ‘사진으로 밑그림’을 고르세요. 배경을 빼려면 ‘주인공만’ 옵션을 켜세요.',
           '‘사진 가져오기’에서 사진을 고르고 영역을 맞추세요. ‘밑그림 만들기’를 누르면 사진이 서버로 전송되고 AI 변환 1회를 사용합니다.',
           '결과 화면에서 선 굵기를 조절한 뒤 ‘색칠 시작’을 누르세요.',
+        ],
+      },
+      {
+        title: '만든 도안을 종이에 인쇄할 수 있나요?',
+        steps: [
+          '네. 결과 화면에서 ‘색칠 시작’을 누르면 색칠 화면이 열려요. 색칠하지 않고 바로 인쇄해도 됩니다. 앱에 들어 있는 도안도 똑같이 인쇄할 수 있어요(60장 중 12장 무료, 나머지는 유료 도안팩).',
+          '오른쪽 위 ⋮ 메뉴에서 ‘인쇄’를 고르세요. ‘빈 도안 (색칠 전)’과 ‘색칠한 그림’ 중에서 골라 인쇄하거나 PDF로 저장할 수 있어요. 컬러 그림, 사진 위에 그린 그림, 빈 캔버스에 그린 그림은 ‘색칠한 그림’으로만 나와요.',
+          '한 장에 크게 하나, 또는 같은 그림 네 개(2×2)를 넣을 수 있어요. 용지는 기기의 지역 설정에 따라 A4나 US 레터로 맞춰요. 인쇄 기능은 무료이고 AI 변환 횟수를 쓰지 않아요.',
         ],
       },
       {
@@ -57,6 +66,14 @@ const guide = {
         ],
       },
       {
+        title: 'Can I print my coloring page?',
+        steps: [
+          'Yes. On the result screen, tap “Start Coloring” to open the coloring screen. You can print right away without coloring. Pages included in the app print the same way (12 are free, 48 come in paid packs).',
+          'Tap ⋮ at the top right and choose “Print”. Pick “Blank coloring page” or “Colored picture”, then print it or save it as a PDF. Color art, photos you drew on and blank-canvas drawings only offer “Colored picture”.',
+          'Fit one large page or four copies (2×2) on a sheet, on A4 or US Letter depending on your device’s region. Printing is free and uses no AI conversions.',
+        ],
+      },
+      {
         title: 'Can I draw after my free conversions run out?',
         steps: [
           'Open “AI Sketch”. Under “No AI tries used”, tap “Draw on a Photo”.',
@@ -90,6 +107,14 @@ const guide = {
           'AIスケッチで|「写真から下絵」|を選びます。|背景なしなら|「主役だけ」|を選びます。',
           '「写真を|用意する」で|写真を選び、|範囲を|決めます。|「下絵を|つくる」|を押すと、|写真が|サーバーに|送られ、|AI変換を|1回使います。',
           '結果画面で|線の太さを|調整し、|「ぬり絵を|始める」を|押します。',
+        ],
+      },
+      {
+        title: 'つくった図案を紙に印刷できますか？',
+        steps: [
+          'はい。|結果画面で|「ぬり絵を|始める」を|押すと、|色塗り画面が|開きます。|色を|ぬらずに、|そのまま|印刷しても|かまいません。|アプリに|入っている|図案も|同じように|印刷できます|（60枚中|12枚は無料、|ほかは有料の|図案パック）。',
+          '右上の|「⋮」|メニューから|「印刷」を|選びます。|「ぬりえ下絵|（色ぬり前）」か|「色をぬった|絵」を|選んで、|印刷したり|PDFで|保存したり|できます。|カラーの絵、|写真の上に|描いた絵、|白紙から|描いた絵は|「色をぬった|絵」だけに|なります。',
+          '1枚に|大きく1つ、|または|同じ絵を|4つ（2×2）|入れられます。|用紙は|端末の|地域設定に|合わせて|A4かUSレターに|なります。|印刷機能は|無料で、|AI変換の|回数も|使いません。',
         ],
       },
       {

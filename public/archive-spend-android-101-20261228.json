@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-28",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-28 at 14:05 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-spend-android-101-20261228": {
+      "app": "pipi-spend",
+      "platform": "android",
+      "version": "1.0.1",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.spend&gl=KR&hl=ko",
+          "name": "가계부: 매일 지출 기록",
+          "version": "1.0.1",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "붙여 넣은 문자에서 금액을 더 정확하게 읽어요. 천 단위 쉼표가 없거나 끝에 .00이 붙은 금액도 그대로 채워요. 저장을 연달아 눌러도 한 번만 기록하고, 반복 지출의 결제일을 바꿔도 그달 기록이 빠지지 않아요. 백업 복원과 되돌리기, Pro 구매 확인도 더 안정적이에요. 법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.spend&gl=JP&hl=ja",
+          "name": "家計簿：毎日の支出記録",
+          "version": "1.0.1",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "貼り付けた決済メッセージの金額を、より正確に読み取ります。桁区切りのない金額や、末尾に .00 が付いた金額もそのまま入力します。保存を続けて押しても記録は1件だけになり、定期支出の支払日を変えてもその月の記録が抜けません。バックアップの復元と取り消し、Proの購入確認も安定しました。法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.spend&gl=US&hl=en",
+          "name": "Spending Log: Expense Tracker",
+          "version": "1.0.1",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "Pasted payment messages are read more accurately, including amounts without thousands separators or ending in .00. Tapping Save twice records an expense only once, and changing the payment day of a recurring expense no longer skips a month. Backup restore, undo and the Pro purchase check are more reliable. In some regions where the law requires it, the app now checks the age range from your app store on your device."
+        }
+      },
+      "notesSummary": "붙여 넣은 결제 문자의 금액을 더 정확히 읽음(천 단위 쉼표 없음, 끝의 .00). 저장 두 번 누름이 한 번만 기록됨. 반복 지출 결제일 변경 때 그달 기록이 빠지지 않음. 백업 복원·되돌리기·Pro 구매 확인 안정화. 법이 요구하는 일부 지역에서 스토어의 연령대를 기기 안에서 확인. 새 기능 없음."
+    }
+  }
+}

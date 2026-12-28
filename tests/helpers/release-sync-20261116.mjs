@@ -66,6 +66,13 @@ export const hanpok120Store=JSON.parse(readFileSync(new URL('../../public/archiv
 /** 2026-12-24: Hanpok 1.3.0, public listing in three markets; gathering block only. */
 export const hanpok130Store=JSON.parse(readFileSync(new URL('../../public/archive-hanpok-130-20261224.json',import.meta.url),'utf8'));
 const gathering130Deltas=JSON.parse(readFileSync(new URL('../../docs/release/gathering-hanpok130-source-deltas-20261224.json',import.meta.url),'utf8'));
+/** 2026-12-28: Spending Log Android 1.0.1, public listing in three markets; spend block only. */
+export const spend101Store=JSON.parse(readFileSync(new URL('../../public/archive-spend-android-101-20261228.json',import.meta.url),'utf8'));
+const spend101Deltas=JSON.parse(readFileSync(new URL('../../docs/release/spend-android101-source-deltas-20261228.json',import.meta.url),'utf8'));
+const spendPlay=spend101Store.releases['pipi-spend-android-101-20261228'].markets;
+/** 2026-12-28: Hanpok 1.3.4, public listing in three markets; gathering block only. */
+export const hanpok134Store=JSON.parse(readFileSync(new URL('../../public/archive-hanpok-134-20261228.json',import.meta.url),'utf8'));
+const gathering134Deltas=JSON.parse(readFileSync(new URL('../../docs/release/gathering-hanpok134-source-deltas-20261228.json',import.meta.url),'utf8'));
 /** 2026-12-25: Hanpok 1.3.3, public listing in three markets; gathering block only. */
 export const hanpok133Store=JSON.parse(readFileSync(new URL('../../public/archive-hanpok-133-20261225.json',import.meta.url),'utf8'));
 const gathering133Deltas=JSON.parse(readFileSync(new URL('../../docs/release/gathering-hanpok133-source-deltas-20261225.json',import.meta.url),'utf8'));
@@ -79,7 +86,10 @@ const gathering120Deltas=JSON.parse(readFileSync(new URL('../../docs/release/gat
 /** 2026-12-24: Yesternight 1.1.0, public listing in three markets; dream block only. */
 export const dream110Store=JSON.parse(readFileSync(new URL('../../public/archive-dream-android-110-20261224.json',import.meta.url),'utf8'));
 const dream110Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dream-110-source-deltas-20261224.json',import.meta.url),'utf8'));
-const dreamPlay=dream110Store.releases['pipi-dream-android-110-20261224'].markets;
+/** 2026-12-28: Yesternight 1.1.1, public listing in three markets; dream block only. */
+export const dream111Store=JSON.parse(readFileSync(new URL('../../public/archive-dream-android-111-20261228.json',import.meta.url),'utf8'));
+const dream111Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dream-111-source-deltas-20261228.json',import.meta.url),'utf8'));
+const dreamPlay=dream111Store.releases['pipi-dream-android-111-20261228'].markets;
 /** 2026-12-25: Spinfantry 1.3.0, public listing in three markets; legion block, and the landing's browser demo link and stylesheet. */
 export const legionStore=JSON.parse(readFileSync(new URL('../../public/archive-legion-android-130-20261225.json',import.meta.url),'utf8'));
 const legion130Deltas=JSON.parse(readFileSync(new URL('../../docs/release/legion-130-source-deltas-20261225.json',import.meta.url),'utf8'));
@@ -98,11 +108,14 @@ const bp113Deltas=JSON.parse(readFileSync(new URL('../../docs/release/bp-113-sou
 export const hello112Store=JSON.parse(readFileSync(new URL('../../public/archive-hello-android-112-20261224.json',import.meta.url),'utf8'));
 const hello112Deltas=JSON.parse(readFileSync(new URL('../../docs/release/hello-android112-source-deltas-20261224.json',import.meta.url),'utf8'));
 /** 2026-12-26: KanaSprout iOS 1.1.2 (Apple Lookup, KR/JP/US); hello block only. */
-export const hello112IOSStore=JSON.parse(readFileSync(new URL('../../public/archive-hello-ios-112-20261226.json',import.meta.url),'utf8'));
 const hello112IOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/hello-ios112-source-deltas-20261226.json',import.meta.url),'utf8'));
-/** 2026-12-26: KanaSprout Android 1.1.3, public listing in three markets; hello block only. iOS stays at 1.1.2. */
+/** 2026-12-26: KanaSprout Android 1.1.3, public listing in three markets; hello block only. */
 export const hello113Store=JSON.parse(readFileSync(new URL('../../public/archive-hello-android-113-20261226.json',import.meta.url),'utf8'));
 const hello113Deltas=JSON.parse(readFileSync(new URL('../../docs/release/hello-android113-source-deltas-20261226.json',import.meta.url),'utf8'));
+/** 2026-12-28: KanaSprout iOS 1.1.4 (Apple Lookup, KR/JP/US); hello block only. Android stays at 1.1.3. */
+export const hello114IOSStore=JSON.parse(readFileSync(new URL('../../public/archive-hello-ios-114-20261228.json',import.meta.url),'utf8'));
+const hello114IOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/hello-ios114-source-deltas-20261228.json',import.meta.url),'utf8'));
+const hello113IOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/hello-ios113-source-deltas-20261227.json',import.meta.url),'utf8'));
 const helloPlay=hello113Store.releases['pipi-hello-android-113-20261226'].markets.KR;
 /** 2026-12-24: Tidewalk Android 1.4.0 (19), Play production release plus the public KR listing; tide block only. */
 export const tide140Store=JSON.parse(readFileSync(new URL('../../public/archive-tide-android-140-20261224.json',import.meta.url),'utf8'));
@@ -116,9 +129,12 @@ const tide141Deltas=JSON.parse(readFileSync(new URL('../../docs/release/tide-and
 /** 2026-12-26: Tidewalk iOS 1.4.1 (Apple Lookup, KR); tide block only. The high-tide caution is no longer Android only. */
 export const tide141IOSStore=JSON.parse(readFileSync(new URL('../../public/archive-tide-ios-141-20261226.json',import.meta.url),'utf8'));
 const tide141IOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/tide-ios141-source-deltas-20261226.json',import.meta.url),'utf8'));
-/** 2026-12-26: Tidewalk Android 1.4.2 (21), Play production release plus the public KR listing; tide block only. iOS stays at 1.4.1. */
+/** 2026-12-26: Tidewalk Android 1.4.2 (21), Play production release plus the public KR listing; tide block only. */
 export const tide142Store=JSON.parse(readFileSync(new URL('../../public/archive-tide-android-142-20261226.json',import.meta.url),'utf8'));
 const tide142Deltas=JSON.parse(readFileSync(new URL('../../docs/release/tide-android142-source-deltas-20261226.json',import.meta.url),'utf8'));
+/** 2026-12-27: Tidewalk iOS 1.4.2 (Apple Lookup, KR); tide block only. */
+export const tide142IOSStore=JSON.parse(readFileSync(new URL('../../public/archive-tide-ios-142-20261227.json',import.meta.url),'utf8'));
+const tide142IOSDeltas=JSON.parse(readFileSync(new URL('../../docs/release/tide-ios142-source-deltas-20261227.json',import.meta.url),'utf8'));
 /** 2026-12-26: Dialogos 1.1.5 (25) on both stores (Apple Lookup in KR/JP/US, Play production release); dialogos block and its older-screens note only. */
 export const dialogos115Store=JSON.parse(readFileSync(new URL('../../public/archive-dialogos-115-20261226.json',import.meta.url),'utf8'));
 const dialogos115Deltas=JSON.parse(readFileSync(new URL('../../docs/release/dialogos-115-source-deltas-20261226.json',import.meta.url),'utf8'));
@@ -133,9 +149,20 @@ const bridge123Deltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge
 /** 2026-12-26: Photo Outlines Android 1.4.2 (74), Play production release plus the public listing in three markets; draw release rows only. */
 export const draw142Store=JSON.parse(readFileSync(new URL('../../public/archive-draw-android-142-20261226.json',import.meta.url),'utf8'));
 const draw142Deltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-android142-source-deltas-20261226.json',import.meta.url),'utf8'));
+/** 2026-12-27: Korean Bridge Android 1.2.4 (33), Play production release plus the public listing in three markets; bridge release rows only. iOS stays at 1.2.3. */
+export const bridge124Store=JSON.parse(readFileSync(new URL('../../public/archive-bridge-android-124-20261227.json',import.meta.url),'utf8'));
+const bridge124Deltas=JSON.parse(readFileSync(new URL('../../docs/release/bridge-android124-source-deltas-20261227.json',import.meta.url),'utf8'));
+/** 2026-12-28: Mood Tile 1.0.16 (31) on both stores (Apple Lookup in KR/JP/US, Play production release and public listings); log release rows only. */
+export const log1016Store=JSON.parse(readFileSync(new URL('../../public/archive-log-1016-20261228.json',import.meta.url),'utf8'));
+const log1016Deltas=JSON.parse(readFileSync(new URL('../../docs/release/log-1016-source-deltas-20261228.json',import.meta.url),'utf8'));
+/** 2026-12-28: Hangul Voyage Android 1.5.3 (41), Play production release plus the public listing in three markets; voyage release rows only. iOS stays at 1.5.2. */
+export const voyage153Store=JSON.parse(readFileSync(new URL('../../public/archive-voyage-android-153-20261228.json',import.meta.url),'utf8'));
+const voyage153Deltas=JSON.parse(readFileSync(new URL('../../docs/release/voyage-android153-source-deltas-20261228.json',import.meta.url),'utf8'));
 /** Play production receipts newer than the 2026-12-09 store check; they win over it for their app. */
-const newestPlay={'pipi-hello':{...helloPlay,date:helloPlay.listingUpdated,checkedAt:hello113Store.observedAt},'pipi-bp':bpDec24Store.releases['pipi-bp-android-113-20261224'],'pipi-draw':draw142Store.android,'pipi-tide':tide142Store.android.KR,dialogos:dialogos115Store.android,'pipi-word-voyage':voyage152Store.android,'pipi-bridge':bridge123Store.android};
-export const laterLayers=[haruStoreDeltas1227,hello113Deltas,tide142Deltas,draw142Deltas,hello112IOSDeltas,bridge123Deltas,tide141IOSDeltas,voyage152Deltas,dialogosSourceClaimDeltas,dialogos115Deltas,gathering133Deltas,tide141Deltas,tide140IOSDeltas,legion130Deltas,gathering132Deltas,tide140Deltas,hello112Deltas,focusSkyCopyDeltas,dec24Deltas,bp113Deltas,gathering131Deltas,gathering130Deltas,dream110Deltas,haruStoreDeltas1224,haruStoreDeltas1223,gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
+const newestPlay={'pipi-hello':{...helloPlay,date:helloPlay.listingUpdated,checkedAt:hello113Store.observedAt},'pipi-bp':bpDec24Store.releases['pipi-bp-android-113-20261224'],'pipi-draw':draw142Store.android,'pipi-tide':tide142Store.android.KR,dialogos:dialogos115Store.android,'pipi-word-voyage':voyage153Store.android,'pipi-bridge':bridge124Store.android,'pipi-log':log1016Store.android,'pipi-spend':{...spendPlay.KR,date:spendPlay.KR.listingUpdated,checkedAt:spend101Store.observedAt}};
+/** 2026-12-28: Photo Outlines landing lead and search description mention printing and PDF; draw copy only. */
+const drawPrintCopyDeltas=JSON.parse(readFileSync(new URL('../../docs/release/draw-print-copy-source-deltas-20261228.json',import.meta.url),'utf8'));
+export const laterLayers=[drawPrintCopyDeltas,hello114IOSDeltas,dream111Deltas,spend101Deltas,gathering134Deltas,voyage153Deltas,log1016Deltas,tide142IOSDeltas,bridge124Deltas,hello113IOSDeltas,haruStoreDeltas1227,hello113Deltas,tide142Deltas,draw142Deltas,hello112IOSDeltas,bridge123Deltas,tide141IOSDeltas,voyage152Deltas,dialogosSourceClaimDeltas,dialogos115Deltas,gathering133Deltas,tide141Deltas,tide140IOSDeltas,legion130Deltas,gathering132Deltas,tide140Deltas,hello112Deltas,focusSkyCopyDeltas,dec24Deltas,bp113Deltas,gathering131Deltas,gathering130Deltas,dream110Deltas,haruStoreDeltas1224,haruStoreDeltas1223,gathering120Deltas,draw140Deltas,gathering110Deltas,bridge122CountsDeltas,haruStoreDeltas1222,bridge122MediaDeltas,tideDeltas,haruStoreDeltas,dialogos114Deltas,newestIOSDeltas,draw130Deltas,laterStoreDeltas,haru100Deltas,sky100Deltas,legionSpinfantryDeltas,marketDeltas,dec1AndroidDeltas,draw126Deltas,dialogos111Deltas,cssCleanupDeltas,historyDeltas,storeRecheckDeltas,refreshDeltas,screenshotDeltas,laterDeltas];
 /** Sources removed after their last recorded layer. Their last bytes are kept so the history chain still checks;
  *  a retired file must stay absent (re-adding it means recording a new layer instead). */
 export const retiredSources=JSON.parse(readFileSync(new URL('../../docs/release/home-catalog-retired-sources-20261119.json',import.meta.url),'utf8'));
@@ -168,13 +195,13 @@ export function beforeReleaseSync(file,text){
  assert.equal(sha(text),row.beforeSHA256,`historical source restored: ${file}`);return text;
 }
 const suffixes={'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi','gathering-scroll':'gathering'};
-/** Hanpok's newest public receipt: its three-market 1.3.3 listing (2026-12-25). */
-const gatheringPlay=hanpok133Store.releases['gathering-scroll-android-133-20261225'].markets;
+/** Hanpok's newest public receipt: its three-market 1.3.4 listing (2026-12-28). */
+const gatheringPlay=hanpok134Store.releases['gathering-scroll-android-134-20261228'].markets;
 export const packageFor=slug=>'com.pifl.pipi.'+(suffixes[slug]??slug.replace('pipi-',''));
 /** Same-receipt iOS markets for apps first published after the 2026-11-16 sync (names differ per storefront). */
 const laterIOSMarkets={'pipi-sky':sky100,haru:haru100};
 const marketIOS=(slug,C='KR')=>{const m=laterIOSMarkets[slug]?.markets[C];return m&&{...m,trackId:m.appId,currentVersionReleaseDate:m.releaseTimestamp};};
-export const currentIOS=slug=>{if(slug==='pipi-hello'||slug==='pipi-bridge'||slug==='pipi-word-voyage'||slug==='dialogos'||slug==='pipi-tide'||slug==='haru'||slug==='pipi-draw'){const h={'pipi-hello':hello112IOSStore,'pipi-bridge':bridge123Store,'pipi-word-voyage':voyage152Store,dialogos:dialogos115Store,'pipi-tide':tide141IOSStore,haru:haruStore,'pipi-draw':draw140}[slug].ios.KR;return {...h,trackId:h.appId,trackName:h.name,currentVersionReleaseDate:h.releaseTimestamp};}const m=(dec24Store.ios[slug]??newestIOS.ios[slug]??laterStore.ios[slug])?.markets.KR;if(m)return {...m,trackId:m.appId,currentVersionReleaseDate:m.releaseTimestamp};if(slug==='pipi-draw')return {...draw126.markets.KR,trackId:draw126.markets.KR.appId,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp};if(laterIOSMarkets[slug])return marketIOS(slug);const prior=refreshReceipt.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));const latest=historyLatest.ios.find(a=>a.app===slug);return latest?{...prior,...latest}:prior;};
+export const currentIOS=slug=>{if(slug==='pipi-log'||slug==='pipi-hello'||slug==='pipi-bridge'||slug==='pipi-word-voyage'||slug==='dialogos'||slug==='pipi-tide'||slug==='haru'||slug==='pipi-draw'){const h={'pipi-log':log1016Store,'pipi-hello':hello114IOSStore,'pipi-bridge':bridge123Store,'pipi-word-voyage':voyage152Store,dialogos:dialogos115Store,'pipi-tide':tide142IOSStore,haru:haruStore,'pipi-draw':draw140}[slug].ios.KR;return {...h,trackId:h.appId,trackName:h.name,currentVersionReleaseDate:h.releaseTimestamp};}const m=(dec24Store.ios[slug]??newestIOS.ios[slug]??laterStore.ios[slug])?.markets.KR;if(m)return {...m,trackId:m.appId,currentVersionReleaseDate:m.releaseTimestamp};if(slug==='pipi-draw')return {...draw126.markets.KR,trackId:draw126.markets.KR.appId,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp};if(laterIOSMarkets[slug])return marketIOS(slug);const prior=refreshReceipt.ios.KR.apps.find(a=>a.bundleId===packageFor(slug));const latest=historyLatest.ios.find(a=>a.app===slug);return latest?{...prior,...latest}:prior;};
 const dec1Receipt = file => JSON.parse(readFileSync(new URL('../../public/'+file,import.meta.url),'utf8'));
 export const dec1Android = {'pipi-draw':dec1Receipt('archive-draw-android-128-20261201.json'),'pipi-words':dec1Receipt('archive-words-android-113-20261201.json')};
 /** Newest Play production receipt per app; Draw moved from the Dec 1 receipt to 1.3.0 on Dec 11. */
@@ -184,11 +211,11 @@ const currentAndroidBefore=slug=>{const m=(dec24Store.android[slug]??laterStore.
 export const currentAndroid=slug=>{if(slug==='gathering-scroll'){const h=gatheringPlay.KR;return {...h,package:new URL(h.url).searchParams.get('id'),updated:h.listingUpdated};}if(slug==='pipi-dream'){const h=dreamPlay.KR;return {...h,package:new URL(h.url).searchParams.get('id'),updated:h.listingUpdated};}if(slug==='haru'){const h=haruStore.android.KR;return {...h,package:h.packageId,updated:h.listingUpdated};}if(slug==='pipi-legion'){const h=legionStore.releases['pipi-legion-android-130-20261225'].markets.KR;return {...h,package:new URL(h.url).searchParams.get('id'),updated:h.listingUpdated};}const base=currentAndroidBefore(slug);const n=newestPlay[slug];if(!n)return base;const {releaseNotes,listingUpdated,observedAt,screenshotSHA256,...identity}=base;return {...identity,version:n.version,updated:n.date,releaseNotes:n.releaseNotes,observedAt:n.checkedAt};};
 export const androidDay=a=>a.updated.match(/\d+/g).map((s,i)=>i?s.padStart(2,'0'):s).join('-');
 
-export const checkedAtFor=(slug,platform)=>slug==='pipi-hello'&&platform==='ios'?hello112IOSStore.observedAt:slug==='pipi-bridge'?bridge123Store.observedAt:slug==='pipi-word-voyage'?voyage152Store.observedAt:slug==='dialogos'?dialogos115Store.observedAt:slug==='pipi-draw'?(platform==='android'?draw142Store:draw140).observedAt:slug==='gathering-scroll'?hanpok133Store.observedAt:slug==='pipi-dream'?dream110Store.observedAt:slug==='pipi-tide'?(platform==='android'?tide142Store:tide141IOSStore).observedAt:slug==='haru'?haruStore.observedAt:slug==='pipi-legion'?legionStore.observedAt:dec24Store[platform][slug]?dec24Store.observedAt:platform==='ios'&&newestIOS.ios[slug]?newestIOS.observedAt:platform==='android'&&newestPlay[slug]?newestPlay[slug].checkedAt:laterStore[platform][slug]?laterStore.observedAt:platform==='android'&&playReceipts[slug]?playReceipts[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:platform==='ios'&&laterIOSMarkets[slug]?laterIOSMarkets[slug].checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
+export const checkedAtFor=(slug,platform)=>slug==='pipi-log'?log1016Store.observedAt:slug==='pipi-hello'&&platform==='ios'?hello114IOSStore.observedAt:slug==='pipi-bridge'?(platform==='android'?bridge124Store:bridge123Store).observedAt:slug==='pipi-word-voyage'?(platform==='android'?voyage153Store:voyage152Store).observedAt:slug==='dialogos'?dialogos115Store.observedAt:slug==='pipi-draw'?(platform==='android'?draw142Store:draw140).observedAt:slug==='gathering-scroll'?hanpok134Store.observedAt:slug==='pipi-dream'?dream111Store.observedAt:slug==='pipi-tide'?(platform==='android'?tide142Store:tide142IOSStore).observedAt:slug==='haru'?haruStore.observedAt:slug==='pipi-legion'?legionStore.observedAt:dec24Store[platform][slug]?dec24Store.observedAt:platform==='ios'&&newestIOS.ios[slug]?newestIOS.observedAt:platform==='android'&&newestPlay[slug]?newestPlay[slug].checkedAt:laterStore[platform][slug]?laterStore.observedAt:platform==='android'&&playReceipts[slug]?playReceipts[slug].checkedAt:slug==='pipi-draw'&&platform==='ios'?draw126.checkedAt:platform==='ios'&&laterIOSMarkets[slug]?laterIOSMarkets[slug].checkedAt:historyLatest[platform].some(a=>a.app===slug)?historyLatest.observedAt:slug==='pipi-dday'&&platform==='android'?storeRecheck.observedAt:refreshReceipt.observedAt;
 export const currentIOSName=(slug,lang)=>{const C={ko:'KR',ja:'JP',en:'US'}[lang];if(slug==='haru')return haruStore.ios[C].name;if(slug==='pipi-word-voyage')return voyage152Store.ios[C].name;if(laterIOSMarkets[slug])return (marketIOS(slug,C)??marketIOS(slug)).trackName;return syncReceipt.ios[C].apps.find(a=>a.bundleId===packageFor(slug))?.trackName??currentIOS(slug)?.trackName};
-export const currentAndroidName=(slug,lang)=>slug==='pipi-word-voyage'?voyage152Store.android.publicListing.markets[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='gathering-scroll'?gatheringPlay[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='haru'?haruStore.android[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='pipi-legion'?{ko:'물레 군단',en:'Spinfantry',ja:'Spinfantry'}[lang]:lang==='ko'||slug==='pipi-tide'?currentAndroid(slug)?.name:syncReceipt.nativeAndroidNames[{ja:'JP',en:'US'}[lang]].apps.find(a=>new URL(a.url).searchParams.get('id')===packageFor(slug))?.name;
+export const currentAndroidName=(slug,lang)=>slug==='pipi-word-voyage'?voyage153Store.android.publicListing.markets[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='gathering-scroll'?gatheringPlay[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='haru'?haruStore.android[{ko:'KR',ja:'JP',en:'US'}[lang]].name:slug==='pipi-legion'?{ko:'물레 군단',en:'Spinfantry',ja:'Spinfantry'}[lang]:lang==='ko'||slug==='pipi-tide'?currentAndroid(slug)?.name:syncReceipt.nativeAndroidNames[{ja:'JP',en:'US'}[lang]].apps.find(a=>new URL(a.url).searchParams.get('id')===packageFor(slug))?.name;
 
 const kstDay = timestamp => new Intl.DateTimeFormat('sv-SE',{
 timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',
 }).format(new Date(timestamp));
-export const expectedRelease=(slug,platform)=>{const r=platform==='ios'?currentIOS(slug):currentAndroid(slug);return {version:r.version,updated:platform==='ios'?(slug==='pipi-word-voyage'||slug==='pipi-tide'||laterStore.ios[slug]||slug==='pipi-draw'||laterIOSMarkets[slug]||historyLatest.ios.some(a=>a.app===slug)?kstDay(r.currentVersionReleaseDate):r.currentVersionReleaseDate.slice(0,10)):androidDay(r),checkedAt:checkedAtFor(slug,platform)};};
+export const expectedRelease=(slug,platform)=>{const r=platform==='ios'?currentIOS(slug):currentAndroid(slug);return {version:r.version,updated:platform==='ios'?(slug==='pipi-log'||slug==='pipi-hello'||slug==='pipi-word-voyage'||slug==='pipi-tide'||laterStore.ios[slug]||slug==='pipi-draw'||laterIOSMarkets[slug]||historyLatest.ios.some(a=>a.app===slug)?kstDay(r.currentVersionReleaseDate):r.currentVersionReleaseDate.slice(0,10)):androidDay(r),checkedAt:checkedAtFor(slug,platform)};};

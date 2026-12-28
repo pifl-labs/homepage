@@ -224,9 +224,9 @@ const hello: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.hello',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // Android 1.1.3: public/archive-hello-android-113-20261226.json. iOS 1.1.2: public/archive-hello-ios-112-20261226.json; iOS 1.1.3 is not public yet.
+  // iOS 1.1.4: public/archive-hello-ios-114-20261228.json. Android 1.1.3: public/archive-hello-android-113-20261226.json; Android 1.1.4 is not on the public listing yet.
   release: {
-    ios: { version: '1.1.2', updated: '2026-12-24', checkedAt: '2026-12-26' },
+    ios: { version: '1.1.4', updated: '2026-12-28', checkedAt: '2026-12-28' },
     android: { version: '1.1.3', updated: '2026-12-26', checkedAt: '2026-12-26' },
     since: '2026-06-24',
     checkedAt: '2026-11-02',
@@ -513,9 +513,9 @@ const log: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // 2026-11-06: KR/JP/US iOS only; Android keeps its own 2026-11-02 observation.
-    ios: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // 2026-12-28 공개 확인: public/archive-log-1016-20261228.json
+    ios: { version: '1.0.16', updated: '2026-12-26', checkedAt: '2026-12-28' },
+    android: { version: '1.0.16', updated: '2026-12-25', checkedAt: '2026-12-28' },
     since: '2026-06-09',
     checkedAt: '2026-11-02',
   },
@@ -703,8 +703,8 @@ const draw: AppMeta = {
   content: {
     ko: {
       tagline: '내 사진이\n색칠 도안이 된다',
-      lede: '사진을 AI 색칠 도안으로 바꾸고 내 손으로 색을 채워 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.',
-      metaDesc: '내 사진을 AI 색칠 도안으로. 하루 2회 무료 변환, 10종 브러시와 채우기로 색칠하세요. 가입 없이 시작하며 AI 변환에는 인터넷이 필요합니다. iOS · Android.',
+      lede: '사진을 AI 색칠 도안으로 바꿔 앱에서 색칠하거나 종이에 인쇄해 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.',
+      metaDesc: '내 사진을 AI 색칠 도안으로 바꿔 A4로 인쇄하거나 PDF로 저장하세요. 하루 2회 무료 변환, 브러시 10종. 가입 없이 시작하며 AI 변환에는 인터넷이 필요합니다. iOS · Android.',
       shotsTitle: '사진 한 장에서 작품까지',
       featuresTitle: '왜 밑그림인가',
       ctaTitle: '지금 색칠을 시작하세요',
@@ -725,8 +725,8 @@ const draw: AppMeta = {
     },
     ja: {
       tagline: '私の写真が\nぬりえ図案になる',
-      lede: '写真をAIでぬりえ図案にして、自分の手で色を塗りましょう。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。',
-      metaDesc: '自分の写真をAIでぬりえ図案に。1日2回の無料変換、10種のブラシと塗りつぶし。会員登録不要、AI変換にはネット接続が必要です。iOS・Android。',
+      lede: '写真をAIでぬりえ図案にして、アプリで色をぬったり、紙に印刷したりできます。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。',
+      metaDesc: '自分の写真をAIでぬりえ図案に。A4印刷やPDF保存、10種のブラシで色ぬりも。1日2回無料、会員登録不要。AI変換にはネット接続が必要です。iOS・Android。',
       shotsTitle: '写真一枚から作品まで',
       featuresTitle: '下絵づくりを選ぶ理由',
       ctaTitle: '今すぐ塗りはじめよう',
@@ -747,8 +747,8 @@ const draw: AppMeta = {
     },
     en: {
       tagline: 'Make your photo\na coloring page',
-      lede: 'Use AI to turn a photo into a coloring outline, then color it by hand. Results vary with the photo; start with one clear subject and a simple background.',
-      metaDesc: 'Turn your photos into coloring pages. Get 2 free AI conversions daily, 10 brushes and a fill tool. No sign-up; AI conversion needs internet. iOS & Android.',
+      lede: 'Use AI to turn a photo into a coloring page, then color it in the app or print it. Results vary with the photo; start with one clear subject and a simple background.',
+      metaDesc: 'Turn photos into coloring pages to print, save as a PDF or color in the app. 2 free AI conversions daily, no sign-up; AI needs internet. iOS & Android.',
       shotsTitle: 'From one photo to artwork',
       featuresTitle: 'Why Photo Outlines',
       ctaTitle: 'Start coloring today',
@@ -794,7 +794,7 @@ const wordVoyage: AppMeta = {
   release: {
     ios: { version: '1.5.2', updated: '2026-12-25', checkedAt: '2026-12-26' },
     // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.
-    android: { version: '1.5.2', updated: '2026-12-24', checkedAt: '2026-12-26' },
+    android: { version: '1.5.3', updated: '2026-12-28', checkedAt: '2026-12-28' },
     since: '2026-07-13',
     checkedAt: '2026-11-02',
   },
@@ -882,9 +882,10 @@ const bridge: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
+  // Android 1.2.4: public/archive-bridge-android-124-20261227.json. iOS 1.2.3: public/archive-bridge-123-20261226.json; iOS 1.2.4 is not public yet.
   release: {
     ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },
-    android: { version: '1.2.3', updated: '2026-12-25', checkedAt: '2026-12-26' },
+    android: { version: '1.2.4', updated: '2026-12-26', checkedAt: '2026-12-27' },
     // 양 스토어 중 실제 최초 공개일은 확인되지 않아 since를 표시하지 않는다.
     checkedAt: '2026-11-02',
   },
@@ -1075,10 +1076,10 @@ const tide: AppMeta = {
     "ios": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418",
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
   },
-  // iOS 1.4.1: public/archive-tide-ios-141-20261226.json. Android 1.4.2: public/archive-tide-android-142-20261226.json.
+  // 1.4.2 on both Korean stores: public/archive-tide-ios-142-20261227.json, public/archive-tide-android-142-20261226.json.
   // The high-tide caution can miss a flood. Keep its limits in the same card.
   release: {
-    ios: { version: '1.4.1', updated: '2026-12-26', checkedAt: '2026-12-26' },
+    ios: { version: '1.4.2', updated: '2026-12-27', checkedAt: '2026-12-27' },
     android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },
     checkedAt: '2026-11-02',
   },
@@ -1263,7 +1264,7 @@ const kkachi: AppMeta = {
     }
   }
 };
-// Android public listing checked 2026-11-05; iOS/version/first-public date are not inferred.
+// Android only. 1.0.1: public/archive-spend-android-101-20261228.json; the first-public date is not inferred.
 const spend: AppMeta = {
   slug: 'pipi-spend',
   "name": "Spending Log: Expense Tracker",
@@ -1280,7 +1281,7 @@ const spend: AppMeta = {
   "stores": {
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.spend"
   },
-  release: { android: { version: '1.0.0', updated: '2026-10-28', checkedAt: '2026-11-17' }, checkedAt: '2026-11-16' },
+  release: { android: { version: '1.0.1', updated: '2026-12-28', checkedAt: '2026-12-28' }, checkedAt: '2026-12-28' },
   "schemaCategory": "FinanceApplication",
   "catalogPreview": false,
   "content": {
@@ -1615,8 +1616,8 @@ const dream: AppMeta = {
   category: { ko: '라이프스타일 · 꿈 일기', ja: 'ライフスタイル · 夢日記', en: 'Lifestyle · Dream journal' },
   schemaCategory: 'LifestyleApplication',
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.dream' },
-  // Android only. 1.1.0: public/archive-dream-android-110-20261224.json
-  release: { android: { version: '1.1.0', updated: '2026-12-24', checkedAt: '2026-12-24' }, checkedAt: '2026-12-24' },
+  // Android only. 1.1.1: public/archive-dream-android-111-20261228.json
+  release: { android: { version: '1.1.1', updated: '2026-12-28', checkedAt: '2026-12-28' }, checkedAt: '2026-12-28' },
   catalogPreview: false,
   content: {
     ko: {
@@ -1684,9 +1685,9 @@ const gathering: AppMeta = {
   status: 'live',
   category: { ko: '라이프스타일 · 그림일기', ja: 'ライフスタイル · 絵日記', en: 'Lifestyle · Picture diary' },
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering' },
-  // Android only. 1.3.3: public/archive-hanpok-133-20261225.json; first production date: public/archive-gathering-android-100-20261120.json.
-  release: { android: { version: '1.3.3', updated: '2026-12-25', checkedAt: '2026-12-25' }, since: '2026-11-19', checkedAt: '2026-12-25' },
-  heroShot: 'postcard-130',
+  // Android only. 1.3.4: public/archive-hanpok-134-20261228.json; first production date: public/archive-gathering-android-100-20261120.json.
+  release: { android: { version: '1.3.4', updated: '2026-12-28', checkedAt: '2026-12-28' }, since: '2026-11-19', checkedAt: '2026-12-28' },
+  heroShot: 'postcard-134',
   catalogPreview: false,
   content: {
     ko: {
@@ -1699,11 +1700,11 @@ const gathering: AppMeta = {
       ctaSub: 'Google Play에서 무료로 받을 수 있어요. 한국어·영어·일본어를 지원해요.',
       downloadNote: '무료예요. 광고도, 인앱 결제도, 계정도 없어요. 인터넷 없이 쓰고, 쓴 내용은 저희에게 전송되지 않아요. Android 앱이에요.',
       shots: [
-        { file: 'postcard-130',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 가장 남기고 싶은 날은 크게 놓을 수 있어요.' },
+        { file: 'postcard-134',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 가장 남기고 싶은 날은 크게 놓을 수 있어요.' },
         { file: 'pick-130',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },
-        { file: 'worlds-130',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
+        { file: 'worlds-134',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
         { file: 'forms-130',     label: '그림체마다 다른 짜임',   desc: '타일은 벽으로, 책가도는 책장으로, 먹선 동물은 산길 행렬로. 고른 그림체에 따라 엽서가 통째로 달라져요.' },
-        { file: 'letter-130',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 다음 주의 나에게 보내도 되고, 이름과 한마디를 써서 다른 사람에게 보내도 돼요.' },
+        { file: 'letter-134',    label: '뒷면은 편지',            desc: '그 주에 쓴 한 줄들이 편지가 돼요. 다음 주의 나에게 보내도 되고, 이름과 한마디를 써서 다른 사람에게 보내도 돼요.' },
         { file: 'gathering-130', label: '모임 한 폭',             desc: '송별회나 생일에 모인 사람들을 한 그림에 담아요.' },
       ],
       features: [
@@ -1723,11 +1724,11 @@ const gathering: AppMeta = {
       ctaSub: 'Google Playから無料で入手できます。日本語・英語・韓国語に対応しています。',
       downloadNote: '無料です。広告も、アプリ内課金も、アカウントもありません。オフラインで使えて、書いた内容が当社に送信されることはありません。Android用のアプリです。',
       shots: [
-        { file: 'postcard-130',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。いちばん残したい日は、大きく載せられます。' },
+        { file: 'postcard-134',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。いちばん残したい日は、大きく載せられます。' },
         { file: 'pick-130',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },
-        { file: 'worlds-130',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },
+        { file: 'worlds-134',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },
         { file: 'forms-130',     label: '画風ごとに違う組み立て',   desc: 'タイルは壁に、冊架図は本棚に、墨絵の動物は山道の行列に。選んだ画風で、はがき全体の姿が変わります。' },
-        { file: 'letter-130',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。来週の自分に宛てても、名前とひとことを書いて誰かに送っても。' },
+        { file: 'letter-134',    label: '裏面は手紙',               desc: 'その週に書いたひと言が手紙になります。来週の自分に宛てても、名前とひとことを書いて誰かに送っても。' },
         { file: 'gathering-130', label: '集いの一幅',               desc: '送別会や誕生日に集まった人たちを、一枚の絵に収めます。' },
       ],
       features: [
@@ -1747,11 +1748,11 @@ const gathering: AppMeta = {
       ctaSub: 'Free on Google Play, in English, Korean and Japanese.',
       downloadNote: 'Free, with no ads, no in-app purchases and no account. It works offline, and what you write is never sent to us. For Android.',
       shots: [
-        { file: 'postcard-130',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. Show the day you most want to keep large.' },
+        { file: 'postcard-134',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. Show the day you most want to keep large.' },
         { file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },
-        { file: 'worlds-130',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
+        { file: 'worlds-134',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
         { file: 'forms-130',     label: 'Each built its own way',    desc: 'A tiled wall, a bookcase, a procession of animals through the hills. The style you choose changes the whole card.' },
-        { file: 'letter-130',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write a name and a line and send it to someone.' },
+        { file: 'letter-134',    label: 'A letter on the back',      desc: 'The lines you wrote become a letter. Address it to next week’s you, or write a name and a line and send it to someone.' },
         { file: 'gathering-130', label: 'One picture for a group',   desc: 'For a farewell or a birthday, with a place in the picture for each person.' },
       ],
       features: [

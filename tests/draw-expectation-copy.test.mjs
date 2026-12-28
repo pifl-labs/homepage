@@ -8,7 +8,7 @@ const source = readFileSync(new URL('../src/data/apps.ts', import.meta.url), 'ut
 const draw = apps['pipi-draw'];
 
 test('English Draw lead explains the actual task and qualifies AI results', () => {
-  assert.equal(draw.content.en.lede, 'Use AI to turn a photo into a coloring outline, then color it by hand. Results vary with the photo; start with one clear subject and a simple background.');
+  assert.equal(draw.content.en.lede, 'Use AI to turn a photo into a coloring page, then color it in the app or print it. Results vary with the photo; start with one clear subject and a simple background.');
   assert.doesNotMatch(draw.content.en.lede, /clean line art|perfect|guarantee|fixed|no drawing skill/i);
 });
 
@@ -27,12 +27,12 @@ test('Draw follows the current KR/JP/US public release, with Android from its ow
 });
 
 test('Korean Draw lead qualifies results and gives a concrete photo-selection starting point', () => {
-  assert.equal(draw.content.ko.lede, '사진을 AI 색칠 도안으로 바꾸고 내 손으로 색을 채워 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.');
+  assert.equal(draw.content.ko.lede, '사진을 AI 색칠 도안으로 바꿔 앱에서 색칠하거나 종이에 인쇄해 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.');
   assert.doesNotMatch(draw.content.ko.lede, /깔끔한 라인아트|완벽|보장|회색.*해결|그림 실력은 필요/);
 });
 
 test('Japanese Draw lead preserves the task without guaranteeing a clean conversion', () => {
-  assert.equal(draw.content.ja.lede, '写真をAIでぬりえ図案にして、自分の手で色を塗りましょう。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。');
+  assert.equal(draw.content.ja.lede, '写真をAIでぬりえ図案にして、アプリで色をぬったり、紙に印刷したりできます。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。');
   assert.doesNotMatch(draw.content.ja.lede, /きれいなラインアート|完璧|保証|解決|才能は不要/);
 });
 

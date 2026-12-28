@@ -1,0 +1,16 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "3ebc656e86b23637995b49e9e1f421dbf1631d4a81aaf7668cdfe3214b0681ef",
+    "afterSHA256": "f6418d1dcc2ac9bfc9f0844a4e718f808d47b3e5a28c985d8b5ae4e887a303ec",
+    "deltas": [
+      {
+        "old": "// Android public listing checked 2026-11-05; iOS/version/first-public date are not inferred.",
+        "new": "// Android only. 1.0.1: public/archive-spend-android-101-20261228.json; the first-public date is not inferred."
+      },
+      {
+        "old": "release: { android: { version: '1.0.0', updated: '2026-10-28', checkedAt: '2026-11-17' }, checkedAt: '2026-11-16' },\n  \"schemaCategory\": \"FinanceApplication\",",
+        "new": "release: { android: { version: '1.0.1', updated: '2026-12-28', checkedAt: '2026-12-28' }, checkedAt: '2026-12-28' },\n  \"schemaCategory\": \"FinanceApplication\","
+      }
+    ]
+  }
+}

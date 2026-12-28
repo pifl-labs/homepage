@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "b40d8dc160d666d66e2ed5cf1c18d13474283e2a120f7e39bf667840ce6b5458",
+    "afterSHA256": "3f404a85bf658fe2c080c0bfaf013ef9d54de1bf1f4965f27637d2cd35902bec",
+    "deltas": [
+      {
+        "old": "    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.5.2', updated: '2026-12-24', checkedAt: '2026-12-26' },",
+        "new": "    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.5.3', updated: '2026-12-28', checkedAt: '2026-12-28' },"
+      }
+    ]
+  }
+}

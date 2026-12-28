@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-28",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-28 at 12:11 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "gathering-scroll-android-134-20261228": {
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.3.4",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+          "name": "한 폭: 그림일기 엽서",
+          "version": "1.3.4",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "일부 지역의 법에 맞춰, 스토어가 알려 주는 연령대를 확인해요.\n· 해당 지역에서만 스토어가 확인 창을 띄울 수 있어요.\n· 답과 상관없이 화면과 기능은 모두 그대로예요.\n· 확인 결과는 휴대폰 안에만 남고, 저희에게 보내지 않아요.\n책가도의 와인은 이제 새로 고를 수 없어요. 이미 고른 날에는 그대로 남아요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=JP&hl=ja",
+          "name": "一幅 — 絵日記はがき",
+          "version": "1.3.4",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "一部の地域の法律に合わせて、ストアが提供する年齢層を確認するようになりました。\n・該当する地域でのみ、ストアが確認画面を表示することがあります。\n・答えにかかわらず、画面と機能はすべてこれまでどおりです。\n・確認の結果は端末の中だけに残り、当社に送ることはありません。\n冊架図のワインは新しく選べなくなりました。すでに選んだ日にはそのまま残ります。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=US&hl=en",
+          "name": "Hanpok: Picture Diary Postcard",
+          "version": "1.3.4",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "releaseNotes": "In some regions, by law, the app now checks the age range your app store provides.\n• Only there, the store may show you a prompt about it.\n• Whatever the answer, every screen and feature stays the same.\n• The result stays on your phone and is never sent to us.\nThe wine in the Chaekgado bookshelf style can no longer be picked. Days that already have it keep it."
+        }
+      },
+      "notesSummary": "일부 지역의 법에 맞춰 스토어가 알려 주는 연령대를 확인. 해당 지역에서만 스토어의 확인 창이 뜰 수 있고, 화면과 기능은 그대로이며, 결과는 기기에만 남음. 책가도의 와인은 새로 고를 수 없고 이미 고른 날에는 남음. 새 기능 없음."
+    }
+  }
+}

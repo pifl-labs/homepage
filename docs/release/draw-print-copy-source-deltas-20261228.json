@@ -1,0 +1,32 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "207463fa03ef5c9ea9c4efe960e19e4b401d7e999325bf26044c40f92a294ab2",
+    "afterSHA256": "e217d06bc89f726348c10da62930e0c6d1f475f2429b58e38f4e06623c520846",
+    "deltas": [
+      {
+        "old": "      lede: '사진을 AI 색칠 도안으로 바꾸고 내 손으로 색을 채워 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.',",
+        "new": "      lede: '사진을 AI 색칠 도안으로 바꿔 앱에서 색칠하거나 종이에 인쇄해 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.',"
+      },
+      {
+        "old": "      metaDesc: '내 사진을 AI 색칠 도안으로. 하루 2회 무료 변환, 10종 브러시와 채우기로 색칠하세요. 가입 없이 시작하며 AI 변환에는 인터넷이 필요합니다. iOS · Android.',",
+        "new": "      metaDesc: '내 사진을 AI 색칠 도안으로 바꿔 A4로 인쇄하거나 PDF로 저장하세요. 하루 2회 무료 변환, 브러시 10종. 가입 없이 시작하며 AI 변환에는 인터넷이 필요합니다. iOS · Android.',"
+      },
+      {
+        "old": "      lede: '写真をAIでぬりえ図案にして、自分の手で色を塗りましょう。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。',",
+        "new": "      lede: '写真をAIでぬりえ図案にして、アプリで色をぬったり、紙に印刷したりできます。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。',"
+      },
+      {
+        "old": "      metaDesc: '自分の写真をAIでぬりえ図案に。1日2回の無料変換、10種のブラシと塗りつぶし。会員登録不要、AI変換にはネット接続が必要です。iOS・Android。',",
+        "new": "      metaDesc: '自分の写真をAIでぬりえ図案に。A4印刷やPDF保存、10種のブラシで色ぬりも。1日2回無料、会員登録不要。AI変換にはネット接続が必要です。iOS・Android。',"
+      },
+      {
+        "old": "      lede: 'Use AI to turn a photo into a coloring outline, then color it by hand. Results vary with the photo; start with one clear subject and a simple background.',",
+        "new": "      lede: 'Use AI to turn a photo into a coloring page, then color it in the app or print it. Results vary with the photo; start with one clear subject and a simple background.',"
+      },
+      {
+        "old": "      metaDesc: 'Turn your photos into coloring pages. Get 2 free AI conversions daily, 10 brushes and a fill tool. No sign-up; AI conversion needs internet. iOS & Android.',",
+        "new": "      metaDesc: 'Turn photos into coloring pages to print, save as a PDF or color in the app. 2 free AI conversions daily, no sign-up; AI needs internet. iOS & Android.',"
+      }
+    ]
+  }
+}
