@@ -27,7 +27,7 @@ const apps = [
   { app: 'pipi-word-voyage', after: '1.5.2', analytics: true, only: { ko: '광고를 보고 힌트를 열 수는 없으며', en: 'cannot reveal hints by watching an ad', ja: '広告を見てヒントを解放することはできません' } },
   // 첫 공개본(1.0.0)부터 들어 있어 '어느 버전부터'를 적지 않는다.
   { app: 'pipi-habit', first: true, analytics: true, only: { ko: 'Pro 이용자만 쓸 수 있습니다', en: 'available only to Pro users', ja: 'Proのユーザーのみ使えます' } },
-  { app: 'pipi-spend', after: '1.0.0', analytics: true, only: { ko: 'Pro를 구매해야', en: 'only by buying Pro', ja: 'Proを購入した場合にのみ' } },
+  { app: 'pipi-spend', after: '1.0.0', analytics: true, effective: /2026년 12월 29일|December 29, 2026|2026年12月29日/, only: { ko: 'Pro를 구매해야', en: 'only by buying Pro', ja: 'Proを購入した場合にのみ' } },
 ];
 const since = {
   ko: a => (a.version ? `앱 버전 ${a.version}부터` : `앱 버전 ${a.after} 다음 업데이트부터`),
@@ -41,7 +41,7 @@ for (const a of apps) test(`${a.app}: every language states the store age check,
     const text = read(path);
     for (const phrase of [...stored[lang], ...limits[lang], ...(a.first ? [] : [since[lang](a)]), ...(a.only ? [a.only[lang]] : [])]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
     // 변경 조항에도 같은 날짜가 있어 머리말 시행일은 따로 본다.
-    assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), EFFECTIVE, `${path}: 머리말 시행일`);
+    assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), a.effective ?? EFFECTIVE, `${path}: 머리말 시행일`);
     // 분석 도구가 없는 앱이 '분석을 끈다'고 쓰거나, 있는 앱이 빠뜨리면 안 된다.
     assert.equal(analytics[lang].test(text), Boolean(a.analytics), `${path}: 분석 문구`);
   }
