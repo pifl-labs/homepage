@@ -1,0 +1,186 @@
+{
+  "observedAt": "2026-12-29",
+  "scope": "Public App Store Lookup and Google Play listings in Korea, Japan and the United States for Haru Seasons 1.5.1 and 1.6.0. The 1.5.1 notes are the text sent with that release; its stores were read on 2026-12-27 while 1.5.1 was live. Google Play dates are when the public page first showed the version.",
+  "releases": {
+    "haru-ios-160-20261229": {
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.6.0",
+      "build": "69",
+      "date": "2026-12-29",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-28T23:23:36Z",
+      "observedAt": "2026-12-29",
+      "dateSource": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+          "version": "1.6.0",
+          "releaseTimestamp": "2026-12-28T23:23:36Z",
+          "releaseNotes": "하루와 손으로 주고받는 「함께 그린 종이」가 생겼어요.\n\n어떤 봄에는 하루가 종이를 한 장 받아 와요. 손가락으로 문질러 칠하고, 아무거나 그려 보세요. 그해 여름이나 겨울이 되면 하루가 이어 그려서 돌려줘요. 하루가 그림을 숨겨 둔 하얀 종이도 있어요.\n\n일곱 살에 내가 그린 낙서에는 이름이 생겨요. 그리고 하루가 다 클 때까지 따라와요.\n\n함께 그린 종이는 기록의 추억에 모여요. 게임을 처음 시작하면, 첫날 밤 식탁에서 대답 하나로 봄 일정을 정할 수 있어요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%AB%E3%81%AE%E5%AD%A3%E7%AF%80-%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E8%82%B2%E6%88%90%E3%82%B2%E3%83%BC%E3%83%A0/id6832961707",
+          "version": "1.6.0",
+          "releaseTimestamp": "2026-12-28T23:23:36Z",
+          "releaseNotes": "ハルと手描きでやりとりする「いっしょに描いた絵」が加わりました。\n\n春になると、ときどきハルが紙を1枚もらってきます。指でこすってぬったり、好きなものを描いたりすると、その年の夏か冬に、ハルが続きを描き足して返してくれます。ハルが絵を隠した、真っ白な紙もあります。\n\n7歳の春にあなたが描いた落書きには名前がつき、ハルが大きくなるまでずっといっしょです。\n\n描いた絵は「思い出」に残ります。初めて遊ぶときは、最初の夜の食卓で、答えをひとつ選ぶだけで春の予定が決まります。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/haru-seasons-cozy-life-sim/id6832961707",
+          "version": "1.6.0",
+          "releaseTimestamp": "2026-12-28T23:23:36Z",
+          "releaseNotes": "New: Our Drawings, made by hand with Haru.\n\nSome springs, Haru brings home a sheet of paper. Color it with your finger or scribble anything you like. That summer or winter, she hands it back with her own part added. One blank sheet hides a picture, too.\n\nThe doodle you draw when she's seven gets a name, and it stays with the two of you until she's grown.\n\nFind your drawings in Memories. If you're new here, one answer at the table on the first night now plans the whole spring."
+        }
+      },
+      "title": {
+        "ko": "하루와 손으로 주고받는 종이",
+        "ja": "ハルといっしょに描く絵",
+        "en": "Drawings you make with Haru"
+      },
+      "summary": {
+        "ko": "어떤 봄에는 하루가 받아 온 종이를 손가락으로 칠하거나 그려요. 그해 여름이나 겨울이면 하루가 이어 그려서 돌려줘요. 일곱 살에 그린 낙서에는 이름이 생기고, 함께 그린 종이는 기록의 추억에 모여요. 처음 시작하면 첫날 밤 식탁의 대답 하나로 봄 일정을 정할 수 있어요.",
+        "ja": "春になると、ときどきハルが紙を1枚もらってきます。指でぬったり描いたりすると、その年の夏か冬に、ハルが続きを描き足して返してくれます。7歳の春の落書きには名前がつき、描いた絵は「思い出」に残ります。初めて遊ぶときは、最初の夜の食卓で答えをひとつ選ぶだけで春の予定が決まります。",
+        "en": "Some springs, Haru brings home a sheet of paper for you to color or draw on with your finger. That summer or winter, she adds her own part and hands it back. The doodle you draw when she’s seven gets a name, and your drawings are kept in Memories. In a new game, one answer at the table on the first night plans the whole spring."
+      }
+    },
+    "haru-android-160-20261228": {
+      "app": "haru",
+      "platform": "android",
+      "version": "1.6.0",
+      "build": "69",
+      "date": "2026-12-28",
+      "basis": "play-first-observed",
+      "timestamp": "2026-12-28T19:26+09:00",
+      "storeUpdated": "2026-12-28",
+      "observedAt": "2026-12-29",
+      "dateSource": "https://github.com/pifl-labs/haru/pull/226",
+      "notesKind": "version-release-document",
+      "notesSource": "https://github.com/pifl-labs/haru/pull/225",
+      "storeObservedWindowKST": {
+        "lastSeenPrevious": "2026-12-28 19:16",
+        "firstSeenThisVersion": "2026-12-28 19:26"
+      },
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+          "version": "1.6.0",
+          "listingUpdated": "2026-12-28",
+          "releaseNotes": "하루와 손으로 주고받는 「함께 그린 종이」가 생겼어요.\n\n어떤 봄에는 하루가 종이를 한 장 받아 와요. 손가락으로 문질러 칠하고, 아무거나 그려 보세요. 그해 여름이나 겨울이 되면 하루가 이어 그려서 돌려줘요. 하루가 그림을 숨겨 둔 하얀 종이도 있어요.\n\n일곱 살에 내가 그린 낙서에는 이름이 생겨요. 그리고 하루가 다 클 때까지 따라와요.\n\n함께 그린 종이는 기록의 추억에 모여요. 게임을 처음 시작하면, 첫날 밤 식탁에서 대답 하나로 봄 일정을 정할 수 있어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ja",
+          "version": "1.6.0",
+          "listingUpdated": "2026-12-28",
+          "releaseNotes": "ハルと手描きでやりとりする「いっしょに描いた絵」が加わりました。\n\n春になると、ときどきハルが紙を1枚もらってきます。指でこすってぬったり、好きなものを描いたりすると、その年の夏か冬に、ハルが続きを描き足して返してくれます。ハルが絵を隠した、真っ白な紙もあります。\n\n7歳の春にあなたが描いた落書きには名前がつき、ハルが大きくなるまでずっといっしょです。\n\n描いた絵は「思い出」に残ります。初めて遊ぶときは、最初の夜の食卓で、答えをひとつ選ぶだけで春の予定が決まります。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=en",
+          "version": "1.6.0",
+          "listingUpdated": "2026-12-28",
+          "releaseNotes": "New: Our Drawings, made by hand with Haru.\n\nSome springs, Haru brings home a sheet of paper. Color it with your finger or scribble anything you like. That summer or winter, she hands it back with her own part added. One blank sheet hides a picture, too.\n\nThe doodle you draw when she's seven gets a name, and it stays with the two of you until she's grown.\n\nFind your drawings in Memories. If you're new here, one answer at the table on the first night now plans the whole spring."
+        }
+      },
+      "title": {
+        "ko": "하루와 손으로 주고받는 종이",
+        "ja": "ハルといっしょに描く絵",
+        "en": "Drawings you make with Haru"
+      },
+      "summary": {
+        "ko": "어떤 봄에는 하루가 받아 온 종이를 손가락으로 칠하거나 그려요. 그해 여름이나 겨울이면 하루가 이어 그려서 돌려줘요. 일곱 살에 그린 낙서에는 이름이 생기고, 함께 그린 종이는 기록의 추억에 모여요. 처음 시작하면 첫날 밤 식탁의 대답 하나로 봄 일정을 정할 수 있어요.",
+        "ja": "春になると、ときどきハルが紙を1枚もらってきます。指でぬったり描いたりすると、その年の夏か冬に、ハルが続きを描き足して返してくれます。7歳の春の落書きには名前がつき、描いた絵は「思い出」に残ります。初めて遊ぶときは、最初の夜の食卓で答えをひとつ選ぶだけで春の予定が決まります。",
+        "en": "Some springs, Haru brings home a sheet of paper for you to color or draw on with your finger. That summer or winter, she adds her own part and hands it back. The doodle you draw when she’s seven gets a name, and your drawings are kept in Memories. In a new game, one answer at the table on the first night plans the whole spring."
+      }
+    },
+    "haru-ios-151-20261227": {
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.5.1",
+      "build": "68",
+      "date": "2026-12-27",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-26T21:58:01Z",
+      "observedAt": "2026-12-27",
+      "dateSource": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software",
+      "notesKind": "version-release-document",
+      "notesSource": "https://github.com/pifl-labs/haru/pull/220",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+          "version": "1.5.1",
+          "releaseTimestamp": "2026-12-26T21:58:01Z",
+          "releaseNotes": "일부 지역에서 App Store의 연령 확인을 따르도록 했어요. 그 지역에서는 확인 창이 뜰 수 있어요. 18세 미만이거나 나이를 확인할 수 없으면 플레이 기록을 보내지 않아요. 게임 내용과 지금까지 키운 이야기는 그대로예요.\n\n1.5에서는 하루와 둘이 앉는 「저녁 식탁」이 생겼어요. 이사 온 첫날 밤부터 열일곱 살 가을까지 열세 번, 하루가 엉뚱한 것을 물어봐요. 정답은 없어요. 고른 답은 식탁 위의 물건이 되고, 시간이 지나면 하루가 자기 식으로 바꿔서 다시 가져와요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%AB%E3%81%AE%E5%AD%A3%E7%AF%80-%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E8%82%B2%E6%88%90%E3%82%B2%E3%83%BC%E3%83%A0/id6832961707",
+          "version": "1.5.1",
+          "releaseTimestamp": "2026-12-26T21:58:01Z",
+          "releaseNotes": "一部の地域で、App Storeの年齢確認に対応しました。その地域では確認画面が表示されることがあります。18歳未満の場合や年齢を確認できない場合、プレイ記録は送信されません。ゲームの内容と、これまでの物語はそのままです。\n\n1.5では、ハルとふたりで囲む「夕ごはんの食卓」が加わりました。引っ越してきた最初の夜から17歳の秋まで13回、ハルがちょっと変わったことを聞いてきます。正解はありません。選んだ答えは食卓の上の小さなものになり、時がたつと、ハルが自分らしく形を変えて持ってきてくれます。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/haru-seasons-cozy-life-sim/id6832961707",
+          "version": "1.5.1",
+          "releaseTimestamp": "2026-12-26T21:58:01Z",
+          "releaseNotes": "In some regions, the game now follows the App Store's age check, and a prompt may appear there. If a player is under 18 or their age can't be confirmed, play data is not sent to us. The game and your saved story stay the same.\n\nAlso in 1.5: At the Dinner Table. Thirteen times, from the first night in your new home to autumn at age 17, Haru asks you something wonderfully odd. There are no right answers. Yours becomes a little object, and later Haru brings it back in her own way."
+        }
+      },
+      "title": {
+        "ko": "일부 지역에서 스토어의 연령 확인을 따라요",
+        "ja": "一部の地域でストアの年齢確認に対応",
+        "en": "Store age checks in some regions"
+      },
+      "summary": {
+        "ko": "일부 지역에서는 스토어의 연령 확인 창이 뜰 수 있어요. 18세 미만이거나 나이를 확인할 수 없으면 플레이 기록을 보내지 않아요. 게임 내용과 지금까지 키운 이야기는 그대로예요.",
+        "ja": "一部の地域でストアの年齢確認に対応し、その地域では確認画面が表示されることがあります。18歳未満の場合や年齢を確認できない場合、プレイ記録は送信されません。ゲームの内容と、これまでの物語はそのままです。",
+        "en": "In some regions the game now follows the store’s age check, and a prompt may appear there. If a player is under 18 or their age can’t be confirmed, play data is not sent to us. The game and your saved story stay the same."
+      }
+    },
+    "haru-android-151-20261226": {
+      "app": "haru",
+      "platform": "android",
+      "version": "1.5.1",
+      "build": "68",
+      "date": "2026-12-26",
+      "basis": "play-first-observed",
+      "timestamp": "2026-12-26T14:29+09:00",
+      "storeUpdated": "2026-12-26",
+      "observedAt": "2026-12-27",
+      "dateSource": "https://github.com/pifl-labs/haru/pull/222",
+      "notesKind": "version-release-document",
+      "notesSource": "https://github.com/pifl-labs/haru/pull/220",
+      "storeObservedWindowKST": {
+        "lastSeenPrevious": "2026-12-26 14:19",
+        "firstSeenThisVersion": "2026-12-26 14:29"
+      },
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+          "version": "1.5.1",
+          "listingUpdated": "2026-12-26",
+          "releaseNotes": "일부 지역에서 Google Play의 연령 확인을 따르도록 했어요. 그 지역에서는 확인 창이 뜰 수 있어요. 18세 미만이거나 나이를 확인할 수 없으면 플레이 기록을 보내지 않아요. 게임 내용과 지금까지 키운 이야기는 그대로예요.\n\n1.5에서는 하루와 둘이 앉는 「저녁 식탁」이 생겼어요. 이사 온 첫날 밤부터 열일곱 살 가을까지 열세 번, 하루가 엉뚱한 것을 물어봐요. 정답은 없어요. 고른 답은 식탁 위의 물건이 되고, 시간이 지나면 하루가 자기 식으로 바꿔서 다시 가져와요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ja",
+          "version": "1.5.1",
+          "listingUpdated": "2026-12-26",
+          "releaseNotes": "一部の地域で、Google Playの年齢確認に対応しました。その地域では確認画面が表示されることがあります。18歳未満の場合や年齢を確認できない場合、プレイ記録は送信されません。ゲームの内容と、これまでの物語はそのままです。\n\n1.5では、ハルとふたりで囲む「夕ごはんの食卓」が加わりました。引っ越してきた最初の夜から17歳の秋まで13回、ハルがちょっと変わったことを聞いてきます。正解はありません。選んだ答えは食卓の上の小さなものになり、時がたつと、ハルが自分らしく形を変えて持ってきてくれます。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=en",
+          "version": "1.5.1",
+          "listingUpdated": "2026-12-26",
+          "releaseNotes": "In some regions, the game now follows Google Play's age check, and a prompt may appear there. If a player is under 18 or their age can't be confirmed, play data is not sent to us. The game and your saved story stay the same.\n\nAlso in 1.5: At the Dinner Table. Thirteen times, from the first night in your new home to autumn at age 17, Haru asks you something wonderfully odd. There are no right answers. Yours becomes a little object, and later Haru brings it back in her own way."
+        }
+      },
+      "title": {
+        "ko": "일부 지역에서 스토어의 연령 확인을 따라요",
+        "ja": "一部の地域でストアの年齢確認に対応",
+        "en": "Store age checks in some regions"
+      },
+      "summary": {
+        "ko": "일부 지역에서는 스토어의 연령 확인 창이 뜰 수 있어요. 18세 미만이거나 나이를 확인할 수 없으면 플레이 기록을 보내지 않아요. 게임 내용과 지금까지 키운 이야기는 그대로예요.",
+        "ja": "一部の地域でストアの年齢確認に対応し、その地域では確認画面が表示されることがあります。18歳未満の場合や年齢を確認できない場合、プレイ記録は送信されません。ゲームの内容と、これまでの物語はそのままです。",
+        "en": "In some regions the game now follows the store’s age check, and a prompt may appear there. If a player is under 18 or their age can’t be confirmed, play data is not sent to us. The game and your saved story stay the same."
+      }
+    }
+  }
+}

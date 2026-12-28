@@ -67,6 +67,7 @@ import dec24 from '../../public/archive-store-check-20261224.json' with {type:'j
 import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
 
 import lateDec24 from '../../public/archive-late-releases-20261224.json' with {type:'json'};
+import haruDec29 from '../../public/archive-haru-releases-20261229.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -954,21 +955,24 @@ const dec24Events = Object.entries(dec24.android).map(([app,{markets}]) => {
  };
 });
 
-const lateDec24Events = Object.entries(lateDec24.releases).map(([id,r]) => {
+const storedReleaseEvents = (proof,file) => Object.entries(proof.releases).map(([id,r]) => {
  const region=Object.keys(r.markets).join(' · ');
  const url=(r.markets.KR??r.markets.US).url;
  return {
   id,app:r.app,platform:r.platform,version:r.version,kind:'released',source:'public-store',
-  url,date:r.date,observedAt:r.observedAt??lateDec24.observedAt,region,
+  url,date:r.date,observedAt:r.observedAt??proof.observedAt,region,
   ...(r.build&&{build:r.build}),
   publication:{date:r.date,basis:r.basis,...(r.timestamp&&{timestamp:r.timestamp}),
    ...(r.platform==='android'&&{region:'KR'}),...(r.dateSource&&{referenceUrl:r.dateSource})},
   ...(r.storeUpdated&&{storeUpdated:r.storeUpdated}),
   title:r.title,summary:r.summary,
-  contentEvidence:{id,kind:r.notesKind??'store-release-notes',checkedAt:r.observedAt??lateDec24.observedAt,
-   url:'/archive-late-releases-20261224.json',...(r.notesSource&&{referenceUrl:r.notesSource})},
+  contentEvidence:{id,kind:r.notesKind??'store-release-notes',checkedAt:r.observedAt??proof.observedAt,
+   url:file,...(r.notesSource&&{referenceUrl:r.notesSource})},
  };
 });
+const lateDec24Events = storedReleaseEvents(lateDec24,'/archive-late-releases-20261224.json');
+// Haru 1.6.0 (paper drawings) and 1.5.1 (store age checks) on both stores.
+const haruDec29Events = storedReleaseEvents(haruDec29,'/archive-haru-releases-20261229.json');
 
 // KanaSprout 1.1.2: sounds only. Both stores published the same notes; each record keeps its own date and source.
 // Picture books exist in the Korean and Japanese editions, so English leaves them out.
@@ -1380,6 +1384,7 @@ const hello114Event = (() => {
 })();
 
 export const publicArchiveEvents = [
+ ...haruDec29Events,
  hello114Event,
  voyage153Event,
  ...log1016Events,
