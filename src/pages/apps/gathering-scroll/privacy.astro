@@ -13,7 +13,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <div class="container">
             <a href="/" class="legal-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
             <h1><i class="fas fa-shield-alt"></i> <span class="text-gradient">Hanpok Privacy Policy</span></h1>
-            <p class="legal-date">Effective Date: December 25, 2026</p>
+            <p class="legal-date">Effective Date: December 28, 2026</p>
         </div>
     </section>
 
@@ -21,7 +21,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <div class="container">
             <div class="legal-card">
                 <p>PiFl Labs Co., Ltd. ("Company", "we", "us") is committed to protecting your personal data. This Privacy Policy explains how information is handled when you use the iOS and Android app <strong>Hanpok</strong> (formerly Gathering Scroll; the "App"). For matters not covered here, our <a href="/privacy">general Privacy Policy</a> applies.</p>
-                <p><strong>In short</strong>: the App works without accounts, servers, ads or analytics, and it never connects to the internet. The scrolls and week cards you make are saved on your device only and are never sent to us. Notifications are scheduled on the device, and only if you turn them on.</p>
+                <p><strong>In short</strong>: the App works without accounts, servers, ads or analytics, and it never connects to the internet. The scrolls and week cards you make are saved on your device only and are never sent to us. Notifications are scheduled on the device, and only if you turn them on. In some regions where the law requires it, the App checks on your device the age range your app store provides; no screen or feature changes with the result.</p>
 
                 <h2>1. Purpose of Processing</h2>
                 <p>The App does not collect personal data on our servers. What you enter is processed only on your device, for these purposes:</p>
@@ -34,11 +34,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                     <li><strong>A postcard again in a year (optional)</strong>: if you ask for it, a notification is scheduled on the device for that day.</li>
                     <li><strong>Moving your records (optional)</strong>: when you choose to, your records are made into one file to take to a new phone, or brought in from such a file.</li>
                     <li><strong>Sharing</strong>: when you choose to share, the finished pictures are handed to your device's share sheet.</li>
+                    <li><strong>Age range check (some regions)</strong>: only in some regions where the law requires it, the App checks the age range that the store (Google Play or the App Store) provides. This is used only to comply with age-related laws (from app version 1.3.4).</li>
                     <li><strong>Support</strong>: replying to inquiries you send by email.</li>
                 </ul>
 
                 <h2>2. Information We Collect</h2>
-                <p>The App does not use the network at all. It has no accounts or sign-in, no servers, ads, analytics or crash-reporting tools, does not track you or use an advertising identifier, and has no in-app purchases.</p>
+                <p>The App does not use the network at all. It has no accounts or sign-in, no servers, ads, analytics or crash-reporting tools, does not track you or use an advertising identifier, and has no in-app purchases. When the App asks whether you are in a region where the age range check is required, however, Google Play or iOS on your device may connect to the internet on its own to find the answer.</p>
                 <table>
                     <thead>
                         <tr>
@@ -79,6 +80,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                             <td>Scheduled with the device's notification service when you turn on the daily reminder or the postcard arrival notice, or ask for a postcard again in a year; set again if any is missing when you open the App; never sent to us</td>
                         </tr>
                         <tr>
+                            <td>Age range (some regions)</td>
+                            <td>The age range that the store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian approval is pending, and the time of the next check stay on your device</td>
+                            <td>Checked by the App on your device, only in some regions where the law requires it (from app version 1.3.4). Not sent to anyone, including our servers, advertisers or analytics tools; no screen or feature changes with the result</td>
+                        </tr>
+                        <tr>
                             <td>Inquiries</td>
                             <td>Email address and message</td>
                             <td>When you email us</td>
@@ -89,7 +95,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                 <h2>3. Retention Period</h2>
                 <ul>
                     <li><strong>Information on your device</strong>: until you delete the scroll or a card's day, or uninstall the App. We cannot access it.</li>
-                    <li><strong>Device backups</strong>: if you use iCloud Backup, Google backup or back up your device to a computer, these files may be included in that backup, depending on your own backup settings and Apple's or Google's policies.</li>
+                    <li><strong>Device backups</strong>: if you use iCloud Backup, Google backup or back up your device to a computer, these files may be included in that backup, depending on your own backup settings and Apple's or Google's policies. The result of the age range check is marked to be left out of backups.</li>
+                    <li><strong>Result of the age range check</strong>: until you uninstall the App. The App removes it earlier once it learns that you are not in a region where the check is required: "not confirmed" at once, and an age category after 12 months have passed since the store gave it.</li>
                     <li><strong>Email inquiries</strong>: <strong>3 years</strong> after the inquiry is resolved</li>
                 </ul>
 
@@ -97,7 +104,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                 <p>We do not disclose personal data to third parties through the App. When you share pictures or week cards through your device's share sheet, you choose the app and the recipient. The pictures contain the names and messages you entered, and week cards contain your notes. You also choose where a records file is saved or sent; anyone who opens it can read your diary and the names in it. In every case we receive nothing.</p>
 
                 <h2>5. Processing Entrustment</h2>
-                <p>Information you enter in the App is not entrusted to anyone. Email inquiries are handled as described in our <a href="/privacy">general Privacy Policy</a>. The App is distributed through the Apple App Store and Google Play; information Apple and Google handle under their own policies (such as downloads and crash reports you agree to share) is governed by their privacy policies.</p>
+                <p>Information you enter in the App is not entrusted to anyone. Email inquiries are handled as described in our <a href="/privacy">general Privacy Policy</a>. The App is distributed through the Apple App Store and Google Play; information Apple and Google handle under their own policies (such as downloads, your age range and crash reports you agree to share) is governed by their privacy policies.</p>
 
                 <h2>6. Advertising Identifier and Tracking</h2>
                 <p>The App shows no ads, collects no advertising identifier and does not track you, so it does not ask for App Tracking Transparency permission.</p>
@@ -106,6 +113,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                 <ul>
                     <li><strong>Notifications (optional)</strong>: asked for only when you turn on the daily reminder or the postcard arrival notice, or ask for a postcard again in a year. Notifications are scheduled on the device and contain nothing you wrote. You can turn them off in the App or in your device settings at any time. On Android, the App receives the "boot completed" broadcast to restore scheduled reminders after the device restarts, and when the device's time zone changes, it moves scheduled reminders to the local time (for reminders scheduled by version 1.3.2 or earlier, once you have opened the App after updating).</li>
                     <li><strong>Add to Photos (optional)</strong>: used only when you save a picture, in the App or from the share sheet, to add it to your photos. On Android 9 and earlier this needs the storage permission. The App never reads your photo library.</li>
+                    <li><strong>The store's age range prompt</strong>: this is not a permission, but in some regions where the law requires it, the store may ask whether to share your age range with the App (from app version 1.3.4). Every feature stays available without sharing it.</li>
                     <li>The App does not use camera, microphone, location, contacts or photo reading permissions.</li>
                 </ul>
 
@@ -142,7 +150,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                 <p>If you are located in the EEA, you have additional rights under the General Data Protection Regulation, including the right to access, rectify, erase, restrict processing, data portability, and object to processing. Contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
 
                 <h2>15. Changes to this Policy</h2>
-                <p>This Privacy Policy is effective as of December 25, 2026 (first published November 16, 2026; updated December 22, 2026 for week cards, notifications, saving to photos and the Android release; updated December 24, 2026 for moving records and the postcard arrival notice; updated December 25, 2026 for the time zone of reminders). Any changes will be announced on this page.</p>
+                <p>This Privacy Policy is effective as of December 28, 2026 (first published November 16, 2026; updated December 22, 2026 for week cards, notifications, saving to photos and the Android release; updated December 24, 2026 for moving records and the postcard arrival notice; updated December 25, 2026 for the time zone of reminders; updated December 28, 2026 for the age range check). Any changes will be announced on this page.</p>
             </div>
         </div>
     </main>

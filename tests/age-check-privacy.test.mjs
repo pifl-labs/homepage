@@ -61,3 +61,18 @@ test('pipi-spend: the 7 extra languages carry the same row, limit and version', 
     for (const phrase of [...list, '1.0.0', '26.2', 'Pro']) assert.ok(sec.includes(phrase), `${id}: ${phrase}`);
   }
 });
+
+// 한 폭: 확인 결과로 달라지는 화면이 없고, 결과를 백업에서 빼며, 인터넷 권한이 없는 앱이라 문장이 다르다.
+const hanpok = {
+  ko: ['앱 버전 1.3.4부터', '확인 결과로 달라지는 화면이나 기능은 없음', '백업에서 빠지도록 표시', '스토어에서 받은 지 12개월이 지난 뒤', '기기의 Google Play나 iOS가 답을 찾기 위해 스스로 인터넷에 연결할 수 있습니다', '연령대를 앱에 알려 줄지 묻는 창', '모든 기능을 그대로 이용할 수 있습니다'],
+  en: ['from app version 1.3.4', 'no screen or feature changes with the result', 'marked to be left out of backups', 'after 12 months have passed since the store gave it', 'Google Play or iOS on your device may connect to the internet on its own', 'may ask whether to share your age range with the App', 'Every feature stays available without sharing it'],
+  ja: ['バージョン1.3.4から', '確認の結果によって画面や機能が変わることはない', 'バックアップから除外するよう設定', 'ストアから受け取って12か月が過ぎた後', '端末のGoogle PlayまたはiOSが、答えを調べるために自らインターネットに接続することがあります', '年齢層を本アプリに共有するかをストアが尋ねる画面', 'すべての機能をそのまま利用できます'],
+};
+test('gathering-scroll: every language states the store age check, what stays on the device and when it goes', () => {
+  for (const [lang, path] of pages('gathering-scroll')) {
+    const text = read(path);
+    for (const phrase of [...stored[lang], ...hanpok[lang]]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
+    assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), EFFECTIVE, `${path}: 머리말 시행일`);
+    assert.match(text.slice(text.search(/제15조|15\. Changes|第15条/)), EFFECTIVE, `${path}: 변경 조항`);
+  }
+});
