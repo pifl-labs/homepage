@@ -61,3 +61,17 @@ test('pipi-spend: the 7 extra languages carry the same row, limit and version', 
     for (const phrase of [...list, '1.0.0', '26.2', 'Pro']) assert.ok(sec.includes(phrase), `${id}: ${phrase}`);
   }
 });
+
+// 하늘멍은 광고·분석·결제가 없어 확인 결과로 달라지는 것이 없다. 그래서 제한 문장 대신 '똑같이 작동한다'를 적는다.
+test('pipi-sky: every language states the age check, what stays on the device and that nothing changes', () => {
+  const phrases = {
+    ko: ['일부 지역에서만 생기는 연령 확인 결과', '18세 이상, 13~17세, 13세 미만, 확인되지 않음 중 하나', '운영자나 다른 곳으로 보내지 않습니다', '연령대를 알려 주지 않아도 앱은 똑같이 작동합니다', '위의 연령대 확인 말고는'],
+    en: ['an age check result, created only in some regions', '18 or over, 13 to 17, under 13, or not confirmed', 'does not send it to us or anyone else', 'works the same whatever the result', 'apart from the age range check above'],
+    ja: ['一部の地域でのみ作成される年齢確認の結果', '18歳以上、13〜17歳、13歳未満、未確認のいずれか', '運営者やその他の第三者に送信しません', '年齢層を知らせない場合も、アプリは同じように使えます', '上記の年齢層の確認を除き'],
+  };
+  for (const [lang, path] of pages('pipi-sky')) {
+    const text = read(path);
+    for (const phrase of phrases[lang]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
+    assert.match(source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '', EFFECTIVE, `${path}: 머리말 시행일`);
+  }
+});
