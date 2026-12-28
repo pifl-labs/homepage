@@ -60,6 +60,28 @@ test('Tidewalk 1.4.2 cards: when the late-reopening note shows, and official gui
   }
 });
 
+test('Tidewalk 1.4.2 cards: the ad limit may not apply on devices without age checks', () => {
+  const policy = {ko:read('src/pages/ko/apps/pipi-tide/privacy.astro'), en:read('src/pages/en/apps/pipi-tide/privacy.astro')};
+  assert.match(policy.ko, /이 확인을 지원하지 않거나.*이 제한이 적용되지 않을 수 있습니다/);
+  assert.match(policy.en, /does not support this check.*this limit may not apply/);
+  const before = {ko:/(?:광고를 띄우지 않아요|추적 허용도 묻지 않아요)\. $/, ja:/(?:広告を表示しません|トラッキングの許可も求めません)。$/, en:/(?:age range is unavailable|permission to track you)\. $/};
+  const after = {ko:/^ 그 밖의 지역에서는 달라지는 것이 없어요\.$/, ja:/^その他の地域では変わりません。$/, en:/^ Nothing changes elsewhere\.$/};
+  for (const [platform, store] of [['android','archive-tide-android-142-20261226.json'], ['ios','archive-tide-ios-142-20261227.json']]) {
+    const proof = JSON.parse(read('public/'+store)), {text, basis} = proof.cardClarification;
+    assert.equal(basis.kind, 'privacy-policy');
+    for (const lang of langs) {
+      // Right after the ad sentence, so 'this limit' has something to refer to.
+      const [head, tail, ...more] = on(platform).summary[lang].split(text[lang]);
+      assert.equal(more.length, 0);
+      assert.match(head, before[lang]);
+      assert.match(tail ?? '', after[lang]);
+    }
+    // Our own explanation, never presented as a store quote.
+    const {releaseNotes, translatedNotes} = proof[platform].KR;
+    for (const notes of [releaseNotes, ...Object.values(translatedNotes)]) assert.doesNotMatch(notes, /지원하지 않는|対応していない|do not support/);
+  }
+});
+
 test('Tidewalk 1.4.2 cards: ads are turned off, not tailored, and only where the law requires', () => {
   const off = {
     android: {ko:/18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요/, ja:/18歳未満または確認できない場合は広告を表示しません/, en:/shows no ads if you are under 18 or your age range is unavailable/},
