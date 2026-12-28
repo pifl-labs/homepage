@@ -1264,7 +1264,7 @@ const kkachi: AppMeta = {
     }
   }
 };
-// Android public listing checked 2026-11-05; iOS/version/first-public date are not inferred.
+// Android only. 1.0.1: public/archive-spend-android-101-20261228.json; the first-public date is not inferred.
 const spend: AppMeta = {
   slug: 'pipi-spend',
   "name": "Spending Log: Expense Tracker",
@@ -1281,7 +1281,7 @@ const spend: AppMeta = {
   "stores": {
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.spend"
   },
-  release: { android: { version: '1.0.0', updated: '2026-10-28', checkedAt: '2026-11-17' }, checkedAt: '2026-11-16' },
+  release: { android: { version: '1.0.1', updated: '2026-12-28', checkedAt: '2026-12-28' }, checkedAt: '2026-12-28' },
   "schemaCategory": "FinanceApplication",
   "catalogPreview": false,
   "content": {
