@@ -63,16 +63,53 @@ test('pipi-spend: the 7 extra languages carry the same row, limit and version', 
 });
 
 // 한 폭: 확인 결과로 달라지는 화면이 없고, 결과를 백업에서 빼며, 인터넷 권한이 없는 앱이라 문장이 다르다.
+// 어느 칸에서 무엇을 말하는지까지 본다: 같은 말이 다른 곳에 있어도, 뜻이 반대로 바뀌어도 걸리도록 문장째 맞춘다.
 const hanpok = {
-  ko: ['앱 버전 1.3.4부터', '확인 결과로 달라지는 화면이나 기능은 없음', '백업에서 빠지도록 표시', '스토어에서 받은 지 12개월이 지난 뒤', '기기의 Google Play나 iOS가 답을 찾기 위해 스스로 인터넷에 연결할 수 있습니다', '연령대를 앱에 알려 줄지 묻는 창', '모든 기능을 그대로 이용할 수 있습니다'],
-  en: ['from app version 1.3.4', 'no screen or feature changes with the result', 'marked to be left out of backups', 'after 12 months have passed since the store gave it', 'Google Play or iOS on your device may connect to the internet on its own', 'may ask whether to share your age range with the App', 'Every feature stays available without sharing it'],
-  ja: ['バージョン1.3.4から', '確認の結果によって画面や機能が変わることはない', 'バックアップから除外するよう設定', 'ストアから受け取って12か月が過ぎた後', '端末のGoogle PlayまたはiOSが、答えを調べるために自らインターネットに接続することがあります', '年齢層を本アプリに共有するかをストアが尋ねる画面', 'すべての機能をそのまま利用できます'],
+  ko: {
+    row: ['연령대(일부 지역)',
+      '스토어가 알려 주는 연령대. 스토어가 준 값은 저장하지 않으며, 기기에는 앱이 따를 구분(성인, 13~17세, 13세 미만, 확인되지 않음), 보호자의 승인을 받지 못한 상태인지(대기 또는 거절), 다시 확인할 수 있는 시각만 남음',
+      '법이 요구하는 일부 지역에서만 앱이 기기 안에서 확인함(앱 버전 1.3.4부터). 회사 서버, 광고사, 분석 도구를 비롯해 누구에게도 보내지 않으며, 확인 결과로 달라지는 화면이나 기능은 없음'],
+    kept: "연령대 확인 결과: 이용자가 앱을 삭제할 때까지. 그 전이라도 연령대 확인이 필요한 지역이 아닌 것이 확인되면 앱이 지웁니다. '확인되지 않음'은 바로, 연령 구분은 스토어에서 받은 지 12개월이 지난 뒤에 지웁니다. 다시 확인할 때 공유를 거절했다면 그보다 늦게 지울 수 있습니다.",
+    backup: '연령대 확인 결과는 백업에서 빠지도록 표시해 둡니다.',
+    network: '앱은 네트워크를 전혀 사용하지 않습니다.',
+    store: '연령대 확인이 필요한 지역인지 앱이 물으면, 기기의 Google Play나 iOS가 답을 찾기 위해 스스로 인터넷에 연결할 수 있습니다.',
+    prompt: '연령대를 앱에 알려 줄지 묻는 창을 띄울 수 있습니다(앱 버전 1.3.4부터). 알려 주지 않아도 모든 기능을 그대로 이용할 수 있습니다.',
+    head: '시행일: 2026년 12월 28일', since: '2026년 12월 28일부터 적용됩니다', change: '2026년 12월 28일 연령대 확인 반영',
+  },
+  en: {
+    row: ['Age range (some regions)',
+      "The age range that the store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian's approval is missing (pending or declined), and the time from which it may check again stay on your device",
+      'Checked by the App on your device, only in some regions where the law requires it (from app version 1.3.4). Not sent to anyone, including our servers, advertisers or analytics tools; no screen or feature changes with the result'],
+    kept: 'Result of the age range check: until you uninstall the App. The App removes it earlier once it learns that you are not in a region where the check is required: "not confirmed" at once, and an age category after 12 months have passed since the store gave it, or later if you declined to share when the App checked again.',
+    backup: 'The result of the age range check is marked to be left out of backups.',
+    network: 'The App does not use the network at all.',
+    store: 'When the App asks whether you are in a region where the age range check is required, however, Google Play or iOS on your device may connect to the internet on its own to find the answer.',
+    prompt: 'the store may ask whether to share your age range with the App (from app version 1.3.4). Every feature stays available without sharing it.',
+    head: 'Effective Date: December 28, 2026', since: 'effective as of December 28, 2026', change: 'updated December 28, 2026 for the age range check',
+  },
+  ja: {
+    row: ['年齢層(一部の地域)',
+      'ストアが提供する年齢層。ストアから受け取った値は保存せず、端末に残るのは、本アプリが従う区分(成人、13〜17歳、13歳未満、未確認)、保護者の承認が得られていない状態か(承認待ちまたは拒否)、再び確認できるようになる時刻のみ',
+      '法律で求められる一部の地域でのみ、本アプリが端末内で確認する(アプリのバージョン1.3.4から)。当社のサーバー、広告会社、分析ツールを含め、誰にも送信しない。確認の結果によって画面や機能が変わることはない'],
+    kept: '年齢層の確認結果：本アプリを削除するまで。それより前でも、年齢層の確認が必要な地域ではないとわかると、本アプリが消去します。「未確認」はすぐに、年齢の区分はストアから受け取って12か月が過ぎた後に消去します。再び確認したときに共有を断った場合は、それより遅くなることがあります。',
+    backup: '年齢層の確認結果は、バックアップから除外するよう設定しています。',
+    network: '本アプリはネットワークを一切使用しません。',
+    store: '年齢層の確認が必要な地域かどうかを本アプリが尋ねると、端末のGoogle PlayまたはiOSが、答えを調べるために自らインターネットに接続することがあります。',
+    prompt: '年齢層を本アプリに共有するかをストアが尋ねる画面が表示されることがあります(アプリのバージョン1.3.4から)。共有しなくても、すべての機能をそのまま利用できます。',
+    head: '施行日：2026年12月28日', since: '2026年12月28日から施行します', change: '2026年12月28日に年齢層の確認を反映',
+  },
 };
+const plain = html => html.replace(/<[^>]+>/g, '').trim();
 test('gathering-scroll: every language states the store age check, what stays on the device and when it goes', () => {
   for (const [lang, path] of pages('gathering-scroll')) {
-    const text = read(path);
-    for (const phrase of [...stored[lang], ...hanpok[lang]]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
-    assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), EFFECTIVE, `${path}: 머리말 시행일`);
-    assert.match(text.slice(text.search(/제15조|15\. Changes|第15条/)), EFFECTIVE, `${path}: 변경 조항`);
+    const html = source(path), want = hanpok[lang];
+    const rows = [...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(c => plain(c[1])));
+    assert.deepEqual(rows.filter(r => r[0] === want.row[0]), [want.row], `${path}: 표의 연령대 행`);
+    const items = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => plain(m[1]));
+    assert.equal(items.filter(i => i === want.kept).length, 1, `${path}: 보유기간`);
+    for (const part of ['backup', 'network', 'store', 'prompt']) assert.equal(plain(html).split(want[part]).length, 2, `${path}: ${part}`);
+    assert.equal(plain(html.match(/<p class="legal-date">.*<\/p>/)[0]), want.head, `${path}: 머리말 시행일`);
+    const last = plain(html.slice(html.search(/<h2>(?:제15조|15\. Changes|第15条)/)));
+    for (const part of ['since', 'change']) assert.ok(last.includes(want[part]), `${path}: 변경 조항 ${part}`);
   }
 });

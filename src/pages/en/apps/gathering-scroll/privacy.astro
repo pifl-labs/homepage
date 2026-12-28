@@ -81,7 +81,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
                         </tr>
                         <tr>
                             <td>Age range (some regions)</td>
-                            <td>The age range that the store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian approval is pending, and the time of the next check stay on your device</td>
+                            <td>The age range that the store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian's approval is missing (pending or declined), and the time from which it may check again stay on your device</td>
                             <td>Checked by the App on your device, only in some regions where the law requires it (from app version 1.3.4). Not sent to anyone, including our servers, advertisers or analytics tools; no screen or feature changes with the result</td>
                         </tr>
                         <tr>
@@ -94,9 +94,9 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 
                 <h2>3. Retention Period</h2>
                 <ul>
-                    <li><strong>Information on your device</strong>: until you delete the scroll or a card's day, or uninstall the App. We cannot access it.</li>
+                    <li><strong>Your scrolls, week cards and settings</strong>: until you delete the scroll or a card's day, or uninstall the App (settings: until you uninstall the App). We cannot access them.</li>
                     <li><strong>Device backups</strong>: if you use iCloud Backup, Google backup or back up your device to a computer, these files may be included in that backup, depending on your own backup settings and Apple's or Google's policies. The result of the age range check is marked to be left out of backups.</li>
-                    <li><strong>Result of the age range check</strong>: until you uninstall the App. The App removes it earlier once it learns that you are not in a region where the check is required: "not confirmed" at once, and an age category after 12 months have passed since the store gave it.</li>
+                    <li><strong>Result of the age range check</strong>: until you uninstall the App. The App removes it earlier once it learns that you are not in a region where the check is required: "not confirmed" at once, and an age category after 12 months have passed since the store gave it, or later if you declined to share when the App checked again.</li>
                     <li><strong>Email inquiries</strong>: <strong>3 years</strong> after the inquiry is resolved</li>
                 </ul>
 
