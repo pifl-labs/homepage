@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// 스토어 연령대 확인을 적은 방침 6개(단어장·디데이·물시계·한글 항해·가계부, 끝의 기분 한 칸).
+// 스토어 연령대 확인을 적은 방침 7개(단어장·디데이·물시계·한글 항해·가계부, 끝의 기분 한 칸·하늘멍).
 // 기준: 모노레포 docs/compliance/US-AGE-SIGNALS-SPEC.md §7-7. 기기에 남는 것은 {mode, changeLocked, recheckAt} 이고 스토어가 준 값은 남지 않는다.
 const source = path => readFileSync(new URL(`../src/pages/${path}/privacy.astro`, import.meta.url), 'utf8');
 const read = path => source(path).replace(/<[^>]+>/g, '');
@@ -103,5 +103,19 @@ test('pipi-log: every language states the store age check and that nothing in th
     for (const [part, phrases] of Object.entries(log[lang])) for (const phrase of phrases) assert.ok(parts[part].includes(phrase), `${path} ${part}: ${phrase}`);
     assert.match((html.match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), EFFECTIVE, `${path}: 머리말 수정일`);
     assert.ok(!parts.page.includes(limits[lang][0]) && !analytics[lang].test(parts.page), `${path}: 이 앱에 없는 광고·통계 제한`);
+  }
+});
+
+// 하늘멍은 광고·분석·결제가 없어 확인 결과로 달라지는 것이 없다. 그래서 제한 문장 대신 '똑같이 작동한다'를 적는다.
+test('pipi-sky: every language states the age check, what stays on the device and that nothing changes', () => {
+  const phrases = {
+    ko: ['일부 지역에서만 생기는 연령 확인 결과', '18세 이상, 13~17세, 13세 미만, 확인되지 않음 중 하나', '운영자나 다른 곳으로 보내지 않습니다', '연령대를 알려 주지 않아도 앱은 똑같이 작동합니다', '위의 연령대 확인 말고는'],
+    en: ['an age check result, created only in some regions', '18 or over, 13 to 17, under 13, or not confirmed', 'does not send it to us or anyone else', 'works the same whatever the result', 'apart from the age range check above'],
+    ja: ['一部の地域でのみ作成される年齢確認の結果', '18歳以上、13〜17歳、13歳未満、未確認のいずれか', '運営者やその他の第三者に送信しません', '年齢層を知らせない場合も、アプリは同じように使えます', '上記の年齢層の確認を除き'],
+  };
+  for (const [lang, path] of pages('pipi-sky')) {
+    const text = read(path);
+    for (const phrase of phrases[lang]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
+    assert.match(source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '', EFFECTIVE, `${path}: 머리말 시행일`);
   }
 });
