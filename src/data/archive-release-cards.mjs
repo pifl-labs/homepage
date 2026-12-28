@@ -5,6 +5,8 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // Mood Tile 1.0.16: the same notes in all three languages on both stores, from one build of the app.
+ ['pipi-log-android-1016-20261225','pipi-log-ios-1016-20261226'],
  // Korean Bridge 1.2.3: the same notes in all three languages on both stores, from one build of the app.
  ['pipi-bridge-android-123-20261225','pipi-bridge-ios-123-20261224'],
  // Hangul Voyage 1.5.2: the same notes in all three languages on both stores, from one build of the app.

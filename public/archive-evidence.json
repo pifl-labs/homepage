@@ -205,6 +205,39 @@
       }
     },
     {
+      "id": "pipi-log-ios-1016-20261226",
+      "app": "pipi-log",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.0.16",
+      "url": "https://apps.apple.com/kr/app/%EA%B8%B0%EB%B6%84-%ED%95%9C-%EC%B9%B8-%EB%82%A0%EC%94%A8-%EA%B0%90%EC%A0%95%EC%9D%BC%EA%B8%B0/id6770272665",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-28",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-25T20:15:16Z"
+      },
+      "title": {
+        "ko": "쓰던 글을 더 안전하게 지켜요",
+        "ja": "書きかけの文章をより安全に",
+        "en": "Your unsaved writing is safer"
+      },
+      "summary": {
+        "ko": "저장하는 동안 이어 쓴 글이나 기록을 가져올 때 쓰던 새 글이 사라질 수 있던 문제를 고쳤어요. 잠근 오늘 일기는 앱을 나갔다 오면 ‘오늘’ 화면에서도 인증해야 보여요. 오늘 일기를 저장했는지 화면 위에서 확인하고, 설정의 ‘지원’에서 문의할 수 있어요.",
+        "ja": "保存中に書き足した文章や、記録の読み込み時に書いていた新しい日記が消えることがある問題を修正しました。ロックした今日の日記は、アプリに戻ったとき「今日」の画面でも認証するまで表示されません。今日の日記が保存済みかを画面上部で確認でき、設定の「サポート」からお問い合わせもできます。",
+        "en": "Text typed while saving, or a new entry in progress while importing, could be lost; both are fixed. After you leave the app, a locked entry is hidden on Today too until you unlock it. See at a glance that today’s entry is saved, and contact us from Support in Settings."
+      },
+      "contentEvidence": {
+        "id": "pipi-log-ios-1016-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-28",
+        "url": "/archive-log-1016-20261228.json"
+      }
+    },
+    {
       "id": "pipi-tide-android-142-20261226",
       "app": "pipi-tide",
       "platform": "android",
@@ -438,6 +471,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-25",
         "url": "/archive-legion-android-130-20261225.json"
+      }
+    },
+    {
+      "id": "pipi-log-android-1016-20261225",
+      "app": "pipi-log",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.0.16",
+      "build": "31",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&hl=ko&gl=KR",
+      "date": "2026-12-25",
+      "observedAt": "2026-12-28",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-25",
+      "publication": {
+        "date": "2026-12-25",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "쓰던 글을 더 안전하게 지켜요",
+        "ja": "書きかけの文章をより安全に",
+        "en": "Your unsaved writing is safer"
+      },
+      "summary": {
+        "ko": "저장하는 동안 이어 쓴 글이나 기록을 가져올 때 쓰던 새 글이 사라질 수 있던 문제를 고쳤어요. 잠근 오늘 일기는 앱을 나갔다 오면 ‘오늘’ 화면에서도 인증해야 보여요. 오늘 일기를 저장했는지 화면 위에서 확인하고, 설정의 ‘지원’에서 문의할 수 있어요.",
+        "ja": "保存中に書き足した文章や、記録の読み込み時に書いていた新しい日記が消えることがある問題を修正しました。ロックした今日の日記は、アプリに戻ったとき「今日」の画面でも認証するまで表示されません。今日の日記が保存済みかを画面上部で確認でき、設定の「サポート」からお問い合わせもできます。",
+        "en": "Text typed while saving, or a new entry in progress while importing, could be lost; both are fixed. After you leave the app, a locked entry is hidden on Today too until you unlock it. See at a glance that today’s entry is saved, and contact us from Support in Settings."
+      },
+      "contentEvidence": {
+        "id": "pipi-log-android-1016-20261225",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-28",
+        "url": "/archive-log-1016-20261228.json"
       }
     },
     {

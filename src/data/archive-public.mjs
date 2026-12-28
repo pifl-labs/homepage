@@ -22,6 +22,7 @@ import dialogos114Android from '../../public/archive-dialogos-android-114-202612
 import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
 import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
 import voyage153 from '../../public/archive-voyage-android-153-20261228.json' with {type:'json'};
+import log1016 from '../../public/archive-log-1016-20261228.json' with {type:'json'};
 import bridge123 from '../../public/archive-bridge-123-20261226.json' with {type:'json'};
 import bridge124 from '../../public/archive-bridge-android-124-20261227.json' with {type:'json'};
 
@@ -1267,6 +1268,34 @@ const hello113Events = (() => {
  ];
 })();
 
+// Mood Tile 1.0.16: writing that was still being typed is no longer lost. Both stores published the same notes; each record keeps its own date and source.
+const log1016Events = (() => {
+ const {app,observedAt,ios:markets,android} = log1016, ios = checkMarkets(markets);
+ const region = archivedMarkets(markets), url = '/archive-log-1016-20261228.json';
+ const copy = {
+  title:l('쓰던 글을 더 안전하게 지켜요','書きかけの文章をより安全に','Your unsaved writing is safer'),
+  summary:l(
+   '저장하는 동안 이어 쓴 글이나 기록을 가져올 때 쓰던 새 글이 사라질 수 있던 문제를 고쳤어요. 잠근 오늘 일기는 앱을 나갔다 오면 ‘오늘’ 화면에서도 인증해야 보여요. 오늘 일기를 저장했는지 화면 위에서 확인하고, 설정의 ‘지원’에서 문의할 수 있어요.',
+   '保存中に書き足した文章や、記録の読み込み時に書いていた新しい日記が消えることがある問題を修正しました。ロックした今日の日記は、アプリに戻ったとき「今日」の画面でも認証するまで表示されません。今日の日記が保存済みかを画面上部で確認でき、設定の「サポート」からお問い合わせもできます。',
+   'Text typed while saving, or a new entry in progress while importing, could be lost; both are fixed. After you leave the app, a locked entry is hidden on Today too until you unlock it. See at a glance that today’s entry is saved, and contact us from Support in Settings.',
+  ),
+ };
+ return [
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region,
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url},
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+  },
+ ];
+})();
+
 // Hangul Voyage 1.5.3 on Google Play: an age range check where the law requires it. The App Store still serves 1.5.2, so this record is Android only.
 // The sentence about devices without age checks comes from the privacy policy, not from the store notes (see cardClarification in the receipt).
 const voyage153Event = (() => {
@@ -1287,6 +1316,7 @@ const voyage153Event = (() => {
 
 export const publicArchiveEvents = [
  voyage153Event,
+ ...log1016Events,
  bridge124Event,
  ...hello113Events,
  draw142Event,

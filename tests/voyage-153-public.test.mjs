@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { apps } from '../src/data/apps.ts';
 import { archiveReleaseCards } from '../src/data/archive-release-cards.mjs';
 import { publicArchiveEvents } from '../src/data/archive-public.mjs';
 
@@ -18,7 +17,8 @@ test('the receipt is the public Play release in three markets, without a made-up
   for (const [lang, C] of Object.entries(langs)) {
     const m = android.publicListing.markets[C];
     assert.deepEqual([m.version, m.releaseNotesLanguage, new URL(m.url).searchParams.get('id')], ['1.5.3', lang, 'com.pifl.pipi.wordvoyage']);
-    assert.equal(m.name, apps['pipi-word-voyage'].storeNames.android[lang]);
+    // The name on that day; a later rename must not touch this record.
+    assert.equal(m.name, { ko: '낱말항해: 한글 단어 퍼즐·초성 퀴즈', ja: 'ハングル航海：韓国語の単語パズル・ゲーム', en: 'Hangul Voyage—Korean Word Game' }[lang]);
   }
   for (const C of ['KR', 'JP']) assert.equal(android.publicListing.markets[C].updated.match(/\d+/g).join('-'), android.listingUpdated);
   assert.equal(android.publicListing.markets.US.updated, 'Dec 28, 2026');

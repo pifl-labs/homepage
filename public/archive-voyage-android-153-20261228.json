@@ -1,7 +1,7 @@
 {
   "app": "pipi-word-voyage",
   "observedAt": "2026-12-28",
-  "scope": "Hangul Voyage 1.5.3 on Google Play, read on 2026-12-28 (KST): the Play Console production release and the public listings in KR, JP and US. The release day comes from Play Console; the time of day was not recorded. The App Store still served 1.5.2 at the same time.",
+  "scope": "Hangul Voyage 1.5.3 on Google Play, read on 2026-12-28 (KST): the Play Console production release and the public listings in KR, JP and US. The submission changed from in review to released in Play Console on that day, which gives the release day; the time of day was not recorded. The App Store still served 1.5.2 at the same time.",
   "android": {
     "id": "pipi-word-voyage-android-153-20261228",
     "kind": "store-release-notes",

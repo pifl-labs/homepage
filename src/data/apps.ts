@@ -513,9 +513,9 @@ const log: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // 2026-11-06: KR/JP/US iOS only; Android keeps its own 2026-11-02 observation.
-    ios: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },
-    android: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },
+    // 2026-12-28 공개 확인: public/archive-log-1016-20261228.json
+    ios: { version: '1.0.16', updated: '2026-12-26', checkedAt: '2026-12-28' },
+    android: { version: '1.0.16', updated: '2026-12-25', checkedAt: '2026-12-28' },
     since: '2026-06-09',
     checkedAt: '2026-11-02',
   },
