@@ -499,6 +499,14 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-voyage-android-153-20261228.json') {
+   // Play Console production release plus the public listing; its wording is checked in voyage-153-public.test.mjs.
+   const proof=JSON.parse(read('public/archive-voyage-android-153-20261228.json')), r=proof.android;
+   assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-word-voyage','android','1.5.3','41','play-console']);
+   assert.deepEqual([e.observedAt,e.region,e.storeUpdated],[proof.observedAt,'KR · JP · US',r.listingUpdated]);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedDate,basis:'play-console-published'});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-draw-android-142-20261226.json') {
    const proof=JSON.parse(read('public/archive-draw-android-142-20261226.json')), r=proof.android;
    assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-draw','android','1.4.2','74','play-console']);

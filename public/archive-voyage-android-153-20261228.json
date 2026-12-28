@@ -1,0 +1,75 @@
+{
+  "app": "pipi-word-voyage",
+  "observedAt": "2026-12-28",
+  "scope": "Hangul Voyage 1.5.3 on Google Play, read on 2026-12-28 (KST): the Play Console production release and the public listings in KR, JP and US. The release day comes from Play Console; the time of day was not recorded. The App Store still served 1.5.2 at the same time.",
+  "android": {
+    "id": "pipi-word-voyage-android-153-20261228",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-28",
+    "platform": "android",
+    "version": "1.5.3",
+    "build": "41",
+    "date": "2026-12-28",
+    "dateBasis": "play-console-published",
+    "listingUpdated": "2026-12-28",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+    "playConsole": {
+      "track": "production",
+      "status": "completed",
+      "rolloutPercent": 100,
+      "publishedDate": "2026-12-28",
+      "versionCodes": [
+        "41"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "• 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 18세 미만이거나 스토어가 연령대를 알려 주지 않으면 광고와 사용 통계를 끄고, 힌트는 코인으로 열 수 있어요.\n• 그 밖의 지역에서는 연령대를 묻지 않아요. 섬 기록과 코인은 그대로 이어져요.",
+      "ja": "・法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認します。18歳未満、またはストアが年齢層を知らせない場合は、広告と利用統計をオフにし、ヒントはコインで開けます。\n・そのほかの地域では、年齢層をたずねることはありません。島の記録やコインはそのまま引き継がれます。",
+      "en": "• In some regions, as the law requires, the app checks the age range your app store provides, on your device. If you're under 18 or the store doesn't provide your age range, ads and usage statistics stay off, and hints open with coins.\n• In other regions, the app doesn't ask for your age range. Your islands and coins carry over as they are."
+    },
+    "publicListing": {
+      "observedAt": "2026-12-28T01:20:30Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+          "name": "낱말항해: 한글 단어 퍼즐·초성 퀴즈",
+          "version": "1.5.3",
+          "updated": "2026. 12. 28.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ja&gl=JP",
+          "name": "ハングル航海：韓国語の単語パズル・ゲーム",
+          "version": "1.5.3",
+          "updated": "2026/12/28",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=en&gl=US",
+          "name": "Hangul Voyage—Korean Word Game",
+          "version": "1.5.3",
+          "updated": "Dec 28, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  },
+  "cardClarification": {
+    "addedOn": "2026-12-28",
+    "text": {
+      "ko": "연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요.",
+      "ja": "年齢確認に対応していない端末では、この制限が適用されないことがあります。",
+      "en": "This limit may not apply on devices that do not support age checks."
+    },
+    "basis": {
+      "kind": "privacy-policy",
+      "effective": "2026-12-28",
+      "urls": {
+        "ko": "https://pifl-labs.com/ko/apps/pipi-word-voyage/privacy/",
+        "ja": "https://pifl-labs.com/ja/apps/pipi-word-voyage/privacy/",
+        "en": "https://pifl-labs.com/en/apps/pipi-word-voyage/privacy/"
+      }
+    },
+    "reason": "Added on the archive card to explain a limit of 1.5.3. It is not part of the published release notes."
+  }
+}

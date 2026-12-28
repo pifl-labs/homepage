@@ -21,6 +21,7 @@ import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' w
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
 import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
 import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
+import voyage153 from '../../public/archive-voyage-android-153-20261228.json' with {type:'json'};
 import bridge123 from '../../public/archive-bridge-123-20261226.json' with {type:'json'};
 import bridge124 from '../../public/archive-bridge-android-124-20261227.json' with {type:'json'};
 
@@ -1266,7 +1267,26 @@ const hello113Events = (() => {
  ];
 })();
 
+// Hangul Voyage 1.5.3 on Google Play: an age range check where the law requires it. The App Store still serves 1.5.2, so this record is Android only.
+// The sentence about devices without age checks comes from the privacy policy, not from the store notes (see cardClarification in the receipt).
+const voyage153Event = (() => {
+ const {app,observedAt,android} = voyage153;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('일부 지역에서는 연령대를 확인하고, 18세 미만이면 광고를 꺼요','一部の地域では年齢層を確認し、18歳未満なら広告をオフに','An age range check in some regions, with ads off under 18'),
+  summary:l(
+   '법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 18세 미만이거나 스토어가 연령대를 알려 주지 않으면 광고와 사용 통계를 끄고, 힌트는 코인으로 열 수 있어요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요. 그 밖의 지역에서는 연령대를 묻지 않아요. 섬 기록과 코인은 그대로 이어져요.',
+   '法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認します。18歳未満、またはストアが年齢層を知らせない場合は、広告と利用統計をオフにし、ヒントはコインで開けます。年齢確認に対応していない端末では、この制限が適用されないことがあります。そのほかの地域では、年齢層をたずねることはありません。島の記録やコインはそのまま引き継がれます。',
+   'In some regions, as the law requires, the app checks the age range your app store provides, on your device. If you’re under 18 or the store doesn’t provide your age range, ads and usage statistics stay off, and hints open with coins. This limit may not apply on devices that do not support age checks. In other regions, the app doesn’t ask for your age range. Your islands and coins carry over as they are.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-voyage-android-153-20261228.json'},
+ };
+})();
+
 export const publicArchiveEvents = [
+ voyage153Event,
  bridge124Event,
  ...hello113Events,
  draw142Event,
