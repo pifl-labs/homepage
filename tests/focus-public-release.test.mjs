@@ -83,7 +83,8 @@ for (const lang of ['ko', 'ja', 'en']) {
     assert.equal([...observedDates].sort().at(-1), latest, 'latest independently observed app update is shown on its card');
     // Another app may share the newest day, so Hanpok's own card is read too.
     const hanpokNow=hanpok134Store.releases['gathering-scroll-android-134-20261228'].markets.KR, hanpokRow=rows.find(row=>row.includes(`href="/${lang}/apps/gathering-scroll/"`));
-    assert.ok(hanpokRow.includes(`v${hanpokNow.version}`)&&hanpokRow.includes(`datetime="${hanpokNow.listingUpdated}"`),'the Hanpok card shows its newest version and date');
+    assert.equal(hanpokRow.match(/<span class="fleet-chip"[^>]*>([^<]*)<\/span>/)[1],`Android v${hanpokNow.version}`);
+    assert.deepEqual(hanpokRow.match(/<time datetime="([^"]*)"[^>]*>([^<]*)<\/time>/).slice(1),[hanpokNow.listingUpdated,hanpokNow.listingUpdated]);
     assert.match(focusRow, /iOS v1\.3\.0.*datetime="2026-12-23".*Android v1\.3\.0.*datetime="2026-12-23"/s);
     const observation = catalog.match(/class="fleet-note"[^>]*>(.*?)<\/p>/s)?.[1];
     assert.ok(observation?.includes('datetime="2026-11-02"'));

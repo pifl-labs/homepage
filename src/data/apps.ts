@@ -1687,7 +1687,7 @@ const gathering: AppMeta = {
   stores: { android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering' },
   // Android only. 1.3.4: public/archive-hanpok-134-20261228.json; first production date: public/archive-gathering-android-100-20261120.json.
   release: { android: { version: '1.3.4', updated: '2026-12-28', checkedAt: '2026-12-28' }, since: '2026-11-19', checkedAt: '2026-12-28' },
-  heroShot: 'postcard-130',
+  heroShot: 'postcard-134',
   catalogPreview: false,
   content: {
     ko: {
@@ -1700,7 +1700,7 @@ const gathering: AppMeta = {
       ctaSub: 'Google Play에서 무료로 받을 수 있어요. 한국어·영어·일본어를 지원해요.',
       downloadNote: '무료예요. 광고도, 인앱 결제도, 계정도 없어요. 인터넷 없이 쓰고, 쓴 내용은 저희에게 전송되지 않아요. Android 앱이에요.',
       shots: [
-        { file: 'postcard-130',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 가장 남기고 싶은 날은 크게 놓을 수 있어요.' },
+        { file: 'postcard-134',  label: '한 주가 엽서 한 장으로', desc: '한 주가 끝나면 그동안 고른 그림이 엽서로 도착해요. 가장 남기고 싶은 날은 크게 놓을 수 있어요.' },
         { file: 'pick-130',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },
         { file: 'worlds-134',    label: '아홉 가지 그림체',       desc: '퀼트, 자수, 청백 타일, 책가도까지. 주마다 골라요.' },
         { file: 'forms-130',     label: '그림체마다 다른 짜임',   desc: '타일은 벽으로, 책가도는 책장으로, 먹선 동물은 산길 행렬로. 고른 그림체에 따라 엽서가 통째로 달라져요.' },
@@ -1724,7 +1724,7 @@ const gathering: AppMeta = {
       ctaSub: 'Google Playから無料で入手できます。日本語・英語・韓国語に対応しています。',
       downloadNote: '無料です。広告も、アプリ内課金も、アカウントもありません。オフラインで使えて、書いた内容が当社に送信されることはありません。Android用のアプリです。',
       shots: [
-        { file: 'postcard-130',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。いちばん残したい日は、大きく載せられます。' },
+        { file: 'postcard-134',  label: '一週間が一枚の絵はがきに', desc: '週が終わると、選んだ物が一枚にそろって届きます。いちばん残したい日は、大きく載せられます。' },
         { file: 'pick-130',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },
         { file: 'worlds-134',    label: '九つの画風',               desc: 'キルト、刺繍、青い絵タイル、韓国の書棚の絵（冊架図）など。週ごとに選べます。' },
         { file: 'forms-130',     label: '画風ごとに違う組み立て',   desc: 'タイルは壁に、冊架図は本棚に、墨絵の動物は山道の行列に。選んだ画風で、はがき全体の姿が変わります。' },
@@ -1748,7 +1748,7 @@ const gathering: AppMeta = {
       ctaSub: 'Free on Google Play, in English, Korean and Japanese.',
       downloadNote: 'Free, with no ads, no in-app purchases and no account. It works offline, and what you write is never sent to us. For Android.',
       shots: [
-        { file: 'postcard-130',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. Show the day you most want to keep large.' },
+        { file: 'postcard-134',  label: 'Your week on one card',     desc: 'When the week ends, the things you picked arrive as a postcard. Show the day you most want to keep large.' },
         { file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },
         { file: 'worlds-134',    label: 'Nine styles',               desc: 'Quilt, embroidery, blue tiles, a painted Korean bookshelf and more. Choose one each week.' },
         { file: 'forms-130',     label: 'Each built its own way',    desc: 'A tiled wall, a bookcase, a procession of animals through the hills. The style you choose changes the whole card.' },

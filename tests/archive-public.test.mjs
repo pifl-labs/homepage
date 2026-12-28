@@ -881,10 +881,12 @@ test('Hanpok has its eight public releases, Android only, under the name each on
  const first=JSON.parse(read('public'+mine.at(-1).contentEvidence.url)), listing=new URL(first.publicListing.markets.KR.url);
  assert.deepEqual([first.id,first.version,first.date],[mine.at(-1).id,'1.0.0','2026-11-19']);
  for(const url of [listing,new URL(first.url)]) assert.deepEqual([url.origin+url.pathname,url.searchParams.get('id')],['https://play.google.com/store/apps/details','com.pifl.pipi.gathering']);
+ assert.deepEqual([listing.searchParams.get('gl'),listing.searchParams.get('hl')],['KR','ko']);
  assert.equal(first.publicListing.markets.KR.name,'모임 한 폭');
- // No version is recorded with another version's notes, in any language.
+ // No two versions share their notes, in any language; and 1.3.4's are the ones about the age range.
  const notes=[...Object.values(first.releaseNotes),...mine.filter(e=>e.version!=='1.0.0').flatMap(e=>Object.values(JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id].markets).map(m=>m.releaseNotes))];
  assert.equal(new Set(notes).size,mine.length*3);
+ for(const e of mine.filter(e=>e.version!=='1.0.0')) assert.equal(/age range/.test(JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id].markets.US.releaseNotes),e.version==='1.3.4',e.version);
  const names={ko:['한 폭: 그림일기 엽서','모임 한 폭'],ja:['一幅 — 絵日記はがき','集いの一幅'],en:['Hanpok: Picture Diary Postcard','Gathering Scroll']};
  for(const [lang,[name,former]] of Object.entries(names)) {
   assert.ok(mine.at(-1).summary[lang].includes(former),lang+' first release keeps its old name');
