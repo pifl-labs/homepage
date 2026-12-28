@@ -169,7 +169,7 @@ const AGE = {
   ko: ['앱 버전 1.0.5부터', '스토어가 준 값은 저장하지 않으며', '성인, 13~17세, 13세 미만, 확인되지 않음', '보호자 승인 대기 여부', '다음 확인 시각',
     '순위 서버를 포함해 회사 서버나 제3자에게 보내지 않음', '익명 계정을 순위 서버에서 삭제합니다', '법을 지키는 데만 씁니다', '이 제한이 적용되지 않을 수 있습니다'],
   en: ['From app version 1.0.5', 'does not store the value the store gives', 'adult, 13 to 17, under 13, or not confirmed', 'whether a guardian approval is pending',
-    'the time of the next check', 'Never sent to our servers, including the rankings server', 'anonymous account you sent from the rankings server',
+    'the time of the next check', 'Never sent to our servers, including the rankings server', 'it deletes from the rankings server the results',
     'used only to comply with the law', 'this limit may not apply'],
   ja: ['バージョン1.0.5から', 'ストアから受け取った値は保存しません', '成人、13〜17歳、13歳未満、未確認', '保護者の承認待ちかどうか', '次に確認する時刻',
     'ランキングサーバーを含む当社のサーバーや第三者には送信しません', '匿名アカウントをランキングサーバーから削除します', '法律を守るためだけに使います', 'この制限が適用されないことがあります'],

@@ -128,7 +128,7 @@ const chrome = {
         </ScrollableLegalTable>
         <p>퍼즐을 완성한 뒤 <strong>완료 기록 공유</strong>를 고르면 기기의 공유 시트로 앱 이름·난이도·풀이 시간·사용한 힌트 수를 보낼 수 있습니다. 공유하기로 고른 내용은 이용자가 고른 앱으로만 전달되며 회사로는 전송되지 않습니다.</p>
         <p>순위에 참여하면 순위에 참여한 다른 이용자가 이용자의 익명 계정 ID, 별명, 기록, 별 수, 힌트 수, 난이도, 제출 시각, 이번 주 점수와 판 수를 볼 수 있습니다. 이름이나 연락처는 표시되지 않습니다. 다만 가족·친구 방은 서로 아는 사람끼리 초대 코드로 모이는 곳이므로, 방 안에서는 어떤 별명이 누구인지 알 수 있습니다.</p>
-        <p>앱 버전 1.0.5부터, 법이 요구하는 일부 지역에서는 App Store 또는 Google Play가 알려 주는 연령대를 앱이 기기 안에서 확인합니다. 스토어가 연령대를 앱에 알려 줄지 물을 수 있으며, 알려 주지 않아도 퍼즐과 순위를 그대로 이용할 수 있습니다. 스토어가 <strong>13세 미만</strong>이라고 알려 준 경우에는 순위를 제공하지 않으며, 이미 참여하고 있었다면 보낸 결과·주간 점수·방 참여와 익명 계정을 순위 서버에서 삭제합니다. 퍼즐과 기기에 저장된 게임 기록은 그대로입니다. 기기나 스토어가 이 확인을 지원하지 않거나(iOS 26.2 미만 등) 응답하지 않아 해당 지역인지 알 수 없으면 이 제한이 적용되지 않을 수 있습니다.</p>
+        <p>앱 버전 1.0.5부터, 법이 요구하는 일부 지역에서는 App Store 또는 Google Play가 알려 주는 연령대를 앱이 기기 안에서 확인합니다. 스토어가 연령대를 앱에 알려 줄지 물을 수 있으며, 알려 주지 않아도 퍼즐 풀기 등 앱의 기본 기능은 그대로 이용할 수 있습니다. 스토어가 <strong>13세 미만</strong>이라고 알려 준 경우에는 순위를 제공하지 않으며, 이미 참여하고 있었다면 보낸 결과·주간 점수·방 참여와 익명 계정을 순위 서버에서 삭제합니다. 퍼즐과 기기에 저장된 게임 기록은 그대로입니다. 기기나 스토어가 이 확인을 지원하지 않거나(iOS 26.2 미만 등) 응답하지 않아 해당 지역인지 알 수 없으면 이 제한이 적용되지 않을 수 있습니다.</p>
 
         <h2>제3조 (개인정보의 처리 및 보유기간)</h2>
         <ul>
@@ -157,7 +157,7 @@ const chrome = {
             <tr>
               <td>Google LLC (Google Firebase: Cloud Firestore, Firebase Authentication)</td>
               <td>순위 정보 저장·처리와 익명 계정 인증</td>
-              <td>이용자가 순위 참여를 끌 때까지(끄면 지체 없이 삭제, 예외는 제3조)</td>
+              <td>이용자가 순위 참여를 끄거나 스토어가 13세 미만이라고 알려 줄 때까지(이후 지체 없이 삭제, 예외는 제3조)</td>
             </tr>
             <tr>
               <td>Google LLC (Google Workspace)</td>
@@ -189,8 +189,8 @@ const chrome = {
               <td>미국</td>
               <td>순위에 쓰는 익명 계정의 인증</td>
               <td>익명 계정 ID, 인증 토큰, 계정 생성·최근 로그인 시각, IP 주소와 앱 정보(User-Agent)</td>
-              <td>순위에 참여해 결과를 보내거나 순위·방을 불러오거나 참여를 끌 때</td>
-              <td>이용자가 순위 참여를 끌 때까지(IP 주소는 수 주간, 백업은 삭제 후 180일 이내)</td>
+              <td>순위에 참여해 결과를 보내거나 순위·방을 불러오거나 참여를 끌 때, 또는 스토어가 13세 미만이라고 알려 보낸 정보를 삭제할 때</td>
+              <td>이용자가 순위 참여를 끄거나 스토어가 13세 미만이라고 알려 줄 때까지(IP 주소는 수 주간, 백업은 삭제 후 180일 이내)</td>
             </tr>
             <tr>
               <td>Google LLC (Google Workspace)</td>
@@ -218,9 +218,9 @@ const chrome = {
         <p>미국 · 1600 Amphitheatre Parkway, Mountain View, CA 94043 · 개인정보 문의: <a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">Google 개인정보 문의 양식</a></p>
         <ul>
           <li><strong>이전 항목</strong>: 익명 계정 ID, 인증 토큰, 계정 생성·최근 로그인 시각, IP 주소와 앱 정보(User-Agent)</li>
-          <li><strong>이전 시기·방법</strong>: 순위에 참여해 결과를 보내거나 순위·방을 불러오거나 참여를 끌 때 암호화된 연결로 전송</li>
+          <li><strong>이전 시기·방법</strong>: 순위에 참여해 결과를 보내거나 순위·방을 불러오거나 참여를 끌 때, 또는 스토어가 13세 미만이라고 알려 보낸 정보를 삭제할 때 암호화된 연결로 전송</li>
           <li><strong>이용 목적</strong>: 순위에 쓰는 익명 계정의 인증</li>
-          <li><strong>보유·이용 기간</strong>: 이용자가 순위 참여를 끌 때까지(끄면 지체 없이 삭제). IP 주소는 Google이 남용 방지를 위해 수 주간 기록하고, 삭제한 계정은 Google의 백업에서 180일 안에 지워집니다.</li>
+          <li><strong>보유·이용 기간</strong>: 이용자가 순위 참여를 끄거나 스토어가 13세 미만이라고 알려 줄 때까지(이후 지체 없이 삭제). IP 주소는 Google이 남용 방지를 위해 수 주간 기록하고, 삭제한 계정은 Google의 백업에서 180일 안에 지워집니다.</li>
           <li><strong>이전 거부 방법·절차와 효과</strong>: 순위에 참여하지 않거나 앱 설정에서 순위 참여를 끄면 이전되지 않습니다. 이 경우 순위를 볼 수 없을 뿐, 퍼즐·코스·기록 등 다른 기능은 그대로 이용할 수 있습니다.</li>
         </ul>
         <p>문의를 관리하는 데 쓰는 도구의 국외 이전은 회사 <a href="/ko/privacy/">통합 개인정보처리방침</a> 제10조를 따릅니다.</p>
@@ -237,7 +237,7 @@ const chrome = {
         <h2>제9조 (개인정보의 파기절차 및 방법)</h2>
         <ul>
           <li><strong>파기절차</strong>: 보유기간이 지나는 등 불필요해진 개인정보는 개인정보 보호책임자의 승인을 거쳐 지체 없이 파기합니다.</li>
-          <li><strong>파기방법</strong>: 전자적 파일은 복원이 불가능한 방법으로 영구 삭제합니다. 기기에 저장된 게임 기록·내 퍼즐·앱 설정은 이용자가 앱을 삭제하면 기기에서 함께 삭제됩니다. 순위 정보는 이용자가 순위 참여를 끄면 회사 순위 서버에서 지체 없이 삭제됩니다(Google의 IP 기록·백업은 제3조).</li>
+          <li><strong>파기방법</strong>: 전자적 파일은 복원이 불가능한 방법으로 영구 삭제합니다. 기기에 저장된 게임 기록·내 퍼즐·앱 설정은 이용자가 앱을 삭제하면 기기에서 함께 삭제됩니다. 순위 정보는 이용자가 순위 참여를 끄거나 스토어가 13세 미만이라고 알려 주면 회사 순위 서버에서 지체 없이 삭제됩니다(Google의 IP 기록·백업은 제3조).</li>
         </ul>
 
         <h2>제10조 (정보주체의 권리·의무 및 행사방법)</h2>
@@ -287,7 +287,7 @@ const chrome = {
         </ul>
 
         <h2>제17조 (개인정보 처리방침 변경)</h2>
-        <p>이 개인정보 처리방침은 2026년 12월 28일부터 적용됩니다. 이전 방침(2026년 10월 29일 시행)에 스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보, 13세 미만의 순위 제한과 순위 정보 삭제(제1조·제2조·제3조·제12조)를 더했습니다. 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+        <p>이 개인정보 처리방침은 2026년 12월 28일부터 적용됩니다. 이전 방침(2026년 10월 29일 시행)에 스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보, 13세 미만의 순위 제한과 순위 정보 삭제(제1조·제2조·제3조·제5조·제6조·제9조·제12조)를 더했습니다. 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
       </div>
       )}
 
@@ -352,7 +352,7 @@ const chrome = {
         </ScrollableLegalTable>
         <p>After you finish a puzzle, <strong>Share Result</strong> opens your device's share sheet with the app name, level, solve time and hints used. What you choose to share goes only to the app you pick, never to us.</p>
         <p>If you join the rankings, other players in the rankings can see your anonymous account ID, nickname, score, stars, hints, difficulty, submission time, and this week's points and number of games. Your name and contact details are never shown. A family or friends room, though, brings together people who know each other through an invite code, so within a room others may know which nickname is yours.</p>
-        <p>From app version 1.0.5, in regions where the law requires it, the App checks on the device the age range that the App Store or Google Play provides. The store may ask whether to share your age range with the App; you can use the puzzles and the rankings even if you do not share it. If the store tells the App that you are <strong>under 13</strong>, the App does not offer the rankings, and if you had already joined, it deletes the results, weekly points, room membership and anonymous account you sent from the rankings server. The puzzles and the game records on your device are not affected. If the device or store does not support this check (such as iOS versions earlier than 26.2) or does not respond, and the App cannot tell whether the region is covered, this limit may not apply.</p>
+        <p>From app version 1.0.5, in regions where the law requires it, the App checks on the device the age range that the App Store or Google Play provides. The store may ask whether to share your age range with the App; you can use the basic features of the App, such as solving puzzles, without sharing it. If the store tells the App that you are <strong>under 13</strong>, the App does not offer the rankings, and if you had already joined, it deletes from the rankings server the results, weekly points, room membership and anonymous account you sent. The puzzles and the game records on your device are not affected. If the device or store does not support this check (such as iOS versions earlier than 26.2) or does not respond, and the App cannot tell whether the region is covered, this limit may not apply.</p>
 
         <h2>3. Retention Period</h2>
         <ul>
@@ -381,7 +381,7 @@ const chrome = {
             <tr>
               <td>Google LLC (Google Firebase: Cloud Firestore, Firebase Authentication)</td>
               <td>Storing and processing rankings information, and signing in anonymous accounts</td>
-              <td>Until you turn the rankings off (then deleted without delay; exceptions in Section 3)</td>
+              <td>Until you turn the rankings off or the store tells the App that you are under 13 (then deleted without delay; exceptions in Section 3)</td>
             </tr>
             <tr>
               <td>Google LLC (Google Workspace)</td>
@@ -413,8 +413,8 @@ const chrome = {
               <td>United States</td>
               <td>Signing in the anonymous accounts the rankings use</td>
               <td>Anonymous account ID, sign-in token, account creation and last sign-in times, IP address and app information (User-Agent)</td>
-              <td>When you send a result, load the rankings or a room, or turn the rankings off</td>
-              <td>Until you turn the rankings off (IP addresses: a few weeks; backups: within 180 days of deletion)</td>
+              <td>When you send a result, load the rankings or a room, or turn the rankings off, or when the store tells the App that you are under 13 and what you sent is deleted</td>
+              <td>Until you turn the rankings off or the store tells the App that you are under 13 (IP addresses: a few weeks; backups: within 180 days of deletion)</td>
             </tr>
             <tr>
               <td>Google LLC (Google Workspace)</td>
@@ -442,9 +442,9 @@ const chrome = {
         <p>United States · 1600 Amphitheatre Parkway, Mountain View, CA 94043 · privacy contact: <a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">Google privacy inquiry form</a></p>
         <ul>
           <li><strong>Items</strong>: anonymous account ID, sign-in token, account creation and last sign-in times, IP address and app information (User-Agent).</li>
-          <li><strong>When and how</strong>: when you send a result, load the rankings or a room, or turn the rankings off, sent over an encrypted connection.</li>
+          <li><strong>When and how</strong>: when you send a result, load the rankings or a room, or turn the rankings off, or when the store tells the App that you are under 13 and what you sent is deleted; sent over an encrypted connection.</li>
           <li><strong>Purpose</strong>: signing in the anonymous accounts the rankings use.</li>
-          <li><strong>Retention</strong>: until you turn the rankings off (then deleted without delay). Google logs IP addresses for a few weeks to prevent abuse, and a deleted account is removed from Google's backups within 180 days.</li>
+          <li><strong>Retention</strong>: until you turn the rankings off or the store tells the App that you are under 13 (then deleted without delay). Google logs IP addresses for a few weeks to prevent abuse, and a deleted account is removed from Google's backups within 180 days.</li>
           <li><strong>How to refuse and its effect</strong>: if you do not join the rankings, or turn them off in the App's settings, nothing is transferred. You just can't see the rankings; puzzles, courses, records and everything else work the same.</li>
         </ul>
         <p>International transfers for the tools we use to manage inquiries are covered by section 10 of our <a href="/en/privacy/">general Privacy Policy</a>.</p>
@@ -461,7 +461,7 @@ const chrome = {
         <h2>9. Data Destruction</h2>
         <ul>
           <li><strong>Procedure</strong>: Personal data that is no longer needed, for example because its retention period has ended, is destroyed without delay with the approval of the data protection officer.</li>
-          <li><strong>Method</strong>: Electronic files are permanently deleted so they cannot be recovered. Game records, My Puzzles and app settings are removed from the device when you delete the App. Rankings information is deleted from our rankings server without delay when you turn the rankings off (for Google's IP logs and backups, see Section 3).</li>
+          <li><strong>Method</strong>: Electronic files are permanently deleted so they cannot be recovered. Game records, My Puzzles and app settings are removed from the device when you delete the App. Rankings information is deleted from our rankings server without delay when you turn the rankings off or the store tells the App that you are under 13 (for Google's IP logs and backups, see Section 3).</li>
         </ul>
 
         <h2>10. Your Rights</h2>
@@ -511,7 +511,7 @@ const chrome = {
         </ul>
 
         <h2>17. Changes to this Policy</h2>
-        <p>This Privacy Policy is effective from December 28, 2026. Compared with the previous version (effective October 29, 2026), it adds how the App checks the age range the store provides and what stays on the device, and the limit on the rankings and deletion of rankings information for users under 13 (Sections 1, 2, 3 and 12). Any changes will be announced on this page.</p>
+        <p>This Privacy Policy is effective from December 28, 2026. Compared with the previous version (effective October 29, 2026), it adds how the App checks the age range the store provides and what stays on the device, and the limit on the rankings and deletion of rankings information for users under 13 (Sections 1, 2, 3, 5, 6, 9 and 12). Any changes will be announced on this page.</p>
       </div>
       )}
 
@@ -576,7 +576,7 @@ const chrome = {
         </ScrollableLegalTable>
         <p>パズルを完成させたあと<strong>「記録を共有」</strong>を選ぶと、端末の共有シートでアプリ名・難易度・解答時間・使ったヒントの数を送れます。共有すると決めた内容はお客様が選んだアプリにだけ届き、当社には送信されません。</p>
         <p>ランキングに参加すると、ランキングに参加しているほかの利用者が、お客様の匿名アカウントID、ニックネーム、記録、星の数、ヒントの数、難易度、提出時刻、今週のポイントと回数を見ることができます。名前や連絡先は表示されません。ただし、家族・友だちのルームは知り合い同士が招待コードで集まる場なので、ルームの中ではどのニックネームが誰かがわかることがあります。</p>
-        <p>アプリのバージョン1.0.5から、法律で求められる一部の地域では、App StoreまたはGoogle Playが知らせる年齢層をアプリが端末の中で確認します。年齢層をアプリに知らせるかどうかをストアがたずねることがありますが、知らせなくても、パズルとランキングはそのままご利用いただけます。ストアが<strong>13歳未満</strong>と知らせた場合は、ランキングを提供しません。すでに参加していた場合は、送った結果・今週のポイント・ルームへの参加と匿名アカウントをランキングサーバーから削除します。パズルと端末に保存されたゲームの記録はそのまま残ります。端末やストアがこの確認に対応していない場合（iOS 26.2未満など）や応答がない場合に、対象地域かどうかを判断できないときは、この制限が適用されないことがあります。</p>
+        <p>アプリのバージョン1.0.5から、法律で求められる一部の地域では、App StoreまたはGoogle Playが知らせる年齢層をアプリが端末の中で確認します。年齢層をアプリに知らせるかどうかをストアがたずねることがありますが、知らせなくても、パズルを解くなどアプリの基本機能はそのままご利用いただけます。ストアが<strong>13歳未満</strong>と知らせた場合は、ランキングを提供しません。すでに参加していた場合は、送った結果・今週のポイント・ルームへの参加と匿名アカウントをランキングサーバーから削除します。パズルと端末に保存されたゲームの記録はそのまま残ります。端末やストアがこの確認に対応していない場合（iOS 26.2未満など）や応答がない場合に、対象地域かどうかを判断できないときは、この制限が適用されないことがあります。</p>
 
         <h2>第3条 (保有期間)</h2>
         <ul>
@@ -605,7 +605,7 @@ const chrome = {
             <tr>
               <td>Google LLC（Google Firebase: Cloud Firestore、Firebase Authentication）</td>
               <td>ランキング情報の保存・処理と匿名アカウントの認証</td>
-              <td>お客様がランキングへの参加をオフにするまで（オフにすると遅滞なく削除、例外は第3条）</td>
+              <td>お客様がランキングへの参加をオフにするか、ストアが13歳未満とアプリに知らせるまで（その後遅滞なく削除、例外は第3条）</td>
             </tr>
             <tr>
               <td>Google LLC（Google Workspace）</td>
@@ -637,8 +637,8 @@ const chrome = {
               <td>米国</td>
               <td>ランキングで使う匿名アカウントの認証</td>
               <td>匿名アカウントID、認証トークン、アカウントの作成・最終ログイン時刻、IPアドレスとアプリ情報（User-Agent）</td>
-              <td>結果を送るとき、ランキングやルームを読み込むとき、参加をオフにするとき</td>
-              <td>お客様がランキングへの参加をオフにするまで（IPアドレスは数週間、バックアップは削除後180日以内）</td>
+              <td>結果を送るとき、ランキングやルームを読み込むとき、参加をオフにするとき、またはストアが13歳未満と知らせ、送った情報を削除するとき</td>
+              <td>お客様がランキングへの参加をオフにするか、ストアが13歳未満とアプリに知らせるまで（IPアドレスは数週間、バックアップは削除後180日以内）</td>
             </tr>
             <tr>
               <td>Google LLC（Google Workspace）</td>
@@ -666,9 +666,9 @@ const chrome = {
         <p>米国 · 1600 Amphitheatre Parkway, Mountain View, CA 94043 · プライバシー窓口: <a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">Google のプライバシーお問い合わせフォーム</a></p>
         <ul>
           <li><strong>移転する項目</strong>: 匿名アカウントID、認証トークン、アカウントの作成・最終ログイン時刻、IPアドレスとアプリ情報（User-Agent）</li>
-          <li><strong>時期・方法</strong>: 結果を送るとき、ランキングやルームを読み込むとき、参加をオフにするときに、暗号化された接続で送信</li>
+          <li><strong>時期・方法</strong>: 結果を送るとき、ランキングやルームを読み込むとき、参加をオフにするとき、またはストアが13歳未満と知らせ、送った情報を削除するときに、暗号化された接続で送信</li>
           <li><strong>利用目的</strong>: ランキングで使う匿名アカウントの認証</li>
-          <li><strong>保持期間</strong>: お客様がランキングへの参加をオフにするまで（オフにすると遅滞なく削除）。IPアドレスはGoogleが不正防止のため数週間記録し、削除したアカウントはGoogleのバックアップから180日以内に削除されます。</li>
+          <li><strong>保持期間</strong>: お客様がランキングへの参加をオフにするか、ストアが13歳未満とアプリに知らせるまで（その後遅滞なく削除）。IPアドレスはGoogleが不正防止のため数週間記録し、削除したアカウントはGoogleのバックアップから180日以内に削除されます。</li>
           <li><strong>移転を拒否する方法・手続と効果</strong>: ランキングに参加しないか、アプリの設定で参加をオフにすれば移転されません。その場合はランキングを見られないだけで、パズル・コース・記録などほかの機能はそのままご利用いただけます。</li>
         </ul>
         <p>お問い合わせの管理に使うツールの国外移転については、当社の<a href="/ja/privacy/">総合プライバシーポリシー</a>第10条に従います。</p>
@@ -685,7 +685,7 @@ const chrome = {
         <h2>第9条 (個人情報の破棄手続および方法)</h2>
         <ul>
           <li><strong>手続</strong>: 保有期間が過ぎるなどして不要となった個人情報は、個人情報保護責任者の承認を経て遅滞なく破棄します。</li>
-          <li><strong>方法</strong>: 電子ファイルは復元不可能な方法で完全に削除します。端末に保存されたゲームの記録・マイパズル・アプリの設定は、本アプリを削除すると端末から一緒に削除されます。ランキング情報は、お客様がランキングへの参加をオフにすると当社のランキングサーバーから遅滞なく削除されます（GoogleのIP記録・バックアップは第3条）。</li>
+          <li><strong>方法</strong>: 電子ファイルは復元不可能な方法で完全に削除します。端末に保存されたゲームの記録・マイパズル・アプリの設定は、本アプリを削除すると端末から一緒に削除されます。ランキング情報は、お客様がランキングへの参加をオフにするか、ストアが13歳未満とアプリに知らせると、当社のランキングサーバーから遅滞なく削除されます（GoogleのIP記録・バックアップは第3条）。</li>
         </ul>
 
         <h2>第10条 (お客様の権利と行使方法)</h2>
@@ -735,7 +735,7 @@ const chrome = {
         </ul>
 
         <h2>第17条 (改定)</h2>
-        <p>本プライバシーポリシーは、2026年12月28日から施行します。以前のポリシー（2026年10月29日施行）に、ストアが知らせる年齢層の確認方法と端末に残る情報、13歳未満のランキングの制限とランキング情報の削除（第1条・第2条・第3条・第12条）を加えました。変更がある場合は、本ページを通じてお知らせします。</p>
+        <p>本プライバシーポリシーは、2026年12月28日から施行します。以前のポリシー（2026年10月29日施行）に、ストアが知らせる年齢層の確認方法と端末に残る情報、13歳未満のランキングの制限とランキング情報の削除（第1条・第2条・第3条・第5条・第6条・第9条・第12条）を加えました。変更がある場合は、本ページを通じてお知らせします。</p>
       </div>
       )}
     </div>
