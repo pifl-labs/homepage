@@ -104,6 +104,40 @@
       }
     },
     {
+      "id": "pipi-legion-android-150-20261228",
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.5.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-28",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-28",
+      "title": {
+        "ko": "첫 판이 달라졌어요",
+        "ja": "最初のランが変わりました",
+        "en": "Your first run has changed"
+      },
+      "summary": {
+        "ko": "큰 버튼이 더 이득인 쪽을 알려 줘요. 처음 싸우는 2웨이브에 아직 영웅이 없으면, 내가 고른 영웅 한 명을 할멈이 선물해요. 져도 얼마나 가까웠는지, 다음에 무엇을 하면 좋은지 한눈에 보이고 ‘다시!’ 한 번이면 바로 이어져요. 마지막 북은 직접 두드리고, 처음 지면 민병이 친구가 되어 줘요. 새 장이 열리면 그 땅의 대장이 타이틀에 나타나요. 멈춰 둔 판이 있으면 새 판을 열기 전에 먼저 물어봐요. 너무 어렵던 날의 오늘의 판을 고르게 다듬었고, 공유 카드에는 그 판에서 있었던 일이 한 줄 남아요.",
+        "ja": "大きなボタンが、得になるほうを教えてくれます。初めて戦う第2ウェーブでまだ英雄がいなければ、選んだ英雄を1人、ばあちゃんが贈ってくれます。負けても、どこまで迫ったか、次に何をするとよいかがひと目でわかり、「もう一度！」ですぐに再開できます。最後の太鼓は自分でたたけて、初めて負けると民兵が仲間になります。新しい章が開くと、その土地のボスがタイトルに現れます。途中のランがあるときは、新しく始める前に確認します。難しすぎた日の「今日のラン」を整え、共有カードにはランのできごとがひとこと入ります。",
+        "en": "The big button shows the stronger choice, and in wave 2 Granny gives you a hero of your choice if you have none yet. After a loss you see how close it was and what to try next, and Again! starts a new run at once. You hit the last drum yourself, and the Militia joins you after your first loss. A new chapter’s boss greets you on the title. The game asks before a new run replaces a paused one. The hardest days of Today’s Game are fairer, and share cards tell what happened in your run."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-150-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-28",
+        "url": "/archive-legion-android-150-20261228.json"
+      }
+    },
+    {
       "id": "pipi-spend-android-101-20261228",
       "app": "pipi-spend",
       "platform": "android",

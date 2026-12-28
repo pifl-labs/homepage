@@ -44,6 +44,7 @@ import hanpok134 from '../../public/archive-hanpok-134-20261228.json' with {type
 import spend101 from '../../public/archive-spend-android-101-20261228.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import legion140 from '../../public/archive-legion-android-140-20261225.json' with {type:'json'};
+import legion150 from '../../public/archive-legion-android-150-20261228.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import hello114ios from '../../public/archive-hello-ios-114-20261228.json' with {type:'json'};
 import hello113ios from '../../public/archive-hello-ios-113-20261227.json' with {type:'json'};
@@ -1161,6 +1162,23 @@ const gathering132Event = (() => {
  };
 })();
 
+// The first run: a hero as a gift, a big button that shows the stronger choice, a clear loss screen and one tap to start again.
+const legion150Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(legion150.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:legion150.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('첫 판이 달라졌어요','最初のランが変わりました','Your first run has changed'),
+  summary:l(
+   '큰 버튼이 더 이득인 쪽을 알려 줘요. 처음 싸우는 2웨이브에 아직 영웅이 없으면, 내가 고른 영웅 한 명을 할멈이 선물해요. 져도 얼마나 가까웠는지, 다음에 무엇을 하면 좋은지 한눈에 보이고 ‘다시!’ 한 번이면 바로 이어져요. 마지막 북은 직접 두드리고, 처음 지면 민병이 친구가 되어 줘요. 새 장이 열리면 그 땅의 대장이 타이틀에 나타나요. 멈춰 둔 판이 있으면 새 판을 열기 전에 먼저 물어봐요. 너무 어렵던 날의 오늘의 판을 고르게 다듬었고, 공유 카드에는 그 판에서 있었던 일이 한 줄 남아요.',
+   '大きなボタンが、得になるほうを教えてくれます。初めて戦う第2ウェーブでまだ英雄がいなければ、選んだ英雄を1人、ばあちゃんが贈ってくれます。負けても、どこまで迫ったか、次に何をするとよいかがひと目でわかり、「もう一度！」ですぐに再開できます。最後の太鼓は自分でたたけて、初めて負けると民兵が仲間になります。新しい章が開くと、その土地のボスがタイトルに現れます。途中のランがあるときは、新しく始める前に確認します。難しすぎた日の「今日のラン」を整え、共有カードにはランのできごとがひとこと入ります。',
+   'The big button shows the stronger choice, and in wave 2 Granny gives you a hero of your choice if you have none yet. After a loss you see how close it was and what to try next, and Again! starts a new run at once. You hit the last drum yourself, and the Militia joins you after your first loss. A new chapter’s boss greets you on the title. The game asks before a new run replaces a paused one. The hardest days of Today’s Game are fairer, and share cards tell what happened in your run.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:legion150.observedAt,url:'/archive-legion-android-150-20261228.json'},
+ };
+})();
+
 // Bosses leap into the front line, archers and mages attack in ranks, both with their own sounds; two fixes.
 const legion140Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(legion140.releases), date=markets.KR.listingUpdated;
@@ -1407,6 +1425,7 @@ export const publicArchiveEvents = [
  bridge123Event,
  ...voyage152Events,
  ...dialogos115Events,
+ legion150Event,
  legion140Event,
  legion130Event,
  spend101Event,

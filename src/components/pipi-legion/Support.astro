@@ -4,7 +4,7 @@ import type { Lang } from '../../i18n/ui';
 
 interface Props { lang?: Lang; homeHref?: string }
 // 물레 군단 / Spinfantry 지원 페이지. 2026-11-19 폐기된 해전 게임 '피피 군단전기'의 지원 페이지를 대체한다.
-// 근거: 게임 저장소의 스토어 글(ko-KR·en-US)과 1.3.0 화면. 버튼·설정 이름은 lib/l10n/app_{ko,en}.arb 의 말을 그대로 쓴다. 1.4.0 에서도 이름과 규칙이 그대로다(두 버전의 arb·게임 설정 비교).
+// 근거: 게임 저장소의 스토어 글(ko-KR·en-US)과 1.3.0 화면. 버튼·설정 이름은 lib/l10n/app_{ko,en}.arb 의 말을 그대로 쓴다. 1.4.0 에서는 그대로였고, 1.5.0 에서 달라진 것(큰 버튼 밀기, 첫 영웅 선물, 민병, 마지막 북, 「다시!」, 하던 판 묻기)은 1.5.0 의 arb·설계서 D-82·D-83·D-87 로 고쳤다.
 // 게임은 한국어·영어·일본어를 지원한다(일본어는 1.0.8부터). 이 페이지는 ko = 한국어, en·무prefix = 영어, ja = 일본어 안내 + 영어 본문.
 // 2026-12-07 대표 결정으로 출시판은 정식판(1회 구매)을 켠다 — 구매 복원 안내를 조건 없이 쓴다.
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
@@ -60,8 +60,8 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
       <a href={homeHref} class="legal-back"><i class="fas fa-arrow-left" aria-hidden="true"></i> {chrome.back}</a>
       <p class="legion-kicker">{chrome.kicker}</p>
       <h1><i class="fas fa-life-ring" aria-hidden="true"></i> <span class="text-gradient">{chrome.title}</span></h1>
-      {lang === 'ko' && <p class="legal-date">물레 군단 1.4 기준</p>}
-      {lang !== 'ko' && <p class="legal-date" lang="en">For Spinfantry 1.4</p>}
+      {lang === 'ko' && <p class="legal-date">물레 군단 1.5 기준</p>}
+      {lang !== 'ko' && <p class="legal-date" lang="en">For Spinfantry 1.5</p>}
     </div>
   </section>
 
@@ -76,7 +76,8 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
           <li><strong>돌려!:</strong> 아래 큰 버튼을 누르면 물레의 기둥 4개가 돌다가 하나씩 멈춰요. 같은 병사 얼굴이 위아래나 옆으로 3칸 이상 붙으면 그 병사가 달려 나와요. 3칸이면 1명, 4칸이면 2명, 5~6칸이면 대성공으로 4명, 7칸 이상이면 금빛 영웅이 와요.</li>
           <li><strong>전투!:</strong> 소환 스핀을 다 쓰면 버튼이 <strong>전투!</strong>로 바뀌어요. 검사와 방패병 같은 앞줄은 전선까지 나가 나란히 서고, 궁수와 마법사 같은 뒷줄은 뒤에서 도와요. 싸움은 군단이 알아서 해요.</li>
           <li><strong>증원!:</strong> 북이 둥 울리고 버튼이 빛나면 눌러 지원군을 불러요. 기다리면 저절로 나가요.</li>
-          <li><strong>기둥 밀기:</strong> 밀어서 얻는 것이 있는 기둥은 금빛으로 빛나요. 누르거나 아래로 쓸면 그 줄이 한 칸 내려와요. 다음 칸은 물레 위에 미리 보이고, 밀 때와 그대로 둘 때 무엇을 얻는지도 그림과 숫자로 먼저 보여 줘요.</li>
+          <li><strong>첫 영웅:</strong> 처음 싸우는 웨이브 2에 아직 영웅이 없으면 할멈이 영웅 카드 3장을 내밀어요. 누른 영웅이 바로 와요. 한 번만 주는 선물이에요.</li>
+          <li><strong>기둥 밀기:</strong> 밀어서 얻는 것이 있는 기둥은 금빛으로 빛나요. 누르거나 아래로 쓸면 그 줄이 한 칸 내려와요. 다음 칸은 물레 위에 미리 보이고, 밀 때와 그대로 둘 때 무엇을 얻는지도 그림과 숫자로 먼저 보여 줘요. 밀기가 뚜렷이 더 이득이면 아래 큰 버튼도 밀기로 바뀌어요. 밀지 않으려면 옆의 작은 <strong>그대로</strong> 버튼을 눌러요.</li>
           <li><strong>물레 채우기:</strong> 웨이브를 깨면 전리품 3장 중 1장을 골라요. 고른 칸은 물레에 들어가요. 2웨이브마다 <strong>할멈의 장터</strong>가 열리고, 고르기 어려우면 <strong>할멈 추천</strong> 배지를 따라가도 돼요.</li>
         </ol>
         <p>한 판은 3막 12웨이브, 10분 안팎이에요. 위쪽 <strong>일시정지</strong> 버튼을 누르면 <strong>오토</strong>를 켜고 <strong>속도</strong>(1x·2x)를 바꿀 수 있어요. 연습 웨이브가 끝나면 물레 옆에 생기는 <strong>?</strong> 버튼에서 놀이 방법을 볼 수 있어요.</p>
@@ -90,7 +91,7 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <p>물레 옆 <strong>물레 보기</strong> 버튼(작은 네모 네 개)을 누르면 병사마다 칸당 확률, 이번 스핀에 붙은 보정, 다음 스핀 예측(소환·대성공·전설), 전설까지 남은 최대 스핀 수가 나와요. 장터에서는 병사 카드를 한 번 누르면 소환 확률이 어떻게 바뀌는지 사기 전에 보이고, <strong>진열 확률</strong>에서 장터에 나오는 물건의 확률을 볼 수 있어요. <strong>설정 &gt; 정보</strong>에도 확률이 정해지는 방식이 적혀 있어요.</p>
 
         <h3>첫 판 결과는 정해져 있나요?</h3>
-        <p>첫 판 웨이브 1의 연습 스핀 4번만 정해진 결과예요. 그 뒤에 새 기능을 처음 만날 때는 연습 보정이 한 칸만 미리 놓아 주고, 오늘의 판과 도전에는 이 보정이 없어요. 나머지 칸은 모두 실제 확률이고, 결과는 누르는 순간 정해져 저장돼요. 빈손이면 다음 스핀에 행운 별 1칸이 들어가고, 두 번 연속 빈손이면 다음 스핀은 무리가 나올 때까지 다시 돌려요.</p>
+        <p>첫 판 웨이브 1의 연습 스핀 4번은 정해진 결과예요. 꼭 오는 영웅 선물도 두 가지 있어요. 처음 싸우는 웨이브 2에 아직 영웅이 없으면 고른 영웅이 오고, 처음 졌을 때 민병이 없으면 다음 판 첫 보상에 새 친구 민병이 나와요. 민병을 고르면 다음 소환에 고른 영웅이 한 명 더 와요. 새 기능을 처음 만날 때는 연습 보정이 한 칸만 미리 놓아 줘요. 오늘의 판과 도전에는 이 선물과 보정이 없어요. 나머지 칸은 모두 실제 확률이고, 결과는 누르는 순간 정해져 저장돼요. 빈손이면 다음 스핀에 행운 별 1칸이 들어가고, 두 번 연속 빈손이면 다음 스핀은 무리가 나올 때까지 다시 돌려요.</p>
 
         <h3>스핀이나 별가루를 살 수 있나요?</h3>
         <p>아니요. 스핀은 플레이로만 생겨요(웨이브마다 3번, 대장 웨이브 4번, 북과 증원 스핀). 별가루도 웨이브를 깨고 대장을 물리치는 등 플레이로만 얻어요. 둘 다 팔지 않고, 스핀 결과는 병사와 전투 효과뿐이에요.</p>
@@ -99,7 +100,10 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <p><strong>설정</strong>에서 기본 속도, <strong>물레 빠르게</strong>(기본 속도가 2x일 때), <strong>모션 줄이기</strong>, <strong>글자 크기</strong>, <strong>시각 신호 강하게</strong>, <strong>쉬운 손</strong>(8초 뒤 할멈이 대신 돌려요)을 켤 수 있어요. 효과음·음악·진동도 따로 조절해요. 45분 넘게 이어서 하면 할멈이 쉬어 가자고 해요.</p>
 
         <h3>지면 어떻게 되나요?</h3>
-        <p>그 장을 처음부터 다시 시작하지만, 모은 훈장은 남아요. <strong>장 지도</strong>의 <strong>훈련소</strong>에서 훈장으로 병사와 성문, 기술을 키우면 다음 일반 판에도 이어져요. <strong>해금</strong> 화면에서는 민병, 열쇠·폭탄 룬, 보물 묶음, 꾸미기를 열 수 있어요. 1장을 깨면 황금 밀밭이 나오는 무료 <strong>2장</strong>이 열리고, 정식판에서는 3~11장이 차례로 열려요.</p>
+        <p>성문이 처음 무너지면 <strong>마지막 북</strong>이 나와요. 두드리면(그냥 두면 저절로 울려요) 성문 체력이 10으로 되살아나요. 판마다 한 번이고, 6장부터는 없어요. 그래도 지면 얼마나 가까웠는지와 다음에 하면 좋은 것이 화면에 나오고, <strong>다시!</strong>를 누르면 새 판이 바로 시작돼요. 그 장을 처음부터 다시 하지만, 모은 훈장은 남아요. <strong>장 지도</strong>의 <strong>훈련소</strong>에서 훈장으로 병사와 성문, 기술을 키우면 다음 일반 판에도 이어져요. 처음 지면 민병이 친구로 와요. <strong>해금</strong> 화면에서는 열쇠·폭탄 룬, 보물 묶음, 꾸미기를 열 수 있고, 민병이 아직 없으면 민병도 열 수 있어요. 1장을 깨면 황금 밀밭이 나오는 무료 <strong>2장</strong>이 열리고, 정식판에서는 3~11장이 차례로 열려요.</p>
+
+        <h3>하던 판이 있는데 새 판을 시작하면요?</h3>
+        <p>첫 웨이브를 깬 판이 기다리고 있으면, 새 판을 열기 전에 <strong>하던 판이 있어요</strong> 창이 먼저 물어봐요. <strong>이어하기</strong>를 누르면 하던 판으로 돌아가고, <strong>새로 시작</strong>을 누르면 그 판은 사라져요.</p>
 
         <h3>기록을 다른 기기로 옮길 수 있나요?</h3>
         <p>계정이나 자체 동기화 기능은 없어요. 기록은 기기 안에만 저장되고, 앱을 지우면 기기 백업으로 복원하는 경우가 아니면 다시 찾을 수 없어요. 브라우저 체험판의 진행도 앱으로 옮겨지지 않아요.</p>
@@ -144,7 +148,8 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
           <li><strong>Spin!:</strong> tap the big button at the bottom and the wheel's 4 pillars spin, then stop one by one. When 3 or more matching soldier faces touch, up and down or side by side, that soldier marches out. 3 faces = 1 soldier, 4 = 2, 5–6 = a Big Summon of 4, and 7 or more brings a golden hero.</li>
           <li><strong>Fight!:</strong> when your summon spins are used up, the button becomes <strong>Fight!</strong> and your army fights on its own. Front squads such as swordsmen and shieldbearers march out and stand side by side; archers, mages and others at the back help from behind.</li>
           <li><strong>Reinforce!:</strong> when the drum booms and the button glows, tap it to call extra help. If you wait, it fires by itself.</li>
-          <li><strong>Shift a pillar:</strong> a pillar glows gold when shifting it gains you something. Tap it or swipe down to move that column down one cell. The next cell is always visible above the wheel, and pictures and numbers show what you get if you shift and if you keep it.</li>
+          <li><strong>Your first hero:</strong> if you have no hero yet when you first fight wave 2, Granny holds out three hero cards. Tap one and that hero comes at once. It is a gift you get only once.</li>
+          <li><strong>Shift a pillar:</strong> a pillar glows gold when shifting it gains you something. Tap it or swipe down to move that column down one cell. The next cell is always visible above the wheel, and pictures and numbers show what you get if you shift and if you keep it. When the shift clearly gains you more, the big button at the bottom makes the shift too. To leave the wheel as it is, tap the small <strong>Keep</strong> button beside it.</li>
           <li><strong>Fill your wheel:</strong> after each wave, pick 1 of 3 rewards. The cell you pick joins the wheel. Every 2 waves <strong>Granny's Market</strong> opens; if you are not sure, follow the <strong>Her Pick</strong> badge from Granny.</li>
         </ol>
         <p>A run is 3 acts and 12 waves, about 10 minutes. Tap the <strong>Pause</strong> button at the top to turn on <strong>Auto</strong> or change the <strong>Speed</strong> (1x or 2x). After the practice wave, a <strong>?</strong> button beside the wheel opens <strong>How to play</strong>.</p>
@@ -158,7 +163,7 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <p>Tap the <strong>Wheel view</strong> button (four small squares) beside the wheel to see each soldier's chance per cell, any assist on this spin, a forecast for the next spin (summon, Big Summon, Legend) and the most spins left until a legend. In the market, tap a soldier card once to see how your summon odds would change before you buy, and <strong>Display odds</strong> lists the chance of each kind of item the market stocks. <strong>Settings &gt; About</strong> explains how odds work.</p>
 
         <h3>Are the first results fixed?</h3>
-        <p>Only the 4 practice spins in wave 1 of your first run are scripted. Later, when you meet a new feature, a practice assist may place just one cell; Today's Game and Challenge have none. All other cells use real odds, and results are decided and saved the moment you tap. After an empty spin, a lucky star sits in the next spin, and after two empty spins in a row the next spin redraws until a group forms.</p>
+        <p>The 4 practice spins in wave 1 of your first run are scripted. Two hero gifts are certain as well. If you have no hero yet when you first fight wave 2, the hero you pick comes. If you have no Militia at your first loss, this new friend is in your next run's first rewards; pick the Militia and your next summon brings one more hero of your choice. Later, when you meet a new feature, a practice assist may place just one cell. Today's Game and Challenge have none of these gifts or assists. All other cells use real odds, and results are decided and saved the moment you tap. After an empty spin, a lucky star sits in the next spin, and after two empty spins in a row the next spin redraws until a group forms.</p>
 
         <h3>Can I buy spins or stardust?</h3>
         <p>No. Spins come only from play (3 per wave, 4 on boss waves, plus drum and reinforce spins). Stardust is earned only by playing, for example by clearing waves and defeating bosses. Neither is ever sold, and a spin only ever produces soldiers and battle effects.</p>
@@ -167,7 +172,10 @@ const privacyHref = `/${lang}/apps/pipi-legion/privacy/`;
         <p>In <strong>Settings</strong> you can set Default Speed and turn on <strong>Quick Spin</strong> (when Default Speed is 2x), <strong>Reduce Motion</strong>, <strong>Text Size</strong>, <strong>Strong Visual Signals</strong> and <strong>Easy Hand</strong> (Granny spins after 8 seconds). Sound effects, music and vibration have their own controls. After 45 minutes in a row, Granny suggests a short break.</p>
 
         <h3>What happens when I lose?</h3>
-        <p>You start the chapter again, but your medals stay. At the <strong>Training Camp</strong> on the <strong>Chapter Map</strong>, medals train your soldiers, gate and skills, and that carries over to your next Campaign runs. On the <strong>Unlocks</strong> screen, medals open Militia, key and bomb runes, more treasures and cosmetics. Clear Chapter 1 and free <strong>Chapter 2</strong> opens, with its golden wheat field. In the Full Version, Chapters 3–11 open in order.</p>
+        <p>The first time your gate falls, the <strong>Last Drum</strong> comes up. Hit it (or wait, and it sounds by itself) and the gate is back at 10 health. It works once per run, and not from Chapter 6 on. If you still lose, you see how close it was and what to try next, and <strong>Again!</strong> starts a new run at once. You start the chapter again, but your medals stay. At the <strong>Training Camp</strong> on the <strong>Chapter Map</strong>, medals train your soldiers, gate and skills, and that carries over to your next Campaign runs. The Militia joins you after your first loss. On the <strong>Unlocks</strong> screen, medals open key and bomb runes, more treasures and cosmetics, and the Militia too if they have not joined yet. Clear Chapter 1 and free <strong>Chapter 2</strong> opens, with its golden wheat field. In the Full Version, Chapters 3–11 open in order.</p>
+
+        <h3>What if I start a new run while another one is waiting?</h3>
+        <p>Once you have cleared wave 1 of a run, the game asks before a new run replaces it: <strong>A game is waiting</strong>. <strong>Continue</strong> takes you back to it. With <strong>Start New</strong>, the waiting run is gone.</p>
 
         <h3>Can I move my progress to another device?</h3>
         <p>There is no account or sync. Progress is saved only on your device, and once the app is deleted it can be recovered only from a device backup. Progress in the browser demo does not move to the app either.</p>
