@@ -92,7 +92,7 @@ const hanpok = {
     network: '앱은 네트워크를 전혀 사용하지 않습니다.',
     store: '연령대 확인이 필요한 지역인지 앱이 물으면, 기기의 Google Play나 iOS가 답을 찾기 위해 스스로 인터넷에 연결할 수 있습니다.',
     ask: '스토어의 연령대 확인 창: 권한은 아니지만, 법이 요구하는 일부 지역에서는 스토어가 연령대를 앱에 알려 줄지 묻는 창을 띄울 수 있습니다(앱 버전 1.3.4부터). 알려 주지 않아도 모든 기능을 그대로 이용할 수 있습니다.',
-    gone: '기기 안의 정보: 저장한 한 폭을 지우거나 엽서의 날을 비우면 앱에 저장된 기록에서 즉시 삭제됩니다. 1년 뒤 다시 받기를 고른 엽서는 그때 보낼 사본이 따로 남으며, 기록을 고칠 때 바꾼 내용으로 받기를 고르면 그 날의 내용만 바뀝니다. 다시 받기를 취소하면 사본을 지웁니다. 돌아온 뒤에는 이용자가 그 사본을 지우거나 다음 사본이 도착할 때까지 남습니다. 엽서의 날을 모두 비우면 사본도 함께 지웁니다. 보내려고 만든 그림과 기록 파일의 임시 사본은 제2조에 적은 대로 지워지고, 사진 앱에 저장했거나 다른 곳에 저장하거나 보낸 그림과 기록 파일은 그곳에 남으므로 이용자가 직접 지워야 합니다. 앱을 삭제하면 앱의 모든 데이터가 기기에서 삭제됩니다. 기기 백업에 들어 있는 사본은 제3조를 참고해 주세요.',
+    gone: '기기 안의 정보: 저장한 한 폭을 지우거나 엽서의 날을 비우면 앱에 저장된 기록에서 즉시 삭제됩니다. 1년 뒤 다시 받기를 고른 엽서는 그때 보낼 사본이 따로 남으며, 기록을 고칠 때 바꾼 내용으로 받기를 고르면 그 날의 내용만 바뀝니다. 그 변경으로 사본에 남는 기록이 없어지면, 한 번 더 확인한 뒤 예약과 사본을 지웁니다. 다시 받기를 취소하면 사본을 지웁니다. 돌아온 뒤에는 이용자가 그 사본을 지우거나 다음 사본이 도착할 때까지 남습니다. 엽서의 날을 모두 비우면 사본도 함께 지웁니다. 보내려고 만든 그림과 기록 파일의 임시 사본은 제2조에 적은 대로 지워지고, 사진 앱에 저장했거나 다른 곳에 저장하거나 보낸 그림과 기록 파일은 그곳에 남으므로 이용자가 직접 지워야 합니다. 앱을 삭제하면 앱의 모든 데이터가 기기에서 삭제됩니다. 기기 백업에 들어 있는 사본은 제3조를 참고해 주세요.',
     own: 'Apple과 Google이 자체적으로 처리하는 정보(다운로드, 이용자의 연령대, 이용자가 동의한 오류 보고 등)에는 각 회사의 개인정보처리방침이 적용됩니다.',
     head: '시행일: 2026년 12월 28일', since: '2026년 12월 28일부터 적용됩니다', change: '2026년 12월 28일 연령대 확인 반영',
   },
@@ -109,7 +109,7 @@ const hanpok = {
     network: 'The App does not use the network at all.',
     store: 'When the App asks whether you are in a region where the age range check is required, however, Google Play or iOS on your device may connect to the internet on its own to find the answer.',
     ask: 'The store\'s age range prompt: this is not a permission, but in some regions where the law requires it, the store may ask whether to share your age range with the App (from app version 1.3.4). Every feature stays available without sharing it.',
-    gone: 'On your device: deleting a saved scroll, or emptying a card\'s day, removes it from the App\'s saved files immediately. If you asked for a postcard again in a year, a separate copy is kept for it. If you edit a day and choose to use the change, only that day changes in the copy. Canceling the request deletes the copy. Once it has come back, the copy stays until you delete it or the next one arrives. Emptying every day of the card deletes the copies too. Pictures made for sharing and the temporary copy of a records file are removed as described in section 2. Pictures and records files you saved or sent elsewhere stay where you put them, for you to delete. Uninstalling the App removes all App data from the device. For copies in device backups, see section 3.',
+    gone: 'On your device: deleting a saved scroll, or emptying a card\'s day, removes it from the App\'s saved files immediately. If you asked for a postcard again in a year, a separate copy is kept for it. If you edit a day and choose to use the change, only that day changes in the copy. If that would leave the copy with no days, the App asks once more, then deletes the request and the copy. Canceling the request deletes the copy. Once it has come back, the copy stays until you delete it or the next one arrives. Emptying every day of the card deletes the copies too. Pictures made for sharing and the temporary copy of a records file are removed as described in section 2. Pictures and records files you saved or sent elsewhere stay where you put them, for you to delete. Uninstalling the App removes all App data from the device. For copies in device backups, see section 3.',
     own: 'Information that Apple and Google handle on their own (such as downloads, your age range and crash reports you agree to share) is governed by their privacy policies.',
     head: 'Effective Date: December 28, 2026', since: 'effective as of December 28, 2026', change: 'updated December 28, 2026 for the age range check',
   },
@@ -126,30 +126,40 @@ const hanpok = {
     network: '本アプリはネットワークを一切使用しません。',
     store: '年齢層の確認が必要な地域かどうかを本アプリが尋ねると、端末のGoogle PlayまたはiOSが、答えを調べるために自らインターネットに接続することがあります。',
     ask: 'ストアによる年齢層の確認画面：権限ではありませんが、法律で求められる一部の地域では、年齢層を本アプリに共有するかをストアが尋ねる画面が表示されることがあります(アプリのバージョン1.3.4から)。共有しなくても、すべての機能をそのまま利用できます。',
-    gone: '端末内の情報：保存した一幅を削除するか、絵はがきの日を空にすると、本アプリに保存された記録から直ちに削除されます。一年後にもう一度受け取ることを選んだ絵はがきは、そのときに届けるコピーが別に残り、記録を直すときに変更後の内容で受け取ることを選ぶと、その日の内容だけが変わります。受け取りを取り消すと、コピーは削除されます。届いた後は、利用者がそのコピーを削除するか、次のコピーが届くまで残ります。絵はがきの日をすべて空にすると、コピーも一緒に削除されます。送るために作った絵と記録ファイルの一時的なコピーは第2条のとおり削除されます。写真やほかの場所に保存または送信した絵と記録ファイルはその場所に残るため、利用者が削除してください。本アプリを削除すると、本アプリのすべてのデータが端末から削除されます。端末のバックアップに含まれるコピーについては第3条をご覧ください。',
+    gone: '端末内の情報：保存した一幅を削除するか、絵はがきの日を空にすると、本アプリに保存された記録から直ちに削除されます。一年後にもう一度受け取ることを選んだ絵はがきは、そのときに届けるコピーが別に残り、記録を直すときに変更後の内容で受け取ることを選ぶと、その日の内容だけが変わります。その変更でコピーに記録が残らなくなる場合は、もう一度確認したうえで、予約とコピーを削除します。受け取りを取り消すと、コピーは削除されます。届いた後は、利用者がそのコピーを削除するか、次のコピーが届くまで残ります。絵はがきの日をすべて空にすると、コピーも一緒に削除されます。送るために作った絵と記録ファイルの一時的なコピーは第2条のとおり削除されます。写真やほかの場所に保存または送信した絵と記録ファイルはその場所に残るため、利用者が削除してください。本アプリを削除すると、本アプリのすべてのデータが端末から削除されます。端末のバックアップに含まれるコピーについては第3条をご覧ください。',
     own: 'AppleとGoogleが独自に取り扱う情報(ダウンロード、利用者の年齢層、利用者が同意したエラー報告など)には、各社のプライバシーポリシーが適用されます。',
     head: '施行日：2026年12月28日', since: '2026年12月28日から施行します', change: '2026年12月28日に年齢層の確認を反映',
   },
 };
 const plain = html => html.replace(/<[^>]+>/g, '').trim();
-// 주석으로 가린 것은 없는 것으로 본다. 0번은 제1조 앞(머리말과 요약), n번은 제n조.
-const sections = path => source(path).replace(/<!--[\s\S]*?-->/g, '').replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, '').split(/<h2[^>]*>/);
-const list = html => [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m => plain(m[1]));
+// 사람이 보는 그대로(지어진 페이지)를 본다. 0번은 제1조 앞(머리말과 요약), n번은 제n조.
+const decode = text => text.replace(/&quot;|&#34;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&');
+const sections = path => {
+  const html = readFileSync(new URL(`../dist/${path}/privacy/index.html`, import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const from = html.search(/<p class="legal-date"/), page = html.slice(from, html.indexOf('</main>', from));
+  assert.ok(from > 0 && page.length > 5000, `${path}: 본문`);
+  assert.ok(!/<template|<details|\shidden\b|display:\s*none|visibility:\s*hidden/i.test(page), `${path}: 본문에 가린 내용이 없다`);
+  return decode(page).split(/<h2[^>]*>/);
+};
+const list = html => [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => plain(m[1]));
+const title = item => item.split(/[:：]/)[0];
 test('gathering-scroll: every language states the store age check, what stays on the device and when it goes', () => {
   for (const [lang, path] of pages('gathering-scroll')) {
-    const at = sections(path), want = hanpok[lang], once = (n, part) => assert.equal(plain(at[n]).split(want[part]).length, 2, `${path} ${n}: ${part}`);
-    assert.ok(!/<template|\bhidden\b|display:\s*none/i.test(at.slice(1).join('')), `${path}: 본문에 가린 내용이 없다`);
-    assert.equal(plain(at[0].match(/<p class="legal-date">.*<\/p>/)[0]), want.head, `${path}: 머리말 시행일`);
+    const at = sections(path), want = hanpok[lang],
+      // 그 제목의 항목은 하나뿐이고, 문장째 같다
+      only = (n, part) => assert.deepEqual(list(at[n]).filter(i => title(i) === title(want[part])), [want[part]], `${path} ${n}: ${part}`),
+      once = (n, part) => assert.equal(plain(at[n]).split(want[part]).length, 2, `${path} ${n}: ${part}`);
+    assert.equal(plain(at[0].match(/<p class="legal-date"[^>]*>.*?<\/p>/)[0]), want.head, `${path}: 머리말 시행일`);
     once(0, 'short');
-    assert.equal(list(at[1]).filter(i => i === want.purpose).length, 1, `${path} 1: 목적`);
+    only(1, 'purpose');
     once(2, 'network'); once(2, 'store');
-    const rows = [...at[2].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map(c => plain(c[1])));
+    const rows = [...at[2].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => plain(c[1])));
     assert.deepEqual(rows.filter(r => r[0] === want.row[0]), [want.row], `${path} 2: 표의 연령대 행`);
-    for (const part of ['records', 'settings', 'kept']) assert.equal(list(at[3]).filter(i => i === want[part]).length, 1, `${path} 3: ${part}`);
+    for (const part of ['records', 'settings', 'kept']) only(3, part);
     once(3, 'backup');
     once(5, 'own');
     assert.ok(!/App Store/.test(plain(at[5])), `${path} 5: 배포하는 스토어를 단정하지 않는다`);
-    for (const [n, part] of [[7, 'ask'], [8, 'gone']]) assert.equal(list(at[n]).filter(i => i === want[part]).length, 1, `${path} ${n}: ${part}`);
+    only(7, 'ask'); only(8, 'gone');
     once(15, 'since'); once(15, 'change');
   }
 });
