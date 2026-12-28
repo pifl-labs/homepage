@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "4ad9b4525c06c8bbd5d2d38ce0bc3a59ed95fa9ae614e1823c5d1ffde4d96a6b",
+    "afterSHA256": "b40d8dc160d666d66e2ed5cf1c18d13474283e2a120f7e39bf667840ce6b5458",
+    "deltas": [
+      {
+        "old": "    // 2026-11-06: KR/JP/US iOS only; Android keeps its own 2026-11-02 observation.\n    ios: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },\n    android: { version: '1.0.15', updated: '2026-11-16', checkedAt: '2026-11-17' },\n",
+        "new": "    // 2026-12-28 공개 확인: public/archive-log-1016-20261228.json\n    ios: { version: '1.0.16', updated: '2026-12-26', checkedAt: '2026-12-28' },\n    android: { version: '1.0.16', updated: '2026-12-25', checkedAt: '2026-12-28' },\n"
+      }
+    ]
+  }
+}
