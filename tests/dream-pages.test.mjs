@@ -29,18 +29,35 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 const canonical = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 const alternates = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
 
-// pipi_dream site/privacy/<lang>.html(1.1.0, 시행일 2026-12-24)을 바이트 그대로 복사했다. 원본이 바뀌면 다시 복사하고 이 값을 고친다.
+// pipi_dream site/privacy/<lang>.html(1.1.0 다음 업데이트의 연령대 확인, 시행일 2026-12-28)을 바이트 그대로 복사했다. 원본이 바뀌면 다시 복사하고 이 값을 고친다.
 const SOURCE_SHA256 = {
-  ko: '155ffb39bf72e9fc1f5ef9b842d54c4df5407780772c42f03d9388f5d4ee040b',
-  en: 'bd2ed1a66d6a44d36fbe08903d87ba28aa897ba81f494114315030c255bc3155',
-  ja: '5f86496680b315dea90efec064c6777b9ec82a124588fa81955e3da7f7f4ea92',
-  'zh-Hans': '6722a808c729839d8338acd84cd66b6c32c159f8a68dce11732902d97a47612d',
-  'zh-Hant': '64ff76af5b210c69a273b91a9d8b85a208e1aee4780ea0d825ec036b4351b259',
+  ko: '46539be24c850c4ab7d675b9e676b52a231cc875d8ba300bdee888201a351bc9',
+  en: 'f39c27003e1b70203afcaebb7ccdd51e0218ef930e36d6e95f5e4c2798a06e2c',
+  ja: '83c01b4fa33170d628c5a502f3e1d2e352c9dbbccb9f816b0444991eae0cf97e',
+  'zh-Hans': 'a032d4b5eb5b18719fcfbf6c128e4338427300b898c6a37c825ebc217a662217',
+  'zh-Hant': '29ffcf67923152e5d4149e4f2a28ad2ce7f89716aec13f7da6b00cc1177a4784',
 };
 
 test('policy copies are the app repository pages byte for byte', () => {
   for (const [lang, sha] of Object.entries(SOURCE_SHA256)) {
     assert.equal(createHash('sha256').update(source(lang)).digest('hex'), sha, lang);
+  }
+});
+
+// 스토어 연령대 확인(모노레포 docs/compliance/US-AGE-SIGNALS-SPEC.md §7-7). 어느 절에서 말하는지까지 본다:
+// 1 확인하는 일 · 2 이 폰에 남는 것 · 14 아동 · 15 나의 권리(앱에서 볼 수 없는 예외) · 16 바뀐 날.
+const AGE_CHECK = {
+  ko: { 1: ['앱 버전 1.1.0 다음 업데이트부터', '법이 요구하는 일부 지역에서는', '그 밖의 지역에서는 연령대를 요청하지 않아요', '스토어가 알려 준 값은 저장하지 않고, 그 값과 확인 결과를', '모든 기능을 똑같이 쓸 수 있어요', '법을 지키는 데만 써요'], 2: ['앱이 정한 연령 구분(성인, 13~17세, 13세 미만, 확인되지 않음', '보호자 승인을 기다리거나 거절된 상태인지', '다시 확인할 수 있는 때', '기기 백업에 담길 수 있어요'], 14: ['그 결과를 받지 않아요'], 15: ['앱 안에서 보거나 고치거나 내보내거나 따로 지울 수 없고'], 16: ['2026년 12월 28일'] },
+  en: { 1: ['the update after app version 1.1.0', 'in some regions where the law requires it', "In other regions, the app doesn't request it", "doesn't send that value or the result of the check to anyone", 'Every feature works the same whatever the result', 'only to comply with the law'], 2: ['age category assigned by the app (adult, 13 to 17, under 13, or not confirmed', "guardian's approval is pending or was declined", 'when the app may check again', 'may be included in device backups'], 14: ["we don't receive the result"], 15: ["you can't view, edit, export or delete it in the app"], 16: ['December 28, 2026'] },
+  ja: { 1: ['バージョン1.1.0の次のアップデートから', '法律で求められる一部の地域では', 'それ以外の地域では年齢層を要求しません', 'ストアから受け取った値は保存せず、その値も確認の結果も', 'すべての機能を同じように使えます', '法律を守るためだけに使います'], 2: ['アプリが判定した年齢区分（成人、13〜17歳、13歳未満、未確認', '保護者の承認待ち、または承認されなかった状態かどうか', '再び確認できる日時', '端末のバックアップに含まれることがあります'], 14: ['その結果を受け取りません'], 15: ['見る・直す・エクスポートする・個別に削除することはできず'], 16: ['2026年12月28日'] },
+  'zh-Hans': { 1: ['应用版本1.1.0的下一次更新起', '法律要求的部分地区', '在其他地区，应用不会请求年龄段', '也不会把该值或确认结果发送给任何人', '所有功能都可以照常使用', '只用于遵守法律'], 2: ['应用判定的年龄类别（成人、13至17岁、未满13岁或未确认）', '等待监护人批准或已被监护人拒绝', '可以再次确认的时间', '包含在设备备份中'], 14: ['不会收到结果'], 15: ['无法在应用中查看、修改、导出或单独删除'], 16: ['2026年12月28日'] },
+  'zh-Hant': { 1: ['App 版本1.1.0的下一次更新起', '法律要求的部分地區', '在其他地區，App 不會要求年齡層', '也不會把該值或確認結果傳送給任何人', '所有功能都可以照常使用', '只用於遵守法律'], 2: ['App 判定的年齡類別（成人、13至17歲、未滿13歲或未確認）', '等待監護人核准或已遭監護人拒絕', '可以再次確認的時間', '包含在裝置備份中'], 14: ['不會收到結果'], 15: ['無法在 App 中查看、修改、匯出或單獨刪除'], 16: ['2026年12月28日'] },
+};
+test('every policy language states the store age range check in the sections it affects', () => {
+  for (const [lang, sections] of Object.entries(AGE_CHECK)) {
+    const parts = source(lang).split(/<h2[^>]*>/);
+    assert.equal(parts.length, 18, `${lang}: 17개 절`);
+    for (const [n, phrases] of Object.entries(sections)) for (const phrase of phrases) assert.ok(text(parts[n]).includes(phrase), `${lang} ${n}절: ${phrase}`);
   }
 });
 

@@ -21,7 +21,10 @@ import haruAndroid10 from '../../public/archive-haru-android-10-20261213.json' w
 import dialogos114Android from '../../public/archive-dialogos-android-114-20261215.json' with {type:'json'};
 import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
 import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
+import voyage153 from '../../public/archive-voyage-android-153-20261228.json' with {type:'json'};
+import log1016 from '../../public/archive-log-1016-20261228.json' with {type:'json'};
 import bridge123 from '../../public/archive-bridge-123-20261226.json' with {type:'json'};
+import bridge124 from '../../public/archive-bridge-android-124-20261227.json' with {type:'json'};
 
 import dec16 from '../../public/archive-store-check-20261216.json' with {type:'json'};
 import tide131 from '../../public/archive-tide-131-20261217.json' with {type:'json'};
@@ -37,9 +40,13 @@ import hanpok130 from '../../public/archive-hanpok-130-20261224.json' with {type
 import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type:'json'};
 import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
 import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
+import hanpok134 from '../../public/archive-hanpok-134-20261228.json' with {type:'json'};
+import spend101 from '../../public/archive-spend-android-101-20261228.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import legion140 from '../../public/archive-legion-android-140-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import hello114ios from '../../public/archive-hello-ios-114-20261228.json' with {type:'json'};
+import hello113ios from '../../public/archive-hello-ios-113-20261227.json' with {type:'json'};
 import hello113 from '../../public/archive-hello-android-113-20261226.json' with {type:'json'};
 import hello112ios from '../../public/archive-hello-ios-112-20261226.json' with {type:'json'};
 import tide140 from '../../public/archive-tide-android-140-20261224.json' with {type:'json'};
@@ -47,6 +54,7 @@ import tide140ios from '../../public/archive-tide-ios-140-20261225.json' with {t
 import tide141 from '../../public/archive-tide-android-141-20261225.json' with {type:'json'};
 import tide141ios from '../../public/archive-tide-ios-141-20261226.json' with {type:'json'};
 import tide142 from '../../public/archive-tide-android-142-20261226.json' with {type:'json'};
+import tide142ios from '../../public/archive-tide-ios-142-20261227.json' with {type:'json'};
 
 import haruDec23 from '../../public/archive-haru-releases-20261223.json' with {type:'json'};
 
@@ -54,6 +62,7 @@ import storeDec23 from '../../public/archive-store-releases-20261223.json' with 
 
 import dream101 from '../../public/archive-dream-android-101-20261223.json' with {type:'json'};
 import dream110 from '../../public/archive-dream-android-110-20261224.json' with {type:'json'};
+import dream111 from '../../public/archive-dream-android-111-20261228.json' with {type:'json'};
 
 import dec24 from '../../public/archive-store-check-20261224.json' with {type:'json'};
 import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
@@ -860,8 +869,17 @@ const dreamCopy = {
    'The dream symbol dictionary grew from 120 to 156. Make your own symbol for a word it doesn’t have and write what it means to you. Dreams you already saved are searched once for the new symbols.',
   ),
  },
+ // The store's age range where the law asks for it; screens and features are the same as 1.1.0.
+ 'pipi-dream-android-111-20261228': {
+  title:l('일부 지역에서 스토어가 알려 주는 연령대를 확인해요','一部の地域で、ストアが知らせる年齢層を確認します','Checks the age range your store provides in some regions'),
+  summary:l(
+   '법이 요구하는 일부 지역에서 스토어가 알려 주는 연령대를 휴대폰 안에서 확인해요. 받은 값은 저장하지 않고, 확인 결과는 휴대폰에 남겨요. 앱은 둘 다 누구에게도 보내지 않아요. 화면과 기능은 모두 그대로예요.',
+   '法律で求められる一部の地域で、ストアが知らせる年齢層をスマホの中で確認します。受け取った値は保存せず、確認の結果はスマホに残します。アプリはどちらも誰にも送信しません。画面と機能はすべてこれまでどおりです。',
+   'In some regions where the law requires it, the app checks the age range your app store provides, on your phone. It doesn’t store that value; it keeps the result on your phone and sends neither to anyone. Every screen and feature stays the same.',
+  ),
+ },
 };
-const dreamEvents = [[dream110,'/archive-dream-android-110-20261224.json'],[dream101,'/archive-dream-android-101-20261223.json']].map(([store,file]) => {
+const dreamEvents = [[dream111,'/archive-dream-android-111-20261228.json'],[dream110,'/archive-dream-android-110-20261224.json'],[dream101,'/archive-dream-android-101-20261223.json']].map(([store,file]) => {
  const [[id,{app,platform,version,markets}]]=Object.entries(store.releases), date=markets.KR.listingUpdated;
  return {
   id,app,platform,version,kind:'released',source:'public-store',
@@ -1009,22 +1027,42 @@ const tide140Events = (() => {
  ];
 })();
 
-// Tidewalk 1.4.2 on Google Play. The late-reopening note shows only while a barely covering high tide keeps the road closed.
+// Tidewalk 1.4.2. The late-reopening note shows only while a barely covering high tide keeps the road closed.
 // The age check turns ads off in protected cases; it never tailors them, so the copy must not say it adjusts ads.
-const tide142Event = (() => {
- const {app,observedAt,android:{KR:r}} = tide142;
- return {
-  id:r.id,app,platform:'android',kind:'released',source:'play-console',version:r.version,build:r.build,
-  url:r.url,date:r.date,observedAt,region:'KR',storeUpdated:r.listingUpdated,
-  publication:{date:r.date,basis:r.dateBasis},
-  title:l('겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요','わずかに水没した道は、遅く開く場合があると表示','A note that a barely covered road may reopen late'),
-  summary:l(
-   '겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요. 그 밖의 지역에서는 달라지는 것이 없어요.',
-   'わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示しません。その他の地域では変わりません。',
-   'While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. In some regions, as the law requires, the app checks the age range your app store provides, on your device, and shows no ads if you are under 18 or your age range is unavailable. Nothing changes elsewhere.',
-  ),
-  contentEvidence:{id:r.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-tide-android-142-20261226.json'},
- };
+// The unsupported-device sentence is ours, from the privacy policy (Section 6). The store notes do not have it; see cardClarification in both receipts.
+// Both stores share the sea-road notes. The tracking request exists only on iOS, so each platform keeps its own card.
+const tide142Events = (() => {
+ const android = tide142.android.KR, ios = tide142ios.ios.KR;
+ const title = l('겨우 잠긴 바닷길은 늦게 열릴 수 있다고 표시해요','わずかに水没した道は、遅く開く場合があると表示','A note that a barely covered road may reopen late');
+ const summary = age => l(
+  '겨우 잠기는 만조로 바닷길이 닫혀 있는 동안 ‘예보보다 늦게 열릴 수 있어요’라고 보여 줘요. 표시가 없어도 예보와 다를 수 있으니 공식 통제와 현장 안내를 먼저 따르세요. 하루 전체 시각을 계산하지 않는 바닷길은 공식 지수 시각만 보여 준다고 안내해요. '+age.ko+' 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요. 그 밖의 지역에서는 달라지는 것이 없어요.',
+  'わずかに水没する満潮で海の道が閉じている間、予報より遅く開く場合があることを表示します。表示がなくても予報と異なることがあります。公式の規制と現地の案内を優先してください。一日全体の時刻を計算しない道では、公式指数の時刻だけを表示していることを案内します。'+age.ja+'年齢確認に対応していない端末では、この制限が適用されないことがあります。その他の地域では変わりません。',
+  'While a sea road is closed by a high tide that only just covers it, the app says “It may reopen later than forecast”. Forecasts can be off even without that note, so follow official closures and local guidance first. Sea roads without calculated full-day times now say they show official index times only. '+age.en+' This limit may not apply on devices that do not support age checks. Nothing changes elsewhere.',
+ );
+ return [
+  {
+   id:android.id,app:tide142.app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt:tide142.observedAt,region:'KR',storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},title,
+   summary:summary({
+    ko:'법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않아요.',
+    ja:'法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示しません。',
+    en:'In some regions, as the law requires, the app checks the age range your app store provides, on your device, and shows no ads if you are under 18 or your age range is unavailable.',
+   }),
+   contentEvidence:{id:android.id,kind:'store-release-notes',checkedAt:tide142.observedAt,url:'/archive-tide-android-142-20261226.json'},
+  },
+  {
+   id:ios.id,app:tide142ios.app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt:tide142ios.observedAt,region:'KR',
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},title,
+   summary:summary({
+    ko:'법으로 정한 일부 지역에서는 Apple이 알려 주는 연령대를 기기 안에서 확인해, 18세 미만이거나 확인되지 않으면 광고를 띄우지 않고 추적 허용도 묻지 않아요.',
+    ja:'法律で定められた一部の地域では、Appleが知らせる年齢層を端末の中で確認し、18歳未満または確認できない場合は広告を表示せず、トラッキングの許可も求めません。',
+    en:'In some regions, as the law requires, the app checks the age range Apple provides, on your device. If you are under 18 or your age range is unavailable, it shows no ads and does not ask for permission to track you.',
+   }),
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:tide142ios.observedAt,url:'/archive-tide-ios-142-20261227.json'},
+  },
+ ];
 })();
 
 // Tidewalk 1.4.1: the high-tide caution. It can miss a flood, so the published limits stay in the summary.
@@ -1053,6 +1091,40 @@ const tide141Events = (() => {
    contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:tide141ios.observedAt,url:'/archive-tide-ios-141-20261226.json'},
   },
  ];
+})();
+
+// Spending Log 1.0.1: fixes only, plus the store's age range where the law asks for it. Android only.
+const spend101Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(spend101.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:spend101.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('붙여 넣은 금액을 더 정확하게 읽어요','貼り付けた金額をより正確に読み取ります','Reads pasted amounts more accurately'),
+  summary:l(
+   '천 단위 쉼표가 없거나 끝에 .00이 붙은 금액도 그대로 채워요. 저장을 연달아 눌러도 한 번만 기록하고, 반복 지출의 결제일을 여러 번 바꿔도 아직 남은 그달 기록이 빠지지 않아요. 백업 복원과 되돌리기도 더 안정적이에요. 법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요.',
+   '桁区切りのない金額や、末尾に .00 が付いた金額もそのまま入力します。保存を続けて押しても記録は1件だけになり、定期支出の支払日を何度変えても、その月にまだ残っている記録が抜けません。バックアップの復元と取り消しも安定しました。法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。',
+   'Amounts without thousands separators or ending in .00 are filled in as they are. Tapping Save twice records an expense once, and changing a recurring expense’s payment day more than once no longer drops a record still due that month. Backup restore and undo are more reliable. In some regions where the law requires it, the app checks the age range from your app store on your device.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:spend101.observedAt,url:'/archive-spend-android-101-20261228.json'},
+ };
+})();
+
+// The store's age range, and one thing no longer offered; nothing else changes on screen.
+const gathering134Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(hanpok134.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:hanpok134.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('스토어가 알려 주는 연령대를 확인해요','ストアが提供する年齢層を確認します','Checks the age range your store provides'),
+  summary:l(
+   '일부 지역의 법에 맞춘 확인이에요. 해당 지역에서만 스토어가 확인 창을 띄울 수 있고, 답과 상관없이 화면과 기능은 모두 그대로예요. 확인 결과는 휴대폰 안에만 남고 저희에게 보내지 않아요. 책가도의 와인은 이제 새로 고를 수 없지만, 이미 고른 날에는 그대로 남아요.',
+   '一部の地域の法律に合わせた確認です。該当する地域でのみストアが確認画面を表示することがあり、答えにかかわらず画面と機能はすべてこれまでどおりです。確認の結果は端末の中だけに残り、当社に送ることはありません。冊架図のワインは新しく選べなくなりましたが、すでに選んだ日にはそのまま残ります。',
+   'Some regions require this check by law. The store may show a prompt only in those regions, and whatever the answer, every screen and feature stays the same. The result stays on your phone and is never sent to us. The wine in the Chaekgado bookshelf style can no longer be picked, and days that already have it keep it.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok134.observedAt,url:'/archive-hanpok-134-20261228.json'},
+ };
 })();
 
 // Fixes only: a letter kept when nothing was sent, reminders at the local time, a rewritten week arrives.
@@ -1196,6 +1268,24 @@ const bridge123Event = (() => {
  };
 })();
 
+// Korean Bridge 1.2.4 on Google Play. The App Store still serves 1.2.3, so this record is Android only.
+// When iOS 1.2.4 is public, its own record joins this one through sharedReleasePairs (pipi-bridge-shared-1.2.4).
+const bridge124Event = (() => {
+ const {app,observedAt,android} = bridge124;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('게임 효과음과 소리 끔 수정','ゲームの効果音と、音オフの修正','Sound effects and a sound-off fix'),
+  summary:l(
+   '놀이 게임과 일부 연습, 마침 화면에 짧은 효과음을 넣었어요. 한국어 음성이 나오는 동안이나 틀렸을 때는 울리지 않아요. 소리를 꺼도 소리가 나던 게임 세 개를 고쳤고, 법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요.',
+   '「あそぶ」のゲームと一部の練習、終わったときの画面に短い効果音を追加しました。韓国語の音声が流れている間や間違えたときは鳴りません。音をオフにしても音が出ていた3つのゲームを直し、法令で確認が求められる一部の地域ではアプリストアが提供する年齢層を確認します。',
+   'Short sound effects in the app’s games, some practices and the finish screens, never over the Korean voice or after a wrong answer. Three games that kept making sound with sound off are fixed, and in some regions, by law, the app checks the app store’s age range.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-bridge-android-124-20261227.json'},
+ };
+})();
+
 // Photo Outlines 1.4.2 on Google Play. Android 1.4.1 (2026-12-23) is in archive-late-releases-20261224.json.
 // The App Store still serves 1.4.0, so this record is Android only.
 const draw142Event = (() => {
@@ -1206,43 +1296,124 @@ const draw142Event = (() => {
   publication:{date:android.date,basis:android.dateBasis},
   title:l('변환권 구매 결과를 구매 창에서 바로 알려 줘요','変換チケットの購入結果を購入画面でお知らせ','Purchase results inside the purchase sheet'),
   summary:l(
-   '변환권 지급 완료·결제 승인 대기·오류 안내가 구매 창 안에 바로 보여요. 결제 승인을 기다리는 중이면 승인되는 대로 자동으로 받을 수 있다고 알려 줘요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인해 광고와 AI 기능을 맞춰요.',
-   '変換チケットの受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します。承認を待っているときは、承認されしだい自動で受け取れることをお伝えします。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、広告とAI機能を調整します。',
-   'When you buy a conversion pack, confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. In some regions, as the law requires, the app checks the age range your app store provides, on your device, to adjust ads and AI features.',
+   '변환권 지급 완료·결제 승인 대기·오류 안내가 구매 창 안에 바로 보여요. 결제 승인을 기다리는 중이면 승인되는 대로 자동으로 받을 수 있다고 알려 줘요. 법에 따라 스토어가 연령 확인 대상이라고 알려 주면(일부 지역), 18세 미만이거나 연령대가 확인되지 않을 때 외부 광고를 띄우지 않고, 13세 미만은 AI 기능과 변환권 구매를 쓸 수 없어요.',
+   '変換チケットの受け取り完了・お支払いの承認待ち・エラーのお知らせを、購入画面の中に表示します。承認を待っているときは、承認されしだい自動で受け取れることをお伝えします。法律にもとづき、ストアが年齢確認の対象と知らせた場合（一部の地域）、18歳未満または年齢層を確認できないときは他社の広告を表示せず、13歳未満はAI機能と変換チケットの購入を利用できません。',
+   'When you buy a conversion pack, confirmations, pending approvals and errors now show right inside the purchase sheet. If a payment is waiting for approval, the app says so, and the pack arrives automatically once it’s approved. If your app store says the law requires an age check, there are no third-party ads if you’re under 18 or your age range is unavailable, and no AI features or conversion pack purchases under 13.',
   ),
   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-draw-android-142-20261226.json'},
  };
 })();
 
-// KanaSprout 1.1.3 on Google Play: a store age range check where the law requires it; nothing in the lessons changes.
-// The App Store still serves 1.1.2, so this record is Android only.
-const hello113Event = (() => {
+// KanaSprout 1.1.3: a store age range check where the law requires it; nothing in the lessons changes.
+// Both stores published the same notes; each record keeps its own date and source.
+const hello113Events = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(hello113.releases), date=markets.KR.listingUpdated;
- return {
-  id,app,platform,version,kind:'released',source:'public-store',
-  url:markets.KR.url,date,observedAt:hello113.observedAt,region:archivedMarkets(markets),
-  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+ const ios=checkMarkets(hello113ios.ios);
+ const copy = {
   title:l('일부 지역에서만 스토어로 연령대를 확인해요','一部の地域でのみ、ストアで年齢層を確認します','An age range check, only in regions that require it'),
   summary:l(
    '일부 지역에서는 법에 따라 앱이 스토어에서 연령대를 확인해야 해요. 해당하는 지역에서만 확인하고, 이때 기기에 연령대 공유 안내가 뜰 수 있어요. 학습 내용과 앱 화면은 그대로이고, 확인한 결과를 앱이 다른 곳으로 보내지 않아요.',
    '一部の地域では、アプリがストアで年齢層を確認することが法律で求められています。確認するのは対象の地域だけで、その際、端末に年齢層の共有についての案内が表示されることがあります。学習の内容やアプリの画面は変わらず、確認した結果をアプリが外部に送ることはありません。',
    "In some regions, the law requires apps to check an age range with the app store. The app does this only in those regions, and your device may show a message about sharing an age range. The lessons and the app's own screens stay the same, and the app never sends the result anywhere.",
   ),
-  contentEvidence:{id,kind:'store-release-notes',checkedAt:hello113.observedAt,url:'/archive-hello-android-113-20261226.json'},
+ };
+ return [
+  {
+   id,app,platform,version,kind:'released',source:'public-store',
+   url:markets.KR.url,date,observedAt:hello113.observedAt,region:archivedMarkets(markets),
+   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,...copy,
+   contentEvidence:{id,kind:'store-release-notes',checkedAt:hello113.observedAt,url:'/archive-hello-android-113-20261226.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+   url:ios.storeUrl,date:ios.dateKST,observedAt:hello113ios.observedAt,region:archivedMarkets(hello113ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:hello113ios.observedAt,url:'/archive-hello-ios-113-20261227.json'},
+  },
+ ];
+})();
+
+// Mood Tile 1.0.16: writing that was still being typed is no longer lost. Both stores published the same notes; each record keeps its own date and source.
+const log1016Events = (() => {
+ const {app,observedAt,ios:markets,android} = log1016, ios = checkMarkets(markets);
+ const region = archivedMarkets(markets), url = '/archive-log-1016-20261228.json';
+ const copy = {
+  title:l('쓰던 글을 더 안전하게 지켜요','書きかけの文章をより安全に','Your unsaved writing is safer'),
+  summary:l(
+   '저장하는 동안 이어 쓴 글이나 기록을 가져올 때 쓰던 새 글이 사라질 수 있던 문제를 고쳤어요. 잠근 오늘 일기는 앱을 나갔다 오면 ‘오늘’ 화면에서도 인증해야 보여요. 오늘 일기를 저장했는지 화면 위에서 확인하고, 설정의 ‘지원’에서 문의할 수 있어요.',
+   '保存中に書き足した文章や、記録の読み込み時に書いていた新しい日記が消えることがある問題を修正しました。ロックした今日の日記は、アプリに戻ったとき「今日」の画面でも認証するまで表示されません。今日の日記が保存済みかを画面上部で確認でき、設定の「サポート」からお問い合わせもできます。',
+   'Text typed while saving, or a new entry in progress while importing, could be lost; both are fixed. After you leave the app, a locked entry is hidden on Today too until you unlock it. See at a glance that today’s entry is saved, and contact us from Support in Settings.',
+  ),
+ };
+ return [
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region,
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url},
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+  },
+ ];
+})();
+
+// Hangul Voyage 1.5.3 on Google Play: an age range check where the law requires it. The App Store still serves 1.5.2, so this record is Android only.
+// The sentence about devices without age checks comes from the privacy policy, not from the store notes (see cardClarification in the receipt).
+const voyage153Event = (() => {
+ const {app,observedAt,android} = voyage153;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('일부 지역에서는 연령대를 확인하고, 18세 미만이면 광고를 꺼요','一部の地域では年齢層を確認し、18歳未満なら広告をオフに','An age range check in some regions, with ads off under 18'),
+  summary:l(
+   '법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 18세 미만이거나 스토어가 연령대를 알려 주지 않으면 광고와 사용 통계를 끄고, 힌트는 코인으로 열 수 있어요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요. 그 밖의 지역에서는 연령대를 묻지 않아요. 섬 기록과 코인은 그대로 이어져요.',
+   '法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認します。18歳未満、またはストアが年齢層を知らせない場合は、広告と利用統計をオフにし、ヒントはコインで開けます。年齢確認に対応していない端末では、この制限が適用されないことがあります。そのほかの地域では、年齢層をたずねることはありません。島の記録やコインはそのまま引き継がれます。',
+   'In some regions, as the law requires, the app checks the age range your app store provides, on your device. If you’re under 18 or the store doesn’t provide your age range, ads and usage statistics stay off, and hints open with coins. This limit may not apply on devices that do not support age checks. In other regions, the app doesn’t ask for your age range. Your islands and coins carry over as they are.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-voyage-android-153-20261228.json'},
+ };
+})();
+
+// KanaSprout 1.1.4 on the App Store: a more accurate restore message and a fix for the first language choice.
+// Google Play still serves 1.1.3 on its public listing, so this record is iOS only.
+const hello114Event = (() => {
+ const {app,observedAt,ios:markets} = hello114ios, ios = checkMarkets(markets);
+ return {
+  id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+  url:ios.storeUrl,date:ios.dateKST,observedAt,region:archivedMarkets(markets),
+  publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},
+  title:l('구매 복원 결과를 더 정확하게 알려 줘요','「購入を復元」の結果を、より正確にお知らせします','Restore Purchases gives a more accurate answer'),
+  summary:l(
+   '구매 복원을 누르면 스토어에서 이용권을 확인했을 때만 복원됐다고 안내하고, 스토어의 답을 받지 못했을 때는 잠시 후 다시 시도하도록 알려 줘요. 처음 언어를 고를 때 홈 화면이 다른 언어로 열릴 수 있던 문제도 고쳤어요. 법에 따라 연령대를 확인하는 일부 지역에서는 확인 방식을 다듬었어요.',
+   'ストアで購入を確認できたときだけ「復元しました」とお伝えし、ストアから回答を得られなかったときは、しばらくしてからもう一度お試しいただくようご案内します。最初にことばを選んだとき、ホームが別の言語で開くことがある問題も直しました。法律にもとづいて年齢層を確認する一部の地域では、確認のしかたを見直しました。',
+   "Restore Purchases says your purchase was restored only when the app store confirms it, and asks you to try again later when it can't check. We also fixed a case where the home screen could open in a different language from the one you first chose. In regions where the law requires an age range check, we refined how it works.",
+  ),
+  contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-hello-ios-114-20261228.json'},
  };
 })();
 
 export const publicArchiveEvents = [
- hello113Event,
+ hello114Event,
+ voyage153Event,
+ ...log1016Events,
+ bridge124Event,
+ ...hello113Events,
  draw142Event,
  bridge123Event,
  ...voyage152Events,
  ...dialogos115Events,
  legion140Event,
  legion130Event,
+ spend101Event,
+ gathering134Event,
  gathering133Event,
  gathering132Event,
- tide142Event,
+ ...tide142Events,
  ...tide141Events,
  ...tide140Events,
  ...hello112Events,

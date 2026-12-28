@@ -1,0 +1,98 @@
+{
+  "app": "pipi-log",
+  "observedAt": "2026-12-28",
+  "scope": "Mood Tile (pipi-log) 1.0.16 on both stores, read on 2026-12-28 (KST). iOS: Apple Lookup for KR, JP and US. Android: the Play Console production release and the public listings in KR, JP and US. Both stores carry the same name and the same notes in each language. The Android release day comes from Play Console (published 2026-12-25 09:04 KST).",
+  "ios": {
+    "KR": {
+      "id": "pipi-log-ios-1016-20261226",
+      "appId": 6770272665,
+      "bundleId": "com.pifl.pipi.log",
+      "name": "기분 한 칸: 날씨 감정일기",
+      "version": "1.0.16",
+      "releaseTimestamp": "2026-12-25T20:15:16Z",
+      "dateKST": "2026-12-26",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6770272665&country=kr&entity=software",
+      "storeUrl": "https://apps.apple.com/kr/app/%EA%B8%B0%EB%B6%84-%ED%95%9C-%EC%B9%B8-%EB%82%A0%EC%94%A8-%EA%B0%90%EC%A0%95%EC%9D%BC%EA%B8%B0/id6770272665",
+      "releaseNotes": "쓰던 글을 더 안전하게 지켜요.\n\n• 저장하는 동안 이어 쓴 글이나, 기록을 가져올 때 쓰던 새 글이 사라질 수 있던 문제를 고쳤어요.\n• 지난 일기를 고치다 앱이 닫혀도 고치던 글을 되살려요.\n• 잠근 오늘 일기는 앱을 나갔다 오면 '오늘' 화면에서도 인증해야 보여요.\n• 오늘 일기를 저장하면 화면 위에 '오늘 저장됨'이 보여요.\n• '오늘의 질문'을 고르면 입력창이 바로 열려요.\n• 연속으로 기록 중이면 알림에 그 일수를 함께 보여 줘요.\n• 설정에 '지원'(문의하기·이용약관)이 생겼어요.\n• 작은 창에서 버튼이 잘리던 화면과 어색한 문구를 다듬었어요.\n• 그 밖의 작은 문제를 고쳤어요.",
+      "observedAt": "2026-12-28T00:39:51Z"
+    },
+    "JP": {
+      "id": "pipi-log-ios-1016-20261226",
+      "appId": 6770272665,
+      "bundleId": "com.pifl.pipi.log",
+      "name": "気分のひとこま：感情日記",
+      "version": "1.0.16",
+      "releaseTimestamp": "2026-12-25T20:15:16Z",
+      "dateKST": "2026-12-26",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6770272665&country=jp&entity=software",
+      "storeUrl": "https://apps.apple.com/jp/app/%E6%B0%97%E5%88%86%E3%81%AE%E3%81%B2%E3%81%A8%E3%81%93%E3%81%BE-%E6%84%9F%E6%83%85%E6%97%A5%E8%A8%98/id6770272665",
+      "releaseNotes": "書きかけの文章をより安全に守ります。\n\n• 保存中に書き足した文章や、記録の読み込み時に書いていた新しい日記が消えることがある問題を修正しました。\n• 過去の日記の編集中にアプリが閉じても、書きかけの内容を復元します。\n• ロックした今日の日記は、アプリに戻ったとき「今日」の画面でも認証するまで表示されません。\n• 今日の日記を保存すると、画面上部に「今日は保存済み」と表示されます。\n• 「今日の質問」を選ぶと、入力欄がすぐに開きます。\n• 連続で記録しているときは、お知らせにその日数を表示します。\n• 設定に「サポート」（お問い合わせ・利用規約）を追加しました。\n• 小さなウィンドウでボタンが切れる問題や、わかりにくい文言を直しました。\n• そのほか細かな不具合を修正しました。",
+      "observedAt": "2026-12-28T00:39:51Z"
+    },
+    "US": {
+      "id": "pipi-log-ios-1016-20261226",
+      "appId": 6770272665,
+      "bundleId": "com.pifl.pipi.log",
+      "name": "Mood Tile: Daily Journal",
+      "version": "1.0.16",
+      "releaseTimestamp": "2026-12-25T20:15:16Z",
+      "dateKST": "2026-12-26",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6770272665&country=us&entity=software",
+      "storeUrl": "https://apps.apple.com/us/app/mood-tile-daily-journal/id6770272665",
+      "releaseNotes": "Your unsaved writing is safer.\n\n• Fixed: text typed while saving, or a new entry in progress while importing, could be lost.\n• Edits to past entries come back if the app closes.\n• After you leave the app, a locked entry is hidden on Today too.\n• \"Saved today\" shows once today's entry is saved.\n• Picking one of Today's Questions opens the text box.\n• Reminders mention your streak while you're on one.\n• Settings has a new Support section.\n• Small-window layout, wording and other small fixes.",
+      "observedAt": "2026-12-28T00:39:52Z"
+    }
+  },
+  "android": {
+    "id": "pipi-log-android-1016-20261225",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-28",
+    "platform": "android",
+    "version": "1.0.16",
+    "build": "31",
+    "date": "2026-12-25",
+    "dateBasis": "play-console-published",
+    "listingUpdated": "2026-12-25",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&hl=ko&gl=KR",
+    "playConsole": {
+      "track": "production",
+      "status": "Available on Google Play",
+      "rolloutPercent": 100,
+      "publishedKST": "2026-12-25 09:04",
+      "versionCodes": [
+        "31"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "쓰던 글을 더 안전하게 지켜요.\n\n• 저장하는 동안 이어 쓴 글이나, 기록을 가져올 때 쓰던 새 글이 사라질 수 있던 문제를 고쳤어요.\n• 지난 일기를 고치다 앱이 닫혀도 고치던 글을 되살려요.\n• 잠근 오늘 일기는 앱을 나갔다 오면 '오늘' 화면에서도 인증해야 보여요.\n• 오늘 일기를 저장하면 화면 위에 '오늘 저장됨'이 보여요.\n• '오늘의 질문'을 고르면 입력창이 바로 열려요.\n• 연속으로 기록 중이면 알림에 그 일수를 함께 보여 줘요.\n• 설정에 '지원'(문의하기·이용약관)이 생겼어요.\n• 작은 창에서 버튼이 잘리던 화면과 어색한 문구를 다듬었어요.\n• 그 밖의 작은 문제를 고쳤어요.",
+      "ja": "書きかけの文章をより安全に守ります。\n\n• 保存中に書き足した文章や、記録の読み込み時に書いていた新しい日記が消えることがある問題を修正しました。\n• 過去の日記の編集中にアプリが閉じても、書きかけの内容を復元します。\n• ロックした今日の日記は、アプリに戻ったとき「今日」の画面でも認証するまで表示されません。\n• 今日の日記を保存すると、画面上部に「今日は保存済み」と表示されます。\n• 「今日の質問」を選ぶと、入力欄がすぐに開きます。\n• 連続で記録しているときは、お知らせにその日数を表示します。\n• 設定に「サポート」（お問い合わせ・利用規約）を追加しました。\n• 小さなウィンドウでボタンが切れる問題や、わかりにくい文言を直しました。\n• そのほか細かな不具合を修正しました。",
+      "en": "Your unsaved writing is safer.\n\n• Fixed: text typed while saving, or a new entry in progress while importing, could be lost.\n• Edits to past entries come back if the app closes.\n• After you leave the app, a locked entry is hidden on Today too.\n• \"Saved today\" shows once today's entry is saved.\n• Picking one of Today's Questions opens the text box.\n• Reminders mention your streak while you're on one.\n• Settings has a new Support section.\n• Small-window layout, wording and other small fixes."
+    },
+    "publicListing": {
+      "observedAt": "2026-12-28T00:39:54Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&hl=ko&gl=KR",
+          "name": "기분 한 칸: 날씨 감정일기",
+          "version": "1.0.16",
+          "updated": "2026. 12. 25.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&hl=ja&gl=JP",
+          "name": "気分のひとこま：感情日記",
+          "version": "1.0.16",
+          "updated": "2026/12/25",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&hl=en&gl=US",
+          "name": "Mood Tile: Daily Journal",
+          "version": "1.0.16",
+          "updated": "Dec 25, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  }
+}

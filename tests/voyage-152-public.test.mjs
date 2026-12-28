@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { apps } from '../src/data/apps.ts';
+import { apps, releaseVersionLabel } from '../src/data/apps.ts';
+import { expectedRelease } from './helpers/release-sync-20261116.mjs';
 import { archiveReleaseCards } from '../src/data/archive-release-cards.mjs';
 import { matchesRecord } from '../public/archive-filters.mjs';
 import { japaneseAppNameParts } from '../src/components/app-name-parts.mjs';
@@ -59,10 +60,8 @@ test('submission images are made from the files the 1.5.2 listing carries; the r
   for (const src of Object.keys(receipt.keptForArchive)) assert.equal(existsSync(new URL(`public${src}`, root)), true, src);
 });
 
-test('the app page and the archive share 1.5.2, each store with its own date', () => {
-  const rel = voyage.release;
-  assert.deepEqual([rel.ios.version, rel.ios.updated], ['1.5.2', store.ios.KR.dateKST]);
-  assert.deepEqual([rel.android.version, rel.android.updated], ['1.5.2', store.android.date]);
+test('the 1.5.2 card keeps each store’s own date after a newer version is out', () => {
+  for (const platform of ['ios', 'android']) assert.deepEqual(voyage.release[platform], expectedRelease('pipi-word-voyage', platform));
   const card = archiveReleaseCards.find(c => c.id === 'pipi-word-voyage-shared-1.5.2');
   assert.deepEqual(card.releases.map(r => [r.platform, r.publication.date, r.publication.basis]), [['ios', '2026-12-25', 'ios-released-kst'], ['android', '2026-12-24', 'play-console-published']]);
   // One card, found by either platform filter.
@@ -110,13 +109,13 @@ test('public files carry no personal path, address or review detail', () => {
   }
 });
 
-for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built pages show the current name, 1.5.2 and its listing images`, () => {
+for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built pages show the current name, version line and the 1.5.2 listing images`, () => {
   const name = store.ios[markets[lang]].name;
   const landing = bytes(`dist/${lang}/apps/pipi-word-voyage/index.html`).toString('utf8');
   assert.ok(landing.includes(`<title>${name} —`), `${lang}: title`);
   assert.ok(landing.includes('PiPi Word Voyage'), `${lang}: former name stays searchable`);
   assert.ok(landing.includes('iOS 1.5.2 (40)'), `${lang}: listing version`);
-  assert.match(landing, /<span class="app-rel-ver"[^>]*>v1\.5\.2<\/span>/);
+  assert.equal(landing.match(/<span class="app-rel-ver"[^>]*>([^<]*)<\/span>/)[1], releaseVersionLabel(voyage));
   assert.doesNotMatch(landing, /v1\.4\.2|iOS 1\.3\.1/);
   for (const src of listing) assert.ok(landing.includes(`src="${src}"`), `${lang}: ${src}`);
   assert.match(landing, /<meta property="og:image" content="[^"]*\/assets\/apps\/pipi-word-voyage\/submission\/20261224-1\.webp"/);

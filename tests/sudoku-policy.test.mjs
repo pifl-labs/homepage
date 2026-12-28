@@ -161,3 +161,24 @@ for (const locale of LOCALES) {
     for (const phrase of NO_NETWORK[locale]) assert.ok(!body.includes(phrase), `stale claim left: ${phrase}`);
   });
 }
+
+// 스토어 연령대 확인(2026-12-28, 앱 1.0.5). 근거는 pipi_sudoku lib/app/age_check.dart·ranking.dart(bar)와 모노레포
+// docs/compliance/US-AGE-SIGNALS-SPEC.md §7-7 이다. 기기에 남는 것은 구분·승인 대기·다음 확인 시각뿐이고(Android 는 백업 제외),
+// 스토어가 13세 미만이라고 알려 주면 순위를 닫고 보낸 것을 지운다. 광고·분석 도구가 없으니 끈다고 쓰면 안 된다.
+const AGE = {
+  ko: ['앱 버전 1.0.5부터', '스토어가 준 값은 저장하지 않으며', '성인, 13~17세, 13세 미만, 확인되지 않음', '보호자 승인 대기 여부', '다음 확인 시각',
+    '순위 서버를 포함해 회사 서버나 제3자에게 보내지 않음', '익명 계정을 순위 서버에서 삭제합니다', '법을 지키는 데만 씁니다', '이 제한이 적용되지 않을 수 있습니다'],
+  en: ['From app version 1.0.5', 'does not store the value the store gives', 'adult, 13 to 17, under 13, or not confirmed', 'whether a guardian approval is pending',
+    'the time of the next check', 'Never sent to our servers, including the rankings server', 'it deletes from the rankings server the results',
+    'used only to comply with the law', 'this limit may not apply'],
+  ja: ['バージョン1.0.5から', 'ストアから受け取った値は保存しません', '成人、13〜17歳、13歳未満、未確認', '保護者の承認待ちかどうか', '次に確認する時刻',
+    'ランキングサーバーを含む当社のサーバーや第三者には送信しません', '匿名アカウントをランキングサーバーから削除します', '法律を守るためだけに使います', 'この制限が適用されないことがあります'],
+};
+const EFFECTIVE_DATE = '2026-12-28';
+for (const locale of LOCALES) {
+  test(`${locale} privacy: states the store age check, what stays on the device and the under-13 rankings limit`, { skip }, () => {
+    const body = text(read(locale, 'privacy'));
+    for (const phrase of AGE[locale]) assert.ok(body.includes(phrase), `missing: ${phrase}`);
+    assert.equal(effective(locale, EFFECTIVE[locale].hero, body), EFFECTIVE_DATE);
+  });
+}

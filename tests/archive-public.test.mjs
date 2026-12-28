@@ -307,6 +307,36 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(e.storeUpdated,'2026-12-23');
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-bridge-android-124-20261227.json') {
+   const proof=JSON.parse(read('public/archive-bridge-android-124-20261227.json')),{android}=proof;
+   assert.equal(e.observedAt,proof.observedAt);
+   assert.deepEqual([e.id,e.app,e.platform,e.source,e.version,e.build,e.url,e.region],[android.id,'pipi-bridge','android','play-console','1.2.4','33',android.url,'KR · JP · US']);
+   assert.deepEqual(e.publication,{date:android.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   assert.equal(e.storeUpdated,android.listingUpdated);
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-log-1016-20261228.json') {
+   // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
+   const proof=JSON.parse(read('public/archive-log-1016-20261228.json')),{ios,android}=proof;
+   assert.equal(e.observedAt,proof.observedAt);assert.equal(e.version,'1.0.16');
+   for(const [C,lang] of [['KR','ko'],['JP','ja'],['US','en']]) {
+    assert.deepEqual([ios[C].version,ios[C].releaseTimestamp,ios[C].dateKST,ios[C].bundleId,ios[C].appId],['1.0.16','2026-12-25T20:15:16Z','2026-12-26','com.pifl.pipi.log',6770272665]);
+    assert.match(ios[C].observedAt,/^2026-12-28T\d\d:\d\d:\d\dZ$/);
+    assert.equal(ios[C].releaseNotes,android.releaseNotes[lang]);
+    const m=android.publicListing.markets[C];
+    assert.deepEqual([m.version,m.name,m.releaseNotesLanguage],[android.version,ios[C].name,lang]);
+   }
+   if(e.platform==='ios') {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[ios.KR.id,'pipi-log','public-store',undefined,ios.KR.storeUrl,'KR · JP · US']);
+    assert.equal(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(ios.KR.releaseTimestamp)),ios.KR.dateKST);
+    assert.deepEqual(e.publication,{date:ios.KR.dateKST,basis:'ios-released-kst',timestamp:ios.KR.releaseTimestamp});
+   } else {
+    assert.deepEqual([e.id,e.app,e.source,e.build,e.url,e.region],[android.id,'pipi-log','play-console','31',android.url,'KR · JP · US']);
+    assert.deepEqual(android.playConsole,{track:'production',status:'Available on Google Play',rolloutPercent:100,publishedKST:'2026-12-25 09:04',versionCodes:['31']});
+    assert.deepEqual(e.publication,{date:android.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   }
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-voyage-152-20261226.json') {
    // Apple Lookup (KR/JP/US) and the Play Console production release, with the same notes in each language on both stores.
    const proof=JSON.parse(read('public/archive-voyage-152-20261226.json')),{ios,android}=proof;
@@ -329,11 +359,11 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(e.contentEvidence?.url==='/archive-hello-ios-112-20261226.json') {
-   // Apple Lookup in KR, JP and US; the notes match the Google Play listing (checked in the KanaSprout 1.1.2 test).
-   const proof=JSON.parse(read('public/archive-hello-ios-112-20261226.json')),{KR}=proof.ios;
+  if(['/archive-hello-ios-112-20261226.json','/archive-hello-ios-113-20261227.json','/archive-hello-ios-114-20261228.json'].includes(e.contentEvidence?.url)) {
+   // Apple Lookup in KR, JP and US; for 1.1.2 and 1.1.3 the notes match the Google Play listing (checked in the KanaSprout tests).
+   const proof=JSON.parse(read('public'+e.contentEvidence.url)),{KR}=proof.ios;
    assert.deepEqual([e.id,e.app,e.platform,e.source,e.build,e.url,e.region,e.observedAt],[KR.id,'pipi-hello','ios','public-store',undefined,KR.storeUrl,'KR · JP · US',proof.observedAt]);
-   for(const m of Object.values(proof.ios)) assert.deepEqual([m.version,m.releaseTimestamp,m.bundleId],['1.1.2',KR.releaseTimestamp,'com.pifl.pipi.hello']);
+   for(const m of Object.values(proof.ios)) assert.deepEqual([m.version,m.releaseTimestamp,m.bundleId],[e.version,KR.releaseTimestamp,'com.pifl.pipi.hello']);
    assert.equal(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(KR.releaseTimestamp)),KR.dateKST);
    assert.deepEqual(e.publication,{date:KR.dateKST,basis:'ios-released-kst',timestamp:KR.releaseTimestamp});
    continue;
@@ -435,7 +465,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-legion-android-130-20261225.json','/archive-legion-android-140-20261225.json','/archive-hello-android-112-20261224.json','/archive-hello-android-113-20261226.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-hanpok-134-20261228.json','/archive-spend-android-101-20261228.json','/archive-legion-android-130-20261225.json','/archive-legion-android-140-20261225.json','/archive-hello-android-112-20261224.json','/archive-hello-android-113-20261226.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json','/archive-dream-android-111-20261228.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -491,6 +521,14 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-voyage-android-153-20261228.json') {
+   // Play Console production release plus the public listing; its wording is checked in voyage-153-public.test.mjs.
+   const proof=JSON.parse(read('public/archive-voyage-android-153-20261228.json')), r=proof.android;
+   assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-word-voyage','android','1.5.3','41','play-console']);
+   assert.deepEqual([e.observedAt,e.region,e.storeUpdated],[proof.observedAt,'KR · JP · US',r.listingUpdated]);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedDate,basis:'play-console-published'});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-draw-android-142-20261226.json') {
    const proof=JSON.parse(read('public/archive-draw-android-142-20261226.json')), r=proof.android;
    assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-draw','android','1.4.2','74','play-console']);
@@ -513,7 +551,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(proof.releaseNotes[lang]);
    continue;
   }
-  if(['/archive-tide-ios-140-20261225.json','/archive-tide-ios-141-20261226.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-tide-ios-140-20261225.json','/archive-tide-ios-141-20261226.json','/archive-tide-ios-142-20261227.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url)),r=proof.ios.KR;
    assert.deepEqual([e.app,e.platform,e.version,e.url,e.build],['pipi-tide','ios',r.version,r.storeUrl,undefined]);
    assert.equal(e.source,'public-store');assert.equal(e.region,'KR');assert.equal(e.observedAt,proof.observedAt);
@@ -784,23 +822,35 @@ test('Photo Outlines Android 1.4.2: an Android-only card while the App Store ser
  for(const c of ['KR','JP']) assert.equal(android.publicListing.markets[c].updated.match(/\d+/g).join('-'),android.listingUpdated);
  assert.equal(android.publicListing.markets.US.updated,'Dec 26, 2026');
  assert.deepEqual(title,{ko:'변환권 구매 결과를 구매 창에서 바로 알려 줘요',ja:'変換チケットの購入結果を購入画面でお知らせ',en:'Purchase results inside the purchase sheet'});
- // Restore Purchases is an iOS-only change, and the age check applies in some regions only.
+ // Restore Purchases is an iOS-only change, and the age check applies only when the store asks for it.
+ // Ads are turned off, not matched to an age: wording like 'adjust ads' must not come back.
+ for(const lang of ['ko','ja','en']) for(const s of [summary[lang],android.releaseNotes[lang]]) assert.doesNotMatch(s,/맞춰|맞춘|調整|adjust|tailor/);
+ assert.match(android.releaseNotesRevision.previousReleaseNotes.ko,/맞춰요/,'the first public wording stays on record');
  for(const lang of ['ko','ja','en']) assert.doesNotMatch(summary[lang],/복원|復元|[Rr]estore|iOS|모든 지역|すべての地域|all regions|every/);
  for(const [lang,terms] of Object.entries({
-  ko:['지급 완료','승인 대기','오류 안내','구매 창 안에 바로','승인되는 대로 자동으로','일부 지역','법에 따라','기기 안에서 확인해'],
-  ja:['受け取り完了','承認待ち','エラーのお知らせ','購入画面の中に','承認されしだい自動で','一部の地域','法律にもとづいて','端末の中で確認し'],
-  en:['onfirmations, pending approvals and errors','inside the purchase sheet','waiting for approval','arrives automatically once it’s approved','n some regions','as the law requires','on your device'],
+  ko:['지급 완료','승인 대기','오류 안내','구매 창 안에 바로','승인되는 대로 자동으로','법에 따라 스토어가 연령 확인 대상이라고 알려 주면(일부 지역)','18세 미만이거나','외부 광고를 띄우지 않고','13세 미만은 AI 기능과 변환권 구매를 쓸 수 없어요'],
+  ja:['受け取り完了','承認待ち','エラーのお知らせ','購入画面の中に','承認されしだい自動で','法律にもとづき、ストアが年齢確認の対象と知らせた場合（一部の地域）','18歳未満または','他社の広告を表示せず','13歳未満はAI機能と変換チケットの購入を利用できません'],
+  en:['onfirmations, pending approvals and errors','inside the purchase sheet','waiting for approval','arrives automatically once it’s approved','f your app store says the law requires an age check','no third-party ads','no AI features or conversion pack purchases under 13'],
  })) for(const term of terms) {
   assert.ok(summary[lang].includes(term),lang+' card '+term);
   assert.ok(android.releaseNotes[lang].replace(/'/g,'’').includes(term),lang+' notes '+term);
  }
  assert.deepEqual(liveApps.find(a=>a.slug==='pipi-draw').release.android,{version:'1.4.2',updated:android.date,checkedAt:observedAt});
 });
-test('KanaSprout 1.1.3 is a Google Play card only until the App Store serves it',()=>{
+test('KanaSprout 1.1.4 is an App Store card only until Google Play serves it',()=>{
+ const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.4');
+ assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]),[['ios','2026-12-28','KR · JP · US']]);
+ // "Restored" only on the store's confirmation; the retry line is only for a missing answer.
+ assert.match(mine[0].summary.ko,/확인했을 때만.*답을 받지 못했을 때/);assert.match(mine[0].summary.ja,/確認できたときだけ.*回答を得られなかったとき/);assert.match(mine[0].summary.en,/only when the app store confirms it.*when it can't check/);
+});
+test('KanaSprout 1.1.3: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.3');
- assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]),[['android','2026-12-26','KR · JP · US']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]).sort(),[['android','2026-12-26','KR · JP · US'],['ios','2026-12-27','KR · JP · US']]);
+ const play=JSON.parse(read('public/archive-hello-android-113-20261226.json')).releases['pipi-hello-android-113-20261226'].markets, apple=JSON.parse(read('public/archive-hello-ios-113-20261227.json')).ios;
+ for(const c of ['KR','JP','US']) assert.equal(apple[c].releaseNotes,play[c].releaseNotes,c+': the shared card rests on identical notes');
+ assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-hello-shared-1.1.3').releases.map(r=>r.platform),['ios','android']);
  // The check runs only where the law requires it, and it changes nothing in the app.
- assert.match(mine[0].summary.ko,/해당하는 지역에서만.*그대로/);assert.match(mine[0].summary.ja,/対象の地域だけ.*変わらず/);assert.match(mine[0].summary.en,/only in those regions.*stay the same/);
+ for(const {summary} of mine) {assert.match(summary.ko,/해당하는 지역에서만.*그대로/);assert.match(summary.ja,/対象の地域だけ.*変わらず/);assert.match(summary.en,/only in those regions.*stay the same/);}
 });
 test('KanaSprout 1.1.2: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.2');
@@ -814,9 +864,9 @@ test('KanaSprout 1.1.2: one card for identical store notes, each store with its 
  assert.match(ios.summary.ko,/그림책/);assert.match(ios.summary.ja,/絵本/);assert.doesNotMatch(ios.summary.en,/book/i);
 });
 
-test('Hanpok has its seven public releases, Android only, under the name each one was published with',()=>{
+test('Hanpok has its eight public releases, Android only, under the name each one was published with',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='gathering-scroll');
- assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.2','2026-12-25'],['android','1.3.3','2026-12-25'],['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.4','2026-12-28'],['android','1.3.2','2026-12-25'],['android','1.3.3','2026-12-25'],['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
  // Only new weeks change, in 1.2.0 the quilt and in 1.3.0 every style; both records say earlier postcards stay as they were.
  for(const [lang,kept] of Object.entries({ko:/이미 만든 엽서는 그대로/,ja:/これまでの絵はがきはそのまま/,en:/postcards you already have stay as they are/})) for(const e of mine.filter(e=>['1.2.0','1.3.0'].includes(e.version))) assert.match(e.summary[lang],kept,lang+' '+e.version);
  assert.ok(liveApps.some(a=>a.slug==='gathering-scroll'&&!a.stores.ios));
@@ -826,11 +876,23 @@ test('Hanpok has its seven public releases, Android only, under the name each on
   assert.deepEqual(Object.keys(markets).sort(),['JP','KR','US'],e.id);
   for(const [region,hl,script] of [['KR','ko',/[가-힣]/],['JP','ja',/[ぁ-んァ-ヶ]/],['US','en',/[a-z]{3}/i]]) {
    const m=markets[region], url=new URL(m.url);
+   assert.equal(url.origin+url.pathname,'https://play.google.com/store/apps/details',e.id);
+   assert.equal(m.name,{KR:'한 폭: 그림일기 엽서',JP:'一幅 — 絵日記はがき',US:'Hanpok: Picture Diary Postcard'}[region],`${e.id} ${region}`);
    assert.deepEqual([url.searchParams.get('id'),url.searchParams.get('gl'),url.searchParams.get('hl')],['com.pifl.pipi.gathering',region,hl],e.id);
    assert.deepEqual([m.version,m.listingUpdated],[e.version,e.publication.date],`${e.id} ${region}`);
    assert.match(m.releaseNotes,script,`${e.id} ${region}`);
   }
  }
+ // The first receipt has a shape of its own: the console's notes and one public listing.
+ const first=JSON.parse(read('public'+mine.at(-1).contentEvidence.url)), listing=new URL(first.publicListing.markets.KR.url);
+ assert.deepEqual([first.id,first.version,first.date],[mine.at(-1).id,'1.0.0','2026-11-19']);
+ for(const url of [listing,new URL(first.url)]) assert.deepEqual([url.origin+url.pathname,url.searchParams.get('id')],['https://play.google.com/store/apps/details','com.pifl.pipi.gathering']);
+ assert.deepEqual([listing.searchParams.get('gl'),listing.searchParams.get('hl')],['KR','ko']);
+ assert.equal(first.publicListing.markets.KR.name,'모임 한 폭');
+ // No two versions share their notes, in any language; and 1.3.4's are the ones about the age range.
+ const notes=[...Object.values(first.releaseNotes),...mine.filter(e=>e.version!=='1.0.0').flatMap(e=>Object.values(JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id].markets).map(m=>m.releaseNotes))];
+ assert.equal(new Set(notes).size,mine.length*3);
+ for(const e of mine.filter(e=>e.version!=='1.0.0')) assert.equal(/age range/.test(JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id].markets.US.releaseNotes),e.version==='1.3.4',e.version);
  const names={ko:['한 폭: 그림일기 엽서','모임 한 폭'],ja:['一幅 — 絵日記はがき','集いの一幅'],en:['Hanpok: Picture Diary Postcard','Gathering Scroll']};
  for(const [lang,[name,former]] of Object.entries(names)) {
   assert.ok(mine.at(-1).summary[lang].includes(former),lang+' first release keeps its old name');

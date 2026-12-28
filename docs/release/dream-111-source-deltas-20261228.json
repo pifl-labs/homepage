@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "f6418d1dcc2ac9bfc9f0844a4e718f808d47b3e5a28c985d8b5ae4e887a303ec",
+    "afterSHA256": "95b00eeb8c3c92eed1fd86d199ae9d7bcb673ca0246f9c44ec6cbb2b8dd22d21",
+    "deltas": [
+      {
+        "old": "  // Android only. 1.1.0: public/archive-dream-android-110-20261224.json\n  release: { android: { version: '1.1.0', updated: '2026-12-24', checkedAt: '2026-12-24' }, checkedAt: '2026-12-24' },",
+        "new": "  // Android only. 1.1.1: public/archive-dream-android-111-20261228.json\n  release: { android: { version: '1.1.1', updated: '2026-12-28', checkedAt: '2026-12-28' }, checkedAt: '2026-12-28' },"
+      }
+    ]
+  }
+}

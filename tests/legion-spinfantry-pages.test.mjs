@@ -163,8 +163,21 @@ test('the published policy has its effective date and no CEO placeholder left', 
     assert.doesNotMatch(html, /<mark class="ceo-fill"/, `${prefix || '(unprefixed)'} privacy`);
     assert.doesNotMatch(text(html), /대표 확인|CEO to confirm/);
   }
-  assert.match(text(read('ko', 'privacy')), /시행일: 2026년 12월 25일/);
-  assert.match(text(read('en', 'privacy')), /Effective: December 25, 2026/);
+  assert.match(text(read('ko', 'privacy')), /시행일: 2026년 12월 28일/);
+  assert.match(text(read('en', 'privacy')), /Effective: December 28, 2026/);
+});
+
+// 앱 1.5.0 의 스토어 연령대 확인. 기준: 모노레포 docs/compliance/US-AGE-SIGNALS-SPEC.md §7-7. 요청만 하고 달라지는 기능이 없다.
+test('the policy states the store age check, what stays on the device and that nothing changes', { skip }, () => {
+  const phrases = {
+    ko: ['앱 버전 1.5.0부터', '성인, 13~17세, 13세 미만, 확인되지 않음', '보호자 승인 대기 여부', '다음 확인 시각', '연령대 값 자체는 저장하지 않습니다', '결과가 어느 쪽이든 앱은 똑같이 작동합니다', '법을 지키는 데만 씁니다'],
+    en: ['app version 1.5.0', 'adult, 13 to 17, under 13, or not confirmed', 'whether a guardian approval is pending', 'the time of the next check', 'is not itself saved', 'the app works the same whatever the result', 'used only to comply with the law'],
+    ja: ['バージョン1.5.0から', '成人、13〜17歳、13歳未満、未確認', '保護者の承認待ちかどうか', '次に確認する時刻', '年齢層そのものは保存しません', 'ゲームは変わりません'],
+  };
+  for (const [prefix, langs] of [['ko', ['ko']], ['en', ['en']], ['', ['en']], ['ja', ['ja', 'en']]]) {
+    const page = text(read(prefix, 'privacy'));
+    for (const lang of langs) for (const phrase of phrases[lang]) assert.ok(page.includes(phrase), `${prefix || '(unprefixed)'}: ${phrase}`);
+  }
 });
 
 test('the landing promotes the Android release only', { skip }, () => {
