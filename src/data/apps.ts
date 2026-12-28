@@ -703,8 +703,8 @@ const draw: AppMeta = {
   content: {
     ko: {
       tagline: '내 사진이\n색칠 도안이 된다',
-      lede: '사진을 AI 색칠 도안으로 바꾸고 내 손으로 색을 채워 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.',
-      metaDesc: '내 사진을 AI 색칠 도안으로. 하루 2회 무료 변환, 10종 브러시와 채우기로 색칠하세요. 가입 없이 시작하며 AI 변환에는 인터넷이 필요합니다. iOS · Android.',
+      lede: '사진을 AI 색칠 도안으로 바꿔 앱에서 색칠하거나 종이에 인쇄해 보세요. 결과는 사진과 설정에 따라 달라집니다. 주제가 뚜렷하고 배경이 단순한 사진부터 시작하세요.',
+      metaDesc: '내 사진을 AI 색칠 도안으로 바꿔 A4로 인쇄하거나 PDF로 저장하세요. 하루 2회 무료 변환, 브러시 10종. 가입 없이 시작하며 AI 변환에는 인터넷이 필요합니다. iOS · Android.',
       shotsTitle: '사진 한 장에서 작품까지',
       featuresTitle: '왜 밑그림인가',
       ctaTitle: '지금 색칠을 시작하세요',
@@ -725,8 +725,8 @@ const draw: AppMeta = {
     },
     ja: {
       tagline: '私の写真が\nぬりえ図案になる',
-      lede: '写真をAIでぬりえ図案にして、自分の手で色を塗りましょう。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。',
-      metaDesc: '自分の写真をAIでぬりえ図案に。1日2回の無料変換、10種のブラシと塗りつぶし。会員登録不要、AI変換にはネット接続が必要です。iOS・Android。',
+      lede: '写真をAIでぬりえ図案にして、アプリで色をぬったり、紙に印刷したりできます。仕上がりは写真や設定によって異なります。主役がはっきりし、背景がシンプルな写真で始めましょう。',
+      metaDesc: '自分の写真をAIでぬりえ図案に。A4印刷やPDF保存、10種のブラシで色ぬりも。1日2回無料、会員登録不要。AI変換にはネット接続が必要です。iOS・Android。',
       shotsTitle: '写真一枚から作品まで',
       featuresTitle: '下絵づくりを選ぶ理由',
       ctaTitle: '今すぐ塗りはじめよう',
@@ -747,8 +747,8 @@ const draw: AppMeta = {
     },
     en: {
       tagline: 'Make your photo\na coloring page',
-      lede: 'Use AI to turn a photo into a coloring outline, then color it by hand. Results vary with the photo; start with one clear subject and a simple background.',
-      metaDesc: 'Turn your photos into coloring pages. Get 2 free AI conversions daily, 10 brushes and a fill tool. No sign-up; AI conversion needs internet. iOS & Android.',
+      lede: 'Use AI to turn a photo into a coloring page, then color it in the app or print it. Results vary with the photo; start with one clear subject and a simple background.',
+      metaDesc: 'Turn photos into coloring pages to print, save as a PDF or color in the app. 2 free AI conversions daily, no sign-up; AI needs internet. iOS & Android.',
       shotsTitle: 'From one photo to artwork',
       featuresTitle: 'Why Photo Outlines',
       ctaTitle: 'Start coloring today',

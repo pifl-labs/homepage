@@ -30,7 +30,7 @@ const firstCard = {
   en:['with or without the background','Set line thickness on the result','“New scene” changes pose and place','“Change style” redraws AI pages (photo or text) in 30 styles (1 AI conversion each)'],
 };
 // 1.4.0 renamed these screens and buttons; the first-page guide must use the current names.
-const renamedControls = /색칠 밑그림|AI 없이 바로|<strong[^>]*>(?:사진에 색칠|변환하기)<\/strong>|ぬりえ下絵|AIなしですぐ|写真にぬる|「変換する」|“Coloring Page”|“Convert”|“Without AI”|“Color a photo”|<span lang="en"[^>]*>(?:Coloring Page|Convert|Without AI|Color a photo)<\/span>/;
+const renamedControls = /색칠 밑그림|AI 없이 바로|<strong[^>]*>(?:사진에 색칠|변환하기)<\/strong>|ぬりえ下絵(?!（色ぬり前）)|AIなしですぐ|写真にぬる|「変換する」|“Coloring Page”|“Convert”|“Without AI”|“Color a photo”|<span lang="en"[^>]*>(?:Coloring Page|Convert|Without AI|Color a photo)<\/span>/;
 // The comic card names both stores; controls removed in 1.2.2 are not advertised.
 const comic = {ko:['AI 네컷 만화','iOS와 Android에서 이용할 수 있어요'],ja:['AI 4コマまんが','iOSとAndroidで利用できます'],en:['AI 4-Panel Comics','Available on iOS and Android']};
 const removedControls = /디테일·대비|細かさ・コントラスト|detail, contrast/;
