@@ -359,8 +359,8 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-hello-ios-112-20261226.json','/archive-hello-ios-113-20261227.json'].includes(e.contentEvidence?.url)) {
-   // Apple Lookup in KR, JP and US; the notes match the Google Play listing (checked in the KanaSprout tests).
+  if(['/archive-hello-ios-112-20261226.json','/archive-hello-ios-113-20261227.json','/archive-hello-ios-114-20261228.json'].includes(e.contentEvidence?.url)) {
+   // Apple Lookup in KR, JP and US; for 1.1.2 and 1.1.3 the notes match the Google Play listing (checked in the KanaSprout tests).
    const proof=JSON.parse(read('public'+e.contentEvidence.url)),{KR}=proof.ios;
    assert.deepEqual([e.id,e.app,e.platform,e.source,e.build,e.url,e.region,e.observedAt],[KR.id,'pipi-hello','ios','public-store',undefined,KR.storeUrl,'KR · JP · US',proof.observedAt]);
    for(const m of Object.values(proof.ios)) assert.deepEqual([m.version,m.releaseTimestamp,m.bundleId],[e.version,KR.releaseTimestamp,'com.pifl.pipi.hello']);
@@ -836,6 +836,12 @@ test('Photo Outlines Android 1.4.2: an Android-only card while the App Store ser
   assert.ok(android.releaseNotes[lang].replace(/'/g,'’').includes(term),lang+' notes '+term);
  }
  assert.deepEqual(liveApps.find(a=>a.slug==='pipi-draw').release.android,{version:'1.4.2',updated:android.date,checkedAt:observedAt});
+});
+test('KanaSprout 1.1.4 is an App Store card only until Google Play serves it',()=>{
+ const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.4');
+ assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]),[['ios','2026-12-28','KR · JP · US']]);
+ // "Restored" only on the store's confirmation; the retry line is only for a missing answer.
+ assert.match(mine[0].summary.ko,/확인했을 때만.*답을 받지 못했을 때/);assert.match(mine[0].summary.ja,/確認できたときだけ.*回答を得られなかったとき/);assert.match(mine[0].summary.en,/only when the app store confirms it.*when it can't check/);
 });
 test('KanaSprout 1.1.3: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.3');
