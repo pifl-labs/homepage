@@ -360,7 +360,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    continue;
   }
   if(['/archive-hello-ios-112-20261226.json','/archive-hello-ios-113-20261227.json','/archive-hello-ios-114-20261228.json'].includes(e.contentEvidence?.url)) {
-   // Apple Lookup in KR, JP and US; the notes match the Google Play listing (checked in the KanaSprout tests).
+   // Apple Lookup in KR, JP and US; for 1.1.2 and 1.1.3 the notes match the Google Play listing (checked in the KanaSprout tests).
    const proof=JSON.parse(read('public'+e.contentEvidence.url)),{KR}=proof.ios;
    assert.deepEqual([e.id,e.app,e.platform,e.source,e.build,e.url,e.region,e.observedAt],[KR.id,'pipi-hello','ios','public-store',undefined,KR.storeUrl,'KR · JP · US',proof.observedAt]);
    for(const m of Object.values(proof.ios)) assert.deepEqual([m.version,m.releaseTimestamp,m.bundleId],[e.version,KR.releaseTimestamp,'com.pifl.pipi.hello']);

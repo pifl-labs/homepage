@@ -1,6 +1,6 @@
 # KanaSprout 1.1.4 on the App Store, 2026-12-28
 
-Evidence: [Apple Lookup](../../public/archive-hello-ios-114-20261228.json) for KR, JP and US, read at 16:04 KST. Google Play reports 1.1.4 as a completed production release (10:30 KST), but its public listing still shows 1.1.3 in KR, JP and US, so Android stays as it is.
+Evidence: [Apple Lookup](../../public/archive-hello-ios-114-20261228.json) for KR, JP and US, read at 16:04 KST. Google Play has 1.1.4 set to 100% in production (10:30 KST), but Play Console still showed it in review at 16:05 KST and the public listing shows 1.1.3 in KR, JP and US, so Android stays as it is.
 
 | Store | Public version | Date (KST) | Basis | Homepage |
 | --- | --- | --- | --- | --- |
