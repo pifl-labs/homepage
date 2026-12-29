@@ -213,27 +213,30 @@ test('the landing says nothing about an iPhone version', { skip }, () => {
 });
 
 test('the landing shows the eight store screens in store order, in its own language, and shares the first one', { skip }, () => {
-  const order = ['wheat', 'ending', 'pillar', 'battle', 'gift', 'loot', 'snow', 'map'];
+  const order = ['wheat', 'ending', 'pillar', 'battle', 'lead', 'strike', 'snow', 'map'];
   for (const prefix of LOCALES) {
     const html = read(prefix, '');
     const shots = [...html.matchAll(/<img class="app-shot-img" src="([^"]+)" alt="([^"]+)"/g)];
-    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-150.webp`), prefix);
-    assert.deepEqual(readdirSync(new URL(`../public/assets/apps/pipi-legion/${prefix}/`, import.meta.url)).sort(), order.map(f => `${f}-150.webp`).sort(), `${prefix}: no picture of an older version is left`);
+    assert.deepEqual(shots.map(m => m[1]), order.map(f => `/assets/apps/pipi-legion/${prefix}/${f}-160.webp`), prefix);
+    // 1.5.0 그림(-150) 24장은 어느 페이지도 쓰지 않지만 아직 폴더에 남아 있다. 지운 뒤에는 이 거르기도 뺀다.
+    const kept = readdirSync(new URL(`../public/assets/apps/pipi-legion/${prefix}/`, import.meta.url)).filter(f => !f.endsWith('-150.webp'));
+    assert.deepEqual(kept.sort(), order.map(f => `${f}-160.webp`).sort(), `${prefix}: only the pictures the page shows, besides the unused ones of 1.5.0`);
+    assert.doesNotMatch(html, /-150\.webp/, `${prefix}: no picture of 1.5.0 on the page`);
     for (const [, src, alt] of shots) {
       assert.ok(existsSync(new URL(`../public${src}`, import.meta.url)), src);
       assert.ok(alt.startsWith(`${nameFor(prefix)} — `) && alt.length > nameFor(prefix).length + 3, `${prefix} ${src}: described`);
     }
-    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/wheat-150\\.webp"`));
+    assert.match(html, new RegExp(`<meta property="og:image" content="${SITE}/assets/apps/pipi-legion/${prefix}/wheat-160\\.webp"`));
   }
 });
 
-// 1.5.0: 큰 버튼이 이득인 밀기를 말해 주고, 처음 싸우는 2웨이브에 영웅을 선물하고, 져도 「다시!」 한 번에 새 판이다. 1.4.0의 뛰어드는 대장과 함께 공격하는 뒷줄,
+// 1.6.0: 나무 물레의 일반 판마다 앞장설 병사를 고른다. 1.5.0의 큰 버튼, 영웅 선물, 「다시!」 한 번, 1.4.0의 뛰어드는 대장과 함께 공격하는 뒷줄,
 // 물레 네 가지, 정식판 3장부터의 눈 덮인 고개는 그대로다. 세 언어가 같은 사실을 말해야 한다.
-test('the landing tells the 1.5.0 facts the same way in all three languages', { skip }, () => {
+test('the landing tells the 1.6.0 facts the same way in all three languages', { skip }, () => {
   const facts = {
-    ko: [/무엇을 얻는지 큰 버튼이 말해 줘요/, /내가 고른 영웅 한 명을 할멈이 선물해요/, /‘다시!’ 한 번이면 새 판이 시작돼요/, /민병이 친구가 되어 주고/, /영웅도 운에 맡기지 않아요/, /줄지어 서서 한꺼번에 공격해요/, /우리 줄 한가운데로 뛰어들어 내리쳐요/, /이기면 다음 규칙과 병사를 미리/, /적은 웨이브마다 다르게 오고/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
-    en: [/the big button says what it brings/, /Granny gives you one of your choice/, /one tap on Again! starts a new run/, /The Militia joins you after your first loss/, /two gifts are not left to chance/, /stand in ranks behind them and attack together/, /leap into your line and slam down/, /see the next rule and soldier/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
-    ja: [/何が手に入るかを大きなボタンが教えてくれます/, /選んだ英雄を1人、ばあちゃんが贈ってくれます/, /「もう一度！」ですぐに新しいランが始まります/, /初めて負けると民兵が仲間になり/, /英雄も、運まかせではありません/, /弓兵と魔法使いが列を組んでいっせいに攻撃します/, /前列のまん中に飛びこんで打ちおろします/, /次のルールと兵士が見られます/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
+    ko: [/세 번째 판쯤부터 나무 물레로 일반 판을 시작할 때마다 병사 세 명 중 한 명을 앞장세워요/, /금빛 깃발을 들고 바로 전장으로 뛰어나오고, 물레에 얼굴이 다섯 칸/, /하나는 처음부터 빛나서 첫 전투부터 기술을 쓸 수 있어요/, /할멈의 일지에 그 병사 이야기가 한 쪽/, /무료 병사 일곱 명을 한 번씩 앞장세워 모두 이기면 엔딩 그림도 달라져요/, /무엇을 얻는지 큰 버튼이 말해 줘요/, /내가 고른 영웅을 할멈이 선물하고/, /새 친구 민병도 영웅을 데려와요/, /마칠 때까지 다시 나와요/, /‘다시!’ 한 번이면 새 판이에요/, /줄지어 서서 한꺼번에 공격해요/, /우리 줄 한가운데로 뛰어들어 내리쳐요/, /이기면 다음 규칙과 병사를 미리/, /적은 웨이브마다 다르게 오고/, /쌍둥이·북·엉망 물레/, /정식판 3~8장/, /새 적 4종과 새 대장 설인·골렘/, /3~11장은 정식판/],
+    en: [/From about your third run, pick one of three soldiers to lead each Campaign run on the Wooden Wheel/, /onto the field at once with a gold flag/, /five cells on the wheel and one glows from the start, so their skill can fire in the first fight/, /adds a page to Granny’s journal/, /each of the seven free soldiers in the lead, and the ending picture changes/, /the big button says what it brings/, /Granny gives you one of your choice/, /the Militia, brings one more/, /come again until you finish them/, /one tap on Again! starts a new run/, /stand in ranks behind them and attack together/, /leap into your line and slam down/, /see the next rule and soldier/, /Every wave comes in its own way/, /Twin, Drum and Jumble Wheels/, /Chapters 3–8 of the Full Version/, /4 new foes and 2 new bosses/, /3–11 come with the Full Version/],
+    ja: [/3回目のランあたりから、木の糸車で通常のランを始めるたびに、3人の兵士から先頭の1人を選びます/, /金色の旗を持ってすぐに戦場へ飛び出し、糸車にはその顔が5マスあります/, /1つは最初から光っているので、最初の戦いからスキルを使えます/, /ばあちゃんの日記にその兵士のページが増えます/, /無料の兵士7人をそれぞれ先頭にして勝つと、エンディングの絵も変わります/, /何が手に入るかを大きなボタンが教えてくれます/, /選んだ英雄をばあちゃんが贈ってくれます/, /新しい仲間の民兵も、英雄を連れてきます/, /終えるまでまた出ます/, /「もう一度！」ですぐに新しいランが始まります/, /弓兵と魔法使いが列を組んでいっせいに攻撃します/, /前列のまん中に飛びこんで打ちおろします/, /次のルールと兵士が見られます/, /敵の攻め方はウェーブごとにちがい/, /ふたご・太鼓・ごちゃまぜの糸車/, /製品版の第3〜8章/, /新しい敵4種と新しいボスの雪男・ゴーレム/, /第3〜11章は製品版/],
   };
   for (const prefix of LOCALES) {
     // 일본어는 갈라지지 않게 묶은 말(ja-reading-unit) 앞뒤에 빈칸이 생기므로 빈칸 없이 견준다.
@@ -245,27 +248,44 @@ test('the landing tells the 1.5.0 facts the same way in all three languages', { 
   }
 });
 
+// 정식판은 힘을 팔지 않는다. 앞장 이야기는 무료 병사로만 하고, 정식판 병사가 앞장선다는 말은 어디에도 적지 않는다.
+test('no page says that soldiers of the Full Version can lead', { skip }, () => {
+  const lead = { ko: /앞장/, en: /\blead(s|er|ers|ing)?\b/i, ja: /先頭/ };
+  const full = { ko: /정식판/, en: /Full Version/, ja: /製品版/ };
+  for (const prefix of LOCALES) {
+    const blocks = [...read(prefix, '').matchAll(/<div class="app-shot-desc"[^>]*>[\s\S]*?<\/div>|<article\b[^>]*class="app-feature\b[\s\S]*?<\/article>/g)].map(m => text(m[0]));
+    const sentences = blocks.flatMap(b => b.split(/(?<=[.!?。])\s*/));
+    assert.ok(sentences.some(s => lead[prefix].test(s)), prefix);
+    assert.deepEqual(sentences.filter(s => lead[prefix].test(s) && full[prefix].test(s)), [], prefix);
+  }
+  for (const prefix of ['ko', 'en']) {
+    const answer = read(prefix, 'support').match(/<h3[^>]*>[^<]*(?:누가 앞장설까|Who leads today)[^<]*<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/)?.[1];
+    assert.ok(answer, prefix);
+    assert.doesNotMatch(answer, full[prefix], prefix);
+  }
+});
+
 // 지원 페이지는 지금 앱의 버튼 이름을 쓴다. 1.0 의 주머니 버튼은 「물레 보기」, 위협 1은 「2장」, 유물은 「보물」이 됐다.
 test('the support page describes the current app, not version 1.0', { skip }, () => {
   assert.match(text(main(read('ko', 'support'))), /물레 보기/);
-  assert.match(text(read('ko', 'support')), /물레 군단 1\.5 기준/);
+  assert.match(text(read('ko', 'support')), /물레 군단 1\.6 기준/);
   assert.doesNotMatch(text(read('ko', 'support')), /1\.0 기준|주머니|위협|유물|룬 바퀴/);
   for (const prefix of ['en', 'ja', '']) {
     const html = text(read(prefix, 'support'));
-    assert.match(html, /For Spinfantry 1\.5/, prefix);
+    assert.match(html, /For Spinfantry 1\.6/, prefix);
     assert.match(html, /Wheel view/, prefix);
     assert.doesNotMatch(html, /For Spinfantry 1\.0|\bbag\b|Threat|relic|rune wheels/i, prefix);
   }
 });
 
-// 1.5.0 부터 정해진 결과는 연습 스핀 4번만이 아니다. 영웅 선물 두 가지와 마지막 북을 지원 페이지가 숨기지 않아야 한다.
-test('the support page names every certain result and the last drum of 1.5.0', { skip }, () => {
+// 정해진 결과는 연습 스핀 4번만이 아니다. 영웅 선물 두 가지, 바로 나오는 앞장(1.6.0), 마지막 북을 지원 페이지가 숨기지 않아야 한다.
+test('the support page names every certain result, the leader and the last drum', { skip }, () => {
   const ko = text(main(read('ko', 'support')));
-  for (const fact of [/꼭 오는 영웅 선물도 두 가지/, /일반 판에서 처음 지면 민병이 친구로/, /마지막 북/, /성문 체력이 10으로/, /6장부터는 없어요/, /하던 판이 있어요/]) assert.match(ko, fact);
+  for (const fact of [/꼭 오는 영웅 선물도 두 가지/, /일반 판에서 처음 지면 민병이 친구로/, /마지막 북/, /성문 체력이 10으로/, /6장부터는 없어요/, /하던 판이 있어요/, /마칠 때까지 다시 나와요/, /빈 돌 세 칸과 자리를 바꿔요/, /앞장선 병사 한 명도 스핀 없이 바로 전장에 나와요/, /누가 앞장설까\?/, /오늘의 판과 도전, 다른 물레에는 나오지 않아요/, /지난번 일반 판과 다른 대장/]) assert.match(ko, fact);
   assert.doesNotMatch(ko, /연습 스핀 4번만/);
   for (const prefix of ['en', 'ja', '']) {
     const html = text(main(read(prefix, 'support')));
-    for (const fact of [/Two hero gifts are certain/, /your first loss in a Campaign run/, /Last Drum/, /back at 10 health/, /not from Chapter 6 on/, /A game is waiting/]) assert.match(html, fact, prefix);
+    for (const fact of [/Two hero gifts are certain/, /your first loss in a Campaign run/, /Last Drum/, /back at 10 health/, /not from Chapter 6 on/, /A game is waiting/, /come again until you finish them/, /take the place of three blank stones/, /also takes the field without a spin/, /Who leads today\?/, /Today's Game, Challenge and the other wheels do not have this choice/, /differs from your last Campaign run/]) assert.match(html, fact, prefix);
     assert.doesNotMatch(html, /Only the 4 practice spins/, prefix);
   }
 });
@@ -277,10 +297,10 @@ test('the home page no longer announces the retired game as coming', { skip }, (
   }
 });
 
-test('the archive has one card each for Android 1.5.0, 1.4.0 and 1.3.0, dated by the public listing, the newer one first, and none for iOS', async () => {
+test('the archive has one card each for Android 1.6.0, 1.5.0, 1.4.0 and 1.3.0, dated by the public listing, the newer one first, and none for iOS', async () => {
   const { publicArchiveEvents } = await import('../src/data/archive-public.mjs');
   const { archiveReleaseCards } = await import('../src/data/archive-release-cards.mjs');
-  for (const [version, id] of [['1.5.0', '150-20261228'], ['1.4.0', '140-20261225'], ['1.3.0', '130-20261225']]) {
+  for (const [version, id] of [['1.6.0', '160-20261229'], ['1.5.0', '150-20261228'], ['1.4.0', '140-20261225'], ['1.3.0', '130-20261225']]) {
     const { releases, observedAt } = JSON.parse(readFileSync(new URL(`../public/archive-legion-android-${id}.json`, import.meta.url), 'utf8'));
     const { markets } = releases[`pipi-legion-android-${id}`];
     const cards = publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.version === version);
@@ -290,7 +310,7 @@ test('the archive has one card each for Android 1.5.0, 1.4.0 and 1.3.0, dated by
     const copy = JSON.stringify([cards[0].title, cards[0].summary]).toLowerCase();
     assert.deepEqual(BANNED.filter(w => copy.includes(w.toLowerCase())), [], version);
   }
-  assert.deepEqual(archiveReleaseCards.filter(c => c.app === 'pipi-legion').slice(0, 3).map(c => c.version), ['1.5.0', '1.4.0', '1.3.0']);
+  assert.deepEqual(archiveReleaseCards.filter(c => c.app === 'pipi-legion').slice(0, 4).map(c => c.version), ['1.6.0', '1.5.0', '1.4.0', '1.3.0']);
   assert.equal(publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.platform === 'ios').length, 0);
 });
 
@@ -321,11 +341,11 @@ test('the Japanese intro, captions and cards keep ばあちゃん, 魔法使い 
   const lede = read('ja', '').match(/<p class="app-hero-lede"[^>]*>([\s\S]*?)<\/p>/)[1];
   assert.match(lede, /ボクスン<span class="ja-reading-unit"[^>]*>ばあちゃんと<\/span>一緒に/);
   assert.match(lede, /<span class="ja-reading-unit"[^>]*>のみこんだ<\/span>/);
-  // 그림 설명과 기능 카드도 같다. 「ば / あちゃん」(320·390px), 「魔法 / 使い」(1440px에서도), 「第 / 1章」, 「くい / 止め」로 갈라졌다.
+  // 그림 설명과 기능 카드도 같다. 「ば / あちゃん」(320·390px), 「魔法 / 使い」(1440px에서도), 「第 / 1章」, 「くい / 止め」, 「第 / 2ウェーブ」, 「もう / 一度！」(390px)로 갈라졌다.
   // 조사까지 한 덩어리여야 「第1章 / を」처럼 조사가 줄 머리에 오지 않는다.
   const body = [...read('ja', '').matchAll(/<div class="app-shot-(?:label|desc)"[^>]*>[\s\S]*?<\/div>|<article\b[^>]*class="app-feature\b[\s\S]*?<\/article>/g)].map(m => m[0]).join('');
   const units = [...body.matchAll(/<span class="ja-reading-unit"[^>]*>([^<]*)<\/span>/g)].map(m => m[1]);
-  for (const [word, unit] of [['ばあちゃん', /^ばあちゃん[がのと]$/], ['魔法使い', /^魔法使い[がと]$/], ['第1章', /^第1章[のを]$/], ['第1ウェーブ', /^第1ウェーブの$/], ['くい止め', /^くい止め$/]]) {
+  for (const [word, unit] of [['ばあちゃん', /^ばあちゃん[がのと]$/], ['魔法使い', /^魔法使い[がと]$/], ['第1章', /^第1章[のを]$/], ['第1ウェーブ', /^第1ウェーブの$/], ['第2ウェーブ', /^第2ウェーブで$/], ['もう一度！', /^「もう一度！」ですぐに$/], ['くい止め', /^くい止め$/]]) {
     const count = body.split(word).length - 1;
     assert.ok(count > 0, word);
     assert.equal(units.filter(u => unit.test(u)).length, count, word);
@@ -333,8 +353,8 @@ test('the Japanese intro, captions and cards keep ばあちゃん, 魔法使い 
 });
 
 test('the landing version and date come from the public Google Play listing in three markets', { skip }, async () => {
-  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-150-20261228.json', import.meta.url), 'utf8'));
-  const android = releases['pipi-legion-android-150-20261228'].markets;
+  const { releases, observedAt } = JSON.parse(readFileSync(new URL('../public/archive-legion-android-160-20261229.json', import.meta.url), 'utf8'));
+  const android = releases['pipi-legion-android-160-20261229'].markets;
   const { apps } = await import('../src/data/apps.ts');
   assert.deepEqual(Object.keys(android), ['KR', 'JP', 'US']);
   for (const row of Object.values(android)) {

@@ -44,6 +44,7 @@ import hanpok134 from '../../public/archive-hanpok-134-20261228.json' with {type
 import spend101 from '../../public/archive-spend-android-101-20261228.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import legion140 from '../../public/archive-legion-android-140-20261225.json' with {type:'json'};
+import legion160 from '../../public/archive-legion-android-160-20261229.json' with {type:'json'};
 import legion150 from '../../public/archive-legion-android-150-20261228.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import hello114ios from '../../public/archive-hello-ios-114-20261228.json' with {type:'json'};
@@ -1166,6 +1167,23 @@ const gathering132Event = (() => {
  };
 })();
 
+// Who leads: one of three soldiers opens each Campaign run on the Wooden Wheel, with a flag, five faces and a glowing one; a journal page for the first win together.
+const legion160Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(legion160.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:legion160.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('이제 누가 앞장설지 골라요','先頭の兵士を選べるようになりました','Choose who leads'),
+  summary:l(
+   '세 번째 판쯤부터 나무 물레로 일반 판을 시작할 때마다 병사 세 명 중 한 명을 앞장세워요. 고른 병사는 금빛 깃발을 들고 바로 전장으로 뛰어나와요. 물레에 그 병사의 얼굴이 다섯 칸 있고, 하나는 처음부터 빛나서 첫 전투부터 기술을 쓸 수 있어요. 처음 함께 이기면 할멈의 일지에 그 병사 이야기가 한 쪽 생기고, 무료 병사 일곱 명을 앞장세워 모두 이기면 엔딩 그림도 달라져요. 빛나는 칸은 하늘색으로 환해졌고, 첫 막에는 지난번 일반 판과 다른 대장이 나와요. 처음 졌을 때 찾아오는 민병은 물레의 빈 돌 세 칸과 자리를 바꿔 들어오고, 연습 전투는 마칠 때까지 다시 나와요. 너무 어렵던 오늘의 판 65일(2027년 1월 15일부터)도 알맞게 고쳤어요.',
+   '3回目のランあたりから、木の糸車で通常のランを始めるたびに、3人の兵士から先頭の1人を選びます。選んだ兵士は、金色の旗を持ってすぐに戦場へ飛び出します。糸車にはその兵士の顔が5マスあり、1つは最初から光っているので、最初の戦いからスキルを使えます。はじめていっしょに勝つと、ばあちゃんの日記にその兵士のページが増え、無料の兵士7人をそれぞれ先頭にして勝つと、エンディングの絵も変わります。光るマスは水色に輝き、最初の幕のボスは前回の通常のランとは必ず別のボスになります。初めて負けたあとに来る民兵は空き石3マスと入れかわり、練習の戦いは終えるまでまた出ます。難しすぎた「今日のラン」65日分（2027年1月15日以降）も調整しました。',
+   'From about your third run, pick one of three soldiers to lead each Campaign run on the Wooden Wheel. They leap onto the field at once with a gold flag. They have 5 cells on the wheel and 1 glows from the start, so their skill can fire in the first fight. Your first win together adds a page to Granny’s journal, and a win with each of the seven free soldiers in the lead changes the ending picture. Glowing cells now shine light blue, and the first boss always differs from your last Campaign run. The Militia who comes after your first loss takes the place of three blank stones, and the practice fight comes again until you finish it. 65 too-hard dates of Today’s Game, from January 15, 2027, are fairer.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:legion160.observedAt,url:'/archive-legion-android-160-20261229.json'},
+ };
+})();
+
 // The first run: a hero as a gift, a big button that shows the stronger choice, a clear loss screen and one tap to start again.
 const legion150Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(legion150.releases), date=markets.KR.listingUpdated;
@@ -1430,6 +1448,7 @@ export const publicArchiveEvents = [
  bridge123Event,
  ...voyage152Events,
  ...dialogos115Events,
+ legion160Event,
  legion150Event,
  legion140Event,
  legion130Event,
