@@ -38,6 +38,40 @@
       }
     },
     {
+      "id": "pipi-bp-android-114-20261229",
+      "app": "pipi-bp",
+      "platform": "android",
+      "version": "1.1.4",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&gl=KR&hl=ko",
+      "date": "2026-12-29",
+      "observedAt": "2026-12-29",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-29",
+        "basis": "play-updated",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-29",
+      "title": {
+        "ko": "일부 지역에서 스토어가 알려 주는 연령대를 확인해요",
+        "ja": "一部の地域で、ストアが知らせる年齢層を確認します",
+        "en": "Checks the age range your store provides in some regions"
+      },
+      "summary": {
+        "ko": "법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 그 지역에서 18세 미만이거나 연령대를 알려 주지 않으면 사용 통계를 켜지 않아요. 혈압 기록과 다른 기능은 결과와 관계없이 똑같이 쓸 수 있어요.",
+        "ja": "法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。その地域で18歳未満の場合や、年齢層が知らされない場合は、利用統計をオンにしません。血圧の記録やそのほかの機能は、確認の結果にかかわらず同じように使えます。",
+        "en": "In some regions where the law requires it, the app checks on your device the age range your app store provides. There, if you are under 18 or no age range is shared, usage statistics stay off. Logging readings and every other feature work the same either way."
+      },
+      "contentEvidence": {
+        "id": "pipi-bp-android-114-20261229",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-29",
+        "url": "/archive-bp-android-114-20261229.json"
+      }
+    },
+    {
       "id": "gathering-scroll-android-134-20261228",
       "app": "gathering-scroll",
       "platform": "android",

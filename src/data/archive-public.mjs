@@ -64,6 +64,7 @@ import dream110 from '../../public/archive-dream-android-110-20261224.json' with
 import dream111 from '../../public/archive-dream-android-111-20261228.json' with {type:'json'};
 
 import dec24 from '../../public/archive-store-check-20261224.json' with {type:'json'};
+import bp114 from '../../public/archive-bp-android-114-20261229.json' with {type:'json'};
 import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
 
 import lateDec24 from '../../public/archive-late-releases-20261224.json' with {type:'json'};
@@ -1096,6 +1097,23 @@ const tide141Events = (() => {
  ];
 })();
 
+// BP Diary 1.1.4: the store's age range where the law asks for it; nothing else changes on screen.
+const bp114Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(bp114.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:bp114.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('일부 지역에서 스토어가 알려 주는 연령대를 확인해요','一部の地域で、ストアが知らせる年齢層を確認します','Checks the age range your store provides in some regions'),
+  summary:l(
+   '법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 그 지역에서 18세 미만이거나 연령대를 알려 주지 않으면 사용 통계를 켜지 않아요. 혈압 기록과 다른 기능은 결과와 관계없이 똑같이 쓸 수 있어요.',
+   '法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。その地域で18歳未満の場合や、年齢層が知らされない場合は、利用統計をオンにしません。血圧の記録やそのほかの機能は、確認の結果にかかわらず同じように使えます。',
+   'In some regions where the law requires it, the app checks on your device the age range your app store provides. There, if you are under 18 or no age range is shared, usage statistics stay off. Logging readings and every other feature work the same either way.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:bp114.observedAt,url:'/archive-bp-android-114-20261229.json'},
+ };
+})();
+
 // Spending Log 1.0.1: fixes only, plus the store's age range where the law asks for it. Android only.
 const spend101Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(spend101.releases), date=markets.KR.listingUpdated;
@@ -1395,6 +1413,7 @@ export const publicArchiveEvents = [
  ...voyage152Events,
  ...dialogos115Events,
  legion130Event,
+ bp114Event,
  spend101Event,
  gathering134Event,
  gathering133Event,

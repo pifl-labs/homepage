@@ -1385,14 +1385,14 @@ const bp: AppMeta = {
   "stores": {
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp"
   },
-  // Android only. 1.1.3: public/archive-bp-android-releases-20261224.json
+  // Android only. 1.1.4: public/archive-bp-android-114-20261229.json
   "release": {
     "android": {
-      "version": "1.1.3",
-      "updated": "2026-12-24",
-      "checkedAt": "2026-12-24"
+      "version": "1.1.4",
+      "updated": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
-    "checkedAt": "2026-12-24"
+    "checkedAt": "2026-12-29"
   },
   "catalogPreview": false,
   "content": {

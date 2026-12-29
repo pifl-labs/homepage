@@ -465,7 +465,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-hanpok-134-20261228.json','/archive-spend-android-101-20261228.json','/archive-legion-android-130-20261225.json','/archive-hello-android-112-20261224.json','/archive-hello-android-113-20261226.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json','/archive-dream-android-111-20261228.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-hanpok-134-20261228.json','/archive-spend-android-101-20261228.json','/archive-bp-android-114-20261229.json','/archive-legion-android-130-20261225.json','/archive-hello-android-112-20261224.json','/archive-hello-android-113-20261226.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json','/archive-dream-android-111-20261228.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -930,11 +930,13 @@ test('every archive record links to the store page of the app it is filed under'
  }
  assert.equal(checked,publicArchiveEvents.length);
 });
-test('BP Diary has its five public Android releases, and Focus keeps its own iOS 1.3.0',()=>{
+test('BP Diary has its six public Android releases, and Focus keeps its own iOS 1.3.0',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-bp');
- assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.1.3','2026-12-24'],['android','1.1.2','2026-12-23'],['android','1.1.1','2026-12-21'],['android','1.1.0','2026-11-24'],['android','1.0.0','2026-11-05']]);
- assert.deepEqual(apps['pipi-bp'].release.android,{version:'1.1.3',updated:'2026-12-24',checkedAt:'2026-12-24'});
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.1.4','2026-12-29'],['android','1.1.3','2026-12-24'],['android','1.1.2','2026-12-23'],['android','1.1.1','2026-12-21'],['android','1.1.0','2026-11-24'],['android','1.0.0','2026-11-05']]);
+ assert.deepEqual(apps['pipi-bp'].release.android,{version:'1.1.4',updated:'2026-12-29',checkedAt:'2026-12-29'});
  // Readings from other apps are not offered in the EU/EEA, the UK or Switzerland; every language says so.
- for(const [lang,limit] of Object.entries({ko:/EU·EEA와 영국, 스위스에서는 제공하지 않아요/,ja:/EU・EEA、英国、スイスでは利用できません/,en:/except in the EU\/EEA, the UK and Switzerland/})) assert.match(mine[1].summary[lang],limit,lang);
+ for(const [lang,limit] of Object.entries({ko:/EU·EEA와 영국, 스위스에서는 제공하지 않아요/,ja:/EU・EEA、英国、スイスでは利用できません/,en:/except in the EU\/EEA, the UK and Switzerland/})) assert.match(mine[2].summary[lang],limit,lang);
+ // 1.1.4: the age check is limited to the regions whose law asks for it, and readings are never held back.
+ for(const [lang,[limited,same]] of Object.entries({ko:[/법이 요구하는 일부 지역/,/혈압 기록과 다른 기능은 결과와 관계없이/],ja:[/法律で求められる一部の地域/,/血圧の記録やそのほかの機能は、確認の結果にかかわらず/],en:[/some regions where the law requires it/,/Logging readings and every other feature work the same/]})) for(const re of [limited,same]) assert.match(mine[0].summary[lang],re,lang);
  assert.ok(publicArchiveEvents.some(e=>e.app==='pipi-focus'&&e.platform==='ios'&&e.version==='1.3.0'));
 });
