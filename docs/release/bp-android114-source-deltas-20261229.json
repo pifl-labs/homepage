@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "d6c67e0f3b4aae33e7f36d7e1a236d0953275006f0aaf9308a7e7dac61a5edd8",
+    "afterSHA256": "4355e6b1843fcc1979b1cef92cae5e03733fdcd5be092f2f234cf20b43525d52",
+    "deltas": [
+      {
+        "old": "  // Android only. 1.1.3: public/archive-bp-android-releases-20261224.json\n  \"release\": {\n    \"android\": {\n      \"version\": \"1.1.3\",\n      \"updated\": \"2026-12-24\",\n      \"checkedAt\": \"2026-12-24\"\n    },\n    \"checkedAt\": \"2026-12-24\"\n  },",
+        "new": "  // Android only. 1.1.4: public/archive-bp-android-114-20261229.json\n  \"release\": {\n    \"android\": {\n      \"version\": \"1.1.4\",\n      \"updated\": \"2026-12-29\",\n      \"checkedAt\": \"2026-12-29\"\n    },\n    \"checkedAt\": \"2026-12-29\"\n  },"
+      }
+    ]
+  }
+}
