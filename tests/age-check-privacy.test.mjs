@@ -209,3 +209,41 @@ test('gathering-scroll: every language states the store age check, what stays on
     once(15, 'since'); once(15, 'change');
   }
 });
+
+// 혈압 기록: 사용 통계는 기본 꺼짐(동의)이라, 켰더라도 연령 확인 결과가 앞선다는 것까지 적는다. 기록과 다른 기능은 막지 않는다.
+// 표 행·설명 문단·보관 기간을 따로 보아, 한 곳에서 빠져도 다른 곳의 문구로 통과하지 않게 한다.
+// 근거: pipi-bp #32 lib/domain/analytics/app_analytics.dart, data_section.dart(모두 지우기는 연령 확인 결과를 지우지 않는다).
+const bp = {
+  ko: {
+    row: ['스토어가 준 값은 저장하지 않으며', '연령대(일부 지역)', 'Google Play 또는 App Store가 알려 주는 연령대', stored.ko[0], '보호자 승인을 기다리거나 거절된 상태인지(둘을 구분하지 않음)', stored.ko[2], '법이 요구하는 일부 지역에서만', '앱 버전 1.1.4부터', '회사 서버·광고사·분석 도구로 보내지 않음', '기기 자체의 백업에는 포함될 수 있음'],
+    text: ['앱 버전 1.1.4부터, 법이 요구하는 일부 지역에서는', '혈압 기록을 비롯한 앱의 모든 기능을 그대로 쓸 수 있습니다', ...limits.ko.slice(0, 3), '사용 통계 보내기를 켰더라도 이용 통계(Firebase Analytics)를 켜지 않으며, 이미 켜져 있었다면 끕니다', '스토어가 연령대를 앱에 알려 줄지 물을 수 있으며', '다른 지역으로 옮겨도 이 제한이 1년 정도 이어질 수 있습니다'],
+    kept: ['연령대 확인 결과(기기 안): 늦어도 이용자가 앱을 삭제할 때까지', "'모든 데이터 지우기'로는 지워지지 않습니다", '다시 확인하면 바뀌거나 지워질 수 있으며'],
+    page: ['최종 수정: 2026년 12월 29일', '2026년 12월 29일 — 일부 지역의 스토어 연령대 확인', '위젯 표시 정보, 연령대 확인 결과(일부 지역)가', '일부 지역에서는 연령대 확인 결과)가', 'Pro 구매 여부, 연령대 확인 결과(일부 지역)는 남습니다', '앱에 표시되지 않으며, 앱을 삭제하면 지워집니다'],
+  },
+  en: {
+    row: ['does not store the value the store gives', 'Age range (some regions)', 'The age range that Google Play or the App Store provides', stored.en[0], 'whether a guardian approval is pending or was declined (the App does not distinguish the two)', stored.en[2], 'only in some regions where the law requires it', 'from app version 1.1.4', 'Not sent to our servers, advertisers or analytics tools', "may be included in your device's own backups"],
+    text: ['Starting with app version 1.1.4, in some regions where the law requires it', 'including logging your readings, stays available without sharing it', ...limits.en.slice(0, 3), 'stay off even if you turned on "Share usage statistics", and are turned off if they were already on', 'The store may ask whether to share your age range', 'this limit may continue for about a year even if you move to another region'],
+    kept: ['Result of the age range check (on your device): until you delete the App at the latest', '"Delete all data" in the App does not remove it', 'A later check may change or remove it'],
+    page: ['Last updated: December 29, 2026', 'December 29, 2026 — added the store age range check', 'widget content and, in some regions, the result of the age range check are included', 'settings and, in some regions, the result of the age range check) is included', 'your Pro purchase and, in some regions, the result of the age range check remain', 'is not shown in the App and is removed when you delete the App'],
+  },
+  ja: {
+    row: ['ストアから受け取った値は保存せず', '年齢層(一部の地域)', 'Google PlayまたはApp Storeが知らせる年齢層', stored.ja[0], '保護者の承認待ち、または承認されなかった状態かどうか(両者は区別しない)', stored.ja[2], '法律で求められる一部の地域でのみ', 'バージョン1.1.4から', '当社のサーバー・広告会社・分析ツールには送信しない', '端末自体のバックアップに含まれることがある'],
+    text: ['バージョン1.1.4から、法律で求められる一部の地域では', '血圧の記録を含むアプリのすべての機能をそのまま利用できます', ...limits.ja.slice(0, 3), '「利用統計を送信」をオンにしていても、利用統計(Firebase Analytics)を有効にせず、すでに有効だった場合は停止します', '知らせるかどうかをストアがたずねることがありますが', '別の地域に移っても、この制限が1年ほど続くことがあります'],
+    kept: ['年齢層の確認結果(端末内)：遅くともアプリを削除するまで', '「すべてのデータを削除」では消去されません', '再び確認すると変わったり消去されたりすることがあります'],
+    page: ['最終更新日：2026年12月29日', '2026年12月29日 — 一部の地域におけるストアの年齢層の確認', 'ウィジェットの表示情報、年齢層の確認結果(一部の地域)が', '一部の地域では年齢層の確認結果)が', 'Proの購入の有無、年齢層の確認結果(一部の地域)は残ります', 'アプリに表示されず、アプリを削除すると消去されます'],
+  },
+};
+test('pipi-bp: every language states the store age check and that it overrides the usage statistics switch', () => {
+  for (const [lang, path] of pages('pipi-bp')) {
+    const html = source(path), text = part => part.replace(/<[^>]+>/g, '');
+    const one = (tag, phrase) => {
+      const found = [...html.matchAll(new RegExp(`<${tag}>[\\s\\S]*?</${tag}>`, 'g'))].map(m => text(m[0])).filter(t => t.includes(phrase));
+      assert.equal(found.length, 1, `${path}: <${tag}> 하나 — ${phrase}`);
+      return found[0];
+    };
+    const parts = { row: one('tr', bp[lang].row[0]), text: one('p', bp[lang].text[0]), kept: one('li', bp[lang].kept[0]), page: text(html) };
+    for (const [part, phrases] of Object.entries(bp[lang])) for (const phrase of phrases) assert.ok(parts[part].includes(phrase), `${path} ${part}: ${phrase}`);
+    // 이 앱에는 광고도 추적도 없다. 다른 앱의 광고·추적 제한 문장을 옮겨 적으면 사실과 달라진다.
+    assert.doesNotMatch(parts.text, /AdMob|추적|tracking|トラッキング/, `${path}: 이 앱에 없는 광고·추적 제한`);
+  }
+});
