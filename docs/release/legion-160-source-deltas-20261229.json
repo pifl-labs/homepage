@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
     "beforeSHA256": "d6c67e0f3b4aae33e7f36d7e1a236d0953275006f0aaf9308a7e7dac61a5edd8",
-    "afterSHA256": "d91071c171ee45c8d2810af90cc909962aa440758c54cbe6b360ca7a14ce045a",
+    "afterSHA256": "4dda426df4047d3c81409838c3990e3693cd66efe26d1c1ec249f353f1b96929",
     "deltas": [
       {
         "old": "// 근거 = 공개 Google Play 페이지(한·일·미, public/archive-legion-android-130-20261225.json)의 소개 글과 휴대폰 스크린샷. 게임 언어는 한국어·영어·일본어(1.0.8부터).",
@@ -69,7 +69,7 @@
       },
       {
         "old": "        { icon: 'fa-eye', title: '확률은 보여 주고, 속도는 내 마음대로', desc: '물레 보기에서 칸마다 나올 확률과 지금 붙은 보정을 볼 수 있어요. 첫 판 1웨이브의 연습 스핀 4번은 결과가 정해져 있고, 그 뒤의 연습 보정은 한 칸만 놓아 줘요. 광고와 랜덤 판매가 없고 계정 없이 시작해요. 오토, 2배속, 모션 줄이기, 큰 글자를 지원해요.' },",
-        "new": "        { icon: 'fa-eye', title: '확률은 보여 주고, 속도는 내 마음대로', desc: '물레 보기에서 칸마다 나올 확률과 지금 붙은 보정을 볼 수 있어요. 첫 판 1웨이브의 연습 스핀 4번은 결과가 정해져 있고, 마칠 때까지 다시 나와요. 영웅 선물 두 가지도 운에 맡기지 않아요. 처음 싸우는 2웨이브에 아직 영웅이 없으면 내가 고른 영웅을 할멈이 선물하고, 처음 진 뒤에 오는 새 친구 민병도 영웅을 데려와요. 그 밖의 연습 보정은 한 칸만 놓아 줘요. 광고와 랜덤 판매가 없고 계정 없이 시작해요. 오토, 2배속, 모션 줄이기, 큰 글자를 지원해요.' },"
+        "new": "        { icon: 'fa-eye', title: '확률은 보여 주고, 속도는 내 마음대로', desc: '물레 보기에서 칸마다 나올 확률과 지금 붙은 보정을 볼 수 있어요. 첫 판 1웨이브의 연습 스핀 4번은 결과가 정해져 있고, 마칠 때까지 다시 나와요. 영웅 선물 두 가지도 운에 맡기지 않아요. 처음 싸우는 2웨이브에 아직 영웅이 없으면 내가 고른 영웅을 할멈이 선물하고, 처음 진 뒤에 오는 새 친구 민병을 고르면 영웅이 한 명 더 와요. 그 밖의 연습 보정은 한 칸만 놓아 줘요. 광고와 랜덤 판매가 없고 계정 없이 시작해요. 오토, 2배속, 모션 줄이기, 큰 글자를 지원해요.' },"
       },
       {
         "old": "        { file: 'wheat-130', label: '黄金の麦畑でカカシの王と戦う軍団', desc: '無料の第2章です。盾兵と剣士が横一列にならび、わらハリネズミをくい止めます。' },",
@@ -89,7 +89,7 @@
       },
       {
         "old": "        { file: 'loot-130', label: '3つの戦利品から1つを選ぶ画面', desc: '弓兵のマスを増やすか、いくさ太鼓を入れるか、盾兵のレベルを上げるかを選びます。' },",
-        "new": "        { file: 'lead-160', label: '先頭の兵士を選ぶ3枚のカード', desc: '3回目のランあたりから、木の糸車で通常のランを始めるたびに選びます。カードにはその兵士のスキルと5マスの顔がかかれていて、1つは最初から光っています。' },"
+        "new": "        { file: 'lead-160', label: '先頭の兵士を選ぶ3枚のカード', desc: '3回目のランあたりから、木の糸車で通常のランを始めるたびに選びます。カードにはその兵士のスキルと顔5マスが描かれていて、1つは最初から光っています。' },"
       },
       {
         "old": "        { file: 'snow-130', label: '雪のとうげに立ちふさがる雪男', desc: '製品版の第3〜8章で出会う新しいボスです。雪だまっこたちと一緒に現れます。' },",
@@ -125,7 +125,7 @@
       },
       {
         "old": "        { icon: 'fa-eye', title: '確率は見える、速さは選べる', desc: '「糸車を見る」で、マスごとの確率といまの補正を見られます。最初のランの第1ウェーブの練習スピン4回は結果が決まっていて、それ以降の練習の補正は1マスだけです。広告もランダム販売もなく、アカウントなしで始められます。オート、2倍速、動きを減らす、大きな文字に対応しています。' },",
-        "new": "        { icon: 'fa-eye', title: '確率は見える、速さは選べる', desc: '「糸車を見る」で、マスごとの確率といまの補正を見られます。最初のランの第1ウェーブの練習スピン4回は結果が決まっていて、終えるまでまた出ます。英雄の贈り物2つも、運まかせではありません。初めて戦う第2ウェーブでまだ英雄がいなければ、選んだ英雄をばあちゃんが贈ってくれます。初めて負けたあとに来る新しい仲間の民兵も、英雄を連れてきます。それ以外の練習の補正は1マスだけです。広告もランダム販売もなく、アカウントなしで始められます。オート、2倍速、動きを減らす、大きな文字に対応しています。' },"
+        "new": "        { icon: 'fa-eye', title: '確率は見える、速さは選べる', desc: '「糸車を見る」で、マスごとの確率といまの補正を見られます。最初のランの第1ウェーブの練習スピン4回は結果が決まっていて、終えるまで何度でも出ます。英雄の贈り物2つも、運まかせではありません。初めて戦う第2ウェーブでまだ英雄がいなければ、選んだ英雄をばあちゃんが贈ってくれます。初めて負けたあとに来る新しい仲間の民兵を選ぶと、英雄がもう1人来ます。それ以外の練習の補正は1マスだけです。広告もランダム販売もなく、アカウントなしで始められます。オート、2倍速、動きを減らす、大きな文字に対応しています。' },"
       },
       {
         "old": "        { file: 'wheat-130', label: 'The army faces Flap the Scarecrow in the golden wheat field', desc: 'Free Chapter 2. Shieldbearers and swordsmen stand side by side against the straw hedgehogs.' },",
@@ -181,7 +181,7 @@
       },
       {
         "old": "        { icon: 'fa-eye', title: 'Clear odds, your own pace', desc: 'Wheel view shows the odds of every cell and any assist at work. The four practice spins in wave 1 of your first run are scripted; later practice assists place just one cell. No ads, no random sales and no account needed to play. Auto, 2× speed, Reduce Motion and large text are built in.' },",
-        "new": "        { icon: 'fa-eye', title: 'Clear odds, your own pace', desc: 'Wheel view shows the odds of every cell and any assist at work. The four practice spins in wave 1 of your first run are scripted, and they come again until you finish them. Two hero gifts are not left to chance: Granny gives you one of your choice if you have none when you first fight wave 2, and your new friend after your first loss, the Militia, brings one more. Other practice assists place just one cell. No ads, no random sales and no account needed to play. Auto, 2× speed, Reduce Motion and large text are built in.' },"
+        "new": "        { icon: 'fa-eye', title: 'Clear odds, your own pace', desc: 'Wheel view shows the odds of every cell and any assist at work. The four practice spins in wave 1 of your first run are scripted, and they come again until you finish them. Two hero gifts are not left to chance: Granny gives you one of your choice if you have none when you first fight wave 2, and choosing the Militia, your new friend after your first loss, brings one more. Other practice assists place just one cell. No ads, no random sales and no account needed to play. Auto, 2× speed, Reduce Motion and large text are built in.' },"
       }
     ]
   },

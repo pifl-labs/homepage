@@ -1,5 +1,7 @@
 # Spinfantry (물레 군단) 1.5.0, 2026-12-28
 
+> Never published. This describes a draft of the pages for 1.5.0; they went from 1.3.0 straight to 1.6.0, so read [the 1.6.0 note](homepage-legion-160-20261229.md) for what the site says. Only the 1.4.0 and 1.5.0 archive cards described here are in use.
+
 Google Play serves 1.5.0 in KR, JP and US. Evidence: [the public listings](../../public/archive-legion-android-150-20261228.json), read at 19:14 KST on 2026-12-28. The homepage links Google Play and the browser demo only.
 
 | Version | Google Play date | Basis | Homepage |
