@@ -16,6 +16,10 @@ const sharedReleasePairs = [
  // KanaSprout 1.1.3 and 1.1.2: the same notes on both stores in all three languages.
  ['pipi-hello-android-113-20261226','pipi-hello-ios-113-20261227'],
  ['pipi-hello-android-112-20261224','pipi-hello-ios-112-20261226'],
+ // Haru 1.6.0: the same notes in all three languages on both stores, from one build of the app.
+ ['haru-android-160-20261228','haru-ios-160-20261229'],
+ // Haru 1.5.1: the same change on both stores; the notes differ only in the store's name.
+ ['haru-android-151-20261226','haru-ios-151-20261227'],
  // The shared dinner-table scope is confirmed in Apple notes and Haru's versioned release.
  ['haru-android-150-20261224','haru-ios-150-20261224'],
 

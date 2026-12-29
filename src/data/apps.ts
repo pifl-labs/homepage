@@ -1779,9 +1779,9 @@ const haru: AppMeta = {
   stores: { ios: haru100Evidence.markets.KR.storeUrl, android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.haru' },
   iosStorefront: 'KR',
   release: {
-    // 2026-12-27 공개 확인: docs/release/haru-store-20261227.json
-    ios: { version: '1.5.1', updated: '2026-12-27', checkedAt: '2026-12-27' },
-    android: { version: '1.5.1', updated: '2026-12-26', checkedAt: '2026-12-27' },
+    // 2026-12-29 공개 확인: docs/release/haru-store-20261229.json
+    ios: { version: '1.6.0', updated: '2026-12-29', checkedAt: '2026-12-29' },
+    android: { version: '1.6.0', updated: '2026-12-28', checkedAt: '2026-12-29' },
     since: haru100Evidence.markets.KR.dateKST, checkedAt: haru100Evidence.checkedAt,
   },
   catalogPreview: false,

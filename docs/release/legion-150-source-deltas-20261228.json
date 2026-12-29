@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
-    "beforeSHA256": "e217d06bc89f726348c10da62930e0c6d1f475f2429b58e38f4e06623c520846",
-    "afterSHA256": "b38f6e0d218f1fff53fc43440362474541b24086ca502a26e0d1cb8a8cc5e682",
+    "beforeSHA256": "d6c67e0f3b4aae33e7f36d7e1a236d0953275006f0aaf9308a7e7dac61a5edd8",
+    "afterSHA256": "5893d5f963b9933641dadd5d7bbb141076a05412a9f1e7125b3cc255c4c41e73",
     "deltas": [
       {
         "old": "// 근거 = 공개 Google Play 페이지(한·일·미, public/archive-legion-android-130-20261225.json)의 소개 글과 휴대폰 스크린샷. 게임 언어는 한국어·영어·일본어(1.0.8부터).",

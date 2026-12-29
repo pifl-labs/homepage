@@ -615,7 +615,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
    continue;
   }
-  if(e.contentEvidence?.url==='/archive-late-releases-20261224.json') {
+  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id];
    assert.ok(r,e.id);
@@ -836,6 +836,20 @@ test('Photo Outlines Android 1.4.2: an Android-only card while the App Store ser
   assert.ok(android.releaseNotes[lang].replace(/'/g,'’').includes(term),lang+' notes '+term);
  }
  assert.deepEqual(liveApps.find(a=>a.slug==='pipi-draw').release.android,{version:'1.4.2',updated:android.date,checkedAt:observedAt});
+});
+test('Haru 1.6.0 and 1.5.1: one card each, with the date and source of each store',()=>{
+ const byCard=id=>archiveReleaseCards.find(c=>c.id===id).releases.map(r=>[r.platform,r.publication.date,r.publication.basis]);
+ const proof=JSON.parse(read('public/archive-haru-releases-20261229.json'));
+ for(const [v,ios,android] of [['1.6.0','2026-12-29','2026-12-28'],['1.5.1','2026-12-27','2026-12-26']]) {
+  assert.deepEqual(byCard(`haru-shared-${v}`),[['ios',ios,'ios-released-kst'],['android',android,'play-first-observed']]);
+  for(const e of versions('haru','ios',v).concat(versions('haru','android',v))) {
+   const r=proof.releases[e.id];
+   assert.ok(Object.values(r.markets).every(m=>m.version===v&&m.releaseNotes.trim()));assert.equal(e.region,'KR · JP · US');
+   if(e.platform==='ios')assert.ok(Object.values(r.markets).every(m=>m.releaseTimestamp===e.publication.timestamp));
+  }
+ }
+ // Play records are held back only where the store checks ages.
+ assert.match(versions('haru','ios','1.5.1')[0].summary.ko,/일부 지역.*플레이 기록을 보내지 않아요/);
 });
 test('KanaSprout 1.1.4 is an App Store card only until Google Play serves it',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.4');
