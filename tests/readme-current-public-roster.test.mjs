@@ -13,5 +13,8 @@ test('current README directory gives all16 actual Android packages and11 KR iOS 
  assert.match(section,/not proof of identical platform features or a device test/);
 });
 test('all earlier README snapshots and resources remain byte-exact',()=>{
- assert.equal(createHash('sha256').update(text.replace(section,'')).digest('hex'),'89936c04d81a40182904785570882501eab0e96c2912b8fe1e99469d76516865');
+ // Exclude only the new four-line activity and its added separators; hangul-paper-ja.test.mjs covers it.
+ const hangulPaperBlock=/\n\*\*日本語でハングルの形あそび:\*\* .+\n(?:.+\n){3}\n/;
+ const historicalText=text.replace(section,'').replace(hangulPaperBlock,'');
+ assert.equal(createHash('sha256').update(historicalText).digest('hex'),'89936c04d81a40182904785570882501eab0e96c2912b8fe1e99469d76516865');
 });
