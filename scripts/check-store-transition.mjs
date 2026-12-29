@@ -68,7 +68,6 @@ const dream111 = dreamStore.releases['pipi-dream-android-111-20261228'].markets.
 // 2026-12-25: Spinfantry (pipi-legion) 1.3.0, public listing read in KR/JP/US.
 const legionStore = exactPlayReceipt('archive-legion-android-130-20261225.json');
 const legion130 = legionStore.releases['pipi-legion-android-130-20261225'].markets.KR;
-// 2026-12-24: BP Diary 1.1.3 (7), Play production release history plus the public listing in KR/JP/US.
 // 2026-12-29: BP Diary (pipi-bp) 1.1.4, public listing read in KR/JP/US.
 const bpStore = exactPlayReceipt('archive-bp-android-114-20261229.json');
 const bp114 = bpStore.releases['pipi-bp-android-114-20261229'].markets.KR;

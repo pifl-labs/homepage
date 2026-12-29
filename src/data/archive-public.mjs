@@ -1104,7 +1104,7 @@ const bp114Event = (() => {
   id,app,platform,version,kind:'released',source:'public-store',
   url:markets.KR.url,date,observedAt:bp114.observedAt,region:archivedMarkets(markets),
   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
-  title:l('일부 지역에서 스토어의 연령대를 확인해요','一部の地域でストアの年齢層を確認します','Checks the store’s age range in some regions'),
+  title:l('일부 지역에서 스토어가 알려 주는 연령대를 확인해요','一部の地域で、ストアが知らせる年齢層を確認します','Checks the age range your store provides in some regions'),
   summary:l(
    '법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 그 지역에서 18세 미만이거나 연령대를 알려 주지 않으면 사용 통계를 켜지 않아요. 혈압 기록과 다른 기능은 결과와 관계없이 똑같이 쓸 수 있어요.',
    '法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。その地域で18歳未満の場合や、年齢層が知らされない場合は、利用統計をオンにしません。血圧の記録やそのほかの機能は、確認の結果にかかわらず同じように使えます。',
