@@ -1783,8 +1783,8 @@ const haru: AppMeta = {
   stores: { ios: haru100Evidence.markets.KR.storeUrl, android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.haru' },
   iosStorefront: 'KR',
   release: {
-    // iOS 1.6.0: docs/release/haru-store-20261229.json. Android 1.7.0: public/archive-company-audit-20261230.json.
-    ios: { version: '1.6.0', updated: '2026-12-29', checkedAt: '2026-12-29' },
+    // iOS 1.7.0: docs/release/haru-store-20261231.json. Android 1.7.0: public/archive-company-audit-20261230.json.
+    ios: { version: '1.7.0', updated: '2026-12-31', checkedAt: '2026-12-31' },
     android: { version: '1.7.0', updated: '2026-12-30', checkedAt: '2026-12-30' },
     since: haru100Evidence.markets.KR.dateKST, checkedAt: haru100Evidence.checkedAt,
   },

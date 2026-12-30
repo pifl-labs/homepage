@@ -1,0 +1,47 @@
+{
+ "observedAt": "2026-12-31",
+ "scope": "Public App Store Lookup in Korea, Japan and the United States for Haru Seasons 1.7.0. The notes match the Google Play notes of the same version in all three languages; the Google Play record is in archive-company-audit-20261230.json.",
+ "releases": {
+  "haru-ios-170-20261231": {
+   "app": "haru",
+   "platform": "ios",
+   "version": "1.7.0",
+   "build": "70",
+   "date": "2026-12-31",
+   "basis": "ios-released-kst",
+   "timestamp": "2026-12-30T19:34:20Z",
+   "observedAt": "2026-12-31",
+   "dateSource": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software",
+   "markets": {
+    "KR": {
+     "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+     "version": "1.7.0",
+     "releaseTimestamp": "2026-12-30T19:34:20Z",
+     "releaseNotes": "「눈 감고 산책」이 생겼어요.\n\n여섯 살 가을, 집에 오면 하루가 손을 내밀어요. 화면에 손가락을 대고 있으면 눈이 감기고, 하루가 그 손을 잡고 걸어요. 손가락을 떼면 눈이 떠져요. 거기가 도착한 곳이에요.\n\n정하는 건 언제 눈을 뜰지 하나예요. 어디로 가는지는 이야기마다 달라요.\n\n지금 이야기가 여섯 살 가을을 지났다면, 다음 이야기에서 만날 수 있어요. 그림을 받는 중이라는 표시가 저녁 식탁 위에 겹쳐 보이던 것도 고쳤어요."
+    },
+    "JP": {
+     "url": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%AB%E3%81%AE%E5%AD%A3%E7%AF%80-%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E8%82%B2%E6%88%90%E3%82%B2%E3%83%BC%E3%83%A0/id6832961707",
+     "version": "1.7.0",
+     "releaseTimestamp": "2026-12-30T19:34:20Z",
+     "releaseNotes": "「目をつぶっておさんぽ」が加わりました。\n\n6歳の秋、おうちに帰ると、ハルが手をさし出します。画面に指をのせているあいだは目が閉じて、ハルが手を引いて歩いてくれます。指をはなすと、目が開きます。そこが、着いた場所です。\n\n決めるのは、いつ目を開けるかだけ。どこに着くかは、物語ごとに変わります。\n\nいまの物語が6歳の秋を過ぎているときは、次の物語で楽しめます。「イラスト受信中」の表示が「夕ごはんの食卓」に重なっていたのも直しました。"
+    },
+    "US": {
+     "url": "https://apps.apple.com/us/app/haru-seasons-cozy-life-sim/id6832961707",
+     "version": "1.7.0",
+     "releaseTimestamp": "2026-12-30T19:34:20Z",
+     "releaseNotes": "New: a walk with your eyes closed.\n\nCome home in the autumn when Haru is six, and she'll hold out her hand. Keep a finger on the screen and your eyes stay closed while she leads the way. Lift it, and your eyes open. Wherever you are, that's where you've arrived.\n\nAll you decide is when to look. Where you end up can change from story to story.\n\nIf your story is already past that autumn, you'll find the walk in your next one. We also fixed the download badge covering the dinner table."
+    }
+   },
+   "title": {
+    "ko": "하루와 눈 감고 산책",
+    "ja": "ハルと目を閉じてお散歩",
+    "en": "A walk with Haru, eyes closed"
+   },
+   "summary": {
+    "ko": "여섯 살 가을에 화면을 누르고 있으면 하루가 손을 잡고 걸어요. 손을 떼면 눈이 떠지고 도착한 장소를 만나요. 이미 그 계절을 지나면 다음 이야기에서 즐길 수 있어요.",
+    "ja": "6歳の秋、画面を押している間はハルが手を引いて歩きます。指を離すと目を開け、着いた場所がわかります。その季節を過ぎた場合は次の物語で楽しめます。",
+    "en": "In the autumn of age six, hold the screen to walk hand in hand with Haru. Lift your finger to open your eyes and discover where you arrived. If that season has passed, meet the scene in your next story."
+   }
+  }
+ }
+}

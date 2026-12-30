@@ -30,7 +30,8 @@ const sharedReleasePairs = [
  ['pipi-hello-android-114-20261230','pipi-hello-ios-114-20261228'],
  ['pipi-hello-android-113-20261226','pipi-hello-ios-113-20261227'],
  ['pipi-hello-android-112-20261224','pipi-hello-ios-112-20261226'],
- // Haru 1.6.0: the same notes in all three languages on both stores, from one build of the app.
+ // Haru 1.7.0 and 1.6.0: the same notes in all three languages on both stores, from one build of the app each.
+ ['haru-android-170-20261230','haru-ios-170-20261231'],
  ['haru-android-160-20261228','haru-ios-160-20261229'],
  // Haru 1.5.1: the same change on both stores; the notes differ only in the store's name.
  ['haru-android-151-20261226','haru-ios-151-20261227'],
