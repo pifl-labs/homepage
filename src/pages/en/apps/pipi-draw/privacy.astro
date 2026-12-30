@@ -76,7 +76,7 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                         </tr>
                         <tr>
                             <td>Advertising Identifier</td>
-                            <td>Ad ID (IDFA/AAID), coarse location (country level), device info (OS, model, language)</td>
+                            <td>Ad ID (IDFA/AAID), coarse location (country level), device info (OS, model, language), ad interaction data (such as ads shown or tapped)</td>
                             <td>Collected automatically by the Google AdMob SDK when ads load (the iOS advertising ID only if you allow tracking; in regions where ad consent is requested, after the consent screen)</td>
                         </tr>
                         <tr>
@@ -131,7 +131,7 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                 </ul>
 
                 <h2>5. Disclosure to Third Parties</h2>
-                <p>We do not sell, trade, or transfer your personal information to third parties except as required by law or with your explicit consent.</p>
+                <p>We do not sell your personal information for money. We also do not disclose it to third parties except as described in this policy, as required by law, or with your consent. However, Google AdMob, which shows ads in the App, collects the advertising identifier and ad interaction data (such as which ads are shown or tapped) directly from your device, and Google may also use it for its own services under its own policies. Making this information available to Google and its advertising partners for personalized ads may count as "selling" or "sharing" under the laws of California and some other US states. Section 8 explains how to opt out.</p>
 
                 <h2>6. Processing Entrustment</h2>
                 <table>
@@ -182,8 +182,15 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                 <h2>8. Advertising Identifier and Tracking Consent</h2>
                 <p>The App displays advertisements via Google AdMob and may collect advertising identifiers (IDFA/AAID) for this purpose. No ads are shown while you are drawing or coloring, so as not to disrupt your focus.</p>
                 <ul>
-                    <li><strong>iOS users</strong>: On first launch, you will see Apple's App Tracking Transparency (ATT) prompt to choose whether to allow tracking. <strong>If denied, only non-personalized ads will be shown.</strong></li>
+                    <li><strong>iOS users</strong>: On first launch, you will see Apple's App Tracking Transparency (ATT) prompt to choose whether to allow tracking. <strong>If you deny it, the advertising ID (IDFA) is not used.</strong> Google may still tailor ads based on activity within our apps. You can change this later in Settings → Privacy &amp; Security → Tracking.</li>
                     <li><strong>Android users</strong>: You can opt out via Settings → Google → Ads → "Delete advertising ID" or "Opt out of ad personalization".</li>
+                </ul>
+                <p>Depending on your region, you can also choose in the App how your information is used for ads.</p>
+                <ul>
+                    <li><strong>EEA, UK and Switzerland</strong>: Google's consent form asks whether you agree to personalized ads and to storing or accessing information on your device for ads. The form also lists the advertising partners that may receive information. If you refuse only personalized ads, non-personalized ads may be shown. If you refuse storing or accessing information on your device, only limited ads, which use less information, or no ads may be shown.</li>
+                    <li><strong>California and some other US states with privacy laws</strong>: You can opt out of the "sale" or "sharing" of personal information for personalized ads (Do Not Sell or Share My Personal Information). This notice does not open by itself, so please open it from the menu below. If you opt out, only non-personalized ads are shown.</li>
+                    <li><strong>Changing your choice</strong>: If Google determines that you are in one of the European regions or US states above, "Ad privacy choices" appears in the App's Settings. You can change your choice there at any time. This menu is not shown while ads are off because of the age range limit or until the consent check is complete.</li>
+                    <li><strong>Android in other regions</strong>: Ads may be personalized without asking you first. You can stop your advertising ID from being passed on with the device settings described above.</li>
                 </ul>
                 <p>For details on Google AdMob's data processing, see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
@@ -260,7 +267,7 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                             <td>Google LLC (AdMob)</td>
                             <td>United States</td>
                             <td>Mobile ad serving</td>
-                            <td>Ad identifier, device info, anonymous user identifier (rewarded ads)</td>
+                            <td>Ad identifier, device info, ad interaction data, anonymous user identifier (rewarded ads)</td>
                         </tr>
                         <tr>
                             <td>Apple Inc.</td>
@@ -313,9 +320,9 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                 <ul>
                     <li><strong>Items</strong>: device identifiers such as the advertising ID (IDFA/AAID); IP address (which may be used to estimate approximate location); app and ad interaction information (app launches, taps, video views, ads seen); performance and diagnostic information. When you watch a rewarded ad to get a free conversion, the anonymous user identifier is also passed on so that the reward can be confirmed.</li>
                     <li><strong>When and how</strong>: each time the App loads or shows an ad, the Google Mobile Ads SDK in the App sends it directly to Google's servers (not through our server). On iOS we first ask whether you allow tracking (ATT), and in regions where ad consent is required, ads are requested only after the consent screen.</li>
-                    <li><strong>Purpose</strong>: serving and measuring ads; confirming that a rewarded ad was watched (one free conversion).</li>
+                    <li><strong>Purpose</strong>: serving, personalizing and measuring ads; use by Google for its own services under its own policies (see Section 5); confirming that a rewarded ad was watched (one free conversion).</li>
                     <li><strong>Retention</strong>: under Google's Privacy Policy. Google states that it anonymizes advertising data in server logs by removing part of the IP address after 9 months and cookie information after 18 months (provider policy).</li>
-                    <li><strong>How to refuse and its effect</strong>: if you deny tracking on iOS or delete your advertising ID on Android, the advertising ID is not passed on (see Section 8). In regions where ad consent is requested, you can change your choice at any time in Settings ("Ad privacy choices"). In regions where ad consent is not requested (such as Korea), IP addresses, usage information, and the like are sent when ads load, and this cannot be turned off separately in the App. If you do not watch rewarded ads, the anonymous user identifier is not passed on. The App's features remain available; if ads cannot be loaded because you have not consented, only the free conversion earned by watching a rewarded ad is unavailable.</li>
+                    <li><strong>How to refuse and its effect</strong>: if you deny tracking on iOS or delete your advertising ID on Android, the advertising ID is not passed on (see Section 8). In regions where ad consent is requested, and in US states where you can opt out (see Section 8), you can change your choice at any time in Settings ("Ad privacy choices"). In other regions (such as Korea), IP addresses, usage information, and the like are sent when ads load, and this cannot be turned off separately in the App. If you do not watch rewarded ads, the anonymous user identifier is not passed on. The App's features remain available; if ads cannot be loaded because you have not consented, only the free conversion earned by watching a rewarded ad is unavailable.</li>
                 </ul>
 
                 <h3>Transfer details: Apple Inc.</h3>
@@ -345,13 +352,13 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('en');
                 </ul>
 
                 <h2>16. GDPR (European Economic Area)</h2>
-                <p>If you are located in the EEA, you have additional rights under the General Data Protection Regulation, including the right to access, rectify, erase, restrict processing, data portability, and object to processing. Contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
+                <p>If you are located in the EEA, you have additional rights under the General Data Protection Regulation, including the right to access, rectify, erase, restrict processing, data portability, and object to processing. Section 8 describes how to choose whether your information is used for personalized ads and how to change that choice. Contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
 
                 <h2>17. Changes to this Policy</h2>
                 {sameDay ? (
-                <p>This Privacy Policy is effective as of {effectiveDate} (changes: OpenAI added as an AI photo conversion provider; Google Gemini retention and connection method (Gemini API) corrected; overseas transfer details — contact, items, timing and method, purpose, retention, and how to refuse — added for every recipient; conversion job records and AI result reports added with their retention; automatic collection of analytics, error, and ad data stated and photo upload sizes corrected; point pack and premium subscription purchases, which the App does not offer, removed; previous version effective {previousDate}). Any changes will be announced on this page.</p>
+                <p>This Privacy Policy is effective as of {effectiveDate} (changes: how the App checks the age range from your app store and what stays on your device added (Section 2); limits on ads, analytics, AI and conversion pack purchases by age range added (Section 13); explanation of "selling" and "sharing" of ad information added (Section 5); ad choices by region and how to change them added (Section 8); descriptions of what is collected for ads and why (Sections 2 and 14) and of ads after you deny tracking on iOS (Section 8) corrected to match how the App works; previous version effective {previousDate}). Any changes will be announced on this page.</p>
                 ) : (
-                <p>This Privacy Policy is effective as of {effectiveDate} (changes: how the App checks the age range from your app store and what stays on your device added (Section 2); limits on ads, analytics, AI and conversion pack purchases by age range added (Section 13); previous version effective {previousDate}). Any changes will be announced on this page.</p>
+                <p>This Privacy Policy is effective as of {effectiveDate} (changes: explanation of "selling" and "sharing" of ad information added (Section 5); ad choices by region and how to change them added (Section 8); descriptions of what is collected for ads and why (Sections 2 and 14) and of ads after you deny tracking on iOS (Section 8) corrected to match how the App works; previous version effective {previousDate}). Any changes will be announced on this page.</p>
                 )}
             </div>
         </div>

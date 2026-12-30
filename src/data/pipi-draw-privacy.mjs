@@ -1,29 +1,22 @@
 // 밑그림(PiPi Draw) 개인정보처리방침의 시행일 — 4개 언어 페이지(ko·ja·en·루트)의 머리말과 맺음 조항이 함께 쓴다.
 //
-// 지금 공개된 판은 #69 로, 시행일은 2026-10-01 이고 이전 방침 시행일은 2026-06-04 이다.
-// 이 판을 고치는 PR 을 게시하는 날(한국시간)에 따라 세 가지가 함께 정해진다.
-//   1) 10월 1일 안에 게시하면 같은 판을 고쳐 쓰는 것이다.
-//      - 시행일: 2026-10-01
-//      - 이전 방침 시행일: 2026-06-04
-//      - 변경 내용: 2026-06-04 판에서 바뀐 것 전체(#69 + 이번 PR). 페이지에서 sameDay 쪽 문단이 나온다.
-//   2) 10월 2일 이후에 게시하면 새 판이다.
-//      - 시행일: 게시일
-//      - 이전 방침 시행일: 2026-10-01
-//      - 변경 내용: 이번 PR 분만. 페이지에서 later 쪽 문단이 나온다.
+// 이 판(2026-12-30): 광고 정보의 '판매·공유' 설명, 지역별 광고 선택과 바꾸는 방법, 광고를 위해 수집하는 항목·목적과
+// iOS 에서 추적을 거부했을 때의 광고 설명. 그 전에 공개된 판은 2026-12-26(스토어 연령대 확인)이고, 그 판의 이전 시행일은 2026-10-01 이다.
 //
-// 2026-12-26 판: 스토어가 알려 주는 연령대의 확인 방법과 연령대에 따른 제한을 더했다(later 문단, 이전 시행일 2026-10-01).
+// 고치는 PR 을 게시하는 날(한국시간)에 따라 세 가지가 함께 정해진다.
+//   1) LIVE_EFFECTIVE_DATE 와 같은 날이면 그 판을 고쳐 쓰는 것이다. 이전 시행일 = LIVE_PREVIOUS_DATE, 변경 내용 = sameDay 문단(그 판 + 이번 PR).
+//   2) 그 뒤면 새 판이다. 시행일 = 게시일, 이전 시행일 = LIVE_EFFECTIVE_DATE, 변경 내용 = later 문단(이번 PR 분만).
 //
 // 게시가 늦어지면 두 줄을 실제 게시일(YYYY-MM-DD)로 바꾼다.
 //   - 아래 DRAW_PRIVACY_EFFECTIVE_DATE
 //   - tests/draw-privacy-transfer.test.mjs 의 CURRENT_EFFECTIVE_DATE 기대값
-// 이전 방침 시행일과 변경 내용 문단은 이 날짜로 자동으로 고른다. 두 경우 모두 테스트가 고정한다.
 // 이 PR 을 게시한 뒤 다음에 개정할 때는 아래 LIVE 두 값을 그 시점에 공개된 판으로 옮기고,
 // 페이지의 두 변경 내용 문단을 새로 쓴다.
-export const DRAW_PRIVACY_EFFECTIVE_DATE = '2026-12-26';
+export const DRAW_PRIVACY_EFFECTIVE_DATE = '2026-12-30';
 
-/** 지금 공개된 판(#69)의 시행일, 그리고 그 판이 맺음 조항에 적은 이전 방침 시행일. */
-export const DRAW_PRIVACY_LIVE_EFFECTIVE_DATE = '2026-10-01';
-export const DRAW_PRIVACY_LIVE_PREVIOUS_DATE = '2026-06-04';
+/** 이 PR 전에 공개돼 있던 판의 시행일, 그리고 그 판이 맺음 조항에 적은 이전 방침 시행일. */
+export const DRAW_PRIVACY_LIVE_EFFECTIVE_DATE = '2026-12-26';
+export const DRAW_PRIVACY_LIVE_PREVIOUS_DATE = '2026-10-01';
 
 const EN_MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',

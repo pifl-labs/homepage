@@ -80,7 +80,7 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
                         </tr>
                         <tr>
                             <td>광고 식별자</td>
-                            <td>광고 ID(IDFA/AAID), 대략적 위치(국가 단위), 기기 정보(OS, 모델, 언어)</td>
+                            <td>광고 ID(IDFA/AAID), 대략적 위치(국가 단위), 기기 정보(OS, 모델, 언어), 광고 이용 정보(표시·클릭 등)</td>
                             <td>광고를 불러올 때 Google AdMob SDK가 자동 수집(iOS 광고 ID는 추적 허용 시에만, 광고 동의를 묻는 지역에서는 동의 화면을 거친 뒤)</td>
                         </tr>
                         <tr>
@@ -135,7 +135,8 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
                 </ul>
 
                 <h2>제5조 (개인정보의 제3자 제공)</h2>
-                <p>회사는 정보주체의 개인정보를 제1조에서 명시한 범위 내에서만 처리하며, 정보주체의 동의, 법률의 특별한 규정 등 「개인정보 보호법」 제17조 및 제18조에 해당하는 경우에만 개인정보를 제3자에게 제공합니다.</p>
+                <p>회사는 정보주체의 개인정보를 제1조에서 명시한 범위 내에서만 처리하며, 정보주체의 동의, 법률의 특별한 규정 등 「개인정보 보호법」 제17조 및 제18조에 해당하는 경우에만 개인정보를 제3자에게 제공합니다. 광고를 위해 Google이 기기에서 직접 수집하는 정보는 아래에 따로 적었습니다.</p>
+                <p>회사는 개인정보를 돈을 받고 팔지 않습니다. 다만 앱에 광고를 보여 주는 Google AdMob은 광고 식별자와 광고 이용 정보(어떤 광고가 표시되거나 눌렸는지 등)를 기기에서 직접 수집하며, Google은 이 정보를 자체 방침에 따라 자사 서비스에도 쓸 수 있습니다. 맞춤 광고를 위해 Google과 광고 파트너가 이 정보를 쓸 수 있게 하는 것은 캘리포니아 등 미국 일부 주의 법에서 '판매' 또는 '공유'에 해당할 수 있습니다. 거부하는 방법은 제8조에 있습니다.</p>
 
                 <h2>제6조 (개인정보처리의 위탁)</h2>
                 <p>회사는 원활한 서비스 제공을 위해 다음과 같이 개인정보 처리업무를 위탁하고 있습니다.</p>
@@ -187,8 +188,15 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
                 <h2>제8조 (광고 식별자 및 추적 동의)</h2>
                 <p>본 앱은 Google AdMob을 통해 광고를 게재하며, 이 과정에서 광고 식별자(IDFA/AAID)를 수집할 수 있습니다. 단, 드로잉·색칠 중에는 집중을 방해하지 않도록 광고를 노출하지 않습니다.</p>
                 <ul>
-                    <li><strong>iOS 사용자</strong>: 앱 최초 실행 시 Apple의 App Tracking Transparency(ATT) 동의 창을 통해 추적 허용 여부를 선택할 수 있습니다. <strong>거부 시 비개인화 광고만 노출</strong>됩니다.</li>
+                    <li><strong>iOS 사용자</strong>: 앱 최초 실행 시 Apple의 App Tracking Transparency(ATT) 동의 창을 통해 추적 허용 여부를 선택할 수 있습니다. <strong>거부하면 광고 ID(IDFA)는 쓰지 않습니다.</strong> 이때도 Google은 회사 앱 안의 이용 정보를 바탕으로 광고를 맞출 수 있습니다. 나중에는 기기의 설정 → 개인정보 보호 및 보안 → 추적에서 바꿀 수 있습니다.</li>
                     <li><strong>Android 사용자</strong>: 기기 설정 → Google → 광고 → "광고 ID 삭제" 또는 "광고 맞춤설정 선택 해제"를 통해 제어할 수 있습니다.</li>
+                </ul>
+                <p>지역에 따라 앱에서도 광고에 정보를 쓸지 고를 수 있습니다.</p>
+                <ul>
+                    <li><strong>유럽경제지역(EEA)·영국·스위스</strong>: Google의 동의 양식이 맞춤 광고와, 광고를 위해 기기에 정보를 저장하거나 읽는 것에 동의하는지 묻습니다. 정보를 받을 수 있는 광고 파트너 목록도 이 양식에서 볼 수 있습니다. 맞춤 광고에만 동의하지 않으면 비개인화 광고가 나갈 수 있고, 기기에 저장하거나 읽는 것에 동의하지 않으면 정보를 더 적게 쓰는 제한적 광고만 나가거나 광고가 나가지 않을 수 있습니다.</li>
+                    <li><strong>캘리포니아 등 개인정보 보호법이 있는 미국 일부 주</strong>: 맞춤 광고를 위한 개인정보의 '판매' 또는 '공유'를 거부할 수 있습니다(Do Not Sell or Share My Personal Information). 이 안내는 저절로 뜨지 않으므로 아래 메뉴에서 열어 주세요. 거부하면 비개인화 광고만 나갑니다.</li>
+                    <li><strong>선택을 바꾸는 방법</strong>: Google이 유럽·미국의 위 지역으로 확인하면 앱의 설정에 '광고 개인정보 선택'이 나타나며, 여기서 언제든 다시 고를 수 있습니다. 연령대 제한으로 광고가 꺼져 있거나 동의 확인이 끝나지 않았으면 이 메뉴는 보이지 않습니다.</li>
+                    <li><strong>그 밖의 지역의 Android</strong>: 따로 묻지 않고 맞춤 광고가 나갈 수 있습니다. 위에 적은 기기 설정으로 광고 ID 전달을 막을 수 있습니다.</li>
                 </ul>
                 <p>Google AdMob의 데이터 처리에 관한 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고하시기 바랍니다.</p>
 
@@ -267,7 +275,7 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
                             <td>Google LLC (AdMob)</td>
                             <td>미국</td>
                             <td>모바일 광고 게재</td>
-                            <td>광고 식별자, 기기 정보, 익명 사용자 식별자(보상형 광고 시)</td>
+                            <td>광고 식별자, 기기 정보, 광고 이용 정보, 익명 사용자 식별자(보상형 광고 시)</td>
                         </tr>
                         <tr>
                             <td>Apple Inc.</td>
@@ -320,9 +328,9 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
                 <ul>
                     <li><strong>이전 항목</strong>: 광고 ID(IDFA/AAID) 등 기기 식별자, IP 주소(대략적 위치 추정에 쓰일 수 있음), 앱·광고 이용 정보(앱 실행, 탭, 동영상 시청, 본 광고 등), 성능·진단 정보. 보상형 광고로 무료 변환을 받을 때는 보상 확인을 위해 익명 사용자 식별자도 함께 전달됩니다.</li>
                     <li><strong>이전 시기·방법</strong>: 앱이 광고를 불러오고 보여 줄 때마다 앱에 포함된 Google 모바일 광고 SDK가 Google 서버로 직접 전송(회사 서버를 거치지 않음). iOS에서는 추적 허용(ATT) 여부를 먼저 묻고, 광고 동의가 필요한 지역에서는 동의 화면을 거친 뒤 광고를 요청합니다.</li>
-                    <li><strong>이용 목적</strong>: 광고 게재·측정, 보상형 광고 시청 확인(무료 변환 1회 지급)</li>
+                    <li><strong>이용 목적</strong>: 광고 게재·맞춤·측정, Google 자체 방침에 따른 Google 서비스 이용(제5조), 보상형 광고 시청 확인(무료 변환 1회 지급)</li>
                     <li><strong>보유·이용 기간</strong>: Google 개인정보처리방침에 따름. Google은 광고 서버 로그의 IP 주소 일부를 9개월 뒤, 쿠키 정보를 18개월 뒤 삭제해 익명화한다고 밝히고 있습니다(제공자 정책).</li>
-                    <li><strong>이전 거부 방법·절차와 효과</strong>: iOS에서 추적 허용을 거부하거나 Android에서 광고 ID를 삭제하면 광고 ID가 전달되지 않습니다(제8조). 광고 동의를 묻는 지역에서는 설정의 '광고 개인정보 선택'에서 언제든 바꿀 수 있습니다. 광고 동의를 묻지 않는 지역(한국 등)에서는 광고를 불러올 때 IP 주소·이용 정보 등이 전송되며 앱 안에서 따로 끌 수 없습니다. 보상형 광고를 보지 않으면 익명 사용자 식별자는 전달되지 않습니다. 이렇게 해도 앱 기능은 그대로 이용할 수 있으며, 광고 동의를 하지 않아 광고를 불러올 수 없으면 보상형 광고로 받는 무료 변환만 이용할 수 없습니다.</li>
+                    <li><strong>이전 거부 방법·절차와 효과</strong>: iOS에서 추적 허용을 거부하거나 Android에서 광고 ID를 삭제하면 광고 ID가 전달되지 않습니다(제8조). 광고 동의를 묻는 지역과 '판매·공유'를 거부할 수 있는 미국 일부 주(제8조)에서는 설정의 '광고 개인정보 선택'에서 언제든 바꿀 수 있습니다. 그 밖의 지역(한국 등)에서는 광고를 불러올 때 IP 주소·이용 정보 등이 전송되며 앱 안에서 따로 끌 수 없습니다. 보상형 광고를 보지 않으면 익명 사용자 식별자는 전달되지 않습니다. 이렇게 해도 앱 기능은 그대로 이용할 수 있으며, 광고 동의를 하지 않아 광고를 불러올 수 없으면 보상형 광고로 받는 무료 변환만 이용할 수 없습니다.</li>
                 </ul>
 
                 <h3>Apple Inc. 이전 세부</h3>
@@ -363,14 +371,14 @@ const { effectiveDate, previousDate, sameDay } = drawPrivacyRevision('ko');
 
                 <h2>제17조 (개인정보 처리방침 변경)</h2>
                 {sameDay ? (
-                <p>이 개인정보 처리방침은 {effectiveDate}부터 적용됩니다(변경 내용: AI 사진 변환 제공자에 OpenAI 추가, Google Gemini 보관 기간과 연결 방식(Gemini API) 정정, 모든 이전받는 자의 국외 이전 세부(연락처·이전 항목·시기·방법·이용 목적·보유 기간·거부 방법) 추가, 변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가, 분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정, 앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제 — 이전 방침 시행일: {previousDate}). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+                <p>이 개인정보 처리방침은 {effectiveDate}부터 적용됩니다(변경 내용: 스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보(제2조), 연령대에 따른 광고·분석·AI·변환권 구매 제한(제13조) 추가, 광고 정보의 '판매·공유' 설명(제5조), 지역별 광고 선택과 바꾸는 방법(제8조) 추가, 광고를 위해 수집하는 항목과 목적(제2조·제14조), iOS에서 추적을 거부했을 때의 광고(제8조) 설명을 실제 동작에 맞게 고침 — 이전 방침 시행일: {previousDate}). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
                 ) : (
-                <p>이 개인정보 처리방침은 {effectiveDate}부터 적용됩니다(변경 내용: 스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보(제2조), 연령대에 따른 광고·분석·AI·변환권 구매 제한(제13조) 추가 — 이전 방침 시행일: {previousDate}). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+                <p>이 개인정보 처리방침은 {effectiveDate}부터 적용됩니다(변경 내용: 광고 정보의 '판매·공유' 설명(제5조), 지역별 광고 선택과 바꾸는 방법(제8조) 추가, 광고를 위해 수집하는 항목과 목적(제2조·제14조), iOS에서 추적을 거부했을 때의 광고(제8조) 설명을 실제 동작에 맞게 고침 — 이전 방침 시행일: {previousDate}). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
                 )}
 
                 <h2>For International Users</h2>
                 <h3>GDPR (European Economic Area)</h3>
-                <p>If you are located in the EEA, you have additional rights under the General Data Protection Regulation, including the right to access, rectify, erase, restrict processing, data portability, and object to processing. To exercise these rights, contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
+                <p>If you are located in the EEA, you have additional rights under the General Data Protection Regulation, including the right to access, rectify, erase, restrict processing, data portability, and object to processing. Section 8 (제8조) describes how to choose whether your information is used for personalized ads and how to change that choice. To exercise these rights, contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
 
                 <h3>APPI (Japan)</h3>
                 <p>日本の個人情報保護法(APPI)に基づき、日本のユーザーは個人情報の開示、訂正、利用停止を請求する権利を有します。お問い合わせは <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> までご連絡ください。</p>

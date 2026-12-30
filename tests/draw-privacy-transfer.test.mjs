@@ -8,9 +8,9 @@ const readRepo = path => readFileSync(new URL(`../${path}`, import.meta.url), 'u
 const pagePath = locale => `src/pages/${locale ? `${locale}/` : ''}apps/pipi-draw/privacy.astro`;
 const read = locale => readRepo(pagePath(locale));
 
-// 이번 판의 게시일. 게시가 한국시간 10월 1일을 넘기면 src/data/pipi-draw-privacy.mjs 의
+// 이번 판의 게시일. 게시가 늦어지면 src/data/pipi-draw-privacy.mjs 의
 // DRAW_PRIVACY_EFFECTIVE_DATE 와 함께 이 값을 실제 게시일로 바꾼다(이전 시행일·변경 내용 문단은 자동으로 바뀐다).
-const CURRENT_EFFECTIVE_DATE = '2026-12-26';
+const CURRENT_EFFECTIVE_DATE = '2026-12-30';
 
 const entities = s => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");
 const text = html => entities(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -109,8 +109,8 @@ const FACTS = {
       '변환권 구매를 확인할 때', '결과를 신고할 때', '앱을 쓰는 동안 자동으로 전송되며 앱 안에서 따로 끌 수 없으므로'],
     gemini: ['사용자 식별자는 보내지 않습니다', 'Gemini API에 전송'],
     admob: ['보상형 광고로 무료 변환을 받을 때는 보상 확인을 위해 익명 사용자 식별자', '9개월', '18개월',
-      '광고 동의를 묻지 않는 지역(한국 등)에서는 광고를 불러올 때 IP 주소·이용 정보 등이 전송되며 앱 안에서 따로 끌 수 없습니다'],
-    admobRow: '<td>광고 식별자, 기기 정보, 익명 사용자 식별자(보상형 광고 시)</td>',
+      '광고 동의를 묻는 지역과 \'판매·공유\'를 거부할 수 있는 미국 일부 주(제8조)에서는 설정의 \'광고 개인정보 선택\'에서 언제든 바꿀 수 있습니다. 그 밖의 지역(한국 등)에서는 광고를 불러올 때 IP 주소·이용 정보 등이 전송되며 앱 안에서 따로 끌 수 없습니다'],
+    admobRow: '<td>광고 식별자, 기기 정보, 광고 이용 정보, 익명 사용자 식별자(보상형 광고 시)</td>',
     apple: ['익명 사용자 식별자로 만든 UUID', '거래 정보를 Apple로 다시 보내지 않습니다'],
     play: ['상품 ID, 구매 토큰', 'Google Play 개발자 API'],
     purchaseRow: '구매 영수증, 거래 ID, 구매 상품·플랫폼, 변환권 잔액',
@@ -127,8 +127,8 @@ const FACTS = {
       '購入の確認', '結果の報告', 'アプリの利用中に自動で送信され、アプリ内で個別にオフにすることはできません'],
     gemini: ['ユーザー識別子は送信しません', 'Gemini API へ送信'],
     admob: ['リワード広告で無料変換を受け取るときは、報酬を確認するため匿名のユーザー識別子', '9か月', '18か月',
-      '広告の同意を求めない地域(韓国など)では、広告を読み込むときにIPアドレスや利用情報などが送信され、アプリ内で個別にオフにすることはできません'],
-    admobRow: '<td>広告識別子、デバイス情報、匿名のユーザー識別子(リワード広告の場合)</td>',
+      '広告の同意を求められる地域と、「販売」「共有」を拒否できる米国の一部の州(第8条)では、設定の「広告のプライバシー設定」からいつでも変更できます。その他の地域(韓国など)では、広告を読み込むときにIPアドレスや利用情報などが送信され、アプリ内で個別にオフにすることはできません'],
+    admobRow: '<td>広告識別子、デバイス情報、広告の利用情報、匿名のユーザー識別子(リワード広告の場合)</td>',
     apple: ['匿名のユーザー識別子から作ったUUID', '取引情報を Apple へ送り返すことはありません'],
     play: ['商品ID、購入トークン', 'Google Play Developer API'],
     purchaseRow: '購入領収書、取引ID、購入した商品・プラットフォーム、変換チケットの残高',
@@ -146,37 +146,33 @@ const FACTS = {
       'have a purchase checked', 'report a result', 'sent automatically while you use the App and cannot be turned off separately in the App'],
     gemini: ['No user identifier is sent', 'to the Gemini API'],
     admob: ['When you watch a rewarded ad to get a free conversion, the anonymous user identifier', '9 months', '18 months',
-      'In regions where ad consent is not requested (such as Korea), IP addresses, usage information, and the like are sent when ads load, and this cannot be turned off separately in the App'],
-    admobRow: '<td>Ad identifier, device info, anonymous user identifier (rewarded ads)</td>',
+      'In regions where ad consent is requested, and in US states where you can opt out (see Section 8), you can change your choice at any time in Settings ("Ad privacy choices"). In other regions (such as Korea), IP addresses, usage information, and the like are sent when ads load, and this cannot be turned off separately in the App'],
+    admobRow: '<td>Ad identifier, device info, ad interaction data, anonymous user identifier (rewarded ads)</td>',
     apple: ['a UUID derived from the anonymous user identifier', 'does not send transaction information back to Apple'],
     play: ['the product ID and the purchase token', 'Google Play Developer API'],
     purchaseRow: 'Purchase receipt, transaction ID, product and platform, conversion pack balance',
   },
 };
 
-// 변경 내용 — 같은 날(10월 1일) 게시면 2026-06-04 판 대비 전체, 늦어지면 이번 PR 분만(#69 의 OpenAI 추가는 빠진다).
+// 변경 내용 — 공개된 판(12월 26일)과 같은 날 고치면 그 판의 변경 + 이번 PR, 그 뒤면 이번 PR 분만(연령대 확인 추가는 빠진다).
 const CHANGE_NOTES = {
   ko: {
-    sameDay: ['AI 사진 변환 제공자에 OpenAI 추가', '모든 이전받는 자의 국외 이전 세부', '변환 작업 기록과 AI 결과 신고 기록의 처리 항목·보유 기간 추가',
-      '분석·오류·광고 정보의 자동 수집 명시와 사진 전송 크기 정정', '앱에서 제공하지 않는 포인트팩·프리미엄 구독 결제 서술 삭제'],
-    later: ['스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보(제2조)', '연령대에 따른 광고·분석·AI·변환권 구매 제한(제13조) 추가'],
-    onlySameDay: 'OpenAI 추가',
-    hardcodedDates: /2026년 10월 1일|2026년 6월 4일/,
+    sameDay: ['스토어가 알려 주는 연령대의 확인 방법과 기기에 남는 정보(제2조)', '연령대에 따른 광고·분석·AI·변환권 구매 제한(제13조) 추가', '광고 정보의 \'판매·공유\' 설명(제5조)', '지역별 광고 선택과 바꾸는 방법(제8조) 추가', 'iOS에서 추적을 거부했을 때의 광고(제8조) 설명을 실제 동작에 맞게 고침'],
+    later: ['광고 정보의 \'판매·공유\' 설명(제5조)', '지역별 광고 선택과 바꾸는 방법(제8조) 추가', 'iOS에서 추적을 거부했을 때의 광고(제8조) 설명을 실제 동작에 맞게 고침'],
+    onlySameDay: '연령대에 따른',
+    hardcodedDates: /2026년 12월 (?:26|30)일|2026년 10월 1일/,
   },
   ja: {
-    sameDay: ['AI写真変換の提供者にOpenAIを追加', 'すべての移転先について国外移転の詳細', '変換ジョブの記録とAI結果の報告記録の項目・保有期間を追加',
-      '分析・エラー・広告情報の自動収集を明記し写真の送信サイズを訂正', '本アプリで提供していないポイントパック・プレミアムサブスクリプションの課金の記載を削除'],
-    later: ['ストアが知らせる年齢層の確認方法と端末に残る情報(第2条)', '年齢層に応じた広告・分析・AI・変換チケット購入の制限(第13条)を追加'],
-    onlySameDay: 'OpenAIを追加',
-    hardcodedDates: /2026年10月1日|2026年6月4日/,
+    sameDay: ['ストアが知らせる年齢層の確認方法と端末に残る情報(第2条)', '年齢層に応じた広告・分析・AI・変換チケット購入の制限(第13条)を追加', '広告に関する情報の「販売・共有」の説明(第5条)', '地域ごとの広告の選択と変更方法(第8条)を追加', 'iOSでトラッキングを拒否した場合の広告(第8条)の説明を実際の動作に合わせて修正'],
+    later: ['広告に関する情報の「販売・共有」の説明(第5条)', '地域ごとの広告の選択と変更方法(第8条)を追加', 'iOSでトラッキングを拒否した場合の広告(第8条)の説明を実際の動作に合わせて修正'],
+    onlySameDay: '年齢層に応じた',
+    hardcodedDates: /2026年12月(?:26|30)日|2026年10月1日/,
   },
   en: {
-    sameDay: ['OpenAI added as an AI photo conversion provider', 'added for every recipient', 'conversion job records and AI result reports added with their retention',
-      'automatic collection of analytics, error, and ad data stated and photo upload sizes corrected',
-      'point pack and premium subscription purchases, which the App does not offer, removed'],
-    later: ['how the App checks the age range from your app store and what stays on your device added (Section 2)', 'limits on ads, analytics, AI and conversion pack purchases by age range added (Section 13)'],
-    onlySameDay: 'OpenAI added',
-    hardcodedDates: /October 1, 2026|June 4, 2026/,
+    sameDay: ['how the App checks the age range from your app store and what stays on your device added (Section 2)', 'limits on ads, analytics, AI and conversion pack purchases by age range added (Section 13)', 'explanation of "selling" and "sharing" of ad information added (Section 5)', 'ad choices by region and how to change them added (Section 8)', 'of ads after you deny tracking on iOS (Section 8) corrected to match how the App works'],
+    later: ['explanation of "selling" and "sharing" of ad information added (Section 5)', 'ad choices by region and how to change them added (Section 8)', 'of ads after you deny tracking on iOS (Section 8) corrected to match how the App works'],
+    onlySameDay: 'by age range',
+    hardcodedDates: /December (?:26|30), 2026|October 1, 2026/,
   },
 };
 
@@ -262,7 +258,7 @@ for (const [locale, lang] of PAGES) {
     }
     for (const note of N.sameDay) assert.ok(sameDay.includes(note), `same-day change note: ${note}`);
     for (const note of N.later) assert.ok(later.includes(note), `later change note: ${note}`);
-    assert.ok(!later.includes(N.onlySameDay), 'a later version does not repeat the change already published on October 1');
+    assert.ok(!later.includes(N.onlySameDay), 'a later version does not repeat the change already published on December 26');
   });
 
   // 서버가 Firestore 에 남기는 기록 두 가지(pipi_draw functions/src):
@@ -351,20 +347,20 @@ test('Draw privacy dates render per language and reject bad dates', async () => 
   assert.throws(() => drawPrivacyEffectiveDate('fr'));
 });
 
-test('Draw privacy revision: publishing on October 1 amends that version, a later date starts a new one', async () => {
+test('Draw privacy revision: publishing on the live date amends that version, a later date starts a new one', async () => {
   const { drawPrivacyRevision, DRAW_PRIVACY_LIVE_EFFECTIVE_DATE, DRAW_PRIVACY_LIVE_PREVIOUS_DATE } = await import('../src/data/pipi-draw-privacy.mjs');
-  // 지금 공개된 판(#69): 시행일 2026-10-01, 이전 방침 시행일 2026-06-04.
-  assert.equal(DRAW_PRIVACY_LIVE_EFFECTIVE_DATE, '2026-10-01');
-  assert.equal(DRAW_PRIVACY_LIVE_PREVIOUS_DATE, '2026-06-04');
-  assert.deepEqual(drawPrivacyRevision('ko', '2026-10-01'), { sameDay: true, effectiveDate: '2026년 10월 1일', previousDate: '2026년 6월 4일' });
-  assert.deepEqual(drawPrivacyRevision('ja', '2026-10-01'), { sameDay: true, effectiveDate: '2026年10月1日', previousDate: '2026年6月4日' });
-  assert.deepEqual(drawPrivacyRevision('en', '2026-10-01'), { sameDay: true, effectiveDate: 'October 1, 2026', previousDate: 'June 4, 2026' });
-  // 10월 2일 이후 게시 — 시행일 = 게시일, 이전 방침 시행일 = 2026-10-01.
-  assert.deepEqual(drawPrivacyRevision('ko', '2026-10-02'), { sameDay: false, effectiveDate: '2026년 10월 2일', previousDate: '2026년 10월 1일' });
-  assert.deepEqual(drawPrivacyRevision('ja', '2026-10-15'), { sameDay: false, effectiveDate: '2026年10月15日', previousDate: '2026年10月1日' });
-  assert.deepEqual(drawPrivacyRevision('en', '2026-11-03'), { sameDay: false, effectiveDate: 'November 3, 2026', previousDate: 'October 1, 2026' });
+  // 이 PR 전에 공개된 판: 시행일 2026-12-26, 이전 방침 시행일 2026-10-01.
+  assert.equal(DRAW_PRIVACY_LIVE_EFFECTIVE_DATE, '2026-12-26');
+  assert.equal(DRAW_PRIVACY_LIVE_PREVIOUS_DATE, '2026-10-01');
+  assert.deepEqual(drawPrivacyRevision('ko', '2026-12-26'), { sameDay: true, effectiveDate: '2026년 12월 26일', previousDate: '2026년 10월 1일' });
+  assert.deepEqual(drawPrivacyRevision('ja', '2026-12-26'), { sameDay: true, effectiveDate: '2026年12月26日', previousDate: '2026年10月1日' });
+  assert.deepEqual(drawPrivacyRevision('en', '2026-12-26'), { sameDay: true, effectiveDate: 'December 26, 2026', previousDate: 'October 1, 2026' });
+  // 그 뒤 게시 — 시행일 = 게시일, 이전 방침 시행일 = 2026-12-26.
+  assert.deepEqual(drawPrivacyRevision('ko'), { sameDay: false, effectiveDate: '2026년 12월 30일', previousDate: '2026년 12월 26일' });
+  assert.deepEqual(drawPrivacyRevision('ja', '2026-12-31'), { sameDay: false, effectiveDate: '2026年12月31日', previousDate: '2026年12月26日' });
+  assert.deepEqual(drawPrivacyRevision('en', '2027-01-02'), { sameDay: false, effectiveDate: 'January 2, 2027', previousDate: 'December 26, 2026' });
   // 공개된 판보다 앞선 날짜는 거부한다.
-  assert.throws(() => drawPrivacyRevision('ko', '2026-09-30'));
+  assert.throws(() => drawPrivacyRevision('ko', '2026-12-25'));
   // 페이지가 쓰는 기본값은 지금 게시일이다.
   assert.equal(drawPrivacyRevision('ko').sameDay, CURRENT_EFFECTIVE_DATE === DRAW_PRIVACY_LIVE_EFFECTIVE_DATE);
 });
