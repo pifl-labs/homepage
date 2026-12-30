@@ -8,6 +8,8 @@ import proof from '../public/archive-company-audit-20261230.json' with {type:'js
 // This audit is a Dec 30 snapshot. An app may move on only with its own newer public receipt.
 const later = {'pipi-draw':{android:JSON.parse(readFileSync('public/archive-draw-android-200-20261231.json','utf8')).android}};
 for(const row of Object.values(later).flatMap(x=>Object.values(x)))assert.ok(row.date>proof.observedAt&&row.playConsole.status==='completed',row.id);
+const laterIOS = {haru:JSON.parse(readFileSync('public/archive-haru-releases-20261231.json','utf8')).releases['haru-ios-170-20261231']};
+for(const row of Object.values(laterIOS))assert.ok(row.date>proof.observedAt&&Object.values(row.markets).every(m=>m.version===row.version),row.app);
 const slugFor = id => appList.find(a=>a.stores.android && new URL(a.stores.android).searchParams.get('id')===id)?.slug;
 test('all 21 verified Google Play listings and all 14 KR Apple listings have matching current website versions and archive records',()=>{
  assert.equal(Object.keys(proof.playRoster).length,21);
@@ -20,7 +22,7 @@ test('all 21 verified Google Play listings and all 14 KR Apple listings have mat
  }
  for(const [id,row] of Object.entries(proof.iosRoster.KR)){
   const slug=slugFor(id);assert.ok(slug,id);const a=apps[slug];
-  assert.equal(a.release.ios.version,row.version,slug);
+  assert.equal(a.release.ios.version,laterIOS[slug]?.version??row.version,slug);
   assert.equal(a.stores.ios.match(/id(\d+)$/)[1],String(row.trackId));
   assert.ok(publicArchiveEvents.some(e=>e.app===slug&&e.platform==='ios'&&e.version===row.version),slug);
  }
@@ -37,8 +39,8 @@ test('22 missing platform records preserve evidence, actual dates and unique IDs
   assert.equal(e.kind,'released');
  }
  assert.equal(new Set(publicArchiveEvents.map(e=>e.id)).size,publicArchiveEvents.length);
- // The audit left 420 records on 314 cards; each later receipt adds one.
- assert.equal(publicArchiveEvents.length,420+1);
+ // The audit left 420 records on 314 cards. Photo Outlines 2.0.0 added a record and a card; Haru iOS 1.7.0 added a record to its Android card.
+ assert.equal(publicArchiveEvents.length,420+2);
  assert.equal(archiveReleaseCards.length,314+1);
  assert.deepEqual(JSON.parse(readFileSync('public/archive-evidence.json','utf8')),publicArchiveEvidence);
  assert.ok(!publicArchiveEvents.some(e=>e.app==='pipi-draw'&&e.version==='1.5.0'));

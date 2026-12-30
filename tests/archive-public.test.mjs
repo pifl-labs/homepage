@@ -655,7 +655,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
    continue;
   }
-  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json','/archive-company-audit-20261230.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json','/archive-haru-releases-20261231.json','/archive-company-audit-20261230.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id];
    assert.ok(r,e.id);
@@ -897,6 +897,17 @@ test('Photo Outlines Android 2.0.0: an Android-only card dated by Play Console, 
  }
  // No promise of better drawing, no plan to sell guides, no phone model names, and nothing about iPhone yet.
  for(const lang of ['ko','ja','en']) assert.doesNotMatch(title[lang]+summary[lang],/실력|늘어|上達|うまく|improve|better at|유료|有料|paid|Fold\b|Flip\b|Duo|iOS|iPhone|iPad|모든 기기|すべての端末|every device|all devices/i);
+});
+test('Haru 1.7.0: one card for both stores, and the App Store record repeats the notes Google Play served',()=>{
+ const ios=JSON.parse(read('public/archive-haru-releases-20261231.json')).releases['haru-ios-170-20261231'];
+ const android=JSON.parse(read('public/archive-company-audit-20261230.json')).releases['haru-android-170-20261230'];
+ const card=archiveReleaseCards.find(c=>c.id==='haru-shared-1.7.0');
+ assert.deepEqual(card.releases.map(r=>[r.platform,r.publication.date,r.publication.basis]),[['ios','2026-12-31','ios-released-kst'],['android','2026-12-30','play-console-published']]);
+ assert.deepEqual([ios.title,ios.summary],[android.title,android.summary]);
+ for(const c of ['KR','JP','US']) {
+  assert.deepEqual([ios.markets[c].version,ios.markets[c].releaseTimestamp],['1.7.0',ios.timestamp]);
+  assert.equal(ios.markets[c].releaseNotes,android.markets[c].releaseNotes.trim());
+ }
 });
 test('Haru 1.6.0 and 1.5.1: one card each, with the date and source of each store',()=>{
  const byCard=id=>archiveReleaseCards.find(c=>c.id===id).releases.map(r=>[r.platform,r.publication.date,r.publication.basis]);

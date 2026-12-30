@@ -3,6 +3,41 @@
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
     {
+      "id": "haru-ios-170-20261231",
+      "app": "haru",
+      "platform": "ios",
+      "version": "1.7.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US",
+      "build": "70",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-30T19:34:20Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6832961707&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "하루와 눈 감고 산책",
+        "ja": "ハルと目を閉じてお散歩",
+        "en": "A walk with Haru, eyes closed"
+      },
+      "summary": {
+        "ko": "여섯 살 가을에 화면을 누르고 있으면 하루가 손을 잡고 걸어요. 손을 떼면 눈이 떠지고 도착한 장소를 만나요. 이미 그 계절을 지나면 다음 이야기에서 즐길 수 있어요.",
+        "ja": "6歳の秋、画面を押している間はハルが手を引いて歩きます。指を離すと目を開け、着いた場所がわかります。その季節を過ぎた場合は次の物語で楽しめます。",
+        "en": "In the autumn of age six, hold the screen to walk hand in hand with Haru. Lift your finger to open your eyes and discover where you arrived. If that season has passed, meet the scene in your next story."
+      },
+      "contentEvidence": {
+        "id": "haru-ios-170-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-haru-releases-20261231.json"
+      }
+    },
+    {
       "id": "pipi-draw-android-200-20261231",
       "app": "pipi-draw",
       "platform": "android",

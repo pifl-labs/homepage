@@ -27,7 +27,7 @@ const haru100 = JSON.parse(readFileSync(new URL('../public/archive-haru-ios-10-2
 const tideStore = JSON.parse(readFileSync(new URL('../public/archive-tide-131-20261217.json',import.meta.url),'utf8'));
 // 2026-12-27: Tidewalk iOS 1.4.2 (Apple Lookup, KR).
 const tide142ios = JSON.parse(readFileSync(new URL('../public/archive-tide-ios-142-20261227.json',import.meta.url),'utf8'));
-const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261229.json',import.meta.url),'utf8'));
+const haruStore = JSON.parse(readFileSync(new URL('../docs/release/haru-store-20261231.json',import.meta.url),'utf8'));
 const recent=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261209.json',import.meta.url),'utf8'));
 const newestIOS=JSON.parse(readFileSync(new URL('../public/archive-ios-store-check-20261212.json',import.meta.url),'utf8'));
 // 2026-12-22: Photo Outlines 1.4.0 (72) on both stores (Apple lookup + Play production receipt).
