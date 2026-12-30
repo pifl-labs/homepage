@@ -1,0 +1,28 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "a9d47d7a5864e67431335ae04ebd39704dc9b69c6cc164f0489950a794a8bcf0",
+    "afterSHA256": "d0080c0a21dc30dcf80eeb491c4eb2271654ca48e9b4ee8d5fb5389f0c7b16ab",
+    "deltas": [
+      {
+        "old": "    // iOS는 공개 시각의 한국 날짜(public/archive-draw-140-20261222.json), Android는 Google Play 프로덕션 게시일(public/archive-draw-android-142-20261226.json).",
+        "new": "    // iOS는 공개 시각의 한국 날짜(public/archive-draw-140-20261222.json), Android는 Google Play 프로덕션 게시일(public/archive-draw-android-200-20261231.json)."
+      },
+      {
+        "old": "    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },",
+        "new": "    android: { version: '2.0.0', updated: '2026-12-31', checkedAt: '2026-12-31' },"
+      },
+      {
+        "old": "        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. 내가 그린 그림은 조각 퍼즐로도 즐길 수 있어요.' },",
+        "new": "        { icon: 'fa-pencil',              title: '그리기 가이드', desc: '고양이·강아지 같은 동물부터 얼굴·전신·손까지 12편을 무료로 따라 그려요. 연필로 뼈대를 잡고, 펜으로 긋고, 연필 선을 숨긴 뒤 색을 칠해요. AI 변환 횟수도 인터넷도 필요 없어요. 선과 색을 따로 그리는 레이어도 생겼어요. 둘 다 Android 앱 2.0부터 쓸 수 있고, iPhone·iPad용은 지금 준비하고 있어요.' },\n        { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. 내가 그린 그림은 조각 퍼즐로도 즐길 수 있어요.' },"
+      },
+      {
+        "old": "        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。描いた絵は、ジグソーパズルにしても遊べます。' },",
+        "new": "        { icon: 'fa-pencil',              title: 'お絵かきガイド', desc: 'ネコや子犬などの動物から、顔・全身・手まで12種類を、すべて無料で順番に描けます。鉛筆で骨組みをとり、ペンで描いて、鉛筆の線をかくしてから色をぬります。AI変換の回数を使わず、インターネットがなくても描けます。線と色を分けて描けるレイヤーも加わりました。どちらもAndroidアプリ2.0以降で使えます。iPhoneとiPadは準備中です。' },\n        { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。描いた絵は、ジグソーパズルにしても遊べます。' },"
+      },
+      {
+        "old": "        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. You can also turn your artwork into a jigsaw puzzle.' },",
+        "new": "        { icon: 'fa-pencil',              title: 'Drawing guides', desc: 'Draw along with 12 guides, all free: animals, faces, full-body figures and hands. Sketch in pencil, ink it, hide the pencil, then add color. No AI conversions or internet needed. Layers let you draw lines and color separately. Both need Android app version 2.0 or later, and are in the works for iPhone and iPad.' },\n        { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. You can also turn your artwork into a jigsaw puzzle.' },"
+      }
+    ]
+  }
+}

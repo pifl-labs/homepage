@@ -44,6 +44,24 @@ test('printing help names the real menu, both choices, what is free and what is 
   assert.doesNotMatch(src, /색칠책|ぬりえブック|coloring book/i);
 });
 
+test('drawing guide help names the buttons a phone shows and says it is Android only for now', () => {
+  const src = component().replaceAll('|', '');
+  for (const word of [
+    '사진 없이 따라 그려 보려면?', 'Android 앱 2.0부터 쓸 수 있고, iPhone·iPad는 준비 중이에요', '‘그리기 가이드’', '‘그리기 시작’', '‘비침 선’', '‘다음’', '‘순서’', '‘이어서 그리기’', '12편 모두 무료이고 AI 변환 횟수를 쓰지 않아요', '인터넷 없이도',
+    '写真なしで、ガイドにそって描くには？', 'Androidアプリ2.0以降で使えます。iPhoneとiPadは準備中です', '「かき方ガイド」', '「かきはじめる」', '「うすい線」', '「次へ」', '「順番」', '「つづきをかく」', '12種類すべて無料で、AI変換の回数も使いません', 'インターネットがなくても',
+    'Can I draw along without a photo?', 'in the Android app, version 2.0 or later. It’s in the works for iPhone and iPad', '“How to draw” on Home', '“Start drawing”', '“Next”', '“Order”', '“Continue drawing”', 'All 12 guides are free and use no AI conversions', 'without internet',
+  ]) assert.ok(src.includes(word), word);
+  assert.doesNotMatch(src, /실력|上達|うまく|improve|유료 가이드|有料ガイド|paid guide|모든 기기|every device|Fold\b|Flip\b/i);
+});
+
+test('five feature cards never leave one alone on a row, and other apps keep the shared grid', () => {
+  const src = component();
+  assert.match(src, /@media \(min-width: 64em\) \{\s*\.first-page ~ :global\(\.app-section \.app-features\) \{ grid-template-columns: repeat\(6, minmax\(0, 1fr\)\); \}/);
+  assert.match(src, /\.app-feature\) \{ grid-column: span 2; \}\s*\.first-page ~ :global\(\.app-section \.app-feature:nth-child\(-n \+ 2\)\) \{ grid-column: span 3; \}/);
+  // Every rule for the shared cards starts from this section, which only the Draw page has.
+  for (const rule of src.match(/^.*:global\(.*$/gm)) assert.match(rule, /^\s*\.first-page(?::lang\(ja\))? ~ :global\(/);
+});
+
 test('Portuguese help is paired with the actual English UI, not a claim of in-app localization', () => {
   const src = component();
   assert.match(src, /lang === 'en' && [\s\S]*lang="pt-BR"/);

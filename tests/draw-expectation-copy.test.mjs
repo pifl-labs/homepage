@@ -23,7 +23,7 @@ test('Draw follows the current KR/JP/US public release, with Android from its ow
   assert.equal(draw.release.android.updated, androidDay(currentAndroid('pipi-draw')));
   assert.equal(draw.content.en.downloadNote, '2 free AI conversions a day; internet required. Contains ads and optional conversion-ticket purchases. No ads inside the coloring screen.');
   assert.equal(draw.content.en.shots.length, 4);
-  assert.equal(draw.content.en.features.length, 4);
+  assert.equal(draw.content.en.features.length, 5);
 });
 
 test('Korean Draw lead qualifies results and gives a concrete photo-selection starting point', () => {
@@ -43,9 +43,22 @@ test('localized copy changes do not weaken limits, costs, network disclosures or
   assert.equal(draw.content.ja.shots[0].desc, 'サンプル図案の画面です。自分の写真をAIで変換してから色塗りを始められます。');
   for (const lang of ['ko', 'ja', 'en']) {
     assert.equal(draw.content[lang].shots.length, 4);
-    assert.equal(draw.content[lang].features.length, 4);
+    assert.equal(draw.content[lang].features.length, 5);
     assert.ok(draw.content[lang].metaDesc);
   }
+});
+
+test('drawing guides are described as free and Android only, without promises the app does not make', () => {
+  const cards = Object.fromEntries(['ko', 'ja', 'en'].map(lang => [lang, draw.content[lang].features[1]]));
+  assert.deepEqual(Object.values(cards).map(card => card.title), ['그리기 가이드', 'お絵かきガイド', 'Drawing guides']);
+  // “Android 2.0” alone would read as the operating system version.
+  assert.ok(cards.ko.desc.includes('둘 다 Android 앱 2.0부터 쓸 수 있고, iPhone·iPad용은 지금 준비하고 있어요.'));
+  assert.ok(cards.ja.desc.endsWith('どちらもAndroidアプリ2.0以降で使えます。iPhoneとiPadは準備中です。'));
+  assert.ok(cards.en.desc.endsWith('Both need Android app version 2.0 or later, and are in the works for iPhone and iPad.'));
+  assert.ok(cards.ko.desc.includes('12편을 무료로') && cards.ja.desc.includes('12種類を、すべて無料で') && cards.en.desc.includes('12 guides, all free'));
+  for (const { title, desc } of Object.values(cards)) assert.doesNotMatch(title + desc, /실력|늘어|上達|うまく|improve|better at|유료|有料|paid|for now|지금은 무료|今は無料|Fold\b|Flip\b|Duo|모든 기기|すべての端末|every device|all devices/i);
+  // The search description, lead and disclosures cover both stores, so they do not mention the Android-only guides.
+  for (const lang of ['ko', 'ja', 'en']) for (const text of [draw.content[lang].lede, draw.content[lang].metaDesc, draw.content[lang].downloadNote]) assert.doesNotMatch(text, /가이드|ガイド|guide/i);
 });
 
 test('visible lead and structured description share the same source without adding tracking', () => {

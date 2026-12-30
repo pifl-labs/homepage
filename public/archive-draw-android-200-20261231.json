@@ -1,0 +1,56 @@
+{
+  "app": "pipi-draw",
+  "observedAt": "2026-12-31",
+  "scope": "Photo Outlines 2.0.0 on Google Play: the Play Console production release and the public listings in KR, JP and US, read on 2026-12-31 at 00:03-00:04 KST. The release day comes from Play Console (published 2026-12-31 00:00 KST); the public listings show December 30, the day the release was submitted, so listingUpdated keeps that separately. The App Store still serves 1.4.0.",
+  "android": {
+    "id": "pipi-draw-android-200-20261231",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-31",
+    "platform": "android",
+    "version": "2.0.0",
+    "build": "79",
+    "date": "2026-12-31",
+    "dateBasis": "play-console-published",
+    "listingUpdated": "2026-12-30",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw",
+    "playConsole": {
+      "track": "production",
+      "status": "completed",
+      "publishedKST": "2026-12-31 00:00",
+      "versionCodes": [
+        "79"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "따라 그리며 완성하는 '그리기 가이드'가 새로 나왔어요!\n\n• 고양이 · 강아지 같은 동물부터 얼굴 · 전신 · 손까지 12편, 모두 무료예요\n• 연필로 뼈대를 잡고, 펜으로 긋고, 연필 선을 숨긴 뒤 색을 칠해요. 한 편은 9~11단계예요\n• 그을 자리를 파란 '비침 선'으로 보여 줘요. 켜고 끌 수 있고, '순서 보기'로 긋는 순서도 볼 수 있어요\n• 홈의 '그리기 가이드'에서 시작해요. 그리다 만 그림은 이어서 그릴 수 있고, AI 변환 횟수는 쓰지 않아요\n\n캔버스에 '레이어'가 생겼어요\n• 레이어를 더하고, 순서를 바꾸고, 켜고 끄면서 선과 색을 따로 그려요(무료)\n\n그 밖에\n• 접이식 폰을 펼친 화면에서 도구와 색의 배치를 다듬었어요\n• 그림판 밖을 누르면 고른 도구에 맞게 안내해요",
+      "ja": "新登場！順番に描いて仕上げる「お絵かきガイド」\n\n• ネコや子犬などの動物から、顔・全身・手まで12種類。すべて無料です\n• 鉛筆で骨組みをとり、ペンで描いて、鉛筆の線をかくしたら色をぬります。1種類につき9〜11ステップです\n• 描く場所を青い「うすい線」で示します。オン・オフでき、「順番を見る」で線を引く順番も見られます\n• ホームの「かき方ガイド」から始めます。途中の絵は続きから描けて、AI変換の回数は使いません\n\nキャンバスに「レイヤー」が登場\n• レイヤーの追加、順番の変更、表示・非表示の切り替えができ、線と色を分けて描けます（無料）\n\nそのほか\n• 折りたたみスマートフォンを開いた画面で、道具と色の配置を見直しました\n• 紙の外をタップすると、選んだ道具に合わせてご案内します",
+      "en": "New: step-by-step drawing guides!\n\n• 12 guides, all free: animals like a cat and a puppy, faces, full-body figures and hands\n• Sketch in pencil, ink it, hide the pencil, then add color (9–11 steps)\n• Blue lines show where to draw; \"Show order\" replays the strokes\n• Tap \"How to draw\" on Home. Stop and continue later; no AI conversions used\n\nAlso new\n• Layers: add, reorder, show or hide them, free\n• Tidier tool layout on unfolded foldable phones\n• Hints outside the page now match your tool"
+    },
+    "publicListing": {
+      "observedAt": "2026-12-30T15:03:13Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=ko&gl=KR",
+          "name": "밑그림: AI 색칠도안 생성기",
+          "version": "2.0.0",
+          "updated": "2026. 12. 30.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=ja&gl=JP",
+          "name": "下絵づくり：AIぬりえジェネレーター",
+          "version": "2.0.0",
+          "updated": "2026/12/30",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=en&gl=US",
+          "name": "Photo Outlines: Coloring Book",
+          "version": "2.0.0",
+          "updated": "Dec 30, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  }
+}

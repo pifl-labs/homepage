@@ -15,8 +15,8 @@ import { createHash } from 'node:crypto';
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json', import.meta.url), 'utf8'));
 const draw140 = JSON.parse(readFileSync(new URL('../public/archive-draw-140-20261222.json', import.meta.url), 'utf8'));
 const drawIOS = draw140.ios;
-// The Play receipt and App Store receipt preserve separate publication dates. 2026-12-26: Android moved to 1.4.2 first.
-const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-142-20261226.json', import.meta.url), 'utf8')).android;
+// The Play receipt and App Store receipt preserve separate publication dates. 2026-12-31: Android moved to 2.0.0 first.
+const drawAndroid = JSON.parse(readFileSync(new URL('../public/archive-draw-android-200-20261231.json', import.meta.url), 'utf8')).android;
 assert.equal(new URL(drawAndroid.url).searchParams.get('id'),'com.pifl.pipi.draw');
 const kstDate = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(drawIOS.KR.releaseTimestamp));
 // Both public apps have the puzzle and the on-device photo filters, so neither is described as one platform's feature.
@@ -33,6 +33,18 @@ const firstCard = {
 const renamedControls = /색칠 밑그림|AI 없이 바로|<strong[^>]*>(?:사진에 색칠|변환하기)<\/strong>|ぬりえ下絵(?!（色ぬり前）)|AIなしですぐ|写真にぬる|「変換する」|“Coloring Page”|“Convert”|“Without AI”|“Color a photo”|<span lang="en"[^>]*>(?:Coloring Page|Convert|Without AI|Color a photo)<\/span>/;
 // The comic card names both stores; controls removed in 1.2.2 are not advertised.
 const comic = {ko:['AI 네컷 만화','iOS와 Android에서 이용할 수 있어요'],ja:['AI 4コマまんが','iOSとAndroidで利用できます'],en:['AI 4-Panel Comics','Available on iOS and Android']};
+// Drawing guides and layers are public on Android only: the card and the first-page guide both say so, next to
+// what is free, what they need, and the names the app shows (Home card, list title and phone buttons differ by language).
+const guideCard = {
+  ko:['그리기 가이드','12편을 무료로','AI 변환 횟수도 인터넷도 필요 없어요','레이어','둘 다 Android 앱 2.0부터 쓸 수 있고, iPhone·iPad용은 지금 준비하고 있어요'],
+  ja:['お絵かきガイド','12種類を、すべて無料で','AI変換の回数を使わず、インターネットがなくても','レイヤー','どちらもAndroidアプリ2.0以降で使えます。iPhoneとiPadは準備中です'],
+  en:['Drawing guides','12 guides, all free','No AI conversions or internet needed','Layers','Both need Android app version 2.0 or later, and are in the works for iPhone and iPad'],
+};
+const guideSteps = {
+  ko:['Android 앱 2.0부터 쓸 수 있고, iPhone·iPad는 준비 중이에요','그리기 시작','이어서 그리기','12편 모두 무료','인터넷 없이도'],
+  ja:['Androidアプリ2.0以降で使えます。iPhoneとiPadは準備中です','かき方ガイド','かきはじめる','つづきをかく','12種類すべて無料','インターネットがなくても'],
+  en:['in the Android app, version 2.0 or later. It’s in the works for iPhone and iPad','How to draw','Start drawing','Continue drawing','All 12 guides are free','without internet'],
+};
 const removedControls = /디테일·대비|細かさ・コントラスト|detail, contrast/;
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const focusCss = readFileSync(new URL('../public/styles-focus-web-trial.css', import.meta.url));
@@ -108,6 +120,14 @@ for (const [lang, checks] of Object.entries(expected)) {
   assert.doesNotMatch(html, onePlatformOnly, `${lang}: no outdated one-platform limit`);
   const card = html.match(/<div\b[^>]*class="app-features"[^>]*>.*?<p\b[^>]*>(.*?)<\/p>/s)?.[1] ?? '';
   for (const text of [...checks.styles, ...firstCard[lang]]) assert.ok(card.includes(text), `${lang}: first card ${text}`);
+  const cards = [...html.matchAll(/<article\b[^>]*class="app-feature"[^>]*>(.*?)<\/article>/gs)].map(match => match[1]);
+  assert.equal(cards.length, 5, `${lang}: five feature cards`);
+  for (const text of guideCard[lang]) assert.ok(cards[1].includes(text), `${lang}: guide card ${text}`);
+  const guideHelp = [...html.matchAll(/<details\b[^>]*>(.*?)<\/details>/gs)].map(match => match[1].replace(/<[^>]+>/g, '')).filter(text => text.includes(guideSteps[lang][0]));
+  assert.equal(guideHelp.length, 1, `${lang}: one question about drawing guides`);
+  for (const text of guideSteps[lang]) assert.ok(guideHelp[0].includes(text), `${lang}: guide question ${text}`);
+  // Five cards: two then three on wide screens, never one card alone on the last row.
+  assert.match(html, /\.first-page[^{}]*~\.app-section \.app-features\{grid-template-columns:repeat\(6,minmax\(0,1fr\)\)\}/, `${lang}: five-card layout is built into the page`);
   assert.doesNotMatch(html.replace(/<span class="phrase"[^>]*>|(?<=[^>])<\/span>(?=<span class="phrase")/g, ''), renamedControls, `${lang}: no control names from before 1.4.0`);
   assert.equal(jsonLd.dateModified, [kstDate,drawAndroid.date].sort().at(-1));
   assert.equal(jsonLd.datePublished, undefined);

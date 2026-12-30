@@ -37,6 +37,7 @@ import dec19 from '../../public/archive-store-check-20261219.json' with {type:'j
 import dec20 from '../../public/archive-store-check-20261220.json' with {type:'json'};
 import draw140Evidence from '../../public/archive-draw-140-20261222.json' with {type:'json'};
 import draw142 from '../../public/archive-draw-android-142-20261226.json' with {type:'json'};
+import draw200 from '../../public/archive-draw-android-200-20261231.json' with {type:'json'};
 import gathering100 from '../../public/archive-gathering-android-100-20261120.json' with {type:'json'};
 import dec23 from '../../public/archive-store-check-20261223.json' with {type:'json'};
 import hanpok120 from '../../public/archive-hanpok-120-20261223.json' with {type:'json'};
@@ -1369,6 +1370,24 @@ const draw142Event = (() => {
  };
 })();
 
+// Photo Outlines 2.0.0 on Google Play: drawing guides and layers. Play Console published it at 2026-12-31 00:00 KST;
+// the listing shows Dec 30, the day it was submitted, so that day stays in storeUpdated. Android only for now.
+const draw200Event = (() => {
+ const {app,observedAt,android} = draw200;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('무료 그리기 가이드 12편과 레이어가 생겼어요','無料の「お絵かきガイド」12種類とレイヤーが登場','12 free drawing guides, plus layers'),
+  summary:l(
+   '고양이·강아지 같은 동물부터 얼굴·전신·손까지 12편을 무료로 따라 그려요. 연필로 뼈대를 잡고, 펜으로 긋고, 연필 선을 숨긴 뒤 색을 칠하며, AI 변환 횟수는 쓰지 않아요. 캔버스에는 레이어가 생겨 선과 색을 따로 그릴 수 있고, 접이식 폰을 펼친 화면의 도구 배치도 다듬었어요.',
+   'ネコや子犬などの動物から、顔・全身・手まで12種類を無料で順番に描けます。鉛筆で骨組みをとり、ペンで描いて、鉛筆の線をかくしてから色をぬり、AI変換の回数は使いません。キャンバスにはレイヤーが加わって線と色を分けて描けるようになり、折りたたみスマートフォンを開いた画面の道具の配置も見直しました。',
+   'Follow 12 free guides, from animals like a cat and a puppy to faces, full-body figures and hands. Sketch in pencil, ink it, hide the pencil, then add color, with no AI conversions used. The canvas now has layers for drawing lines and color separately, and the tool layout is tidier on unfolded foldable phones.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-draw-android-200-20261231.json'},
+ };
+})();
+
 // KanaSprout 1.1.3: a store age range check where the law requires it; nothing in the lessons changes.
 // Both stores published the same notes; each record keeps its own date and source.
 const hello113Events = (() => {
@@ -1545,6 +1564,7 @@ export const publicArchiveEvents = [
  ...log1016Events,
  bridge124Event,
  ...hello113Events,
+ draw200Event,
  draw142Event,
  bridge123Event,
  ...voyage152Events,

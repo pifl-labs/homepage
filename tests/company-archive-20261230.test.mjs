@@ -5,6 +5,9 @@ import {apps,appList,releaseRows} from '../src/data/apps.ts';
 import {publicArchiveEvents,publicArchiveEvidence} from '../src/data/archive-public.mjs';
 import {archiveReleaseCards,orderReleaseCards} from '../src/data/archive-release-cards.mjs';
 import proof from '../public/archive-company-audit-20261230.json' with {type:'json'};
+// This audit is a Dec 30 snapshot. An app may move on only with its own newer public receipt.
+const later = {'pipi-draw':{android:JSON.parse(readFileSync('public/archive-draw-android-200-20261231.json','utf8')).android}};
+for(const row of Object.values(later).flatMap(x=>Object.values(x)))assert.ok(row.date>proof.observedAt&&row.playConsole.status==='completed',row.id);
 const slugFor = id => appList.find(a=>a.stores.android && new URL(a.stores.android).searchParams.get('id')===id)?.slug;
 test('all 21 verified Google Play listings and all 14 KR Apple listings have matching current website versions and archive records',()=>{
  assert.equal(Object.keys(proof.playRoster).length,21);
@@ -12,7 +15,7 @@ test('all 21 verified Google Play listings and all 14 KR Apple listings have mat
  assert.equal(appList.length,21);
  for(const [id,row] of Object.entries(proof.playRoster)){
   const slug=slugFor(id); assert.ok(slug,id);
-  assert.equal(apps[slug].release.android.version,row.version,slug);
+  assert.equal(apps[slug].release.android.version,later[slug]?.android.version??row.version,slug);
   assert.ok(publicArchiveEvents.some(e=>e.app===slug&&e.platform==='android'&&e.version===row.version),slug);
  }
  for(const [id,row] of Object.entries(proof.iosRoster.KR)){
@@ -34,8 +37,9 @@ test('22 missing platform records preserve evidence, actual dates and unique IDs
   assert.equal(e.kind,'released');
  }
  assert.equal(new Set(publicArchiveEvents.map(e=>e.id)).size,publicArchiveEvents.length);
- assert.equal(publicArchiveEvents.length,420);
- assert.equal(archiveReleaseCards.length,314);
+ // The audit left 420 records on 314 cards; each later receipt adds one.
+ assert.equal(publicArchiveEvents.length,420+1);
+ assert.equal(archiveReleaseCards.length,314+1);
  assert.deepEqual(JSON.parse(readFileSync('public/archive-evidence.json','utf8')),publicArchiveEvidence);
  assert.ok(!publicArchiveEvents.some(e=>e.app==='pipi-draw'&&e.version==='1.5.0'));
  assert.ok(!publicArchiveEvents.some(e=>e.app==='starbreak'&&e.version==='2.0.0'));
