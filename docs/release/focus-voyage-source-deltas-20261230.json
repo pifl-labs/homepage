@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
-    "beforeSHA256": "97d2e59be87fce8d797b44067a99b974704b8321020a6fe8ad59bd79cfb390ac",
-    "afterSHA256": "b407174a316c06aeaa236ffb1266860b08d2e1e712d9876538b7a300cb2ecb09",
+    "beforeSHA256": "2afe2cfb60e47240ee26d0d2bf7388560cdaff5952100dc85035d1080b4af698",
+    "afterSHA256": "4e633d0e94cb42564b9d76b16b142203885937cb770f778c91961c7aec1e2242",
     "deltas": [
       {
         "old": "    // 1.3.0 on both stores: public/archive-store-check-20261224.json\n    ios: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },\n    android: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },",

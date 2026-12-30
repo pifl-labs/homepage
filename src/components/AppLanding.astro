@@ -252,8 +252,8 @@ const jsonLd = {
             <figure class="app-shot">
               <img class="app-shot-img" src={s.src} alt={`${name} — ${s.label}`} width="250" height="541" loading="lazy" />
               <figcaption>
-                <div class="app-shot-label">{s.label}</div>
-                <div class="app-shot-desc">{s.desc}</div>
+                <div class="app-shot-label">{lang === 'ja' && app.slug === 'pipi-legion' ? japaneseReadingParts(s.label, 'lede').map(part => part.keepWhole ? <span class="ja-reading-unit">{part.text}</span> : part.text) : s.label}</div>
+                <div class="app-shot-desc">{lang === 'ja' && app.slug === 'pipi-legion' ? japaneseReadingParts(s.desc, 'lede').map(part => part.keepWhole ? <span class="ja-reading-unit">{part.text}</span> : part.text) : s.desc}</div>
               </figcaption>
             </figure>
           ))}
@@ -274,7 +274,7 @@ const jsonLd = {
             <article class:list={['app-feature', { 'app-feature--focus-records': app.slug === 'pipi-focus' && f.icon === 'fa-wifi', 'app-feature--ko-records': app.slug === 'pipi-focus' && lang === 'ko' && f.icon === 'fa-wifi', 'app-feature--ja-records': app.slug === 'pipi-focus' && lang === 'ja' && f.icon === 'fa-wifi', 'app-feature--focus-sound': app.slug === 'pipi-focus' && f.icon === 'fa-volume-high', 'app-feature--ko-sound': app.slug === 'pipi-focus' && lang === 'ko' && f.icon === 'fa-volume-high', 'app-feature--ja-sound': app.slug === 'pipi-focus' && lang === 'ja' && f.icon === 'fa-volume-high' }]}>
               <div class="app-feature-icon"><i class={`fas ${f.icon}`} aria-hidden="true"></i></div>
               <h3>{f.title}</h3>
-              <p>{f.desc}</p>
+              <p>{lang === 'ja' && app.slug === 'pipi-legion' ? japaneseReadingParts(f.desc, 'lede').map(part => part.keepWhole ? <span class="ja-reading-unit">{part.text}</span> : part.text) : f.desc}</p>
             </article>
           ))}
         </div>
