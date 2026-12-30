@@ -17,7 +17,7 @@
       "publication": {
         "date": "2026-12-30",
         "basis": "play-console-published",
-        "timestamp": "2026-12-30T18:37:00+09:00",
+        "timestamp": "2026-12-30T18:37+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-30",
@@ -120,7 +120,7 @@
       "publication": {
         "date": "2026-12-30",
         "basis": "play-console-published",
-        "timestamp": "2026-12-30T18:10:00+09:00",
+        "timestamp": "2026-12-30T18:10+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-30",
@@ -223,7 +223,7 @@
       "publication": {
         "date": "2026-12-30",
         "basis": "play-console-published",
-        "timestamp": "2026-12-30T13:17:00+09:00",
+        "timestamp": "2026-12-30T13:17+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-30",
@@ -607,7 +607,7 @@
       "publication": {
         "date": "2026-12-28",
         "basis": "play-console-published",
-        "timestamp": "2026-12-28T14:37:00+09:00",
+        "timestamp": "2026-12-28T14:37+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-28",
@@ -710,7 +710,7 @@
       "publication": {
         "date": "2026-12-28",
         "basis": "play-console-published",
-        "timestamp": "2026-12-28T11:02:00+09:00",
+        "timestamp": "2026-12-28T11:02+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-28",
@@ -781,7 +781,7 @@
       "publication": {
         "date": "2026-12-28",
         "basis": "play-console-published",
-        "timestamp": "2026-12-28T11:17:00+09:00",
+        "timestamp": "2026-12-28T11:17+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-28",
@@ -851,7 +851,7 @@
       "publication": {
         "date": "2026-12-28",
         "basis": "play-console-published",
-        "timestamp": "2026-12-28T12:29:00+09:00",
+        "timestamp": "2026-12-28T12:29+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-28",
@@ -887,7 +887,7 @@
       "publication": {
         "date": "2026-12-28",
         "basis": "play-console-published",
-        "timestamp": "2026-12-28T14:17:00+09:00",
+        "timestamp": "2026-12-28T14:17+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-28",
@@ -990,7 +990,7 @@
       "publication": {
         "date": "2026-12-28",
         "basis": "play-console-published",
-        "timestamp": "2026-12-28T13:24:00+09:00",
+        "timestamp": "2026-12-28T13:24+09:00",
         "region": "KR"
       },
       "title": {
@@ -1268,7 +1268,7 @@
         "referenceUrl": "https://itunes.apple.com/lookup?id=6770267735&country=kr&entity=software"
       },
       "title": {
-        "ko": "듣기 다시 듣기와 목표 시험 안내",
+        "ko": "듣기 문제 다시 듣기와 목표 시험 설정",
         "ja": "聞き直しと目標試験の案内",
         "en": "Listen again and clearer exam setup"
       },
@@ -1299,7 +1299,7 @@
       "publication": {
         "date": "2026-12-26",
         "basis": "play-console-published",
-        "timestamp": "2026-12-26T14:07:00+09:00",
+        "timestamp": "2026-12-26T14:07+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-26",
@@ -1407,7 +1407,7 @@
       "publication": {
         "date": "2026-12-26",
         "basis": "play-console-published",
-        "timestamp": "2026-12-26T14:22:00+09:00",
+        "timestamp": "2026-12-26T14:22+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-26",
@@ -1643,12 +1643,12 @@
       "publication": {
         "date": "2026-12-26",
         "basis": "play-console-published",
-        "timestamp": "2026-12-26T15:58:00+09:00",
+        "timestamp": "2026-12-26T15:58+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-26",
       "title": {
-        "ko": "듣기 다시 듣기와 목표 시험 안내",
+        "ko": "듣기 문제 다시 듣기와 목표 시험 설정",
         "ja": "聞き直しと目標試験の案内",
         "en": "Listen again and clearer exam setup"
       },
@@ -1679,7 +1679,7 @@
       "publication": {
         "date": "2026-12-26",
         "basis": "play-console-published",
-        "timestamp": "2026-12-26T18:10:00+09:00",
+        "timestamp": "2026-12-26T18:10+09:00",
         "region": "KR"
       },
       "title": {
@@ -2565,7 +2565,7 @@
       "publication": {
         "date": "2026-12-24",
         "basis": "play-console-published",
-        "timestamp": "2026-12-24T21:47:00+09:00",
+        "timestamp": "2026-12-24T21:47+09:00",
         "region": "KR"
       },
       "title": {

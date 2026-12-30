@@ -42,9 +42,9 @@ test('22 missing platform records preserve evidence, actual dates and unique IDs
 });
 test('historical releases and mismatched platforms are not combined or sort-dated as observations',()=>{
  const r=id=>publicArchiveEvents.find(e=>e.id===id);
- assert.equal(r('pipi-sudoku-android-104-20261224').publication.timestamp,'2026-12-24T21:47:00+09:00');
- assert.equal(r('haru-android-170-20261230').publication.timestamp,'2026-12-30T18:37:00+09:00');
- assert.equal(r('pipi-legion-android-161-20261230').publication.timestamp,'2026-12-30T18:10:00+09:00');
+ assert.equal(r('pipi-sudoku-android-104-20261224').publication.timestamp,'2026-12-24T21:47+09:00');
+ assert.equal(r('haru-android-170-20261230').publication.timestamp,'2026-12-30T18:37+09:00');
+ assert.equal(r('pipi-legion-android-161-20261230').publication.timestamp,'2026-12-30T18:10+09:00');
  assert.equal(r('pipi-habit-android-100-20261228').kind,'released');
  assert.equal(archiveReleaseCards.filter(c=>c.app==='pipi-tide'&&c.version==='1.4.3').length,2);
  for(const key of ['all','ios','android']){
