@@ -1,7 +1,41 @@
 {
-  "checkedAt": "2026-12-30",
+  "checkedAt": "2026-12-31",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-draw-android-200-20261231",
+      "app": "pipi-draw",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "2.0.0",
+      "build": "79",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-30",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "무료 그리기 가이드 12편과 레이어가 생겼어요",
+        "ja": "無料の「お絵かきガイド」12種類とレイヤーが登場",
+        "en": "12 free drawing guides, plus layers"
+      },
+      "summary": {
+        "ko": "고양이·강아지 같은 동물부터 얼굴·전신·손까지 12편을 무료로 따라 그려요. 연필로 뼈대를 잡고, 펜으로 긋고, 연필 선을 숨긴 뒤 색을 칠하며, AI 변환 횟수는 쓰지 않아요. 캔버스에는 레이어가 생겨 선과 색을 따로 그릴 수 있고, 접이식 폰을 펼친 화면의 도구 배치도 다듬었어요.",
+        "ja": "ネコや子犬などの動物から、顔・全身・手まで12種類を無料で順番に描けます。鉛筆で骨組みをとり、ペンで描いて、鉛筆の線をかくしてから色をぬり、AI変換の回数は使いません。キャンバスにはレイヤーが加わって線と色を分けて描けるようになり、折りたたみスマートフォンを開いた画面の道具の配置も見直しました。",
+        "en": "Follow 12 free guides, from animals like a cat and a puppy to faces, full-body figures and hands. Sketch in pencil, ink it, hide the pencil, then add color, with no AI conversions used. The canvas now has layers for drawing lines and color separately, and the tool layout is tidier on unfolded foldable phones."
+      },
+      "contentEvidence": {
+        "id": "pipi-draw-android-200-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-draw-android-200-20261231.json"
+      }
+    },
     {
       "id": "haru-android-170-20261230",
       "app": "haru",

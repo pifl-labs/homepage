@@ -693,9 +693,9 @@ const draw: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // iOS는 공개 시각의 한국 날짜(public/archive-draw-140-20261222.json), Android는 Google Play 프로덕션 게시일(public/archive-draw-android-142-20261226.json).
+    // iOS는 공개 시각의 한국 날짜(public/archive-draw-140-20261222.json), Android는 Google Play 프로덕션 게시일(public/archive-draw-android-200-20261231.json).
     ios: { version: '1.4.0', updated: '2026-12-22', checkedAt: '2026-12-22' },
-    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },
+    android: { version: '2.0.0', updated: '2026-12-31', checkedAt: '2026-12-31' },
     // July 14 was version 1.0 submission, not a verified first release.
     checkedAt: '2026-11-02',
   },
@@ -718,6 +718,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: '사진에서 나만의 도안으로', desc: '원본 느낌·동화풍·꼬마 캐릭터·만화풍 중에서 고르고 배경을 넣을지도 정해요. 선 굵기는 결과 화면에서 조절해요. ‘새 장면’은 자세와 장소를 바꾸고, ‘그림체 바꾸기’는 사진·글로 만든 AI 밑그림을 30가지 그림체로 다시 그려요(각각 AI 변환 1회).' },
+        { icon: 'fa-pencil',              title: '그리기 가이드', desc: '고양이·강아지 같은 동물부터 얼굴·전신·손까지 12편을 무료로 따라 그려요. 연필로 뼈대를 잡고, 펜으로 긋고, 연필 선을 숨긴 뒤 색을 칠해요. AI 변환 횟수도 인터넷도 필요 없어요. 선과 색을 따로 그리는 레이어도 생겼어요. 둘 다 Android 앱 2.0부터 쓸 수 있고, iPhone·iPad용은 지금 준비하고 있어요.' },
         { icon: 'fa-paintbrush',          title: '10종 브러시와 채우기', desc: '연필·마커·크레용·수채화 등으로 직접 칠하거나, 채우기로 닫힌 영역에 색을 넣어요. 내가 그린 그림은 조각 퍼즐로도 즐길 수 있어요.' },
         { icon: 'fa-table-cells-large',   title: 'AI 네컷 만화', desc: '사진 속 주인공(사진이 없으면 이야기 속 아이)이 나오는 네 칸 만화를 만들어요. 만화체 6가지, 이야기 8가지 또는 직접 쓰기, 대사는 AI·직접·없이 중에서 골라요. 만화 한 편에 AI 변환 1회를 써요. iOS와 Android에서 이용할 수 있어요.' },
         { icon: 'fa-image',               title: 'AI 없이 사진에 바로 색칠', desc: '사진 위 그리기는 AI 변환 횟수를 쓰지 않는 무료 기능입니다. 23종 무료 필터는 기기 안에서 처리해요. 필터 사진 저장 후 광고가 표시될 수 있고, AI 변환은 별도로 사진을 서버로 보냅니다.' },
@@ -740,6 +741,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: '自分の写真をぬりえに', desc: '写真らしく・絵本風・ちびキャラ・マンガ風から選び、背景を入れるかも決められます。線の太さは結果画面で調整します。「新しい場面」はポーズと場所を変え、「絵柄を変える」は写真やことばでつくったAI下絵を30種の絵柄で描き直します（どちらもAI変換1回）。' },
+        { icon: 'fa-pencil',              title: 'お絵かきガイド', desc: 'ネコや子犬などの動物から、顔・全身・手まで12種類を、すべて無料で順番に描けます。鉛筆で骨組みをとり、ペンで描いて、鉛筆の線をかくしてから色をぬります。AI変換の回数を使わず、インターネットがなくても描けます。線と色を分けて描けるレイヤーも加わりました。どちらもAndroidアプリ2.0以降で使えます。iPhoneとiPadは準備中です。' },
         { icon: 'fa-paintbrush',          title: '10種のブラシと塗りつぶし', desc: '鉛筆・マーカー・クレヨン・水彩などで描いたり、塗りつぶしで閉じた領域に色を入れたりできます。描いた絵は、ジグソーパズルにしても遊べます。' },
         { icon: 'fa-table-cells-large',   title: 'AI 4コマまんが', desc: '写真の主人公（写真がなければおはなしの中の子）が登場する4コマまんがを作れます。絵柄6種、おはなし8つか自分で書く、セリフはAI・自分で・なしから選べます。1作でAI変換を1回使います。iOSとAndroidで利用できます。' },
         { icon: 'fa-image',               title: 'AIなしで写真に直接お絵かき', desc: '写真を元の色のまま読み込み、その上に描くこともできます。AI変換の回数を使わない無料機能です。' },
@@ -762,6 +764,7 @@ const draw: AppMeta = {
       ],
       features: [
         { icon: 'fa-wand-magic-sparkles', title: 'Your photo, your coloring page', desc: 'Pick True to Photo, Storybook, Chibi or Digital Comic, with or without the background. Set line thickness on the result. “New scene” changes pose and place; “Change style” redraws AI pages (photo or text) in 30 styles (1 AI conversion each).' },
+        { icon: 'fa-pencil',              title: 'Drawing guides', desc: 'Draw along with 12 guides, all free: animals, faces, full-body figures and hands. Sketch in pencil, ink it, hide the pencil, then add color. No AI conversions or internet needed. Layers let you draw lines and color separately. Both need Android app version 2.0 or later, and are in the works for iPhone and iPad.' },
         { icon: 'fa-paintbrush',          title: '10 brushes and a fill tool', desc: 'Draw with pencil, marker, crayon, watercolor and more, or tap a closed area to fill it with color. You can also turn your artwork into a jigsaw puzzle.' },
         { icon: 'fa-table-cells-large',   title: 'AI 4-Panel Comics', desc: 'Make a four-panel comic starring the person in your photo, or a child from the story. Choose from 6 comic styles and 8 stories or write your own, with AI lines, your own lines or no text. Each comic uses 1 AI conversion. Available on iOS and Android.' },
         { icon: 'fa-image',               title: 'Draw on photos without AI', desc: 'Import a photo in its original colors and draw over it for free. This uses no AI conversion credits.' },
