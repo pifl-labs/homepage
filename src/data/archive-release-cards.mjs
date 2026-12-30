@@ -13,7 +13,8 @@ const sharedReleasePairs = [
  ['pipi-word-voyage-android-152-20261226','pipi-word-voyage-ios-152-20261226'],
  // Dialogos 1.1.5: the same notes in all three languages on both stores, from one build of the app.
  ['dialogos-android-115-20261226','dialogos-ios-115-20261226'],
- // KanaSprout 1.1.3 and 1.1.2: the same notes on both stores in all three languages.
+ // KanaSprout 1.1.4, 1.1.3 and 1.1.2: the same notes on both stores in all three languages.
+ ['pipi-hello-android-114-20261230','pipi-hello-ios-114-20261228'],
  ['pipi-hello-android-113-20261226','pipi-hello-ios-113-20261227'],
  ['pipi-hello-android-112-20261224','pipi-hello-ios-112-20261226'],
  // Haru 1.6.0: the same notes in all three languages on both stores, from one build of the app.
