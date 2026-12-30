@@ -17,5 +17,10 @@ for (const [lang, path] of [['en', 'apps/pipi-focus'], ['en', 'en/apps/pipi-focu
     const text = read(path);
     for (const phrase of [...phrases[lang], 'Do Not Sell or Share My Personal Information']) assert.ok(text.includes(phrase), phrase);
     for (const phrase of gone) assert.ok(!text.includes(phrase), phrase);
+    // 머리말의 시행일과 변경 조항의 적용일을 따로 고치다 어긋나지 않게 한다.
+    const day = /\d{4}년 \d{1,2}월 \d{1,2}일|[A-Z][a-z]+ \d{1,2}, \d{4}|\d{4}年\d{1,2}月\d{1,2}日/;
+    const applied = new RegExp(`(${day.source})(?:부터 적용됩니다|から施行します|から適用されます)|effective as of (${day.source})`);
+    const [, before, after] = text.match(applied) ?? [];
+    assert.equal(before ?? after, text.match(day)?.[0], '시행일이 두 곳에서 다르다');
   });
 }
