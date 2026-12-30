@@ -1,0 +1,131 @@
+---
+// 낱말항해 '오늘의 퍼즐' 웹판. 공개 전이라 noindex 이고 사이트맵(astro.config.mjs)에서 빠지며,
+// 사이트 어디에서도 이 주소로 링크하지 않는다. 판은 날짜로 고르므로 빌드가 아니라 브라우저가 가져온다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { apps, storeAppName, storeLabels } from '../data/apps';
+import { wordVoyageDailyCopy } from '../data/word-voyage-daily.ts';
+import type { Lang } from '../i18n/ui';
+import { storeUrl, websiteCampaign } from '../../public/store-attribution.mjs';
+import '../styles/word-voyage-daily.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = wordVoyageDailyCopy[lang];
+const app = apps['pipi-word-voyage'];
+const labels = storeLabels[lang];
+const campaign = websiteCampaign(lang);
+const stores = [
+  { platform: 'ios', url: app.stores.ios, icon: 'fa-apple', small: labels.onIos, large: labels.ios },
+  { platform: 'android', url: app.stores.android, icon: 'fa-google-play', small: labels.onAndroid, large: labels.android },
+] as const;
+const path = '/apps/pipi-word-voyage/daily/';
+const urlOf = (code: Lang) => `https://pifl-labs.com/${code}${path}`;
+// </script> 로 데이터 블록이 끊기지 않게 한다.
+const clientData = JSON.stringify({ lang, copy }).replaceAll('<', '\\u003c');
+---
+<BaseLayout
+  lang={lang}
+  title={copy.metaTitle}
+  description={copy.metaDesc}
+  canonical={urlOf(lang)}
+  alternates={[
+    { hreflang: 'en', href: urlOf('en') },
+    { hreflang: 'ko', href: urlOf('ko') },
+    { hreflang: 'ja', href: urlOf('ja') },
+    { hreflang: 'x-default', href: urlOf('ko') },
+  ]}
+  extraCss={['/styles-app-landing.css?v=89f48e75c29a']}
+  robots="noindex,follow"
+>
+  <main id="main" tabindex="-1" class="app-page wvd" data-wvd>
+    <script is:inline type="application/json" data-wvd-data set:html={clientData} />
+    <div class="container wvd-frame">
+      <header class="wvd-head">
+        <div class="wvd-heading">
+          <p class="wvd-app">{copy.share.appName}</p>
+          <h1>{copy.share.title}</h1>
+          <p class="wvd-day" data-wvd-day>&nbsp;</p>
+        </div>
+        <div class="wvd-status">
+          <p class="wvd-count"><span data-wvd-count>&nbsp;</span><span data-wvd-bonus-count>&nbsp;</span></p>
+          <button type="button" class="wvd-hint" data-wvd-hint aria-disabled="true"><i class="fas fa-lightbulb" aria-hidden="true"></i> {copy.hint}</button>
+        </div>
+      </header>
+
+      <section class="wvd-sea" aria-label={copy.boardLabel}>
+        <p class="wvd-loading" data-wvd-loading>{copy.loading}</p>
+        <noscript><style is:inline>.wvd-loading, .wvd-play, .wvd-hint { display: none !important; }</style><p class="wvd-error">{copy.noScript}</p></noscript>
+        <div class="wvd-error" data-wvd-error hidden>
+          <p>{copy.loadError}</p>
+          <button type="button" class="wvd-button" data-wvd-retry>{copy.retry}</button>
+        </div>
+        <div class="wvd-board" data-wvd-board aria-hidden="true"></div>
+        <ul class="wvd-sr" data-wvd-slots></ul>
+      </section>
+
+      <div class="wvd-side">
+        <section class="wvd-play" data-wvd-play>
+          <p class="wvd-line" data-wvd-line aria-hidden="true"><span class="wvd-line-room" data-wvd-line-room></span><span class="wvd-line-text" data-wvd-line-text></span></p>
+          <div class="wvd-wheel" data-wvd-wheel role="group" aria-label={copy.wheelLabel}>
+            <svg class="wvd-chain" aria-hidden="true"><polyline data-wvd-chain points="" /></svg>
+          </div>
+          <div class="wvd-actions">
+            <button type="button" class="wvd-button" data-wvd-undo aria-disabled="true">{copy.undo}</button>
+            <button type="button" class="wvd-button wvd-button--main" data-wvd-submit aria-disabled="true">{copy.submit}</button>
+          </div>
+        </section>
+
+        <section class="wvd-done" data-wvd-done aria-labelledby="wvd-done-title" hidden>
+          <h2 id="wvd-done-title" tabindex="-1" data-wvd-done-title>{copy.doneTitle}</h2>
+          <p class="wvd-time" data-wvd-time></p>
+          <div class="wvd-share">
+            <p class="wvd-squares" data-wvd-squares aria-hidden="true"></p>
+            <p data-wvd-stats></p>
+            <button type="button" class="wvd-button wvd-button--main" data-wvd-share><i class="fas fa-share-nodes" aria-hidden="true"></i> {copy.shareButton}</button>
+            <p class="wvd-note" data-wvd-share-note>{copy.noSpoiler}</p>
+            <pre class="wvd-share-text" data-wvd-share-text tabindex="0" hidden></pre>
+          </div>
+
+          <h3>{copy.wordsTitle}</h3>
+          <dl class="wvd-words" data-wvd-words></dl>
+          <div data-wvd-bonus hidden>
+            <h3>{copy.bonusTitle}</h3>
+            <dl class="wvd-words" data-wvd-bonus-words></dl>
+          </div>
+
+          <p class="wvd-next">{copy.next} <time data-wvd-next></time></p>
+
+          <div class="wvd-app-cta">
+            <h3>{copy.appTitle}</h3>
+            <p>{copy.appNote}</p>
+            <div class="app-stores">
+              {stores.map(({ platform, url, icon, small, large }) => url && (
+                <a class="store-badge" href={storeUrl(url, campaign)} data-store-link={url} target="_blank" rel="noopener" aria-label={`${storeAppName(app, platform, lang)} — ${small}`}>
+                  <i class={`fab ${icon}`} aria-hidden="true"></i>
+                  <span class="store-badge-txt"><span class="store-badge-sm">{small}</span><span class="store-badge-lg">{large}</span></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <div class="wvd-newday" data-wvd-newday hidden>
+          <p>{copy.newDay}</p>
+          <button type="button" class="wvd-button wvd-button--main" data-wvd-open-today>{copy.openToday}</button>
+        </div>
+      </div>
+
+      <details class="wvd-how">
+        <summary>{copy.howTitle}</summary>
+        <p>{copy.intro}</p>
+        <ul>{copy.how.map((line) => <li>{line}</li>)}</ul>
+        <p><a href={`/${lang}/apps/pipi-word-voyage/`}>{copy.about}</a></p>
+      </details>
+      <p class="wvd-sr" role="status" data-wvd-say></p>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../lib/word-voyage-daily/page.ts';
+</script>
