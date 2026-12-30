@@ -360,7 +360,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    continue;
   }
   if(['/archive-hello-ios-112-20261226.json','/archive-hello-ios-113-20261227.json','/archive-hello-ios-114-20261228.json'].includes(e.contentEvidence?.url)) {
-   // Apple Lookup in KR, JP and US; for 1.1.2 and 1.1.3 the notes match the Google Play listing (checked in the KanaSprout tests).
+   // Apple Lookup in KR, JP and US; the notes match the Google Play notes (checked in the KanaSprout tests).
    const proof=JSON.parse(read('public'+e.contentEvidence.url)),{KR}=proof.ios;
    assert.deepEqual([e.id,e.app,e.platform,e.source,e.build,e.url,e.region,e.observedAt],[KR.id,'pipi-hello','ios','public-store',undefined,KR.storeUrl,'KR · JP · US',proof.observedAt]);
    for(const m of Object.values(proof.ios)) assert.deepEqual([m.version,m.releaseTimestamp,m.bundleId],[e.version,KR.releaseTimestamp,'com.pifl.pipi.hello']);
@@ -527,6 +527,14 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-word-voyage','android','1.5.3','41','play-console']);
    assert.deepEqual([e.observedAt,e.region,e.storeUpdated],[proof.observedAt,'KR · JP · US',r.listingUpdated]);
    assert.deepEqual(e.publication,{date:r.playConsole.publishedDate,basis:'play-console-published'});
+   continue;
+  }
+  if(e.contentEvidence?.url==='/archive-hello-android-114-20261230.json') {
+   const proof=JSON.parse(read('public/archive-hello-android-114-20261230.json')), r=proof.android;
+   assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-hello','android','1.1.4','39','play-console']);
+   assert.deepEqual([e.observedAt,e.region,e.storeUpdated],[proof.observedAt,'KR · JP · US',r.listingUpdated]);
+   for(const m of Object.values(r.publicListing.markets)) assert.equal(m.version,e.version);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
    continue;
   }
   if(e.contentEvidence?.url==='/archive-draw-android-142-20261226.json') {
@@ -851,11 +859,16 @@ test('Haru 1.6.0 and 1.5.1: one card each, with the date and source of each stor
  // Play records are held back only where the store checks ages.
  assert.match(versions('haru','ios','1.5.1')[0].summary.ko,/일부 지역.*플레이 기록을 보내지 않아요/);
 });
-test('KanaSprout 1.1.4 is an App Store card only until Google Play serves it',()=>{
+test('KanaSprout 1.1.4: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.4');
- assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]),[['ios','2026-12-28','KR · JP · US']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.publication.date,e.region]).sort(),[['android','2026-12-30','KR · JP · US'],['ios','2026-12-28','KR · JP · US']]);
+ const {android}=JSON.parse(read('public/archive-hello-android-114-20261230.json')), apple=JSON.parse(read('public/archive-hello-ios-114-20261228.json')).ios;
+ for(const [c,lang] of [['KR','ko'],['JP','ja'],['US','en']]) assert.equal(apple[c].releaseNotes,android.releaseNotes[lang],c+': the shared card rests on identical notes');
+ assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-hello-shared-1.1.4').releases.map(r=>r.platform),['ios','android']);
+ // Google reviewed it for two days: the listing date is the submission, not the publication.
+ assert.deepEqual([android.listingUpdated,android.date],['2026-12-28','2026-12-30']);
  // "Restored" only on the store's confirmation; the retry line is only for a missing answer.
- assert.match(mine[0].summary.ko,/확인했을 때만.*답을 받지 못했을 때/);assert.match(mine[0].summary.ja,/確認できたときだけ.*回答を得られなかったとき/);assert.match(mine[0].summary.en,/only when the app store confirms it.*when it can't check/);
+ for(const {summary} of mine) {assert.match(summary.ko,/확인했을 때만.*답을 받지 못했을 때/);assert.match(summary.ja,/確認できたときだけ.*回答を得られなかったとき/);assert.match(summary.en,/only when the app store confirms it.*when it can't check/);}
 });
 test('KanaSprout 1.1.3: one card for identical store notes, each store with its own date and source',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='pipi-hello'&&e.version==='1.1.3');

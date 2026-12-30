@@ -44,6 +44,7 @@ import hanpok134 from '../../public/archive-hanpok-134-20261228.json' with {type
 import spend101 from '../../public/archive-spend-android-101-20261228.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import hello114 from '../../public/archive-hello-android-114-20261230.json' with {type:'json'};
 import hello114ios from '../../public/archive-hello-ios-114-20261228.json' with {type:'json'};
 import hello113ios from '../../public/archive-hello-ios-113-20261227.json' with {type:'json'};
 import hello113 from '../../public/archive-hello-android-113-20261226.json' with {type:'json'};
@@ -1383,27 +1384,37 @@ const voyage153Event = (() => {
  };
 })();
 
-// KanaSprout 1.1.4 on the App Store: a more accurate restore message and a fix for the first language choice.
-// Google Play still serves 1.1.3 on its public listing, so this record is iOS only.
-const hello114Event = (() => {
- const {app,observedAt,ios:markets} = hello114ios, ios = checkMarkets(markets);
- return {
-  id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
-  url:ios.storeUrl,date:ios.dateKST,observedAt,region:archivedMarkets(markets),
-  publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},
+// KanaSprout 1.1.4: a more accurate restore message and a fix for the first language choice.
+// Both stores published the same notes; each record keeps its own date and source.
+const hello114Events = (() => {
+ const {app,observedAt,android} = hello114, ios = checkMarkets(hello114ios.ios);
+ const copy = {
   title:l('구매 복원 결과를 더 정확하게 알려 줘요','「購入を復元」の結果を、より正確にお知らせします','Restore Purchases gives a more accurate answer'),
   summary:l(
    '구매 복원을 누르면 스토어에서 이용권을 확인했을 때만 복원됐다고 안내하고, 스토어의 답을 받지 못했을 때는 잠시 후 다시 시도하도록 알려 줘요. 처음 언어를 고를 때 홈 화면이 다른 언어로 열릴 수 있던 문제도 고쳤어요. 법에 따라 연령대를 확인하는 일부 지역에서는 확인 방식을 다듬었어요.',
    'ストアで購入を確認できたときだけ「復元しました」とお伝えし、ストアから回答を得られなかったときは、しばらくしてからもう一度お試しいただくようご案内します。最初にことばを選んだとき、ホームが別の言語で開くことがある問題も直しました。法律にもとづいて年齢層を確認する一部の地域では、確認のしかたを見直しました。',
    "Restore Purchases says your purchase was restored only when the app store confirms it, and asks you to try again later when it can't check. We also fixed a case where the home screen could open in a different language from the one you first chose. In regions where the law requires an age range check, we refined how it works.",
   ),
-  contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-hello-ios-114-20261228.json'},
  };
+ return [
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-hello-android-114-20261230.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+   url:ios.storeUrl,date:ios.dateKST,observedAt:hello114ios.observedAt,region:archivedMarkets(hello114ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:hello114ios.observedAt,url:'/archive-hello-ios-114-20261228.json'},
+  },
+ ];
 })();
 
 export const publicArchiveEvents = [
  ...haruDec29Events,
- hello114Event,
+ ...hello114Events,
  voyage153Event,
  ...log1016Events,
  bridge124Event,
