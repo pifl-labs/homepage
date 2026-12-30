@@ -52,7 +52,7 @@ test('a shared card rests on the same notes on both stores', () => {
   }
 });
 
-test('the cards say only what the store notes say', () => {
+test('the key phrases of each card are in the store notes', () => {
   for (const [c, notes, terms] of [
     [card('pipi-focus-shared-1.3.2'), focus132.android.releaseNotes, {
       ko: ['광고 동의를 묻는 지역에서는 답을 고르기 전까지 광고를 불러오지 않아요', '미리 받아 둔 광고를 버리고 바뀐 선택으로 새로 받아요', '저절로 뜨지 않아요'],
@@ -80,6 +80,8 @@ test('the cards say only what the store notes say', () => {
 
 test('the sentence about unsupported devices on the 1.3.1 card comes from the privacy policy, not from the notes', () => {
   const { text, basis } = focus131.cardClarification;
+  // The Android notes of a replaced version come from the release files, and the card says so.
+  assert.deepEqual(card('pipi-focus-shared-1.3.1').releases.map(r => r.contentEvidence.kind), ['store-release-notes', 'version-release-document']);
   for (const [lang, words] of Object.entries({ ko: 'iOS 26.2 미만', ja: 'iOS 26.2未満', en: 'earlier than 26.2' })) {
     assert.ok(card('pipi-focus-shared-1.3.1').summary[lang].endsWith(text[lang]), lang);
     assert.ok(!focus131.android.releaseNotes[lang].includes(text[lang]), lang);
@@ -89,7 +91,7 @@ test('the sentence about unsupported devices on the 1.3.1 card comes from the pr
 });
 
 test('public files carry no personal path, address or review detail', () => {
-  for (const p of ['public/archive-focus-132-20261230.json', 'public/archive-focus-131-20261230.json', 'public/archive-voyage-154-20261230.json', 'docs/release/focus-voyage-source-deltas-20261230.json', 'docs/release/homepage-focus-132-voyage-154-20261230.md']) {
+  for (const p of ['public/archive-focus-132-20261230.json', 'public/archive-focus-131-20261230.json', 'public/archive-voyage-154-20261230.json', 'public/archive-voyage-ios-153-20261230.json', 'docs/release/focus-voyage-source-deltas-20261230.json', 'docs/release/homepage-focus-132-voyage-154-20261230.md']) {
     assert.doesNotMatch(read(p), /\/Users\/|\.cache|@[a-z]+\.|WAITING_FOR_REVIEW|IN_REVIEW/i, p);
   }
 });

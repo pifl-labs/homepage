@@ -36,5 +36,23 @@
       "storeUrl": "https://apps.apple.com/us/app/hangul-voyage-korean-word-game/id6788949612",
       "releaseNotes": "• In some regions, as the law requires, the app checks the age range your app store provides, on your device. If you're under 18 or the store doesn't provide your age range, ads and usage statistics stay off, and hints open with coins.\n• In other regions, the app doesn't ask for your age range. Your islands and coins carry over as they are."
     }
+  },
+  "cardClarification": {
+    "addedOn": "2026-12-28",
+    "text": {
+      "ko": "연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요.",
+      "ja": "年齢確認に対応していない端末では、この制限が適用されないことがあります。",
+      "en": "This limit may not apply on devices that do not support age checks."
+    },
+    "basis": {
+      "kind": "privacy-policy",
+      "effective": "2026-12-28",
+      "urls": {
+        "ko": "https://pifl-labs.com/ko/apps/pipi-word-voyage/privacy/",
+        "ja": "https://pifl-labs.com/ja/apps/pipi-word-voyage/privacy/",
+        "en": "https://pifl-labs.com/en/apps/pipi-word-voyage/privacy/"
+      }
+    },
+    "reason": "Added on the archive card to explain a limit of 1.5.3. It is not part of the published release notes."
   }
 }

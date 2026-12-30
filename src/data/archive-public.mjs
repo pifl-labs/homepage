@@ -1385,7 +1385,7 @@ function storePair({app,observedAt,ios:markets,android}, url, copy) {
    id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
    url:android.url,date:android.date,observedAt,...(listing && {region:archivedMarkets(listing.markets),storeUpdated:android.listingUpdated}),
    publication:{date:android.date,basis:android.dateBasis},...copy,
-   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+   contentEvidence:{id:android.id,kind:android.notesKind ?? android.kind,checkedAt:observedAt,url},
   },
  ];
 }
@@ -1413,7 +1413,7 @@ const focus131Events = storePair(focus131,'/archive-focus-131-20261230.json',{
 
 // Hangul Voyage 1.5.4: where an ad privacy choice exists, it can be changed in Settings.
 const voyage154Events = storePair(voyage154,'/archive-voyage-154-20261230.json',{
- title:l('일부 지역에서 광고 개인정보를 다시 고를 수 있어요','一部の地域で、広告のプライバシー設定を選び直せます','Change your ad privacy choices, in regions that offer them'),
+ title:l('일부 지역에서 광고 개인정보를 다시 고를 수 있어요','一部の地域で、広告のプライバシー設定を選び直せます','Change your ad privacy choices where available'),
  summary:l(
   '유럽과 미국 일부 주처럼 광고에 내 정보를 쓸지 고를 수 있는 지역에서는, 설정의 ‘데이터 · 개인정보’에서 그 선택을 언제든 바꿀 수 있어요. 선택을 바꾸면 미리 받아 둔 광고를 버리고, 새 선택에 맞춰 다시 받아요. 연령 확인으로 광고가 꺼져 있으면 이 메뉴는 보이지 않아요.',
   'ヨーロッパや米国の一部の州など、広告での情報の使い方を選べる地域では、設定の「データとプライバシー」からいつでも選び直せます。選び直すと、読み込み済みの広告を破棄し、新しい選択に合わせて読み込み直します。年齢層の確認により広告がオフのときは、この項目は表示されません。',

@@ -12,7 +12,7 @@ Both apps are public on the App Store and Google Play in KR, JP and US, read at 
 - Basis: Apple Lookup for the current App Store versions, the version history on the App Store pages for the replaced ones, Play Console production releases for Google Play days, and the public Google Play listings for the current versions.
 - Each version is one card. The notes match on both stores in every language; Focus 1.3.1 differs only in the names of each system's accessibility features.
 - Focus 1.3.1 on Google Play has no public listing of its own any more, so that record names no region. Its card adds one sentence from the privacy policy (devices that do not support age checks), kept apart under `cardClarification`.
-- Focus now shows its App Store day in Korean time, like the other apps and the archive. It used the UTC day before, which would have read December 29.
+- Focus now shows its App Store day in Korean time, like most other app pages, the home cards and the archive. It used the UTC day before, which would have read December 29.
 - Landing texts, pictures and the privacy policies are not changed: both updates only change how ad choices are handled. The Voyage screenshots stay labelled 1.5.2 (40), the version they were made for.
 
 Exact source changes to `src/data/apps.ts` are in [the delta layer](focus-voyage-source-deltas-20261230.json).

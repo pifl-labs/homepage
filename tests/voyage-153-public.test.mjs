@@ -9,7 +9,7 @@ import { publicArchiveEvents } from '../src/data/archive-public.mjs';
 const bytes = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const store = JSON.parse(bytes('public/archive-voyage-android-153-20261228.json'));
 const { android, cardClarification: extra } = store;
-const { ios } = JSON.parse(bytes('public/archive-voyage-ios-153-20261230.json'));
+const { ios, cardClarification: iosExtra } = JSON.parse(bytes('public/archive-voyage-ios-153-20261230.json'));
 const event = publicArchiveEvents.find(e => e.id === android.id);
 const langs = { ko: 'KR', ja: 'JP', en: 'US' };
 
@@ -50,6 +50,7 @@ test('1.5.3 is one card for identical store notes, and 1.5.2 keeps its shared on
   }
   const card = archiveReleaseCards.find(c => c.releases.some(r => r.id === android.id));
   assert.equal(card.id, 'pipi-word-voyage-shared-1.5.3');
+  assert.deepEqual(iosExtra, extra, 'both receipts name the source of the added sentence');
   assert.deepEqual(card.releases.map(r => [r.platform, r.publication.date, r.publication.basis]), [['ios', '2026-12-28', 'ios-released-kst'], ['android', '2026-12-28', 'play-console-published']]);
   assert.deepEqual(archiveReleaseCards.find(c => c.id === 'pipi-word-voyage-shared-1.5.2').releases.map(r => [r.platform, r.publication.date]), [['ios', '2026-12-25'], ['android', '2026-12-24']]);
 });
