@@ -1,0 +1,1386 @@
+{
+  "observedAt": "2026-12-30",
+  "scope": "Apple Lookup KR/JP/US, public Google Play listings KR/JP/US, and Play Console production release details checked 2026-12-30 KST. Historical records use the original production release notes or Apple version history, not the current store copy. Play listing dates are separate from production publication.",
+  "releases": {
+    "pipi-words-android-115-20261226": {
+      "app": "pipi-words",
+      "platform": "android",
+      "version": "1.1.5",
+      "date": "2026-12-26",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-26T15:58:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=KR&hl=ko",
+          "version": "1.1.5",
+          "name": "단어루틴: JLPT 일본어 단어장",
+          "releaseNotes": "소리만 듣고 입력하는 문제에 '다시 듣기' 버튼이 생겼어요.\n처음 시험을 고르면 뜻 표시 언어와 시험일 칸까지 화면이 내려가요.\n목표 시험을 바꾸면 이전 시험의 진척이 그대로 남아 있다고 알려 줘요.\n문화 코너는 지금 배우는 언어의 나라 이야기만 보여 줘요.\n단어를 하나만 배워도 단어팩 진도가 1%부터 올라가요.\n시작 화면이 짧아졌고, 큰 글씨에서 문화 코너·레벨 가이드의 단어 중간이 끊기던 줄바꿈을 고쳤어요.\n일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 확인하고, 18세 미만에게는 광고를 보여 주지 않아요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=JP&hl=ja",
+          "version": "1.1.5",
+          "name": "ことば習慣：韓国語・TOPIK単語帳",
+          "releaseNotes": "音だけを聞いて入力する問題に「もう一度聞く」ボタンを追加しました。\n初めて試験を選ぶと、意味の表示言語と試験日の欄まで画面が自動で動きます。\n目標の試験を変えると、前の試験の進捗が残っていることをお知らせします。\n文化コーナーは、いま学んでいる言語の国の話題だけを表示します。\n単語を1つ覚えるだけで、単語パックの進捗が1%になります。\n起動画面の表示時間を短くしました。\n一部の地域では、法律にもとづき、ストアから受け取る年齢層を確認し、18歳未満の方には広告を表示しません。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=US&hl=en",
+          "version": "1.1.5",
+          "name": "Vocab Routine: JLPT & TOPIK",
+          "releaseNotes": "Audio-only typing questions now have a \"Listen again\" button.\nPicking your first exam scrolls down to the meaning language and exam date.\nChanging your target exam tells you your earlier progress is kept.\nCulture Corner shows tips only for the language you are learning.\nPack progress starts at 1% from your very first word.\nShorter launch screen.\nIn some regions, as the law requires, the app checks the age range your app store provides and shows no ads to users under 18."
+        }
+      },
+      "title": {
+        "ko": "듣기 다시 듣기와 목표 시험 안내",
+        "ja": "聞き直しと目標試験の案内",
+        "en": "Listen again and clearer exam setup"
+      },
+      "summary": {
+        "ko": "소리만 듣고 입력하는 퀴즈에서 다시 들을 수 있어요. 시험을 바꿔도 이전 진척이 남고, 단어팩 진도와 큰 글씨 화면을 개선했어요. 법으로 정한 일부 지역에서 18세 미만에게는 광고를 표시하지 않아요.",
+        "ja": "音声だけの入力問題を聞き直せます。目標試験を変えても以前の進捗は残り、単語パックの進捗表示や大きな文字の画面も改善しました。一部の地域では法令に従い18歳未満に広告を表示しません。",
+        "en": "Replay audio-only typing questions. Switching exams keeps earlier progress; deck progress and large-text layout are improved. Where required by law, ads are not shown to under-18s."
+      },
+      "storeUpdated": "2026-12-26",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "42"
+    },
+    "pipi-dday-android-204-20261226": {
+      "app": "pipi-dday",
+      "platform": "android",
+      "version": "2.0.4",
+      "date": "2026-12-26",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-26T14:22:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dday&gl=KR&hl=ko",
+          "version": "2.0.4",
+          "name": "그날까지: 디데이·기념일 위젯",
+          "releaseNotes": "그날까지 2.0.4\n• 설정에서 모든 날짜를 알림·사진까지 백업 파일 하나로 만들고, 새 휴대폰에서 다시 가져올 수 있어요.\n• 가족 행사와 자유 날짜는 양력도 '매년 반복'을 켜면, 그날이 지난 뒤 다음 해로 이어서 세요.\n• 날짜를 지우면 이전 화면으로 바로 돌아가고, 잘못 지웠을 때는 '되돌리기'로 살릴 수 있어요.\n• 위젯으로 앱을 열면 같은 화면이 두 번 열리던 문제를 고쳤어요.\n• 초대 링크에서 오류가 나면 화면에서 나갈 수 없던 문제를 고쳤어요.\n• 위젯의 진행 막대가 직접 고른 날짜에서 늘 100%로 보이던 문제를 고쳤어요.\n• 홈 대표 카테고리를 바꾼 뒤 뒤로 버튼이 남던 문제와, 다크 모드에서 확인 창 색이 다르던 문제를 고쳤어요.\n• 방금 추가한 날짜는 0.0% 대신 '이제 막 시작했어요'로 보여 줘요.\n• 화면 읽기 기능으로 화면 제목을 바로 찾아갈 수 있어요.\n• 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 확인하고, 필요하면 광고를 꺼요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dday&gl=JP&hl=ja",
+          "version": "2.0.4",
+          "name": "その日まで：カウントダウン",
+          "releaseNotes": "その日まで 2.0.4\n• 設定で、すべての日付を通知や写真ごと1つのバックアップファイルにまとめ、新しいスマートフォンで読み込めます。\n• 「家族の行事」と「自由」の日付は、新暦でも「毎年くり返す」をオンにすると、その日が過ぎたあと翌年へ続けて数えます。\n• 日付を削除するとすぐに前の画面へ戻り、間違えて削除したときは「元に戻す」で復元できます。\n• ウィジェットからアプリを開くと同じ画面が二重に開く問題を修正しました。\n• 招待リンクから日付を追加するときにエラーが起きると、画面から戻れなくなる問題を修正しました。\n• 自分で選んだ日付で、ウィジェットの進捗バーがいつも100%になる問題を修正しました。\n• ホームの代表カテゴリを変えると「戻る」ボタンが残る問題と、ダークモードで確認画面の色が合わない問題を修正しました。\n• 追加したばかりの日付は、進み具合を0.0%ではなく「始まったばかり」と表示します。\n• 画面読み上げを使うとき、画面のタイトルを見出しとしてたどれます。\n• 一部の地域では、法律にもとづいてストアが知らせる年齢層を確認し、必要な場合は広告を表示しません。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dday&gl=US&hl=en",
+          "version": "2.0.4",
+          "name": "Until That Day: Countdown",
+          "releaseNotes": "Until That Day 2.0.4\n• Back up dates, reminders and photos to one file and restore them on a new phone.\n• Family and Free dates can now repeat every year.\n• Deleting a date takes you straight back, with Undo.\n• Fixed: the same screen opening twice from a widget, a stuck invitation screen, the widget progress bar stuck at 100%, a stray back button and dark mode dialog colors.\n• In some regions, as the law requires, the app checks the store's age range and turns ads off when needed."
+        }
+      },
+      "title": {
+        "ko": "날짜·사진 백업과 매년 반복",
+        "ja": "日付・写真のバックアップと毎年の繰り返し",
+        "en": "Date and photo backup, yearly recurrence"
+      },
+      "summary": {
+        "ko": "날짜와 알림·사진을 하나의 백업 파일로 만들고 복원할 수 있어요. 가족 행사와 자유 날짜가 매년 반복되며 삭제한 날짜를 되돌릴 수 있어요. 위젯·초대 링크·화면 표시 오류도 고쳤어요.",
+        "ja": "日付・通知・写真を一つのファイルにバックアップして復元できます。家族行事や自由な日付を毎年繰り返し、削除を取り消せます。ウィジェットや招待リンク、表示の不具合も修正しました。",
+        "en": "Back up dates, reminders and photos to one file and restore them. Repeat family and free dates yearly, undo deletions, and benefit from widget, invitation and display fixes."
+      },
+      "storeUpdated": "2026-12-26",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "52"
+    },
+    "pipi-log-android-1017-20261228": {
+      "app": "pipi-log",
+      "platform": "android",
+      "version": "1.0.17",
+      "date": "2026-12-28",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-28T11:02:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&gl=KR&hl=ko",
+          "version": "1.0.17",
+          "name": "기분 한 칸: 날씨 감정일기",
+          "releaseNotes": "일주일 쉬었다 와도 분석 화면이 통째로 비지 않아요.\n\n• 최근 7일 동안 기록이 없어도 '분석'에서 이번 달에 쓴 일기의 감정 분포와 감정 나침반을 볼 수 있어요.\n• 일기를 지우면 그 일기를 고치다 남은 임시 글도 기기에서 함께 지워요.\n• 작은 화면에서 일기의 긴 기분 이름이 잘리던 문제를 고쳤어요.\n• 글을 쓰다 태그 창을 열고 닫으면 키보드가 다시 올라오던 문제를 고쳤어요.\n• 법에서 정한 일부 지역에서는 스토어가 알려 주는 연령대를 확인해요. 결과와 관계없이 앱은 똑같이 쓸 수 있어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&gl=JP&hl=ja",
+          "version": "1.0.17",
+          "name": "気分のひとこま：感情日記",
+          "releaseNotes": "1週間お休みしても、「分析」の画面が空になりません。\n\n• 直近7日間に記録がなくても、今月書いた日記の感情分布と感情コンパスを「分析」で見られます。\n• 日記を削除すると、その日記の保存していない編集内容も端末から削除します。\n• 小さな画面で、日記の長い気分の名前が途中で切れることがある問題を修正しました。\n• 文章の入力中にタグの画面を開いて閉じると、キーボードが再び表示される問題を修正しました。\n• 法律で定められた一部の地域では、ストアが提供する年齢層を確認します。結果にかかわらず、アプリは同じように使えます。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&gl=US&hl=en",
+          "version": "1.0.17",
+          "name": "Mood Tile: Daily Journal",
+          "releaseNotes": "Analytics no longer goes blank after a week off.\n\n• With no entries in the last 7 days, Analytics still shows Mood Distribution and the Emotion Compass for this month's entries.\n• Deleting an entry also removes unsaved edits to it from your device.\n• Fixed: long mood names in an entry could be cut off on small screens.\n• Fixed: the keyboard came back after closing the tag sheet.\n• Where the law requires it, the app checks the age range your app store provides. The app works the same either way."
+        }
+      },
+      "title": {
+        "ko": "기록이 없는 주에도 월간 감정 분석",
+        "ja": "記録のない週でも月間の感情分析",
+        "en": "Monthly mood insights even after a week off"
+      },
+      "summary": {
+        "ko": "최근 7일 기록이 없어도 이번 달 감정 분포와 감정 나침반을 볼 수 있어요. 일기를 지우면 남은 임시 편집 글도 삭제하고 작은 화면과 키보드 오류를 고쳤어요.",
+        "ja": "直近7日間に記録がなくても、今月の感情分布と感情コンパスを見られます。日記削除時に未保存の編集も消去し、小画面やキーボードの不具合を修正しました。",
+        "en": "Even with no entries in the last seven days, see this month’s mood distribution and emotion compass. Deleting an entry also removes its unsaved edits; small-screen and keyboard behavior are fixed."
+      },
+      "storeUpdated": "2026-12-28",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "32"
+    },
+    "dialogos-android-116-20261226": {
+      "app": "dialogos",
+      "platform": "android",
+      "version": "1.1.6",
+      "date": "2026-12-26",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-26T14:07:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=KR&hl=ko",
+          "version": "1.1.6",
+          "name": "Dialogos: 철학자와의 대화",
+          "releaseNotes": "· AI 대화 동의 화면에 확인란이 하나 더 생겼어요. 성인이거나, 보호자가 함께 읽고 동의했는지 확인해요. 이미 동의하신 분께도 다음 메시지를 보내기 전에 한 번만 다시 여쭤요.\n· 법이 요구하는 일부 지역에서는 앱이 스토어가 알려 주는 연령대를 확인해요. 13세 미만으로 확인되면 철학자와의 대화, 답 신고, 구매를 이용할 수 없어요. 오늘의 한 문장과 원전, 위기 리소스는 그대로 열려 있어요. 연령대는 기기 안에서만 쓰고 서버나 AI로 보내지 않아요.\n· 이용약관과 개인정보처리방침도 이 내용에 맞게 고쳤어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=JP&hl=ja",
+          "version": "1.1.6",
+          "name": "Dialogos: 賢者との対話",
+          "releaseNotes": "・AI対話への同意画面に、確認欄がもう一つ加わりました。成人であること、または保護者が一緒に読んで同意していることを確認します。すでに同意された方にも、次のメッセージを送る前に一度だけあらためてお尋ねします。\n・法律で求められる一部の地域では、ストアが提供する年齢層をアプリが確認します。13歳未満と確認された場合、哲学者との対話、回答の報告、購入は利用できません。今日の一文と原典、危機のときの相談窓口はこれまでどおり使えます。年齢層は端末の中だけで使い、サーバーやAIには送りません。\n・利用規約とプライバシーポリシーも、この内容に合わせて改めました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=US&hl=en",
+          "version": "1.1.6",
+          "name": "Dialogos: Stoic Dialogues",
+          "releaseNotes": "• The AI consent screen has a second box: you're an adult, or a parent or guardian has read it with you and agreed. If you agreed before, we ask once more before your next message.\n• Where the law requires it, the app checks the age range from your app store. Under 13, chats, reporting replies and purchases are closed; today's line, the sources and crisis help stay open. The range is used only on your device.\n• Our terms and privacy policy now say this too."
+        }
+      },
+      "title": {
+        "ko": "AI 대화 동의와 연령 보호",
+        "ja": "AI会話の同意と年齢保護",
+        "en": "AI conversation consent and age safeguards"
+      },
+      "summary": {
+        "ko": "AI 대화 전 성인 또는 보호자 동의를 확인해요. 법이 요구하는 지역의 13세 미만은 대화·신고·구매를 이용할 수 없지만 오늘의 한 문장과 원전·위기 자료는 계속 볼 수 있어요. 연령대는 서버나 AI로 보내지 않아요.",
+        "ja": "AI会話の前に成人または保護者の同意を確認します。法令で確認が必要な地域では13歳未満は会話・報告・購入を利用できませんが、今日の一文や原典、危機支援資料は引き続き閲覧できます。年齢層はサーバーやAIへ送りません。",
+        "en": "Confirm adult or parental consent before AI dialogue. In regions requiring the age check, under-13s cannot use dialogue, reporting or purchases; daily quotes, source texts and crisis resources remain open. Age range is not sent to the server or AI."
+      },
+      "storeUpdated": "2026-12-26",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "26"
+    },
+    "pipi-tide-android-143-20261228": {
+      "app": "pipi-tide",
+      "platform": "android",
+      "version": "1.4.3",
+      "date": "2026-12-28",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-28T14:17:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+          "version": "1.4.3",
+          "name": "물시계 - 바닷길·갯벌 물때 타이머",
+          "releaseNotes": "1.4.3 개선\n- 법으로 정한 일부 지역에서 하는 연령대 확인을 보완했어요. 성인으로 확인된 지 1년이 지난 결과는 다시 확인하고, 새로 확인되지 않으면 쓰지 않아요. 저장된 값이 손상됐으면 처음부터 확인해요\n- 이 지역에서는 18세 미만이거나 연령대가 확인되지 않으면 광고를 띄우지 않아요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요\n- 그 밖의 지역에서는 달라지는 것이 없어요"
+        }
+      },
+      "title": {
+        "ko": "저장된 연령 확인 결과 갱신",
+        "ja": "保存した年齢確認結果の更新",
+        "en": "Refreshing saved age checks"
+      },
+      "summary": {
+        "ko": "법이 요구하는 일부 지역에서 1년 지난 성인 판정은 다시 확인하고 손상된 결과는 처음부터 확인해요. 해당 지역의 18세 미만 또는 연령대를 알 수 없는 이용자에게 광고를 표시하지 않아요. 연령 확인 미지원 기기는 예외일 수 있어요.",
+        "ja": "法令で必要な地域では、1年を過ぎた成人判定を再確認し、破損した結果は最初から確認します。18歳未満または年齢を確認できないの場合は広告を表示しません。年齢確認非対応端末では例外があります。",
+        "en": "In regions requiring age checks, recheck adult results after a year and restart if saved results are damaged. Ads remain off for under-18 or people whose age range is not provided there; unsupported devices may be exempt."
+      },
+      "storeUpdated": "2026-12-28",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "22"
+    },
+    "pipi-legion-android-161-20261230": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.6.1",
+      "date": "2026-12-30",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-30T18:10:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "version": "1.6.1",
+          "name": "물레 군단: 로그라이크 디펜스",
+          "releaseNotes": "첫 증원이 더 빨리 와요. 일반 판 전투에서 「증원!」이 7초가 아니라 5초부터 준비돼요. 업데이트한 뒤 새로 시작한 판부터예요. 하던 판과 오늘의 판, 주간 도전은 그대로예요. 마법사 영웅의 별이 마지막 적을 쓰러뜨리면, 별이 떨어지고 적이 함께 쓰러진 다음에 「승리!」가 떠요. 물레 보기에서도 빛나는 칸이 물레와 같은 하늘색으로 빛나요. 넓은 화면에서 안내 글이 물레 위 글자와 겹치거나 잘리던 것을 고쳤어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "version": "1.6.1",
+          "name": "Spinfantry: ローグライクディフェンス",
+          "releaseNotes": "最初の増援が早くなりました。通常のランの戦いでは、「増援！」が7秒ではなく5秒で使えるようになります。アップデート後に新しく始めたランからで、途中のラン、今日のラン、週間チャレンジは今までどおりです。魔法使いの英雄の星が最後の敵を倒したときは、星が落ちて敵がいっしょに倒れてから、勝利の文字が出ます。「糸車を見る」画面でも、光るマスが糸車と同じ水色に輝きます。広い画面で、案内の文字が糸車の上の文字に重なったり切れたりする問題を直しました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "version": "1.6.1",
+          "name": "Spinfantry: Roguelike Defense",
+          "releaseNotes": "Reinforcements arrive sooner. In Campaign battles, Reinforce! is ready after 5 seconds, not 7. This starts with your next new run; a run in progress, Today's Game and the Weekly Challenge stay as they were. When the mage hero's star fells the last foes, you now see the star land and the foes fall before the victory banner. Glowing cells are cyan in Wheel view too. On wide screens, tips no longer overlap the labels above the wheel."
+        }
+      },
+      "title": {
+        "ko": "더 빠른 증원과 별빛 승리 연출",
+        "ja": "増援を早く、星の勝利演出を改善",
+        "en": "Faster reinforcements and a clearer star victory"
+      },
+      "summary": {
+        "ko": "새 일반 판에서는 첫 증원이 7초가 아닌 5초에 준비돼요. 마법사의 별이 마지막 적에게 떨어진 뒤 승리 화면이 나오고, 물레 보기와 넓은 화면의 표시도 다듬었어요. 진행 중인 판·오늘의 판·주간 도전은 그대로예요.",
+        "ja": "新しい通常戦では最初の増援が7秒から5秒に。魔法使いの星が最後の敵に落ちてから勝利を表示し、糸車や広い画面の表示も改善しました。進行中の戦い、今日の戦い、週間チャレンジは変わりません。",
+        "en": "New campaign runs have their first reinforcement ready after five rather than seven seconds. The mage’s star lands on the last enemy before victory appears, with wheel and wide-screen display fixes. Existing runs, daily and weekly challenges are unchanged."
+      },
+      "storeUpdated": "2026-12-30",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "46"
+    },
+    "pipi-sudoku-android-105-20261228": {
+      "app": "pipi-sudoku",
+      "platform": "android",
+      "version": "1.0.5",
+      "date": "2026-12-28",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-28T12:29:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=KR&hl=ko",
+          "version": "1.0.5",
+          "name": "한칸씩 스도쿠",
+          "releaseNotes": "법이 요구하는 일부 지역에서 Google Play의 연령대 확인을 지원해요.\n• 13세 미만으로 확인되면 온라인 순위를 이용할 수 없고, 보낸 순위 기록은 지워져요.\n• 그 밖에는 지금과 같아요. 퍼즐과 기기에 있는 게임 기록은 그대로예요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=JP&hl=ja",
+          "version": "1.0.5",
+          "name": "ひとマスずつナンプレ",
+          "releaseNotes": "法律で求められる一部の地域で、Google Playの年齢層の確認に対応しました。\n• 13歳未満と確認された場合は、オンラインのランキングを利用できず、送った記録は削除されます。\n• それ以外はこれまでどおりです。パズルと端末内のゲームの記録はそのまま残ります。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=US&hl=en",
+          "version": "1.0.5",
+          "name": "Cell by Cell Sudoku",
+          "releaseNotes": "In some regions, as the law requires, the app now follows the age check from Google Play.\n• Players Google Play says are under 13 are not offered the online rankings, and any rankings records they sent are deleted.\n• Everything else works as before. Your puzzles and game records stay on your device."
+        }
+      },
+      "title": {
+        "ko": "온라인 순위 연령 보호",
+        "ja": "オンラインランキングの年齢保護",
+        "en": "Age safeguards for online rankings"
+      },
+      "summary": {
+        "ko": "법이 요구하는 일부 지역에서 스토어 연령 확인을 지원해요. 13세 미만으로 확인되면 온라인 순위를 사용할 수 없고 내보낸 순위 기록은 삭제돼요. 퍼즐과 기기에 저장한 기록은 그대로예요.",
+        "ja": "法令で必要な地域でストアの年齢確認に対応。13歳未満はオンラインランキングを利用できず、送信済みの記録は削除されます。パズルと端末内の記録は変わりません。",
+        "en": "Support store age checks in regions that require them. Players confirmed under 13 cannot use online rankings and their submitted ranking records are removed. Puzzles and local records remain unchanged."
+      },
+      "storeUpdated": "2026-12-28",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "17"
+    },
+    "pipi-sky-android-130-20261228": {
+      "app": "pipi-sky",
+      "platform": "android",
+      "version": "1.3.0",
+      "date": "2026-12-28",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-28T11:17:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+          "version": "1.3.0",
+          "name": "하늘멍 - 구름층에서 우주까지",
+          "releaseNotes": "• 구름 비행을 다른 도시의 하늘로 이어 갈 수 있어요. 비행기를 켜고 '다른 하늘로'를 누르면 지금 날 수 있는 하늘이 최대 세 곳 나오고, 하나를 고르면 그 하늘에서 계속 날아요. 그 사이의 거리는 날지 않고 건너뛰어요. 비행을 나가서 '내 하늘로'를 누르면 돌아와요.\n• 조종사의 목도리가 비행기의 움직임을 따라 날려요. 돌면 바깥쪽으로, 내려가면 위로 나부껴요.\n• 솟은 구름 옆에서는 비행기가 구름에 닿아야 휴대폰이 떨려요.\n• 구름층 윗면을 천천히 지날 때 구름 바다가 잔 점으로 부서지던 문제를 고쳤어요.\n• 성층권으로 오르는 동안 구름이 더 매끄럽게 보여요.\n• 법에서 정한 일부 지역에서는 앱 스토어가 알려 주는 연령대를 확인해요. 결과와 상관없이 앱은 똑같이 작동해요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=JP&hl=ja",
+          "version": "1.3.0",
+          "name": "Skylayer - 雲の層から宇宙へ",
+          "releaseNotes": "• 雲の上の飛行を、ほかの都市の空へ続けられるようになりました。飛行機をオンにして「別の空へ」をタップすると、いま飛べる空が最大3つ出てきます。ひとつ選ぶと、その空で飛び続けられます。あいだの距離は飛ばずにスキップします。飛行を終えて「自分の空へ」をタップすると戻れます。\n• パイロットのマフラーが、旋回や上昇、下降に合わせてなびきます。\n• そびえる雲のそばでは、飛行機が雲に触れてからスマホが振動します。\n• 雲の層の上面をゆっくり通るときに、雲の海が細かい粒に崩れて見えていた問題を直しました。\n• 成層圏へ上がるあいだの雲が、なめらかに見えるようになりました。\n• 法令で求められる一部の地域では、アプリストアが知らせる年齢層を確認します。結果にかかわらず、アプリは同じように使えます。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=US&hl=en",
+          "version": "1.3.0",
+          "name": "Skylayer: Clouds to Space",
+          "releaseNotes": "• Carry on your cloud flight over another city. With the plane on, tap \"Another sky\" and pick one of up to three skies you can fly now. The distance between is skipped, not flown. Leave the flight and tap \"My sky\" to come back.\n• The pilot's scarf follows the plane.\n• Beside a towering cloud, your phone vibrates only when the plane is in cloud.\n• Fixed: the sea of clouds was grainy near its top.\n• In some regions, by law, the app checks your app store's age range. It works the same either way."
+        }
+      },
+      "title": {
+        "ko": "다른 도시로 이어지는 구름 비행",
+        "ja": "別の街へ続く雲の上の飛行",
+        "en": "Carry your cloud flight to another city"
+      },
+      "summary": {
+        "ko": "비행기 모드에서 다른 하늘을 최대 세 곳 중 골라 이어 날고 내 하늘로 돌아올 수 있어요. 조종사 목도리와 구름에 닿을 때의 진동을 개선했어요. 도시 사이의 거리는 비행하지 않고 건너뛰어요.",
+        "ja": "飛行機モードで最大3つの別の空から選んで飛行を続け、元の空に戻れます。操縦士のマフラーや雲に触れた際の振動も改善。都市間の距離は飛ばずにスキップします。",
+        "en": "Choose from up to three other skies in plane mode and return to your own sky. The pilot’s scarf and cloud-contact vibration are refined. The distance between cities is skipped, not flown."
+      },
+      "storeUpdated": "2026-12-28",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "78"
+    },
+    "haru-android-170-20261230": {
+      "app": "haru",
+      "platform": "android",
+      "version": "1.7.0",
+      "date": "2026-12-30",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-30T18:37:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+          "version": "1.7.0",
+          "name": "하루의 계절: 육성 시뮬레이션",
+          "releaseNotes": "「눈 감고 산책」이 생겼어요.\n\n여섯 살 가을, 집에 오면 하루가 손을 내밀어요. 화면에 손가락을 대고 있으면 눈이 감기고, 하루가 그 손을 잡고 걸어요. 손가락을 떼면 눈이 떠져요. 거기가 도착한 곳이에요.\n\n정하는 건 언제 눈을 뜰지 하나예요. 어디로 가는지는 이야기마다 달라요.\n\n지금 이야기가 여섯 살 가을을 지났다면, 다음 이야기에서 만날 수 있어요. 그림을 받는 중이라는 표시가 저녁 식탁 위에 겹쳐 보이던 것도 고쳤어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=JP&hl=ja",
+          "version": "1.7.0",
+          "name": "ハルの季節：ほのぼの育成ゲーム",
+          "releaseNotes": "「目をつぶっておさんぽ」が加わりました。\n\n6歳の秋、おうちに帰ると、ハルが手をさし出します。画面に指をのせているあいだは目が閉じて、ハルが手を引いて歩いてくれます。指をはなすと、目が開きます。そこが、着いた場所です。\n\n決めるのは、いつ目を開けるかだけ。どこに着くかは、物語ごとに変わります。\n\nいまの物語が6歳の秋を過ぎているときは、次の物語で楽しめます。「イラスト受信中」の表示が「夕ごはんの食卓」に重なっていたのも直しました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=US&hl=en",
+          "version": "1.7.0",
+          "name": "Haru Seasons: Cozy Life Sim",
+          "releaseNotes": "New: a walk with your eyes closed.\n\nCome home in the autumn when Haru is six, and she'll hold out her hand. Keep a finger on the screen and your eyes stay closed while she leads the way. Lift it, and your eyes open. Wherever you are, that's where you've arrived.\n\nAll you decide is when to look. Where you end up can change from story to story.\n\nIf your story is already past that autumn, you'll find the walk in your next one. We also fixed the download badge covering the dinner table."
+        }
+      },
+      "title": {
+        "ko": "하루와 눈 감고 산책",
+        "ja": "ハルと目を閉じてお散歩",
+        "en": "A walk with Haru, eyes closed"
+      },
+      "summary": {
+        "ko": "여섯 살 가을에 화면을 누르고 있으면 하루가 손을 잡고 걸어요. 손을 떼면 눈이 떠지고 도착한 장소를 만나요. 이미 그 계절을 지나면 다음 이야기에서 즐길 수 있어요.",
+        "ja": "6歳の秋、画面を押している間はハルが手を引いて歩きます。指を離すと目を開け、着いた場所がわかります。その季節を過ぎた場合は次の物語で楽しめます。",
+        "en": "In the autumn of age six, hold the screen to walk hand in hand with Haru. Lift your finger to open your eyes and discover where you arrived. If that season has passed, meet the scene in your next story."
+      },
+      "storeUpdated": "2026-12-30",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "70"
+    },
+    "pipi-habit-android-100-20261228": {
+      "app": "pipi-habit",
+      "platform": "android",
+      "version": "1.0.0",
+      "date": "2026-12-28",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-28T14:37:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.habit&gl=KR&hl=ko",
+          "version": "1.0.0",
+          "name": "습관 트래커: 매일 루틴 체크",
+          "releaseNotes": "첫 출시\n탭 한 번으로 매일 습관을 체크하고 스트릭을 이어 가세요.\n캘린더 히트맵과 통계로 진행 상황을 돌아볼 수 있어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.habit&gl=JP&hl=ja",
+          "version": "1.0.0",
+          "name": "習慣トラッカー：毎日の目標・記録",
+          "releaseNotes": "初回リリース\nワンタップで毎日の習慣をチェックして、連続記録をのばしましょう。\nカレンダーのヒートマップと統計で成長を振り返れます。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.habit&gl=US&hl=en",
+          "version": "1.0.0",
+          "name": "Habit Tracker: Goals & Routine",
+          "releaseNotes": "First release.\nCheck off daily habits in one tap and keep your streaks going.\nReview your progress with calendar heatmaps and stats."
+        }
+      },
+      "title": {
+        "ko": "매일의 습관을 한 번에 체크",
+        "ja": "毎日の習慣をワンタップで記録",
+        "en": "Check off daily habits in one tap"
+      },
+      "summary": {
+        "ko": "습관을 매일 체크하고 연속 기록을 이어가요. 캘린더 히트맵과 통계로 진행 상황을 돌아볼 수 있어요.",
+        "ja": "毎日の習慣をチェックして連続記録を伸ばし、カレンダーのヒートマップと統計で進捗を振り返ります。",
+        "en": "Check off daily habits, keep streaks going, and review progress with calendar heatmaps and statistics."
+      },
+      "storeUpdated": "2026-12-28",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "1"
+    },
+    "starbreak-android-140-20261230": {
+      "app": "starbreak",
+      "platform": "android",
+      "version": "1.4.0",
+      "date": "2026-12-30",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-30T13:17:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=KR&hl=ko",
+          "version": "1.4.0",
+          "name": "별빛 방파제: 타워 디펜스",
+          "releaseNotes": "빛이 진짜 빛이 됐어요.\n\n• 빛이 닿으면 그림자가 지고, 바다 밑에 잠긴 마을이 보여요. 창을 찾으면 그 전투 내내 불이 켜져 있어요\n• 지금은 누가 사는지 비춰 보세요. 문어는 빨래를 널던 중이었어요\n• 등대지기가 밖으로 나왔어요. 웨이브를 막으면 두 팔을 들어요\n• 고래를 이기면 삼켰던 빛이 등대로 돌아와요\n• 새 곡 다섯과, 제 소리가 생긴 순간 열 가지\n• 긴 밤에 자재가 남으면 쓸 곳을 짚어 줘요. 서리 항구의 마지막 웨이브는 더 어려워졌어요"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=JP&hl=ja",
+          "version": "1.4.0",
+          "name": "Starlight Breakwater",
+          "releaseNotes": "The light is real now.\n\n• The beam throws shadows and shows the drowned village on the sea bed. Find a window and it stays lit all battle\n• See who lives down there now. The octopus was only hanging out its washing\n• The keeper has come outside, and cheers when you hold a wave\n• Beat the whale and the light it ate comes home\n• Five new pieces of music, and ten moments with sounds of their own\n• The Long Night points out what to spend spare scrap on. Frost Harbor's last wave is tougher"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=US&hl=en",
+          "version": "1.4.0",
+          "name": "Starlight Breakwater",
+          "releaseNotes": "The light is real now.\n\n• The beam throws shadows and shows the drowned village on the sea bed. Find a window and it stays lit all battle\n• See who lives down there now. The octopus was only hanging out its washing\n• The keeper has come outside, and cheers when you hold a wave\n• Beat the whale and the light it ate comes home\n• Five new pieces of music, and ten moments with sounds of their own\n• The Long Night points out what to spend spare scrap on. Frost Harbor's last wave is tougher"
+        }
+      },
+      "title": {
+        "ko": "등대 빛과 바다 밑 마을",
+        "ja": "灯台の光と海底の村",
+        "en": "Real lighthouse light and a drowned village"
+      },
+      "summary": {
+        "ko": "등대 빛이 물체의 그림자를 만들고 바다 밑 마을을 드러내요. 등대지기와 고래의 승리 연출, 새 음악 다섯 곡과 효과음도 추가했어요.",
+        "ja": "灯台の光が影を作り、海底の村を照らします。灯台守とクジラの勝利演出、新しい5曲の音楽と効果音も追加しました。",
+        "en": "The lighthouse beam casts shadows and reveals a drowned village. The keeper and whale have new victory animations, with five new music tracks and sound effects."
+      },
+      "storeUpdated": "2026-12-30",
+      "publicationProof": "Play Console production release detail: Google Play에 제공됨, version code and publication time read 2026-12-30 KST. Public listing independently matched.",
+      "build": "9"
+    },
+    "pipi-words-ios-115-20261227": {
+      "app": "pipi-words",
+      "platform": "ios",
+      "version": "1.1.5",
+      "date": "2026-12-27",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-26T21:52:51Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%EB%8B%A8%EC%96%B4%EB%A3%A8%ED%8B%B4-jlpt-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%8B%A8%EC%96%B4%EC%9E%A5/id6770267735?uo=4",
+          "version": "1.1.5",
+          "name": "단어루틴: JLPT 일본어 단어장",
+          "releaseTimestamp": "2026-12-26T21:52:51Z",
+          "releaseNotes": "소리만 듣고 입력하는 문제에 '다시 듣기' 버튼이 생겼어요.\n처음 시험을 고르면 뜻 표시 언어와 시험일 칸까지 화면이 내려가요.\n목표 시험을 바꾸면 이전 시험의 진척이 그대로 남아 있다고 알려 줘요.\n문화 코너는 지금 배우는 언어의 나라 이야기만 보여 줘요.\n단어를 하나만 배워도 단어팩 진도가 1%부터 올라가요.\n시작 화면이 짧아졌고, 큰 글씨에서 문화 코너·레벨 가이드의 단어 중간이 끊기던 줄바꿈을 고쳤어요.\n일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 확인하고, 18세 미만에게는 광고를 보여 주지 않아요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E3%81%93%E3%81%A8%E3%81%B0%E7%BF%92%E6%85%A3-topik%E9%9F%93%E5%9B%BD%E8%AA%9E%E5%8D%98%E8%AA%9E%E5%B8%B3/id6770267735?uo=4",
+          "version": "1.1.5",
+          "name": "ことば習慣：TOPIK韓国語単語帳",
+          "releaseTimestamp": "2026-12-26T21:52:51Z",
+          "releaseNotes": "音だけを聞いて入力する問題に「もう一度聞く」ボタンを追加しました。\n初めて試験を選ぶと、意味の表示言語と試験日の欄まで画面が自動で動きます。\n目標の試験を変えると、前の試験の進捗が残っていることをお知らせします。\n文化コーナーは、いま学んでいる言語の国の話題だけを表示します。\n単語を1つ覚えるだけで、単語パックの進捗が1%になります。\n起動画面の表示時間を短くしました。\n一部の地域では、法律にもとづき、ストアから受け取る年齢層を確認し、18歳未満の方には広告を表示しません。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/vocab-routine-jlpt-topik/id6770267735?uo=4",
+          "version": "1.1.5",
+          "name": "Vocab Routine: JLPT & TOPIK",
+          "releaseTimestamp": "2026-12-26T21:52:51Z",
+          "releaseNotes": "Audio-only typing questions now have a \"Listen again\" button.\nPicking your first exam scrolls down to the meaning language and exam date.\nChanging your target exam tells you your earlier progress is kept.\nCulture Corner shows tips only for the language you are learning.\nPack progress starts at 1% from your very first word.\nShorter launch screen.\nIn some regions, as the law requires, the app checks the age range your app store provides and shows no ads to users under 18."
+        }
+      },
+      "title": {
+        "ko": "듣기 다시 듣기와 목표 시험 안내",
+        "ja": "聞き直しと目標試験の案内",
+        "en": "Listen again and clearer exam setup"
+      },
+      "summary": {
+        "ko": "소리만 듣고 입력하는 퀴즈에서 다시 들을 수 있어요. 시험을 바꿔도 이전 진척이 남고, 단어팩 진도와 큰 글씨 화면을 개선했어요. 법으로 정한 일부 지역에서 18세 미만에게는 광고를 표시하지 않아요.",
+        "ja": "音声だけの入力問題を聞き直せます。目標試験を変えても以前の進捗は残り、単語パックの進捗表示や大きな文字の画面も改善しました。一部の地域では法令に従い18歳未満に広告を表示しません。",
+        "en": "Replay audio-only typing questions. Switching exams keeps earlier progress; deck progress and large-text layout are improved. Where required by law, ads are not shown to under-18s."
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6770267735&country=kr&entity=software",
+      "build": "42"
+    },
+    "pipi-dday-ios-204-20261227": {
+      "app": "pipi-dday",
+      "platform": "ios",
+      "version": "2.0.4",
+      "date": "2026-12-27",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-26T21:51:51Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%EA%B7%B8%EB%82%A0%EA%B9%8C%EC%A7%80-%EB%94%94%EB%8D%B0%EC%9D%B4-%EA%B8%B0%EB%85%90%EC%9D%BC-%EC%9C%84%EC%A0%AF/id6770268950?uo=4",
+          "version": "2.0.4",
+          "name": "그날까지: 디데이·기념일 위젯",
+          "releaseTimestamp": "2026-12-26T21:51:51Z",
+          "releaseNotes": "그날까지 2.0.4\n\n- 설정에서 모든 날짜를 알림·사진까지 백업 파일 하나로 만들고, 새 iPhone에서 다시 가져올 수 있어요.\n- 가족 행사와 자유 날짜는 양력도 '매년 반복'을 켜면, 그날이 지난 뒤 다음 해로 이어서 세요.\n- 날짜를 지우면 이전 화면으로 바로 돌아가고, 잘못 지웠을 때는 '되돌리기'로 살릴 수 있어요.\n- 위젯을 눌러 앱을 열면 같은 화면이 두 번 열리던 문제를 고쳤어요.\n- 초대 링크로 날짜를 추가하다 오류가 나면 화면에서 나갈 수 없던 문제를 고쳤어요.\n- 위젯의 진행 막대가 직접 고른 날짜에서 늘 100%로 보이던 문제를 고쳤어요.\n- 홈 대표 카테고리를 바꾼 뒤 뒤로 버튼이 남던 문제와, 다크 모드에서 확인 창 색이 다르던 문제를 고쳤어요.\n- 방금 추가한 날짜의 진행률을 0.0% 대신 '이제 막 시작했어요'로 보여 줘요.\n- 화면 읽기 기능으로 화면 제목을 바로 찾아갈 수 있어요.\n- 위젯 추가 방법 안내를 요즘 iPhone 화면에 맞췄어요.\n- 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 확인하고, 필요하면 광고를 꺼요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E3%81%9D%E3%81%AE%E6%97%A5%E3%81%BE%E3%81%A7-%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%83%80%E3%82%A6%E3%83%B3/id6770268950?uo=4",
+          "version": "2.0.4",
+          "name": "その日まで：カウントダウン",
+          "releaseTimestamp": "2026-12-26T21:51:51Z",
+          "releaseNotes": "その日まで 2.0.4\n\n- 設定で、すべての日付を通知や写真ごと1つのバックアップファイルにまとめ、新しいiPhoneで読み込めます。\n- 「家族の行事」と「自由」の日付は、新暦でも「毎年くり返す」をオンにすると、その日が過ぎたあと翌年へ続けて数えます。\n- 日付を削除するとすぐに前の画面へ戻り、間違えて削除したときは「元に戻す」で復元できます。\n- ウィジェットからアプリを開くと同じ画面が二重に開く問題を修正しました。\n- 招待リンクから日付を追加するときにエラーが起きると、画面から戻れなくなる問題を修正しました。\n- 自分で選んだ日付で、ウィジェットの進捗バーがいつも100%になる問題を修正しました。\n- ホームの代表カテゴリを変えると「戻る」ボタンが残る問題と、ダークモードで確認画面の色が合わない問題を修正しました。\n- 追加したばかりの日付は、進み具合を0.0%ではなく「始まったばかり」と表示します。\n- 画面読み上げを使うとき、画面のタイトルを見出しとしてたどれます。\n- ウィジェットの追加手順の案内を、最近のiPhoneの画面に合わせました。\n- 一部の地域では、法律にもとづいてストアが知らせる年齢層を確認し、必要な場合は広告を表示しません。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/until-that-day-countdown/id6770268950?uo=4",
+          "version": "2.0.4",
+          "name": "Until That Day: Countdown",
+          "releaseTimestamp": "2026-12-26T21:51:51Z",
+          "releaseNotes": "Until That Day 2.0.4\n\n- Back up all dates with their reminders and photos to one file in Settings, and restore it on a new iPhone.\n- Family and Free dates can now repeat every year and keep counting to the next one.\n- Deleting a date now takes you straight back, and Undo can bring it back.\n- Opening the app from a widget no longer opens the same screen twice.\n- The invitation screen no longer gets stuck when adding a shared date fails.\n- The widget progress bar no longer always shows 100% for dates you picked yourself.\n- Home no longer keeps a stray back button after you change the featured category, and dialogs now match the app in dark mode.\n- A date you just added now says \"Just getting started\" instead of 0.0%.\n- Screen readers now announce screen titles as headings.\n- The steps for adding a widget now match recent iPhone screens.\n- In some regions, as the law requires, the app checks the store's age range and turns ads off when needed."
+        }
+      },
+      "title": {
+        "ko": "날짜·사진 백업과 매년 반복",
+        "ja": "日付・写真のバックアップと毎年の繰り返し",
+        "en": "Date and photo backup, yearly recurrence"
+      },
+      "summary": {
+        "ko": "날짜와 알림·사진을 하나의 백업 파일로 만들고 복원할 수 있어요. 가족 행사와 자유 날짜가 매년 반복되며 삭제한 날짜를 되돌릴 수 있어요. 위젯·초대 링크·화면 표시 오류도 고쳤어요. iPhone 위젯 추가 도움말도 갱신했어요.",
+        "ja": "日付・通知・写真を一つのファイルにバックアップして復元できます。家族行事や自由な日付を毎年繰り返し、削除を取り消せます。ウィジェットや招待リンク、表示の不具合も修正しました。 iPhoneのウィジェット追加ガイドも更新しました。",
+        "en": "Back up dates, reminders and photos to one file and restore them. Repeat family and free dates yearly, undo deletions, and benefit from widget, invitation and display fixes. The iPhone widget setup guide is also updated."
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6770268950&country=kr&entity=software",
+      "build": "52"
+    },
+    "pipi-log-ios-1017-20261228": {
+      "app": "pipi-log",
+      "platform": "ios",
+      "version": "1.0.17",
+      "date": "2026-12-28",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-28T06:52:11Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%EA%B8%B0%EB%B6%84-%ED%95%9C-%EC%B9%B8-%EB%82%A0%EC%94%A8-%EA%B0%90%EC%A0%95%EC%9D%BC%EA%B8%B0/id6770272665?uo=4",
+          "version": "1.0.17",
+          "name": "기분 한 칸: 날씨 감정일기",
+          "releaseTimestamp": "2026-12-28T06:52:11Z",
+          "releaseNotes": "일주일 쉬었다 와도 분석 화면이 통째로 비지 않아요.\n\n• 최근 7일 동안 기록이 없어도 '분석'에서 이번 달에 쓴 일기의 감정 분포와 감정 나침반을 볼 수 있어요.\n• 일기를 지우면 그 일기를 고치다 남은 임시 글도 기기에서 함께 지워요.\n• 작은 화면에서 일기의 긴 기분 이름이 잘리던 문제를 고쳤어요.\n• 글을 쓰다 태그 창을 열고 닫으면 키보드가 다시 올라오던 문제를 고쳤어요.\n• 법에서 정한 일부 지역에서는 스토어가 알려 주는 연령대를 확인해요. 결과와 관계없이 앱은 똑같이 쓸 수 있어요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/%E6%B0%97%E5%88%86%E3%81%AE%E3%81%B2%E3%81%A8%E3%81%93%E3%81%BE-%E6%84%9F%E6%83%85%E6%97%A5%E8%A8%98/id6770272665?uo=4",
+          "version": "1.0.17",
+          "name": "気分のひとこま：感情日記",
+          "releaseTimestamp": "2026-12-28T06:52:11Z",
+          "releaseNotes": "1週間お休みしても、「分析」の画面が空になりません。\n\n• 直近7日間に記録がなくても、今月書いた日記の感情分布と感情コンパスを「分析」で見られます。\n• 日記を削除すると、その日記の保存していない編集内容も端末から削除します。\n• 小さな画面で、日記の長い気分の名前が途中で切れることがある問題を修正しました。\n• 文章の入力中にタグの画面を開いて閉じると、キーボードが再び表示される問題を修正しました。\n• 法律で定められた一部の地域では、ストアが提供する年齢層を確認します。結果にかかわらず、アプリは同じように使えます。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/mood-tile-daily-journal/id6770272665?uo=4",
+          "version": "1.0.17",
+          "name": "Mood Tile: Daily Journal",
+          "releaseTimestamp": "2026-12-28T06:52:11Z",
+          "releaseNotes": "Analytics no longer goes blank after a week off.\n\n• With no entries in the last 7 days, Analytics still shows Mood Distribution and the Emotion Compass for this month's entries.\n• Deleting an entry also removes unsaved edits to it from your device.\n• Fixed: long mood names in an entry could be cut off on small screens.\n• Fixed: the keyboard came back after closing the tag sheet.\n• Where the law requires it, the app checks the age range your app store provides. The app works the same either way."
+        }
+      },
+      "title": {
+        "ko": "기록이 없는 주에도 월간 감정 분석",
+        "ja": "記録のない週でも月間の感情分析",
+        "en": "Monthly mood insights even after a week off"
+      },
+      "summary": {
+        "ko": "최근 7일 기록이 없어도 이번 달 감정 분포와 감정 나침반을 볼 수 있어요. 일기를 지우면 남은 임시 편집 글도 삭제하고 작은 화면과 키보드 오류를 고쳤어요.",
+        "ja": "直近7日間に記録がなくても、今月の感情分布と感情コンパスを見られます。日記削除時に未保存の編集も消去し、小画面やキーボードの不具合を修正しました。",
+        "en": "Even with no entries in the last seven days, see this month’s mood distribution and emotion compass. Deleting an entry also removes its unsaved edits; small-screen and keyboard behavior are fixed."
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6770272665&country=kr&entity=software",
+      "build": "32"
+    },
+    "dialogos-ios-116-20261227": {
+      "app": "dialogos",
+      "platform": "ios",
+      "version": "1.1.6",
+      "date": "2026-12-27",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-26T21:50:25Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628?uo=4",
+          "version": "1.1.6",
+          "name": "Dialogos: 철학자와의 대화",
+          "releaseTimestamp": "2026-12-26T21:50:25Z",
+          "releaseNotes": "· AI 대화 동의 화면에 확인란이 하나 더 생겼어요. 성인이거나, 보호자가 함께 읽고 동의했는지 확인해요. 이미 동의하신 분께도 다음 메시지를 보내기 전에 한 번만 다시 여쭤요.\n· 법이 요구하는 일부 지역에서는 앱이 스토어가 알려 주는 연령대를 확인해요. 13세 미만으로 확인되면 철학자와의 대화, 답 신고, 구매를 이용할 수 없어요. 오늘의 한 문장과 원전, 위기 리소스는 그대로 열려 있어요. 연령대는 기기 안에서만 쓰고 서버나 AI로 보내지 않아요.\n· 이용약관과 개인정보처리방침도 이 내용에 맞게 고쳤어요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/dialogos-%E8%B3%A2%E8%80%85%E3%81%A8%E3%81%AE%E5%AF%BE%E8%A9%B1/id6780508628?uo=4",
+          "version": "1.1.6",
+          "name": "Dialogos: 賢者との対話",
+          "releaseTimestamp": "2026-12-26T21:50:25Z",
+          "releaseNotes": "・AI対話への同意画面に、確認欄がもう一つ加わりました。成人であること、または保護者が一緒に読んで同意していることを確認します。すでに同意された方にも、次のメッセージを送る前に一度だけあらためてお尋ねします。\n・法律で求められる一部の地域では、ストアが提供する年齢層をアプリが確認します。13歳未満と確認された場合、哲学者との対話、回答の報告、購入は利用できません。今日の一文と原典、危機のときの相談窓口はこれまでどおり使えます。年齢層は端末の中だけで使い、サーバーやAIには送りません。\n・利用規約とプライバシーポリシーも、この内容に合わせて改めました。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/dialogos-stoic-dialogues/id6780508628?uo=4",
+          "version": "1.1.6",
+          "name": "Dialogos: Stoic Dialogues",
+          "releaseTimestamp": "2026-12-26T21:50:25Z",
+          "releaseNotes": "• The AI consent screen has a second box: you're an adult, or a parent or guardian has read it with you and agreed. If you agreed before, we ask once more before your next message.\n• Where the law requires it, the app checks the age range from your app store. Under 13, chats, reporting replies and purchases are closed; today's line, the sources and crisis help stay open. The range is used only on your device.\n• Our terms and privacy policy now say this too."
+        }
+      },
+      "title": {
+        "ko": "AI 대화 동의와 연령 보호",
+        "ja": "AI会話の同意と年齢保護",
+        "en": "AI conversation consent and age safeguards"
+      },
+      "summary": {
+        "ko": "AI 대화 전 성인 또는 보호자 동의를 확인해요. 법이 요구하는 지역의 13세 미만은 대화·신고·구매를 이용할 수 없지만 오늘의 한 문장과 원전·위기 자료는 계속 볼 수 있어요. 연령대는 서버나 AI로 보내지 않아요.",
+        "ja": "AI会話の前に成人または保護者の同意を確認します。法令で確認が必要な地域では13歳未満は会話・報告・購入を利用できませんが、今日の一文や原典、危機支援資料は引き続き閲覧できます。年齢層はサーバーやAIへ送りません。",
+        "en": "Confirm adult or parental consent before AI dialogue. In regions requiring the age check, under-13s cannot use dialogue, reporting or purchases; daily quotes, source texts and crisis resources remain open. Age range is not sent to the server or AI."
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6780508628&country=kr&entity=software",
+      "build": "26"
+    },
+    "pipi-bridge-ios-124-20261229": {
+      "app": "pipi-bridge",
+      "platform": "ios",
+      "version": "1.2.4",
+      "date": "2026-12-29",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-29T05:56:03Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/korean-bridge-%EC%96%B4%EB%A6%B0%EC%9D%B4-%ED%95%9C%EA%B5%AD%EC%96%B4-%ED%95%9C%EA%B8%80-%EC%88%98%ED%95%99/id6801205183?uo=4",
+          "version": "1.2.4",
+          "name": "Korean Bridge - 어린이 한국어·한글·수학",
+          "releaseTimestamp": "2026-12-29T05:56:03Z",
+          "releaseNotes": "• 놀이 게임 16개와 일부 연습, 마침 화면에 짧은 효과음 19개를 넣었어요. 한국어 음성이 나오는 동안이나 답이 틀렸을 때는 울리지 않아요.\n• 소리를 꺼도 '메아리 북', '소리 우체국', '한글 소리 레일'에서 소리가 나던 문제를 고쳤어요. 이제 소리를 끄면 '소리 우체국'과 '한글 소리 레일'은 한국어를 글자로 보여 줘요.\n• '그림 조각 맞추기', '소리 듣고 카드 찾기', '바뀐 소리 찾기', '낱말 리듬'에서 정답을 맞히면 한국어 낱말을 소리로 들려줘요.\n• 법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요. 결과와 상관없이 앱은 똑같이 쓸 수 있어요."
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/korean-bridge-%E5%AD%90%E3%81%A9%E3%82%82%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB-%E7%AE%97%E6%95%B0/id6801205183?uo=4",
+          "version": "1.2.4",
+          "name": "Korean Bridge - 子どもハングル・算数",
+          "releaseTimestamp": "2026-12-29T05:56:03Z",
+          "releaseNotes": "• 「あそぶ」の16のゲーム、一部の練習、終わったときの画面に、短い効果音を合わせて19種類追加しました。韓国語の音声が流れている間は鳴りません。間違えたときの効果音はありません。\n• 「韓国語の音声と効果音」をオフにしても、「まねっこドラム」「ことばの郵便局」「ハングル音レール」で音が出ていた問題を直しました。オフのとき、「ことばの郵便局」と「ハングル音レール」では韓国語を文字で表示し、「まねっこドラム」は光を見て遊べます。\n• 「絵のパズル」「聞いてカードを探そう」「変わった音を探そう」「ことばのリズム」で、正解すると韓国語の単語が音声で流れるようにしました。\n• 法令で確認が求められる一部の地域で、アプリストアが提供する年齢層を確認するようにしました。アプリの使い方は変わりません。"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/korean-bridge-hangul-for-kids/id6801205183?uo=4",
+          "version": "1.2.4",
+          "name": "Korean Bridge: Hangul for Kids",
+          "releaseTimestamp": "2026-12-29T05:56:03Z",
+          "releaseNotes": "• New: 19 short sound effects in the 16 Play games, some practice activities and the finish screens. None play over the Korean voice or after a wrong answer.\n• Fixed: Echo Drums, Sound Post Office and Hangul Sound Rail are now silent with sound off. The last two show the Korean in writing instead.\n• Four picture practices now say the Korean word aloud after a right answer.\n• In some regions, by law, the app checks the app store’s age range. It works the same either way."
+        }
+      },
+      "title": {
+        "ko": "게임 효과음과 소리 끔 수정",
+        "ja": "ゲームの効果音と、音オフの修正",
+        "en": "Sound effects and a sound-off fix"
+      },
+      "summary": {
+        "ko": "놀이 게임과 일부 연습, 마침 화면에 짧은 효과음을 넣었어요. 한국어 음성이 나오는 동안이나 틀렸을 때는 울리지 않아요. 소리를 꺼도 소리가 나던 게임 세 개를 고쳤고, 법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요.",
+        "ja": "「あそぶ」のゲームと一部の練習、終わったときの画面に短い効果音を追加しました。韓国語の音声が流れている間や間違えたときは鳴りません。音をオフにしても音が出ていた3つのゲームを直し、法令で確認が求められる一部の地域ではアプリストアが提供する年齢層を確認します。",
+        "en": "Short sound effects in the app’s games, some practices and the finish screens, never over the Korean voice or after a wrong answer. Three games that kept making sound with sound off are fixed, and in some regions, by law, the app checks the app store’s age range."
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6801205183&country=kr&entity=software",
+      "build": "33"
+    },
+    "pipi-tide-ios-143-20261229": {
+      "app": "pipi-tide",
+      "platform": "ios",
+      "version": "1.4.3",
+      "date": "2026-12-29",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-28T15:34:33Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418?uo=4",
+          "version": "1.4.3",
+          "name": "물시계 - 바닷길·갯벌 물때 타이머",
+          "releaseTimestamp": "2026-12-28T15:34:33Z",
+          "releaseNotes": "1.4.3 개선\n- 법으로 정한 일부 지역에서 하는 연령대 확인을 보완했어요. 성인으로 확인된 지 1년이 지난 결과는 다시 확인하고, 새로 확인되지 않으면 쓰지 않아요. 저장된 값이 손상됐으면 처음부터 확인해요\n- 이 지역에서는 18세 미만이거나 연령대가 확인되지 않으면 광고를 띄우지 않고 추적 허용도 묻지 않아요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요\n- 그 밖의 지역에서는 달라지는 것이 없어요"
+        }
+      },
+      "title": {
+        "ko": "저장된 연령 확인 결과 갱신",
+        "ja": "保存した年齢確認結果の更新",
+        "en": "Refreshing saved age checks"
+      },
+      "summary": {
+        "ko": "법이 요구하는 일부 지역에서 1년 지난 성인 판정은 다시 확인하고 손상된 결과는 처음부터 확인해요. 해당 지역의 18세 미만 또는 연령대를 알 수 없는 이용자에게 광고를 표시하지 않아요. 연령 확인 미지원 기기는 예외일 수 있어요. iOS에서는 추적 허용도 묻지 않아요.",
+        "ja": "法令で必要な地域では、1年を過ぎた成人判定を再確認し、破損した結果は最初から確認します。18歳未満または年齢を確認できないの場合は広告を表示しません。年齢確認非対応端末では例外があります。 iOSではトラッキングの許可も尋ねません。",
+        "en": "In regions requiring age checks, recheck adult results after a year and restart if saved results are damaged. Ads remain off for under-18 or people whose age range is not provided there; unsupported devices may be exempt. On iOS, tracking permission is not requested either."
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6820126418&country=kr&entity=software",
+      "build": "22"
+    },
+    "starbreak-ios-120-20261229": {
+      "app": "starbreak",
+      "platform": "ios",
+      "version": "1.2.0",
+      "date": "2026-12-29",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-28T15:47:22Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://apps.apple.com/kr/app/%EB%B3%84%EB%B9%9B-%EB%B0%A9%ED%8C%8C%EC%A0%9C/id6850908113?uo=4",
+          "version": "1.2.0",
+          "name": "별빛 방파제",
+          "releaseTimestamp": "2026-12-28T15:47:22Z",
+          "releaseNotes": "오늘의 바다가 열렸어요. 규칙이 저마다 다른 짧은 전투가 날마다 하나씩 나와요. 이기면 도장을 받고, 지난 전투도 언제든 할 수 있어요.\n\n• 하는 만큼 해안의 집이 켜지고, 켜진 집에서 편지가 와요\n• 편지와 함께 등대의 새 모습을 받아요\n• 빛으로 비춘 적이 쓰러지면 섬광이 더 빨리 차요\n• 진 레벨은 진 웨이브부터 다시 할 수 있어요\n• 긴 밤은 여섯 밤 중에서 골라요. 10웨이브를 버틴 밤은 8웨이브부터, 20웨이브를 버틴 밤은 16웨이브부터도 시작해요\n• 글자 크기, 읽는 동안 멈춤, 0.5배속을 고를 수 있어요"
+        },
+        "JP": {
+          "url": "https://apps.apple.com/jp/app/starlight-breakwater/id6850908113?uo=4",
+          "version": "1.2.0",
+          "name": "Starlight Breakwater",
+          "releaseTimestamp": "2026-12-28T15:47:22Z",
+          "releaseNotes": "Today's Sea is open: a short battle for each day, with a rule of its own. Win it for a stamp. Earlier battles stay open too.\n\n• Homes along the coast light up as you play, and each sends a letter\n• Letters bring new looks for your lighthouse\n• Foes that fall in your light charge Starburst\n• Lost a level? Go again from the wave you lost\n• Six Long Nights to choose from. Held one for 10 waves? Start from wave 8; after 20, from wave 16\n• Larger text, a pause while you read, half speed"
+        },
+        "US": {
+          "url": "https://apps.apple.com/us/app/starlight-breakwater/id6850908113?uo=4",
+          "version": "1.2.0",
+          "name": "Starlight Breakwater",
+          "releaseTimestamp": "2026-12-28T15:47:22Z",
+          "releaseNotes": "Today's Sea is open: a short battle for each day, with a rule of its own. Win it for a stamp. Earlier battles stay open too.\n\n• Homes along the coast light up as you play, and each sends a letter\n• Letters bring new looks for your lighthouse\n• Foes that fall in your light charge Starburst\n• Lost a level? Go again from the wave you lost\n• Six Long Nights to choose from. Held one for 10 waves? Start from wave 8; after 20, from wave 16\n• Larger text, a pause while you read, half speed"
+        }
+      },
+      "title": {
+        "ko": "오늘의 바다와 등대 편지",
+        "ja": "今日の海と灯台への手紙",
+        "en": "Today's Sea and lighthouse letters"
+      },
+      "summary": {
+        "ko": "날마다 다른 짧은 전투를 이겨 도장을 받고, 해안 집에서 편지와 등대의 새 모습을 받아요. 진 웨이브부터 다시 시작할 수 있고 긴 밤은 여섯 밤 중에서 고를 수 있어요.",
+        "ja": "毎日異なる短い戦闘でスタンプを集め、海岸の家から手紙や灯台の新しい外観を受け取ります。敗れたウェーブから再挑戦でき、長い夜は6種類から選べます。",
+        "en": "Earn stamps in a different short battle each day and receive letters and new lighthouse looks from coastal homes. Retry from a lost wave and choose among six Long Nights."
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6850908113&country=kr&entity=software",
+      "build": "7"
+    },
+    "starbreak-android-101-20261226": {
+      "app": "starbreak",
+      "platform": "android",
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-26T18:10:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=KR&hl=ko",
+          "version": "1.0.1",
+          "releaseNotes": "별빛 방파제의 첫 출시예요.\n• 해역 8개와 영웅·강철 도전\n• 포탑 4종과 특화 8갈래, 손끝으로 직접 겨누는 등대 빛줄기\n• 끝없는 무한 모드 긴 밤\n광고도 결제도 없이 오프라인으로 즐기세요. 불빛을 지켜 주셔서 고마워요."
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=US&hl=en",
+          "version": "1.0.1",
+          "releaseNotes": "The first release of Starlight Breakwater.\n• Eight seas, each with Heroic and Iron challenges\n• Four towers with eight specializations, and a lighthouse beam you aim yourself\n• The Long Night, an endless mode\nNo ads, no purchases, fully offline. Thank you for keeping the light."
+        }
+      },
+      "title": {
+        "ko": "별빛 방파제 첫 출시",
+        "ja": "Starlight Breakwaterの初公開",
+        "en": "Starlight Breakwater launches"
+      },
+      "summary": {
+        "ko": "등대 빛줄기를 직접 움직이고 포탑을 세워 해역을 지켜요. 해역 8개와 영웅·강철 도전, 광고·결제 없는 오프라인 긴 밤 모드를 즐길 수 있어요.",
+        "ja": "灯台の光を自分で動かし、砲塔を建てて海を守ります。8つの海域、英雄・鉄のチャレンジ、広告や購入なしのオフライン無限モードを楽しめます。",
+        "en": "Aim the lighthouse beam and build towers to defend eight seas, with Heroic and Iron challenges and an offline endless mode without ads or purchases."
+      },
+      "publicationProof": "Superseded Play Console production release history and original release notes read 2026-12-30 KST.",
+      "build": "5",
+      "region": "Play production history",
+      "notesKind": "version-release-document"
+    },
+    "starbreak-android-120-20261228": {
+      "app": "starbreak",
+      "platform": "android",
+      "version": "1.2.0",
+      "date": "2026-12-28",
+      "basis": "play-console-published",
+      "timestamp": "2026-12-28T13:24:00+09:00",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=KR&hl=ko",
+          "version": "1.2.0",
+          "releaseNotes": "오늘의 바다가 열렸어요. 규칙이 저마다 다른 짧은 전투가 날마다 하나씩 나와요. 이기면 도장을 받고, 지난 전투도 언제든 할 수 있어요.\n\n• 하는 만큼 해안의 집이 켜지고, 켜진 집에서 편지가 와요\n• 편지와 함께 등대의 새 모습을 받아요\n• 빛으로 비춘 적이 쓰러지면 섬광이 더 빨리 차요\n• 진 레벨은 진 웨이브부터 다시 할 수 있어요\n• 긴 밤은 여섯 밤 중에서 골라요. 10웨이브를 버틴 밤은 8웨이브부터, 20웨이브를 버틴 밤은 16웨이브부터도 시작해요\n• 글자 크기, 읽는 동안 멈춤, 0.5배속을 고를 수 있어요"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=US&hl=en",
+          "version": "1.2.0",
+          "releaseNotes": "Today's Sea is open: a short battle for each day, with a rule of its own. Win it for a stamp. Earlier battles stay open too.\n\n• Homes along the coast light up as you play, and each sends a letter\n• Letters bring new looks for your lighthouse\n• Foes that fall in your light charge Starburst\n• Lost a level? Go again from the wave you lost\n• Six Long Nights to choose from. Held one for 10 waves? Start from wave 8; after 20, from wave 16\n• Larger text, a pause while you read, half speed"
+        }
+      },
+      "title": {
+        "ko": "오늘의 바다와 등대 편지",
+        "ja": "今日の海と灯台への手紙",
+        "en": "Today's Sea and lighthouse letters"
+      },
+      "summary": {
+        "ko": "날마다 다른 짧은 전투를 이겨 도장을 받고, 해안 집에서 편지와 등대의 새 모습을 받아요. 진 웨이브부터 다시 시작할 수 있고 긴 밤은 여섯 밤 중에서 고를 수 있어요.",
+        "ja": "毎日異なる短い戦闘でスタンプを集め、海岸の家から手紙や灯台の新しい外観を受け取ります。敗れたウェーブから再挑戦でき、長い夜は6種類から選べます。",
+        "en": "Earn stamps in a different short battle each day and receive letters and new lighthouse looks from coastal homes. Retry from a lost wave and choose among six Long Nights."
+      },
+      "publicationProof": "Superseded production release 7, published 2026-12-28 13:24 KST; KO and EN original notes read from the release details. Current listing is newer.",
+      "build": "7",
+      "region": "Play production history",
+      "notesKind": "version-release-document"
+    },
+    "starbreak-ios-101-20261228": {
+      "app": "starbreak",
+      "platform": "ios",
+      "version": "1.0.1",
+      "date": "2026-12-28",
+      "basis": "ios-released-kst",
+      "timestamp": "2026-12-27T19:30:39Z",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "US": {
+          "url": "https://apps.apple.com/us/app/starlight-breakwater/id6850908113",
+          "version": "1.0.1",
+          "releaseTimestamp": "2026-12-27T19:30:39Z",
+          "releaseNotes": "",
+          "historyOnly": true
+        }
+      },
+      "title": {
+        "ko": "별빛 방파제 iOS 첫 출시",
+        "ja": "Starlight BreakwaterのiOS初公開",
+        "en": "Starlight Breakwater debuts on iOS"
+      },
+      "summary": {
+        "ko": "별빛 방파제가 App Store에 처음 출시됐어요.",
+        "ja": "Starlight BreakwaterがApp Storeで初公開されました。",
+        "en": "Starlight Breakwater first became available on the App Store."
+      },
+      "dateSource": "https://apps.apple.com/us/app/starlight-breakwater/id6850908113"
+    },
+    "pipi-sudoku-android-104-20261224": {
+      "app": "pipi-sudoku",
+      "platform": "android",
+      "version": "1.0.4",
+      "date": "2026-12-24",
+      "basis": "play-console-published",
+      "observedAt": "2026-12-30",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=KR&hl=ko",
+          "version": "1.0.4",
+          "releaseNotes": "막혀도 이어서 풀기 쉬워졌어요.\n• 고른 칸에 힌트가 없으면, 지금 풀 수 있는 칸을 한 번에 보여 줘요.\n• 틀린 숫자만 골라 지울 수 있어요. 맞은 숫자와 메모는 그대로 남아요.\n• 처음 몇 판에서는 틀린 숫자가 오래 남아 있으면 판마다 한 번 알려 줘요.\n• 결과 화면과 홈에서 다음 퍼즐을 바로 시작해요.\n• 별을 왜 받았는지 결과 화면에 적어 줘요.\n• 잠긴 코스도 바로 도전할 수 있어요.\n• 힌트 세는 법: 힌트로 숫자까지 본 칸은 직접 넣어도 1회로 세요."
+        }
+      },
+      "title": {
+        "ko": "막힌 칸 도움과 다음 퍼즐",
+        "ja": "行き詰まったマスのヒントと次のパズル",
+        "en": "Help when stuck and your next puzzle"
+      },
+      "summary": {
+        "ko": "지금 풀 수 있는 칸을 찾고 틀린 숫자만 지울 수 있어요. 결과 화면과 홈에서 다음 퍼즐을 바로 시작하며, 힌트와 별의 기준을 더 명확히 보여 줘요.",
+        "ja": "今解けるマスを見つけ、間違った数字だけ削除できます。結果やホームから次のパズルを直接始め、ヒントと星の基準がわかりやすくなりました。",
+        "en": "Find a solvable cell and erase only wrong digits. Start the next puzzle directly from results or home, with clearer hint and star rules."
+      },
+      "notesKind": "version-release-document",
+      "notesSource": "https://github.com/pifl-labs/pipi-sudoku/blob/main/docs/release/1.0.4.md",
+      "build": "16",
+      "timestamp": "2026-12-24T21:47:00+09:00",
+      "publicationProof": "Play Console superseded production history, 16 (1.0.4), published 2026-12-24 21:47 KST; replaced on 2026-12-28 12:29 KST. Notes from versioned release document."
+    }
+  },
+  "latest": {
+    "pipi-words": {
+      "android": {
+        "version": "1.1.5",
+        "updated": "2026-12-26",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "1.1.5",
+        "updated": "2026-12-27",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-dday": {
+      "android": {
+        "version": "2.0.4",
+        "updated": "2026-12-26",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "2.0.4",
+        "updated": "2026-12-27",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-log": {
+      "android": {
+        "version": "1.0.17",
+        "updated": "2026-12-28",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "1.0.17",
+        "updated": "2026-12-28",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "dialogos": {
+      "android": {
+        "version": "1.1.6",
+        "updated": "2026-12-26",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "1.1.6",
+        "updated": "2026-12-27",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-tide": {
+      "android": {
+        "version": "1.4.3",
+        "updated": "2026-12-28",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "1.4.3",
+        "updated": "2026-12-29",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-legion": {
+      "android": {
+        "version": "1.6.1",
+        "updated": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-sudoku": {
+      "android": {
+        "version": "1.0.5",
+        "updated": "2026-12-28",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "1.0.3",
+        "updated": "2026-12-13",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-sky": {
+      "android": {
+        "version": "1.3.0",
+        "updated": "2026-12-28",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "1.2.0",
+        "updated": "2026-12-24",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "haru": {
+      "android": {
+        "version": "1.7.0",
+        "updated": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-habit": {
+      "android": {
+        "version": "1.0.0",
+        "updated": "2026-12-28",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "starbreak": {
+      "android": {
+        "version": "1.4.0",
+        "updated": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "ios": {
+        "version": "1.2.0",
+        "updated": "2026-12-29",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "pipi-bridge": {
+      "ios": {
+        "version": "1.2.4",
+        "updated": "2026-12-29",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    "kkachi": {
+      "android": {
+        "version": "1.1.1",
+        "updated": "2026-12-19",
+        "checkedAt": "2026-12-30"
+      }
+    }
+  },
+  "iosRoster": {
+    "KR": {
+      "com.pifl.pipi.bridge": {
+        "trackId": 6801205183,
+        "trackName": "Korean Bridge - 어린이 한국어·한글·수학",
+        "trackViewUrl": "https://apps.apple.com/kr/app/korean-bridge-%EC%96%B4%EB%A6%B0%EC%9D%B4-%ED%95%9C%EA%B5%AD%EC%96%B4-%ED%95%9C%EA%B8%80-%EC%88%98%ED%95%99/id6801205183?uo=4",
+        "version": "1.2.4",
+        "currentVersionReleaseDate": "2026-12-29T05:56:03Z"
+      },
+      "com.pifl.pipi.wordvoyage": {
+        "trackId": 6788949612,
+        "trackName": "낱말항해: 한글 단어 퍼즐·초성 퀴즈",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612?uo=4",
+        "version": "1.5.4",
+        "currentVersionReleaseDate": "2026-12-30T06:29:08Z"
+      },
+      "com.pifl.pipi.thus": {
+        "trackId": 6780508628,
+        "trackName": "Dialogos: 철학자와의 대화",
+        "trackViewUrl": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628?uo=4",
+        "version": "1.1.6",
+        "currentVersionReleaseDate": "2026-12-26T21:50:25Z"
+      },
+      "com.pifl.pipi.draw": {
+        "trackId": 6779071131,
+        "trackName": "밑그림: 사진으로 만드는 색칠공부",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EB%B0%91%EA%B7%B8%EB%A6%BC-%EC%82%AC%EC%A7%84%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EC%83%89%EC%B9%A0%EA%B3%B5%EB%B6%80/id6779071131?uo=4",
+        "version": "1.4.0",
+        "currentVersionReleaseDate": "2026-12-21T20:31:27Z"
+      },
+      "com.pifl.pipi.haru": {
+        "trackId": 6832961707,
+        "trackName": "하루의 계절: 육성 시뮬레이션",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%A3%A8%EC%9D%98-%EA%B3%84%EC%A0%88-%EC%9C%A1%EC%84%B1-%EC%8B%9C%EB%AE%AC%EB%A0%88%EC%9D%B4%EC%85%98/id6832961707?uo=4",
+        "version": "1.6.0",
+        "currentVersionReleaseDate": "2026-12-28T23:23:36Z"
+      },
+      "com.pifl.pipi.tide": {
+        "trackId": 6820126418,
+        "trackName": "물시계 - 바닷길·갯벌 물때 타이머",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418?uo=4",
+        "version": "1.4.3",
+        "currentVersionReleaseDate": "2026-12-28T15:34:33Z"
+      },
+      "com.pifl.pipi.words": {
+        "trackId": 6770267735,
+        "trackName": "단어루틴: JLPT 일본어 단어장",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EB%8B%A8%EC%96%B4%EB%A3%A8%ED%8B%B4-jlpt-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%8B%A8%EC%96%B4%EC%9E%A5/id6770267735?uo=4",
+        "version": "1.1.5",
+        "currentVersionReleaseDate": "2026-12-26T21:52:51Z"
+      },
+      "com.pifl.pipi.hello": {
+        "trackId": 6777299814,
+        "trackName": "말놀이 새싹: 어린이 일본어",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EB%A7%90%EB%86%80%EC%9D%B4-%EC%83%88%EC%8B%B9-%EC%96%B4%EB%A6%B0%EC%9D%B4-%EC%9D%BC%EB%B3%B8%EC%96%B4/id6777299814?uo=4",
+        "version": "1.1.4",
+        "currentVersionReleaseDate": "2026-12-28T06:55:06Z"
+      },
+      "com.pifl.pipi.dday": {
+        "trackId": 6770268950,
+        "trackName": "그날까지: 디데이·기념일 위젯",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EA%B7%B8%EB%82%A0%EA%B9%8C%EC%A7%80-%EB%94%94%EB%8D%B0%EC%9D%B4-%EA%B8%B0%EB%85%90%EC%9D%BC-%EC%9C%84%EC%A0%AF/id6770268950?uo=4",
+        "version": "2.0.4",
+        "currentVersionReleaseDate": "2026-12-26T21:51:51Z"
+      },
+      "com.pifl.pipi.focus": {
+        "trackId": 6762258878,
+        "trackName": "집중항해: 포모도로 타이머",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EC%A7%91%EC%A4%91%ED%95%AD%ED%95%B4-%ED%8F%AC%EB%AA%A8%EB%8F%84%EB%A1%9C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6762258878?uo=4",
+        "version": "1.3.2",
+        "currentVersionReleaseDate": "2026-12-29T19:15:33Z"
+      },
+      "com.pifl.pipi.log": {
+        "trackId": 6770272665,
+        "trackName": "기분 한 칸: 날씨 감정일기",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EA%B8%B0%EB%B6%84-%ED%95%9C-%EC%B9%B8-%EB%82%A0%EC%94%A8-%EA%B0%90%EC%A0%95%EC%9D%BC%EA%B8%B0/id6770272665?uo=4",
+        "version": "1.0.17",
+        "currentVersionReleaseDate": "2026-12-28T06:52:11Z"
+      },
+      "com.pifl.pipi.sky": {
+        "trackId": 6797726159,
+        "trackName": "하늘멍 - 구름층에서 우주까지",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159?uo=4",
+        "version": "1.2.0",
+        "currentVersionReleaseDate": "2026-12-24T08:57:40Z"
+      },
+      "com.pifl.pipi.sudoku": {
+        "trackId": 6820125053,
+        "trackName": "한칸씩 스도쿠",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%ED%95%9C%EC%B9%B8%EC%94%A9-%EC%8A%A4%EB%8F%84%EC%BF%A0/id6820125053?uo=4",
+        "version": "1.0.3",
+        "currentVersionReleaseDate": "2026-12-12T20:56:41Z"
+      },
+      "com.pifl.pipi.gullshoal": {
+        "trackId": 6850908113,
+        "trackName": "별빛 방파제",
+        "trackViewUrl": "https://apps.apple.com/kr/app/%EB%B3%84%EB%B9%9B-%EB%B0%A9%ED%8C%8C%EC%A0%9C/id6850908113?uo=4",
+        "version": "1.2.0",
+        "currentVersionReleaseDate": "2026-12-28T15:47:22Z"
+      }
+    },
+    "JP": {
+      "com.pifl.pipi.hello": {
+        "trackId": 6777299814,
+        "trackName": "ハングルの芽：子どもの韓国語",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E3%81%AE%E8%8A%BD-%E5%AD%90%E3%81%A9%E3%82%82%E3%81%AE%E9%9F%93%E5%9B%BD%E8%AA%9E/id6777299814?uo=4",
+        "version": "1.1.4",
+        "currentVersionReleaseDate": "2026-12-28T06:55:06Z"
+      },
+      "com.pifl.pipi.bridge": {
+        "trackId": 6801205183,
+        "trackName": "Korean Bridge - 子どもハングル・算数",
+        "trackViewUrl": "https://apps.apple.com/jp/app/korean-bridge-%E5%AD%90%E3%81%A9%E3%82%82%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB-%E7%AE%97%E6%95%B0/id6801205183?uo=4",
+        "version": "1.2.4",
+        "currentVersionReleaseDate": "2026-12-29T05:56:03Z"
+      },
+      "com.pifl.pipi.draw": {
+        "trackId": 6779071131,
+        "trackName": "下絵づくり：写真をぬりえに変換",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E4%B8%8B%E7%B5%B5%E3%81%A5%E3%81%8F%E3%82%8A-%E5%86%99%E7%9C%9F%E3%82%92%E3%81%AC%E3%82%8A%E3%81%88%E3%81%AB%E5%A4%89%E6%8F%9B/id6779071131?uo=4",
+        "version": "1.4.0",
+        "currentVersionReleaseDate": "2026-12-21T20:31:27Z"
+      },
+      "com.pifl.pipi.dday": {
+        "trackId": 6770268950,
+        "trackName": "その日まで：カウントダウン",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E3%81%9D%E3%81%AE%E6%97%A5%E3%81%BE%E3%81%A7-%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%83%80%E3%82%A6%E3%83%B3/id6770268950?uo=4",
+        "version": "2.0.4",
+        "currentVersionReleaseDate": "2026-12-26T21:51:51Z"
+      },
+      "com.pifl.pipi.haru": {
+        "trackId": 6832961707,
+        "trackName": "ハルの季節：ほのぼの育成ゲーム",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%AB%E3%81%AE%E5%AD%A3%E7%AF%80-%E3%81%BB%E3%81%AE%E3%81%BC%E3%81%AE%E8%82%B2%E6%88%90%E3%82%B2%E3%83%BC%E3%83%A0/id6832961707?uo=4",
+        "version": "1.6.0",
+        "currentVersionReleaseDate": "2026-12-28T23:23:36Z"
+      },
+      "com.pifl.pipi.words": {
+        "trackId": 6770267735,
+        "trackName": "ことば習慣：TOPIK韓国語単語帳",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E3%81%93%E3%81%A8%E3%81%B0%E7%BF%92%E6%85%A3-topik%E9%9F%93%E5%9B%BD%E8%AA%9E%E5%8D%98%E8%AA%9E%E5%B8%B3/id6770267735?uo=4",
+        "version": "1.1.5",
+        "currentVersionReleaseDate": "2026-12-26T21:52:51Z"
+      },
+      "com.pifl.pipi.wordvoyage": {
+        "trackId": 6788949612,
+        "trackName": "ハングル航海：韓国語の単語パズル・ゲーム",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E8%88%AA%E6%B5%B7-%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%81%AE%E5%8D%98%E8%AA%9E%E3%83%91%E3%82%BA%E3%83%AB-%E3%82%B2%E3%83%BC%E3%83%A0/id6788949612?uo=4",
+        "version": "1.5.4",
+        "currentVersionReleaseDate": "2026-12-30T06:29:08Z"
+      },
+      "com.pifl.pipi.focus": {
+        "trackId": 6762258878,
+        "trackName": "集中航海：ポモドーロタイマー",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E9%9B%86%E4%B8%AD%E8%88%AA%E6%B5%B7-%E3%83%9D%E3%83%A2%E3%83%89%E3%83%BC%E3%83%AD%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC/id6762258878?uo=4",
+        "version": "1.3.2",
+        "currentVersionReleaseDate": "2026-12-29T19:15:33Z"
+      },
+      "com.pifl.pipi.thus": {
+        "trackId": 6780508628,
+        "trackName": "Dialogos: 賢者との対話",
+        "trackViewUrl": "https://apps.apple.com/jp/app/dialogos-%E8%B3%A2%E8%80%85%E3%81%A8%E3%81%AE%E5%AF%BE%E8%A9%B1/id6780508628?uo=4",
+        "version": "1.1.6",
+        "currentVersionReleaseDate": "2026-12-26T21:50:25Z"
+      },
+      "com.pifl.pipi.sky": {
+        "trackId": 6797726159,
+        "trackName": "Skylayer - 雲の層から宇宙へ",
+        "trackViewUrl": "https://apps.apple.com/jp/app/skylayer-%E9%9B%B2%E3%81%AE%E5%B1%A4%E3%81%8B%E3%82%89%E5%AE%87%E5%AE%99%E3%81%B8/id6797726159?uo=4",
+        "version": "1.2.0",
+        "currentVersionReleaseDate": "2026-12-24T08:57:40Z"
+      },
+      "com.pifl.pipi.sudoku": {
+        "trackId": 6820125053,
+        "trackName": "ひとマスずつナンプレ",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E3%81%B2%E3%81%A8%E3%83%9E%E3%82%B9%E3%81%9A%E3%81%A4%E3%83%8A%E3%83%B3%E3%83%97%E3%83%AC/id6820125053?uo=4",
+        "version": "1.0.3",
+        "currentVersionReleaseDate": "2026-12-12T20:56:41Z"
+      },
+      "com.pifl.pipi.gullshoal": {
+        "trackId": 6850908113,
+        "trackName": "Starlight Breakwater",
+        "trackViewUrl": "https://apps.apple.com/jp/app/starlight-breakwater/id6850908113?uo=4",
+        "version": "1.2.0",
+        "currentVersionReleaseDate": "2026-12-28T15:47:22Z"
+      },
+      "com.pifl.pipi.log": {
+        "trackId": 6770272665,
+        "trackName": "気分のひとこま：感情日記",
+        "trackViewUrl": "https://apps.apple.com/jp/app/%E6%B0%97%E5%88%86%E3%81%AE%E3%81%B2%E3%81%A8%E3%81%93%E3%81%BE-%E6%84%9F%E6%83%85%E6%97%A5%E8%A8%98/id6770272665?uo=4",
+        "version": "1.0.17",
+        "currentVersionReleaseDate": "2026-12-28T06:52:11Z"
+      }
+    },
+    "US": {
+      "com.pifl.pipi.draw": {
+        "trackId": 6779071131,
+        "trackName": "Photo Outlines: Coloring Book",
+        "trackViewUrl": "https://apps.apple.com/us/app/photo-outlines-coloring-book/id6779071131?uo=4",
+        "version": "1.4.0",
+        "currentVersionReleaseDate": "2026-12-21T20:31:27Z"
+      },
+      "com.pifl.pipi.bridge": {
+        "trackId": 6801205183,
+        "trackName": "Korean Bridge: Hangul for Kids",
+        "trackViewUrl": "https://apps.apple.com/us/app/korean-bridge-hangul-for-kids/id6801205183?uo=4",
+        "version": "1.2.4",
+        "currentVersionReleaseDate": "2026-12-29T05:56:03Z"
+      },
+      "com.pifl.pipi.thus": {
+        "trackId": 6780508628,
+        "trackName": "Dialogos: Stoic Dialogues",
+        "trackViewUrl": "https://apps.apple.com/us/app/dialogos-stoic-dialogues/id6780508628?uo=4",
+        "version": "1.1.6",
+        "currentVersionReleaseDate": "2026-12-26T21:50:25Z"
+      },
+      "com.pifl.pipi.hello": {
+        "trackId": 6777299814,
+        "trackName": "KanaSprout: Japanese for Kids",
+        "trackViewUrl": "https://apps.apple.com/us/app/kanasprout-japanese-for-kids/id6777299814?uo=4",
+        "version": "1.1.4",
+        "currentVersionReleaseDate": "2026-12-28T06:55:06Z"
+      },
+      "com.pifl.pipi.words": {
+        "trackId": 6770267735,
+        "trackName": "Vocab Routine: JLPT & TOPIK",
+        "trackViewUrl": "https://apps.apple.com/us/app/vocab-routine-jlpt-topik/id6770267735?uo=4",
+        "version": "1.1.5",
+        "currentVersionReleaseDate": "2026-12-26T21:52:51Z"
+      },
+      "com.pifl.pipi.dday": {
+        "trackId": 6770268950,
+        "trackName": "Until That Day: Countdown",
+        "trackViewUrl": "https://apps.apple.com/us/app/until-that-day-countdown/id6770268950?uo=4",
+        "version": "2.0.4",
+        "currentVersionReleaseDate": "2026-12-26T21:51:51Z"
+      },
+      "com.pifl.pipi.wordvoyage": {
+        "trackId": 6788949612,
+        "trackName": "Hangul Voyage—Korean Word Game",
+        "trackViewUrl": "https://apps.apple.com/us/app/hangul-voyage-korean-word-game/id6788949612?uo=4",
+        "version": "1.5.4",
+        "currentVersionReleaseDate": "2026-12-30T06:29:08Z"
+      },
+      "com.pifl.pipi.focus": {
+        "trackId": 6762258878,
+        "trackName": "Pomodoro at Sea: Focus Timer",
+        "trackViewUrl": "https://apps.apple.com/us/app/pomodoro-at-sea-focus-timer/id6762258878?uo=4",
+        "version": "1.3.2",
+        "currentVersionReleaseDate": "2026-12-29T19:15:33Z"
+      },
+      "com.pifl.pipi.sudoku": {
+        "trackId": 6820125053,
+        "trackName": "Cell by Cell Sudoku",
+        "trackViewUrl": "https://apps.apple.com/us/app/cell-by-cell-sudoku/id6820125053?uo=4",
+        "version": "1.0.3",
+        "currentVersionReleaseDate": "2026-12-12T20:56:41Z"
+      },
+      "com.pifl.pipi.log": {
+        "trackId": 6770272665,
+        "trackName": "Mood Tile: Daily Journal",
+        "trackViewUrl": "https://apps.apple.com/us/app/mood-tile-daily-journal/id6770272665?uo=4",
+        "version": "1.0.17",
+        "currentVersionReleaseDate": "2026-12-28T06:52:11Z"
+      },
+      "com.pifl.pipi.gullshoal": {
+        "trackId": 6850908113,
+        "trackName": "Starlight Breakwater",
+        "trackViewUrl": "https://apps.apple.com/us/app/starlight-breakwater/id6850908113?uo=4",
+        "version": "1.2.0",
+        "currentVersionReleaseDate": "2026-12-28T15:47:22Z"
+      },
+      "com.pifl.pipi.haru": {
+        "trackId": 6832961707,
+        "trackName": "Haru Seasons: Cozy Life Sim",
+        "trackViewUrl": "https://apps.apple.com/us/app/haru-seasons-cozy-life-sim/id6832961707?uo=4",
+        "version": "1.6.0",
+        "currentVersionReleaseDate": "2026-12-28T23:23:36Z"
+      },
+      "com.pifl.pipi.sky": {
+        "trackId": 6797726159,
+        "trackName": "Skylayer: Clouds to Space",
+        "trackViewUrl": "https://apps.apple.com/us/app/skylayer-clouds-to-space/id6797726159?uo=4",
+        "version": "1.2.0",
+        "currentVersionReleaseDate": "2026-12-24T08:57:40Z"
+      }
+    }
+  },
+  "playRoster": {
+    "com.pifl.pipi.tide": {
+      "version": "1.4.3",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.wordvoyage": {
+      "version": "1.5.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.kkachi": {
+      "version": "1.1.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.kkachi&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.gullshoal": {
+      "version": "1.4.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.dday": {
+      "version": "2.0.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dday&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.sky": {
+      "version": "1.3.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.sudoku": {
+      "version": "1.0.5",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.bp": {
+      "version": "1.1.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.gathering": {
+      "version": "1.3.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.words": {
+      "version": "1.1.5",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.draw": {
+      "version": "1.4.2",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.draw&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.habit": {
+      "version": "1.0.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.habit&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.legion": {
+      "version": "1.6.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.dream": {
+      "version": "1.1.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dream&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.hello": {
+      "version": "1.1.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.hello&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.spend": {
+      "version": "1.0.1",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.spend&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.bridge": {
+      "version": "1.2.4",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bridge&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.haru": {
+      "version": "1.7.0",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.focus": {
+      "version": "1.3.2",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.log": {
+      "version": "1.0.17",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&hl=ko&gl=KR"
+    },
+    "com.pifl.pipi.thus": {
+      "version": "1.1.6",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&hl=ko&gl=KR"
+    }
+  }
+}

@@ -77,7 +77,7 @@ test('home links name the platform rather than relying on hidden decorative glyp
     assert.ok(row.includes(`v${currentIOS('pipi-log').version}`));
     assert.doesNotMatch(row, /Android v1\.0\.13/);
     assert.equal((row.match(/class="fleet-chip"/g)??[]).length, 2);
-    assert.match(row,/iOS v1\.0\.16.*datetime="2026-12-26".*Android v1\.0\.16.*datetime="2026-12-25"/s);
+    assert.match(row,/iOS v1\.0\.17.*datetime="2026-12-28".*Android v1\.0\.17.*datetime="2026-12-28"/s);
   }
 });
 

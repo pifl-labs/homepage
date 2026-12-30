@@ -28,14 +28,14 @@ test('the receipt: one Play version, name and release day in KR, JP and US', () 
   assert.doesNotMatch(receipt, /\/Users\/|\.cache|@[a-z]+\.|\/console\/|WAITING_FOR_REVIEW|IN_REVIEW/i);
 });
 
-test('1.2.4 is a Google Play card only; the app page keeps iOS at 1.2.3', () => {
+test('1.2.4 is public on both stores with independent dates', () => {
   assert.deepEqual(bridge.release.android, { version: '1.2.4', updated: '2026-12-26', checkedAt: observedAt });
-  assert.equal(bridge.release.ios.version, '1.2.3');
-  assert.deepEqual(publicArchiveEvents.filter(mine).map((e) => [e.id, e.platform]), [['pipi-bridge-android-124-20261226', 'android']]);
-  assert.deepEqual(card.releases.map((r) => [r.platform, r.publication.date, r.publication.basis]), [['android', '2026-12-26', 'play-console-published']]);
-  const row = { app: card.app, year: '2026', platform: 'android', kind: card.kind };
+  assert.equal(bridge.release.ios.version, '1.2.4');
+  assert.deepEqual(publicArchiveEvents.filter(mine).map((e) => [e.id, e.platform]), [['pipi-bridge-ios-124-20261229','ios'],['pipi-bridge-android-124-20261226', 'android']]);
+  assert.deepEqual(card.releases.map((r) => [r.platform, r.publication.date, r.publication.basis]), [['ios','2026-12-29','ios-released-kst'],['android', '2026-12-26', 'play-console-published']]);
+  const row = { app: card.app, year: '2026', platform: 'ios android', kind: card.kind };
   const shown = (platform) => matchesRecord(row, new Set(['pipi-bridge']), { year: 'all', platform, kind: 'all' });
-  assert.deepEqual([shown('android'), shown('ios')], [true, false]);
+  assert.deepEqual([shown('android'), shown('ios')], [true, true]);
 });
 
 test('the card says only what the store notes say, with their limits', () => {
@@ -54,17 +54,17 @@ test('the card says only what the store notes say, with their limits', () => {
   for (const [lang, games] of Object.entries({ ko: ['메아리 북', '소리 우체국', '한글 소리 레일'], ja: ['まねっこドラム', 'ことばの郵便局', 'ハングル音レール'], en: ['Echo Drums', 'Sound Post Office', 'Hangul Sound Rail'] })) for (const g of games) assert.ok(android.releaseNotes[lang].includes(g), g);
 });
 
-test('the introduction does not describe Android-only changes while iOS is on 1.2.3', () => {
+test('the existing introduction does not imply new platform-only behavior', () => {
   for (const lang of Object.keys(markets)) assert.doesNotMatch(JSON.stringify(bridge.content[lang]), /효과음|연령대|効果音|年齢層|sound effect|age range/i, lang);
 });
 
-for (const lang of Object.keys(markets)) test(`${lang}: built app page, home and archive give 1.2.4 to Android only`, () => {
+for (const lang of Object.keys(markets)) test(`${lang}: built app page, home and archive reflect both 1.2.4 releases`, () => {
   const landing = read(`dist/${lang}/apps/pipi-bridge/index.html`), home = read(`dist/${lang}/index.html`), archive = read(`dist/${lang}/archive/index.html`);
-  assert.match(landing, /iOS v1\.2\.3<\/span> · <span[^>]*>Android v1\.2\.4<\/span>/);
-  assert.ok(landing.includes('datetime="2026-12-26"'));
-  assert.doesNotMatch(landing, /"softwareVersion"/);
-  for (const html of [landing, home, archive]) assert.doesNotMatch(html, /iOS v?1\.2\.4/);
-  assert.match(archive, /data-event-id="pipi-bridge-android-124-20261226"[^>]*data-platform="android"/);
+  assert.match(landing, /v1\.2\.4<\/span>/);
+  assert.ok(landing.includes('datetime="2026-12-29"'));
+  assert.match(landing, /"softwareVersion":"1\.2\.4"/);
+  assert.match(home, /iOS v1\.2\.4/);
+  assert.match(archive, /data-event-id="pipi-bridge-shared-1\.2\.4"[^>]*data-platform="ios android"/);
   assert.match(archive, /data-event-id="pipi-bridge-shared-1\.2\.3"[^>]*data-platform="ios android"/);
   assert.ok(archive.includes(card.title[lang]));
 });

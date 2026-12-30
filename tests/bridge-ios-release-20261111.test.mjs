@@ -26,8 +26,8 @@ test('Bridge uses independent latest platform observations; shared history and e
   assert.deepEqual(bridge.release.ios,expectedRelease('pipi-bridge','ios'));
   assert.deepEqual(bridge.release.android,expectedRelease('pipi-bridge','android'));
   assert.equal(bridge.release.checkedAt,receipt.originalSharedObservation);
-  assert.equal(bridge.release.since,undefined);assert.equal(displayVersion(bridge),'','different store versions are not collapsed into one');
-  assert.equal(releaseVersionLabel(bridge),'iOS v1.2.3 · Android v1.2.4');
+  assert.equal(bridge.release.since,undefined);assert.equal(displayVersion(bridge),'1.2.4','common version independently verified');
+  assert.equal(releaseVersionLabel(bridge),'v1.2.4');
 });
 test('every other app source block stays byte-identical to current main',()=>{
   const source=beforeReleaseSync('src/data/apps.ts',read('../src/data/apps.ts'));
@@ -40,17 +40,17 @@ test('every other app source block stays byte-identical to current main',()=>{
 });
 for(const lang of ['ko','ja','en'])test(`${lang}: each live store shows its own version and the listing screens still name their own 1.2.2 set`,()=>{
   const html=read(`../dist/${lang}/apps/pipi-bridge/index.html`);
-  assert.match(html,/iOS v1\.2\.3<\/span> · <span[^>]*>Android v1\.2\.4/);
-  assert.doesNotMatch(html,/v1\.2\.2|iOS v1\.2\.4/);
+  assert.match(html,/v1\.2\.4/);
+  assert.doesNotMatch(html,/v1\.2\.3/);
   assert.doesNotMatch(html,/Android v1\.0\.2/);
-  assert.match(html,/datetime="2026-12-26"/);assert.ok(html.includes('iOS 1.2.2 (31)'));assert.ok(!html.includes('iOS 1.0.2 (23)'));
+  assert.match(html,/datetime="2026-12-29"/);assert.ok(html.includes('iOS 1.2.2 (31)'));assert.ok(!html.includes('iOS 1.0.2 (23)'));
   const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
-  const app=schemas.find(s=>s['@type']==='SoftwareApplication');assert.ok(app);assert.equal(app.softwareVersion,undefined,'no shared version until both stores serve it');
+  const app=schemas.find(s=>s['@type']==='SoftwareApplication');assert.ok(app);assert.equal(app.softwareVersion,'1.2.4','both stores serve it');
   const home=read(`../dist/${lang}/index.html`);
   const row=[...home.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(.*?)<\/article>/gs)].map(m=>m[1]).find(s=>s.includes(`href="/${lang}/apps/pipi-bridge/"`));
-  assert.ok(row);assert.match(row,/data-fleet-platform="ios".*v1\.2\.3.*data-fleet-platform="android".*v1\.2\.4/s);assert.doesNotMatch(row,/iOS v1\.2\.4/);
+  assert.ok(row);assert.match(row,/data-fleet-platform="ios".*v1\.2\.4.*data-fleet-platform="android".*v1\.2\.4/s);assert.doesNotMatch(row,/iOS v1\.2\.3/);
   // Other cards move on their own: Focus and Skylayer advanced to Dec 23. Bridge's own date stays above.
-  assert.ok(home.includes(`<time datetime="2026-12-23"`));
+  assert.ok(home.includes(`<time datetime="2026-12-30"`));
   assert.match(read('../src/components/app-catalog.css'),/\.apps-home \.fleet-note \{[^}]*color: var\(--text-secondary\); \}/);
 });
 test('small light metadata uses the established foreground; only short version units stay intact',()=>{

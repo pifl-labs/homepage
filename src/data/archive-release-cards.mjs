@@ -5,6 +5,13 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // 12/30 audit: matching store notes or production notes, per-platform dates kept.
+ ["pipi-words-android-115-20261226", "pipi-words-ios-115-20261227"],
+ ["pipi-log-android-1017-20261228", "pipi-log-ios-1017-20261228"],
+ ["dialogos-android-116-20261226", "dialogos-ios-116-20261227"],
+ ["pipi-bridge-android-124-20261226", "pipi-bridge-ios-124-20261229"],
+ ["starbreak-android-120-20261228", "starbreak-ios-120-20261229"],
+
  // Mood Tile 1.0.16: the same notes in all three languages on both stores, from one build of the app.
  ['pipi-log-android-1016-20261225','pipi-log-ios-1016-20261226'],
  // Korean Bridge 1.2.3: the same notes in all three languages on both stores, from one build of the app.

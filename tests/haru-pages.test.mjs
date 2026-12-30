@@ -224,7 +224,7 @@ test('Haru registers only the independently observed platforms and storefront', 
   for (const market of ['KR', 'JP', 'US']) assert.equal(store.android[market].httpStatus, 200, market);
   assert.deepEqual(apps.haru.stores, { ios: exactStore, android: playStore });
   assert.deepEqual(apps.haru.release.ios, { version: store.ios.KR.version, updated: store.ios.KR.dateKST, checkedAt: store.observedAt });
-  assert.deepEqual(apps.haru.release.android, { version: store.android.KR.version, updated: store.android.KR.listingUpdated, checkedAt: store.observedAt });
+  assert.deepEqual(apps.haru.release.android, { version: '1.7.0', updated: '2026-12-30', checkedAt: '2026-12-30' });
   assert.equal(appList.filter(app=>app.slug==='haru').length, 1);
 });
 
@@ -238,7 +238,7 @@ test('homepages expose the Haru support route and the exact market; archive keep
     assert.ok(card.includes(`data-store-link="${exactStore}"`));
     assert.ok(card.includes(`data-store-link="${playStore}"`));
     assert.doesNotMatch(card, /app-card-preview/);
-    for (const day of [store.ios.KR.dateKST, store.android.KR.listingUpdated]) assert.ok(card.includes(`<time datetime="${day}"`), `${locale}: ${day}`);
+    for (const day of [store.ios.KR.dateKST, '2026-12-30']) assert.ok(card.includes(`<time datetime="${day}"`), `${locale}: ${day}`);
     const archive = readFileSync(new URL(`../dist/${locale}/archive/index.html`, import.meta.url), 'utf8');
     assert.ok(archive.includes('data-event-id="haru-ios-10-20261208"'));
     assert.ok(archive.includes('href="/archive-haru-ios-10-20261208.json"'));

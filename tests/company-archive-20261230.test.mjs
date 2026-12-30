@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {apps,appList,releaseRows} from '../src/data/apps.ts';
+import {publicArchiveEvents,publicArchiveEvidence} from '../src/data/archive-public.mjs';
+import {archiveReleaseCards,orderReleaseCards} from '../src/data/archive-release-cards.mjs';
+import proof from '../public/archive-company-audit-20261230.json' with {type:'json'};
+const slugFor = id => appList.find(a=>a.stores.android && new URL(a.stores.android).searchParams.get('id')===id)?.slug;
+test('all 21 verified Google Play listings and all 14 KR Apple listings have matching current website versions and archive records',()=>{
+ assert.equal(Object.keys(proof.playRoster).length,21);
+ assert.equal(Object.keys(proof.iosRoster.KR).length,14);
+ assert.equal(appList.length,21);
+ for(const [id,row] of Object.entries(proof.playRoster)){
+  const slug=slugFor(id); assert.ok(slug,id);
+  assert.equal(apps[slug].release.android.version,row.version,slug);
+  assert.ok(publicArchiveEvents.some(e=>e.app===slug&&e.platform==='android'&&e.version===row.version),slug);
+ }
+ for(const [id,row] of Object.entries(proof.iosRoster.KR)){
+  const slug=slugFor(id);assert.ok(slug,id);const a=apps[slug];
+  assert.equal(a.release.ios.version,row.version,slug);
+  assert.equal(a.stores.ios.match(/id(\d+)$/)[1],String(row.trackId));
+  assert.ok(publicArchiveEvents.some(e=>e.app===slug&&e.platform==='ios'&&e.version===row.version),slug);
+ }
+});
+test('22 missing platform records preserve evidence, actual dates and unique IDs; no review or TestFlight entries',()=>{
+ assert.equal(Object.keys(proof.releases).length,22);
+ for(const [id,row] of Object.entries(proof.releases)){
+  const e=publicArchiveEvents.find(x=>x.id===id);assert.ok(e,id);
+  assert.equal(e.version,row.version);assert.equal(e.publication.date,row.date);
+  if(row.timestamp)assert.equal(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(row.timestamp)),row.date);
+  assert.ok(Object.values(e.title).every(x=>x.trim()));
+  assert.ok(Object.values(e.summary).every(x=>x.trim()));
+  assert.ok(Object.values(row.markets).every(x=>x.version===row.version));
+  assert.equal(e.kind,'released');
+ }
+ assert.equal(new Set(publicArchiveEvents.map(e=>e.id)).size,publicArchiveEvents.length);
+ assert.equal(publicArchiveEvents.length,420);
+ assert.equal(archiveReleaseCards.length,314);
+ assert.deepEqual(JSON.parse(readFileSync('public/archive-evidence.json','utf8')),publicArchiveEvidence);
+ assert.ok(!publicArchiveEvents.some(e=>e.app==='pipi-draw'&&e.version==='1.5.0'));
+ assert.ok(!publicArchiveEvents.some(e=>e.app==='starbreak'&&e.version==='2.0.0'));
+});
+test('historical releases and mismatched platforms are not combined or sort-dated as observations',()=>{
+ const r=id=>publicArchiveEvents.find(e=>e.id===id);
+ assert.equal(r('pipi-sudoku-android-104-20261224').publication.timestamp,'2026-12-24T21:47:00+09:00');
+ assert.equal(r('haru-android-170-20261230').publication.timestamp,'2026-12-30T18:37:00+09:00');
+ assert.equal(r('pipi-legion-android-161-20261230').publication.timestamp,'2026-12-30T18:10:00+09:00');
+ assert.equal(r('pipi-habit-android-100-20261228').kind,'released');
+ assert.equal(archiveReleaseCards.filter(c=>c.app==='pipi-tide'&&c.version==='1.4.3').length,2);
+ for(const key of ['all','ios','android']){
+  const ordered=orderReleaseCards(archiveReleaseCards,key);
+  assert.ok(ordered.every((c,i)=>!i||ordered[i-1].sortDate>=c.sortDate));
+ }
+});
+for(const lang of ['ko','ja','en'])test(lang+': new archive entries and official product pages exist',()=>{
+ const archive=readFileSync('dist/'+lang+'/archive/index.html','utf8');
+ assert.equal((archive.match(/data-app-toggle=/g)||[]).length,21);
+ for(const slug of ['starbreak','pipi-habit']){
+  assert.ok(archive.includes('data-app-toggle="'+slug+'"'));
+  assert.ok(archive.includes('href="/'+lang+'/apps/'+slug+'/"'));
+  const page=readFileSync('dist/'+lang+'/apps/'+slug+'/index.html','utf8');
+  assert.ok(page.includes(apps[slug].stores.android));
+ }
+});

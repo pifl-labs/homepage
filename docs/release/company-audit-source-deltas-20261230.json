@@ -1,0 +1,84 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "4e633d0e94cb42564b9d76b16b142203885937cb770f778c91961c7aec1e2242",
+    "afterSHA256": "a9d47d7a5864e67431335ae04ebd39704dc9b69c6cc164f0489950a794a8bcf0",
+    "deltas": [
+      {
+        "old": "    ios: { version: '1.1.2', updated: '2026-11-19', checkedAt: '2026-11-19' },\n    iosMarkets: observedIOSMarkets('pipi-words'),\n    android: { version: '1.1.3', updated: '2026-12-01', checkedAt: '2026-12-01' },\n",
+        "new": "    ios: { version: '1.1.5', updated: '2026-12-27', checkedAt: '2026-12-30' },\n    // 12/30 Lookup: KR, JP and US all serve 1.1.5.\n    android: { version: '1.1.5', updated: '2026-12-26', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "    ios: { version: '2.0.3', updated: '2026-11-19', checkedAt: '2026-11-19' },\n    android: { version: '2.0.3', updated: '2026-11-18', checkedAt: '2026-11-18' },\n",
+        "new": "    ios: { version: '2.0.4', updated: '2026-12-27', checkedAt: '2026-12-30' },\n    android: { version: '2.0.4', updated: '2026-12-26', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "    // 2026-12-28 공개 확인: public/archive-log-1016-20261228.json\n    ios: { version: '1.0.16', updated: '2026-12-26', checkedAt: '2026-12-28' },\n    android: { version: '1.0.16', updated: '2026-12-25', checkedAt: '2026-12-28' },\n",
+        "new": "    // 2026-12-30 공개 확인: public/archive-company-audit-20261230.json\n    ios: { version: '1.0.17', updated: '2026-12-28', checkedAt: '2026-12-30' },\n    android: { version: '1.0.17', updated: '2026-12-28', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "    ios: { version: '1.1.5', updated: '2026-12-25', checkedAt: '2026-12-26' },\n    android: { version: '1.1.5', updated: '2026-12-24', checkedAt: '2026-12-26' },\n",
+        "new": "    ios: { version: '1.1.6', updated: '2026-12-27', checkedAt: '2026-12-30' },\n    android: { version: '1.1.6', updated: '2026-12-26', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "  // Android 1.2.4: public/archive-bridge-android-124-20261227.json. iOS 1.2.3: public/archive-bridge-123-20261226.json; iOS 1.2.4 is not public yet.\n",
+        "new": "  // Android 1.2.4: public/archive-bridge-android-124-20261227.json. iOS 1.2.4: public/archive-company-audit-20261230.json.\n"
+      },
+      {
+        "old": "    ios: { version: '1.2.3', updated: '2026-12-24', checkedAt: '2026-12-26' },\n",
+        "new": "    ios: { version: '1.2.4', updated: '2026-12-29', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "  release: { android: { version: '1.6.0', updated: '2026-12-29', checkedAt: '2026-12-29' }, since: '2026-12-08', checkedAt: '2026-12-09' },\n",
+        "new": "  release: { android: { version: '1.6.1', updated: '2026-12-30', checkedAt: '2026-12-30' }, since: '2026-12-08', checkedAt: '2026-12-09' },\n"
+      },
+      {
+        "old": "  // 1.4.2 on both Korean stores: public/archive-tide-ios-142-20261227.json, public/archive-tide-android-142-20261226.json.\n",
+        "new": "  // 1.4.3 on both Korean stores: public/archive-company-audit-20261230.json.\n"
+      },
+      {
+        "old": "    ios: { version: '1.4.2', updated: '2026-12-27', checkedAt: '2026-12-27' },\n    android: { version: '1.4.2', updated: '2026-12-26', checkedAt: '2026-12-26' },\n",
+        "new": "    ios: { version: '1.4.3', updated: '2026-12-29', checkedAt: '2026-12-30' },\n    android: { version: '1.4.3', updated: '2026-12-28', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "    ios: { version: '1.0.2', updated: '2026-10-31', checkedAt: '2026-11-17' },\n    android: { version: '1.0.2', updated: '2026-10-29', checkedAt: '2026-11-17' },\n",
+        "new": "    ios: { version: '1.0.3', updated: '2026-12-13', checkedAt: '2026-12-30' },\n    android: { version: '1.0.5', updated: '2026-12-28', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "    android: { version: '1.1.0', updated: '2026-10-31', checkedAt: '2026-11-17' },\n",
+        "new": "    android: { version: '1.1.1', updated: '2026-12-19', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "    // iOS 1.1.5, Android 1.2.0: public/archive-store-check-20261224.json\n    \"ios\": { version: '1.1.5', updated: '2026-12-23', checkedAt: '2026-12-24' },\n    \"android\": { version: '1.2.0', updated: '2026-12-23', checkedAt: '2026-12-24' },\n",
+        "new": "    // iOS 1.2.0, Android 1.3.0: public/archive-company-audit-20261230.json\n    \"ios\": { version: '1.2.0', updated: '2026-12-24', checkedAt: '2026-12-30' },\n    \"android\": { version: '1.3.0', updated: '2026-12-28', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "          \"desc\": \"Android 1.2.0: 구름 비행에서 비행기 버튼을 누르면 구름 바로 위로 내려가요. 아래로 끌면 구름 속으로 들어가고, 덜컹거림에 맞춰 휴대폰이 떨려요. 진동은 설정에서 끌 수 있어요.\"\n",
+        "new": "          \"desc\": \"1.2.0: 구름 비행에서 비행기 버튼을 누르면 구름 바로 위로 내려가요. 아래로 끌면 구름 속으로 들어가고, 덜컹거림에 맞춰 휴대폰이 떨려요. 진동은 설정에서 끌 수 있어요.\"\n"
+      },
+      {
+        "old": "          \"desc\": \"Android 1.2.0：雲の上の飛行で飛行機ボタンを押すと、雲のすぐ上まで降ります。下へドラッグすると雲の中へ入り、揺れに合わせてスマホが振動します。振動は設定で切れます。\"\n",
+        "new": "          \"desc\": \"1.2.0：雲の上の飛行で飛行機ボタンを押すと、雲のすぐ上まで降ります。下へドラッグすると雲の中へ入り、揺れに合わせてスマホが振動します。振動は設定で切れます。\"\n"
+      },
+      {
+        "old": "          \"desc\": \"On Android 1.2.0, tap the plane button in cloud flight to skim just above the cloud tops. Drag down to dive into a cloud, and your phone vibrates along with the jolts. You can turn the vibration off in Settings.\"\n",
+        "new": "          \"desc\": \"From 1.2.0, tap the plane button in cloud flight to skim just above the cloud tops. Drag down to dive into a cloud, and your phone vibrates along with the jolts. You can turn the vibration off in Settings.\"\n"
+      },
+      {
+        "old": "    // 2026-12-29 공개 확인: docs/release/haru-store-20261229.json\n",
+        "new": "    // iOS 1.6.0: docs/release/haru-store-20261229.json. Android 1.7.0: public/archive-company-audit-20261230.json.\n"
+      },
+      {
+        "old": "    android: { version: '1.6.0', updated: '2026-12-28', checkedAt: '2026-12-29' },\n",
+        "new": "    android: { version: '1.7.0', updated: '2026-12-30', checkedAt: '2026-12-30' },\n"
+      },
+      {
+        "old": "export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru, 'gathering-scroll': gathering };\n",
+        "new": "const habit: AppMeta = {\n  slug: 'pipi-habit',\n  \"name\": \"Habit Tracker: Goals & Routine\",\n  \"nameByLang\": {\n    \"ko\": \"습관 트래커: 매일 루틴 체크\",\n    \"ja\": \"習慣トラッカー：毎日の目標・記録\"\n  },\n  \"status\": \"live\",\n  \"category\": {\n    \"ko\": \"생산성 · 습관\",\n    \"ja\": \"生産性・習慣\",\n    \"en\": \"Productivity · Habits\"\n  },\n  \"schemaCategory\": \"LifestyleApplication\",\n  \"stores\": {\n    \"android\": \"https://play.google.com/store/apps/details?id=com.pifl.pipi.habit\"\n  },\n  \"release\": {\n    \"android\": {\n      \"version\": \"1.0.0\",\n      \"updated\": \"2026-12-28\",\n      \"checkedAt\": \"2026-12-30\"\n    },\n    \"since\": \"2026-12-28\",\n    \"checkedAt\": \"2026-12-30\"\n  },\n  \"catalogPreview\": false,\n  \"content\": {\n    \"ko\": {\n      \"tagline\": \"오늘도 습관 하나씩\",\n      \"lede\": \"매일의 습관을 한 번에 체크하고 연속 기록을 이어 가요. 달력의 히트맵과 통계로 진행 상황을 돌아볼 수 있어요.\",\n      \"shotsTitle\": \"습관 트래커: 매일 루틴 체크\",\n      \"featuresTitle\": \"오늘도 습관 하나씩\",\n      \"ctaTitle\": \"공식 스토어에서 받기\",\n      \"ctaSub\": \"매일의 습관을 한 번에 체크하고 연속 기록을 이어 가요. 달력의 히트맵과 통계로 진행 상황을 돌아볼 수 있어요.\",\n      \"shots\": [],\n      \"features\": []\n    },\n    \"ja\": {\n      \"tagline\": \"今日も一つずつ習慣を\",\n      \"lede\": \"毎日の習慣をワンタップでチェック。連続記録を伸ばし、カレンダーのヒートマップと統計で進捗を振り返れます。\",\n      \"shotsTitle\": \"習慣トラッカー：毎日の目標・記録\",\n      \"featuresTitle\": \"今日も一つずつ習慣を\",\n      \"ctaTitle\": \"公式ストアで入手\",\n      \"ctaSub\": \"毎日の習慣をワンタップでチェック。連続記録を伸ばし、カレンダーのヒートマップと統計で進捗を振り返れます。\",\n      \"shots\": [],\n      \"features\": []\n    },\n    \"en\": {\n      \"tagline\": \"One habit at a time\",\n      \"lede\": \"Check off your daily habits, keep your streaks going and review your progress with calendar heatmaps and statistics.\",\n      \"shotsTitle\": \"Habit Tracker: Goals & Routine\",\n      \"featuresTitle\": \"One habit at a time\",\n      \"ctaTitle\": \"Get the app\",\n      \"ctaSub\": \"Check off your daily habits, keep your streaks going and review your progress with calendar heatmaps and statistics.\",\n      \"shots\": [],\n      \"features\": []\n    }\n  }\n};\n\nconst starbreak: AppMeta = {\n  slug: 'starbreak',\n  storeNames: {ios:{ko:'별빛 방파제',ja:'Starlight Breakwater',en:'Starlight Breakwater'}, android:{ko:'별빛 방파제: 타워 디펜스',ja:'Starlight Breakwater',en:'Starlight Breakwater'}},\n  \"name\": \"Starlight Breakwater\",\n  \"nameByLang\": {\n    \"ko\": \"별빛 방파제\",\n    \"ja\": \"Starlight Breakwater\"\n  },\n  \"status\": \"live\",\n  \"category\": {\n    \"ko\": \"게임 · 디펜스\",\n    \"ja\": \"ゲーム・防衛\",\n    \"en\": \"Games · Defense\"\n  },\n  \"schemaCategory\": \"GameApplication\",\n  \"stores\": {\n    \"android\": \"https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal\",\n    \"ios\": \"https://apps.apple.com/app/id6850908113\"\n  },\n  \"release\": {\n    \"android\": {\n      \"version\": \"1.4.0\",\n      \"updated\": \"2026-12-30\",\n      \"checkedAt\": \"2026-12-30\"\n    },\n    \"ios\": {\n      \"version\": \"1.2.0\",\n      \"updated\": \"2026-12-29\",\n      \"checkedAt\": \"2026-12-30\"\n    },\n    \"since\": \"2026-12-26\",\n    \"checkedAt\": \"2026-12-30\"\n  },\n  \"catalogPreview\": false,\n  \"content\": {\n    \"ko\": {\n      \"tagline\": \"등대의 빛으로 밤바다를 지켜요\",\n      \"lede\": \"손가락으로 등대 빛줄기를 겨누고 포탑을 배치해 바다를 지켜요. 여덟 해역과 무한 모드를 광고·결제 없이 오프라인에서 즐길 수 있어요.\",\n      \"shotsTitle\": \"별빛 방파제: 타워 디펜스\",\n      \"featuresTitle\": \"등대의 빛으로 밤바다를 지켜요\",\n      \"ctaTitle\": \"공식 스토어에서 받기\",\n      \"ctaSub\": \"손가락으로 등대 빛줄기를 겨누고 포탑을 배치해 바다를 지켜요. 여덟 해역과 무한 모드를 광고·결제 없이 오프라인에서 즐길 수 있어요.\",\n      \"shots\": [],\n      \"features\": []\n    },\n    \"ja\": {\n      \"tagline\": \"灯台の光で夜の海を守る\",\n      \"lede\": \"灯台の光を指で動かし、砲塔を配置して海を守ります。8つの海域とエンドレスモードを、広告や購入なしでオフラインで楽しめます。ゲームの対応言語は英語・韓国語です。\",\n      \"shotsTitle\": \"Starlight Breakwater\",\n      \"featuresTitle\": \"灯台の光で夜の海を守る\",\n      \"ctaTitle\": \"公式ストアで入手\",\n      \"ctaSub\": \"灯台の光を指で動かし、砲塔を配置して海を守ります。8つの海域とエンドレスモードを、広告や購入なしでオフラインで楽しめます。ゲームの対応言語は英語・韓国語です。\",\n      \"shots\": [],\n      \"features\": []\n    },\n    \"en\": {\n      \"tagline\": \"Keep the lighthouse shining\",\n      \"lede\": \"Aim the lighthouse beam with your finger and build towers to defend eight seas. Play campaign and endless mode offline, with no ads or in-app purchases.\",\n      \"shotsTitle\": \"Starlight Breakwater\",\n      \"featuresTitle\": \"Keep the lighthouse shining\",\n      \"ctaTitle\": \"Get the app\",\n      \"ctaSub\": \"Aim the lighthouse beam with your finger and build towers to defend eight seas. Play campaign and endless mode offline, with no ads or in-app purchases.\",\n      \"shots\": [],\n      \"features\": []\n    }\n  }\n};\n\nexport const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru, 'gathering-scroll': gathering, 'pipi-habit': habit, starbreak };\n"
+      },
+      {
+        "old": "export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion, gathering];\n",
+        "new": "export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion, gathering, habit, starbreak];\n"
+      }
+    ]
+  }
+}

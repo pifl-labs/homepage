@@ -17,7 +17,7 @@ const laterIOS = { 'pipi-log': laterLogIOS, 'pipi-bridge': laterBridgeIOS };
 const laterAndroid = { 'pipi-word-voyage': laterVoyageAndroid };
 const currentPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-refresh-public-20261117.json',import.meta.url),'utf8'));
 const recheckPublic = JSON.parse(readFileSync(new URL('../docs/release/homepage-store-recheck-20261118.json',import.meta.url),'utf8'));
-const packageFor=slug=>'com.pifl.pipi.'+({'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi','gathering-scroll':'gathering'}[slug]??slug.replace('pipi-',''));
+const packageFor=slug=>'com.pifl.pipi.'+({'pipi-word-voyage':'wordvoyage',dialogos:'thus',kkachi:'kkachi','gathering-scroll':'gathering',starbreak:'gullshoal'}[slug]??slug.replace('pipi-',''));
 const latest = JSON.parse(readFileSync(new URL('../docs/release/homepage-current-store-20261119.json',import.meta.url),'utf8'));
 const draw126 = JSON.parse(readFileSync(new URL('../public/archive-draw-ios-126-20261126.json',import.meta.url),'utf8'));
 // 2026-12-07: Skylayer iOS 1.0.0 public in KR/JP/US (Apple Lookup receipt).
@@ -47,7 +47,8 @@ const log1016=JSON.parse(readFileSync(new URL('../public/archive-log-1016-202612
 // 2026-12-30: Focus 1.3.2 (64) and Hangul Voyage 1.5.4 (42) on both stores (Apple Lookup and public Play listings in KR/JP/US, Play production releases).
 const focus132=JSON.parse(readFileSync(new URL('../public/archive-focus-132-20261230.json',import.meta.url),'utf8'));
 const voyage154=JSON.parse(readFileSync(new URL('../public/archive-voyage-154-20261230.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-focus'?focus132.ios.KR:slug==='pipi-log'?log1016.ios.KR:slug==='pipi-hello'?hello114ios.ios.KR:slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage154.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide142ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+const companyAudit=JSON.parse(readFileSync(new URL('../public/archive-company-audit-20261230.json',import.meta.url),'utf8'));
+const recentIOS=slug=>companyAudit.latest[slug]?.ios?{...companyAudit.iosRoster.KR[packageFor(slug)],releaseTimestamp:companyAudit.iosRoster.KR[packageFor(slug)].currentVersionReleaseDate}:slug==='pipi-focus'?focus132.ios.KR:slug==='pipi-log'?log1016.ios.KR:slug==='pipi-hello'?hello114ios.ios.KR:slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage154.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide142ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -83,9 +84,9 @@ const draw142 = exactPlayReceipt('archive-draw-android-142-20261226.json');
 const bridge124 = exactPlayReceipt('archive-bridge-android-124-20261227.json');
 const newestPlay = {'pipi-legion':{...legion160,date:legion160.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':hello114.android,'pipi-bp':{...bp114,date:bp114.listingUpdated,checkedAt:bpStore.observedAt},'pipi-dream':{...dream111,date:dream111.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok134,date:hanpok134.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-focus':focus132.android,'pipi-word-voyage':voyage154.android,'pipi-bridge':bridge124.android,'pipi-log':log1016.android,'pipi-spend':{...spend101,date:spend101.listingUpdated,checkedAt:spendStore.observedAt}};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
-const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
+const androidRecord = slug => companyAudit.latest[slug]?.android?{...companyAudit.latest[slug].android,updated:companyAudit.latest[slug].android.updated}:slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
-const marketFor = slug => !recentIOS(slug) ? marketUpdates.apps[slug]?.markets : undefined;
+const marketFor = slug => !companyAudit.latest[slug]?.ios && !recentIOS(slug) ? marketUpdates.apps[slug]?.markets : undefined;
 const iosVersion = (slug) => iosRecord(slug)?.version;
 const androidVersion = (slug) => androidRecord(slug)?.version;
 const shared = (slug) => (iosVersion(slug) === androidVersion(slug) ? iosVersion(slug) : undefined);
@@ -178,7 +179,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
   assert.ok(detail.includes(`<title>${name} —`), `${lang}: title`);
   assert.ok(detail.includes(alias) && home.includes(alias), `${lang}: discoverable old name`);
   // 2026-11-02: Draw's Korean and Japanese Google Play names differ from its App Store names; every other app matches.
-  assert.equal(notices(home).length, lang === 'ja' ? 2 : lang === 'ko' ? 1 : 0, `${lang}: store-name notice only where the stores differ`);
+  assert.equal(notices(home).length, lang === 'ja' ? 2 : lang === 'ko' ? 2 : 0, `${lang}: store-name notice only where the stores differ`);
   assert.equal(notices(detail).length, 0, `${lang}: no stale hero/final CTA transition notice`);
   assert.doesNotMatch(detail, /PiPi Focus: (?:해적 포모도로|海賊ポモドーロ|Pirate Pomodoro)/);
   const release = detail.match(/class="app-rel-line"[^>]*>(.*?)<\/p>/s)?.[1];
@@ -262,7 +263,7 @@ for (const [index, [lang, [name, alias]]] of Object.entries(names).entries()) {
     const page = read(lang, 'apps/pipi-sky');
     const item = homeItems.find((a) => a.url.endsWith('/pipi-sky/'));
     const country = { ko: 'KR', ja: 'JP', en: 'US' }[lang];
-    assert.deepEqual([iosVersion('pipi-sky'), androidVersion('pipi-sky'), shared('pipi-sky')], ['1.1.5', '1.2.0', undefined], 'Skylayer receipts per store');
+    assert.deepEqual([iosVersion('pipi-sky'), androidVersion('pipi-sky'), shared('pipi-sky')], ['1.2.0', '1.3.0', undefined], 'Skylayer receipts per store');
     for (const schema of [appSchema(page), item]) {
       assert.equal(schema.name, sky100.markets[country].trackName, `${lang}/pipi-sky: store name`);
       assert.equal(schema.operatingSystem, 'iOS, Android', `${lang}/pipi-sky: both platforms`);

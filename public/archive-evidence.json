@@ -3,6 +3,42 @@
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
     {
+      "id": "haru-android-170-20261230",
+      "app": "haru",
+      "platform": "android",
+      "version": "1.7.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.haru&gl=KR&hl=ko",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "70",
+      "publication": {
+        "date": "2026-12-30",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-30T18:37:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-30",
+      "title": {
+        "ko": "하루와 눈 감고 산책",
+        "ja": "ハルと目を閉じてお散歩",
+        "en": "A walk with Haru, eyes closed"
+      },
+      "summary": {
+        "ko": "여섯 살 가을에 화면을 누르고 있으면 하루가 손을 잡고 걸어요. 손을 떼면 눈이 떠지고 도착한 장소를 만나요. 이미 그 계절을 지나면 다음 이야기에서 즐길 수 있어요.",
+        "ja": "6歳の秋、画面を押している間はハルが手を引いて歩きます。指を離すと目を開け、着いた場所がわかります。その季節を過ぎた場合は次の物語で楽しめます。",
+        "en": "In the autumn of age six, hold the screen to walk hand in hand with Haru. Lift your finger to open your eyes and discover where you arrived. If that season has passed, meet the scene in your next story."
+      },
+      "contentEvidence": {
+        "id": "haru-android-170-20261230",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
       "id": "pipi-focus-ios-132-20261230",
       "app": "pipi-focus",
       "platform": "ios",
@@ -70,6 +106,42 @@
       }
     },
     {
+      "id": "pipi-legion-android-161-20261230",
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.6.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "46",
+      "publication": {
+        "date": "2026-12-30",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-30T18:10:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-30",
+      "title": {
+        "ko": "더 빠른 증원과 별빛 승리 연출",
+        "ja": "増援を早く、星の勝利演出を改善",
+        "en": "Faster reinforcements and a clearer star victory"
+      },
+      "summary": {
+        "ko": "새 일반 판에서는 첫 증원이 7초가 아닌 5초에 준비돼요. 마법사의 별이 마지막 적에게 떨어진 뒤 승리 화면이 나오고, 물레 보기와 넓은 화면의 표시도 다듬었어요. 진행 중인 판·오늘의 판·주간 도전은 그대로예요.",
+        "ja": "新しい通常戦では最初の増援が7秒から5秒に。魔法使いの星が最後の敵に落ちてから勝利を表示し、糸車や広い画面の表示も改善しました。進行中の戦い、今日の戦い、週間チャレンジは変わりません。",
+        "en": "New campaign runs have their first reinforcement ready after five rather than seven seconds. The mage’s star lands on the last enemy before victory appears, with wheel and wide-screen display fixes. Existing runs, daily and weekly challenges are unchanged."
+      },
+      "contentEvidence": {
+        "id": "pipi-legion-android-161-20261230",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
       "id": "pipi-word-voyage-android-154-20261230",
       "app": "pipi-word-voyage",
       "platform": "android",
@@ -134,6 +206,42 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-30",
         "url": "/archive-voyage-154-20261230.json"
+      }
+    },
+    {
+      "id": "starbreak-android-140-20261230",
+      "app": "starbreak",
+      "platform": "android",
+      "version": "1.4.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=KR&hl=ko",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "9",
+      "publication": {
+        "date": "2026-12-30",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-30T13:17:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-30",
+      "title": {
+        "ko": "등대 빛과 바다 밑 마을",
+        "ja": "灯台の光と海底の村",
+        "en": "Real lighthouse light and a drowned village"
+      },
+      "summary": {
+        "ko": "등대 빛이 물체의 그림자를 만들고 바다 밑 마을을 드러내요. 등대지기와 고래의 승리 연출, 새 음악 다섯 곡과 효과음도 추가했어요.",
+        "ja": "灯台の光が影を作り、海底の村を照らします。灯台守とクジラの勝利演出、新しい5曲の音楽と効果音も追加しました。",
+        "en": "The lighthouse beam casts shadows and reveals a drowned village. The keeper and whale have new victory animations, with five new music tracks and sound effects."
+      },
+      "contentEvidence": {
+        "id": "starbreak-android-140-20261230",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
       }
     },
     {
@@ -206,6 +314,41 @@
       }
     },
     {
+      "id": "pipi-bridge-ios-124-20261229",
+      "app": "pipi-bridge",
+      "platform": "ios",
+      "version": "1.2.4",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/korean-bridge-%EC%96%B4%EB%A6%B0%EC%9D%B4-%ED%95%9C%EA%B5%AD%EC%96%B4-%ED%95%9C%EA%B8%80-%EC%88%98%ED%95%99/id6801205183?uo=4",
+      "date": "2026-12-29",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "33",
+      "publication": {
+        "date": "2026-12-29",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-29T05:56:03Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6801205183&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "게임 효과음과 소리 끔 수정",
+        "ja": "ゲームの効果音と、音オフの修正",
+        "en": "Sound effects and a sound-off fix"
+      },
+      "summary": {
+        "ko": "놀이 게임과 일부 연습, 마침 화면에 짧은 효과음을 넣었어요. 한국어 음성이 나오는 동안이나 틀렸을 때는 울리지 않아요. 소리를 꺼도 소리가 나던 게임 세 개를 고쳤고, 법에서 정한 일부 지역에서는 스토어가 제공하는 연령대를 확인해요.",
+        "ja": "「あそぶ」のゲームと一部の練習、終わったときの画面に短い効果音を追加しました。韓国語の音声が流れている間や間違えたときは鳴りません。音をオフにしても音が出ていた3つのゲームを直し、法令で確認が求められる一部の地域ではアプリストアが提供する年齢層を確認します。",
+        "en": "Short sound effects in the app’s games, some practices and the finish screens, never over the Korean voice or after a wrong answer. Three games that kept making sound with sound off are fixed, and in some regions, by law, the app checks the app store’s age range."
+      },
+      "contentEvidence": {
+        "id": "pipi-bridge-ios-124-20261229",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
       "id": "pipi-focus-android-132-20261229",
       "app": "pipi-focus",
       "platform": "android",
@@ -271,6 +414,76 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-29",
         "url": "/archive-legion-android-160-20261229.json"
+      }
+    },
+    {
+      "id": "pipi-tide-ios-143-20261229",
+      "app": "pipi-tide",
+      "platform": "ios",
+      "version": "1.4.3",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%AC%BC%EC%8B%9C%EA%B3%84-%EB%B0%94%EB%8B%B7%EA%B8%B8-%EA%B0%AF%EB%B2%8C-%EB%AC%BC%EB%95%8C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6820126418?uo=4",
+      "date": "2026-12-29",
+      "observedAt": "2026-12-30",
+      "region": "KR",
+      "build": "22",
+      "publication": {
+        "date": "2026-12-29",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-28T15:34:33Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6820126418&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "저장된 연령 확인 결과 갱신",
+        "ja": "保存した年齢確認結果の更新",
+        "en": "Refreshing saved age checks"
+      },
+      "summary": {
+        "ko": "법이 요구하는 일부 지역에서 1년 지난 성인 판정은 다시 확인하고 손상된 결과는 처음부터 확인해요. 해당 지역의 18세 미만 또는 연령대를 알 수 없는 이용자에게 광고를 표시하지 않아요. 연령 확인 미지원 기기는 예외일 수 있어요. iOS에서는 추적 허용도 묻지 않아요.",
+        "ja": "法令で必要な地域では、1年を過ぎた成人判定を再確認し、破損した結果は最初から確認します。18歳未満または年齢を確認できないの場合は広告を表示しません。年齢確認非対応端末では例外があります。 iOSではトラッキングの許可も尋ねません。",
+        "en": "In regions requiring age checks, recheck adult results after a year and restart if saved results are damaged. Ads remain off for under-18 or people whose age range is not provided there; unsupported devices may be exempt. On iOS, tracking permission is not requested either."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-ios-143-20261229",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "starbreak-ios-120-20261229",
+      "app": "starbreak",
+      "platform": "ios",
+      "version": "1.2.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%B3%84%EB%B9%9B-%EB%B0%A9%ED%8C%8C%EC%A0%9C/id6850908113?uo=4",
+      "date": "2026-12-29",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "7",
+      "publication": {
+        "date": "2026-12-29",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-28T15:47:22Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6850908113&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "오늘의 바다와 등대 편지",
+        "ja": "今日の海と灯台への手紙",
+        "en": "Today's Sea and lighthouse letters"
+      },
+      "summary": {
+        "ko": "날마다 다른 짧은 전투를 이겨 도장을 받고, 해안 집에서 편지와 등대의 새 모습을 받아요. 진 웨이브부터 다시 시작할 수 있고 긴 밤은 여섯 밤 중에서 고를 수 있어요.",
+        "ja": "毎日異なる短い戦闘でスタンプを集め、海岸の家から手紙や灯台の新しい外観を受け取ります。敗れたウェーブから再挑戦でき、長い夜は6種類から選べます。",
+        "en": "Earn stamps in a different short battle each day and receive letters and new lighthouse looks from coastal homes. Retry from a lost wave and choose among six Long Nights."
+      },
+      "contentEvidence": {
+        "id": "starbreak-ios-120-20261229",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
       }
     },
     {
@@ -380,6 +593,42 @@
       }
     },
     {
+      "id": "pipi-habit-android-100-20261228",
+      "app": "pipi-habit",
+      "platform": "android",
+      "version": "1.0.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.habit&gl=KR&hl=ko",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "1",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-28T14:37:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-28",
+      "title": {
+        "ko": "매일의 습관을 한 번에 체크",
+        "ja": "毎日の習慣をワンタップで記録",
+        "en": "Check off daily habits in one tap"
+      },
+      "summary": {
+        "ko": "습관을 매일 체크하고 연속 기록을 이어가요. 캘린더 히트맵과 통계로 진행 상황을 돌아볼 수 있어요.",
+        "ja": "毎日の習慣をチェックして連続記録を伸ばし、カレンダーのヒートマップと統計で進捗を振り返ります。",
+        "en": "Check off daily habits, keep streaks going, and review progress with calendar heatmaps and statistics."
+      },
+      "contentEvidence": {
+        "id": "pipi-habit-android-100-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
       "id": "pipi-hello-ios-114-20261228",
       "app": "pipi-hello",
       "platform": "ios",
@@ -447,6 +696,113 @@
       }
     },
     {
+      "id": "pipi-log-android-1017-20261228",
+      "app": "pipi-log",
+      "platform": "android",
+      "version": "1.0.17",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.log&gl=KR&hl=ko",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "32",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-28T11:02:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-28",
+      "title": {
+        "ko": "기록이 없는 주에도 월간 감정 분석",
+        "ja": "記録のない週でも月間の感情分析",
+        "en": "Monthly mood insights even after a week off"
+      },
+      "summary": {
+        "ko": "최근 7일 기록이 없어도 이번 달 감정 분포와 감정 나침반을 볼 수 있어요. 일기를 지우면 남은 임시 편집 글도 삭제하고 작은 화면과 키보드 오류를 고쳤어요.",
+        "ja": "直近7日間に記録がなくても、今月の感情分布と感情コンパスを見られます。日記削除時に未保存の編集も消去し、小画面やキーボードの不具合を修正しました。",
+        "en": "Even with no entries in the last seven days, see this month’s mood distribution and emotion compass. Deleting an entry also removes its unsaved edits; small-screen and keyboard behavior are fixed."
+      },
+      "contentEvidence": {
+        "id": "pipi-log-android-1017-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "pipi-log-ios-1017-20261228",
+      "app": "pipi-log",
+      "platform": "ios",
+      "version": "1.0.17",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EA%B8%B0%EB%B6%84-%ED%95%9C-%EC%B9%B8-%EB%82%A0%EC%94%A8-%EA%B0%90%EC%A0%95%EC%9D%BC%EA%B8%B0/id6770272665?uo=4",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "32",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-28T06:52:11Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6770272665&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "기록이 없는 주에도 월간 감정 분석",
+        "ja": "記録のない週でも月間の感情分析",
+        "en": "Monthly mood insights even after a week off"
+      },
+      "summary": {
+        "ko": "최근 7일 기록이 없어도 이번 달 감정 분포와 감정 나침반을 볼 수 있어요. 일기를 지우면 남은 임시 편집 글도 삭제하고 작은 화면과 키보드 오류를 고쳤어요.",
+        "ja": "直近7日間に記録がなくても、今月の感情分布と感情コンパスを見られます。日記削除時に未保存の編集も消去し、小画面やキーボードの不具合を修正しました。",
+        "en": "Even with no entries in the last seven days, see this month’s mood distribution and emotion compass. Deleting an entry also removes its unsaved edits; small-screen and keyboard behavior are fixed."
+      },
+      "contentEvidence": {
+        "id": "pipi-log-ios-1017-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "pipi-sky-android-130-20261228",
+      "app": "pipi-sky",
+      "platform": "android",
+      "version": "1.3.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky&gl=KR&hl=ko",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "78",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-28T11:17:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-28",
+      "title": {
+        "ko": "다른 도시로 이어지는 구름 비행",
+        "ja": "別の街へ続く雲の上の飛行",
+        "en": "Carry your cloud flight to another city"
+      },
+      "summary": {
+        "ko": "비행기 모드에서 다른 하늘을 최대 세 곳 중 골라 이어 날고 내 하늘로 돌아올 수 있어요. 조종사 목도리와 구름에 닿을 때의 진동을 개선했어요. 도시 사이의 거리는 비행하지 않고 건너뛰어요.",
+        "ja": "飛行機モードで最大3つの別の空から選んで飛行を続け、元の空に戻れます。操縦士のマフラーや雲に触れた際の振動も改善。都市間の距離は飛ばずにスキップします。",
+        "en": "Choose from up to three other skies in plane mode and return to your own sky. The pilot’s scarf and cloud-contact vibration are refined. The distance between cities is skipped, not flown."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-android-130-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
       "id": "pipi-spend-android-101-20261228",
       "app": "pipi-spend",
       "platform": "android",
@@ -478,6 +834,78 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-28",
         "url": "/archive-spend-android-101-20261228.json"
+      }
+    },
+    {
+      "id": "pipi-sudoku-android-105-20261228",
+      "app": "pipi-sudoku",
+      "platform": "android",
+      "version": "1.0.5",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=KR&hl=ko",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "17",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-28T12:29:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-28",
+      "title": {
+        "ko": "온라인 순위 연령 보호",
+        "ja": "オンラインランキングの年齢保護",
+        "en": "Age safeguards for online rankings"
+      },
+      "summary": {
+        "ko": "법이 요구하는 일부 지역에서 스토어 연령 확인을 지원해요. 13세 미만으로 확인되면 온라인 순위를 사용할 수 없고 내보낸 순위 기록은 삭제돼요. 퍼즐과 기기에 저장한 기록은 그대로예요.",
+        "ja": "法令で必要な地域でストアの年齢確認に対応。13歳未満はオンラインランキングを利用できず、送信済みの記録は削除されます。パズルと端末内の記録は変わりません。",
+        "en": "Support store age checks in regions that require them. Players confirmed under 13 cannot use online rankings and their submitted ranking records are removed. Puzzles and local records remain unchanged."
+      },
+      "contentEvidence": {
+        "id": "pipi-sudoku-android-105-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "pipi-tide-android-143-20261228",
+      "app": "pipi-tide",
+      "platform": "android",
+      "version": "1.4.3",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.tide&gl=KR&hl=ko",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "KR",
+      "build": "22",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-28T14:17:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-28",
+      "title": {
+        "ko": "저장된 연령 확인 결과 갱신",
+        "ja": "保存した年齢確認結果の更新",
+        "en": "Refreshing saved age checks"
+      },
+      "summary": {
+        "ko": "법이 요구하는 일부 지역에서 1년 지난 성인 판정은 다시 확인하고 손상된 결과는 처음부터 확인해요. 해당 지역의 18세 미만 또는 연령대를 알 수 없는 이용자에게 광고를 표시하지 않아요. 연령 확인 미지원 기기는 예외일 수 있어요.",
+        "ja": "法令で必要な地域では、1年を過ぎた成人判定を再確認し、破損した結果は最初から確認します。18歳未満または年齢を確認できないの場合は広告を表示しません。年齢確認非対応端末では例外があります。",
+        "en": "In regions requiring age checks, recheck adult results after a year and restart if saved results are damaged. Ads remain off for under-18 or people whose age range is not provided there; unsupported devices may be exempt."
+      },
+      "contentEvidence": {
+        "id": "pipi-tide-android-143-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
       }
     },
     {
@@ -548,6 +976,110 @@
       }
     },
     {
+      "id": "starbreak-android-120-20261228",
+      "app": "starbreak",
+      "platform": "android",
+      "version": "1.2.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=KR&hl=ko",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "Play production history",
+      "build": "7",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-28T13:24:00+09:00",
+        "region": "KR"
+      },
+      "title": {
+        "ko": "오늘의 바다와 등대 편지",
+        "ja": "今日の海と灯台への手紙",
+        "en": "Today's Sea and lighthouse letters"
+      },
+      "summary": {
+        "ko": "날마다 다른 짧은 전투를 이겨 도장을 받고, 해안 집에서 편지와 등대의 새 모습을 받아요. 진 웨이브부터 다시 시작할 수 있고 긴 밤은 여섯 밤 중에서 고를 수 있어요.",
+        "ja": "毎日異なる短い戦闘でスタンプを集め、海岸の家から手紙や灯台の新しい外観を受け取ります。敗れたウェーブから再挑戦でき、長い夜は6種類から選べます。",
+        "en": "Earn stamps in a different short battle each day and receive letters and new lighthouse looks from coastal homes. Retry from a lost wave and choose among six Long Nights."
+      },
+      "contentEvidence": {
+        "id": "starbreak-android-120-20261228",
+        "kind": "version-release-document",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "starbreak-ios-101-20261228",
+      "app": "starbreak",
+      "platform": "ios",
+      "version": "1.0.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/us/app/starlight-breakwater/id6850908113",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "US",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-27T19:30:39Z",
+        "referenceUrl": "https://apps.apple.com/us/app/starlight-breakwater/id6850908113"
+      },
+      "title": {
+        "ko": "별빛 방파제 iOS 첫 출시",
+        "ja": "Starlight BreakwaterのiOS初公開",
+        "en": "Starlight Breakwater debuts on iOS"
+      },
+      "summary": {
+        "ko": "별빛 방파제가 App Store에 처음 출시됐어요.",
+        "ja": "Starlight BreakwaterがApp Storeで初公開されました。",
+        "en": "Starlight Breakwater first became available on the App Store."
+      },
+      "contentEvidence": {
+        "id": "starbreak-ios-101-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "dialogos-ios-116-20261227",
+      "app": "dialogos",
+      "platform": "ios",
+      "version": "1.1.6",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/dialogos-%EC%B2%A0%ED%95%99%EC%9E%90%EC%99%80%EC%9D%98-%EB%8C%80%ED%99%94/id6780508628?uo=4",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "26",
+      "publication": {
+        "date": "2026-12-27",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-26T21:50:25Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6780508628&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "AI 대화 동의와 연령 보호",
+        "ja": "AI会話の同意と年齢保護",
+        "en": "AI conversation consent and age safeguards"
+      },
+      "summary": {
+        "ko": "AI 대화 전 성인 또는 보호자 동의를 확인해요. 법이 요구하는 지역의 13세 미만은 대화·신고·구매를 이용할 수 없지만 오늘의 한 문장과 원전·위기 자료는 계속 볼 수 있어요. 연령대는 서버나 AI로 보내지 않아요.",
+        "ja": "AI会話の前に成人または保護者の同意を確認します。法令で確認が必要な地域では13歳未満は会話・報告・購入を利用できませんが、今日の一文や原典、危機支援資料は引き続き閲覧できます。年齢層はサーバーやAIへ送りません。",
+        "en": "Confirm adult or parental consent before AI dialogue. In regions requiring the age check, under-13s cannot use dialogue, reporting or purchases; daily quotes, source texts and crisis resources remain open. Age range is not sent to the server or AI."
+      },
+      "contentEvidence": {
+        "id": "dialogos-ios-116-20261227",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
       "id": "haru-ios-151-20261227",
       "app": "haru",
       "platform": "ios",
@@ -581,6 +1113,41 @@
         "checkedAt": "2026-12-27",
         "url": "/archive-haru-releases-20261229.json",
         "referenceUrl": "https://github.com/pifl-labs/haru/pull/220"
+      }
+    },
+    {
+      "id": "pipi-dday-ios-204-20261227",
+      "app": "pipi-dday",
+      "platform": "ios",
+      "version": "2.0.4",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EA%B7%B8%EB%82%A0%EA%B9%8C%EC%A7%80-%EB%94%94%EB%8D%B0%EC%9D%B4-%EA%B8%B0%EB%85%90%EC%9D%BC-%EC%9C%84%EC%A0%AF/id6770268950?uo=4",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "52",
+      "publication": {
+        "date": "2026-12-27",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-26T21:51:51Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6770268950&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "날짜·사진 백업과 매년 반복",
+        "ja": "日付・写真のバックアップと毎年の繰り返し",
+        "en": "Date and photo backup, yearly recurrence"
+      },
+      "summary": {
+        "ko": "날짜와 알림·사진을 하나의 백업 파일로 만들고 복원할 수 있어요. 가족 행사와 자유 날짜가 매년 반복되며 삭제한 날짜를 되돌릴 수 있어요. 위젯·초대 링크·화면 표시 오류도 고쳤어요. iPhone 위젯 추가 도움말도 갱신했어요.",
+        "ja": "日付・通知・写真を一つのファイルにバックアップして復元できます。家族行事や自由な日付を毎年繰り返し、削除を取り消せます。ウィジェットや招待リンク、表示の不具合も修正しました。 iPhoneのウィジェット追加ガイドも更新しました。",
+        "en": "Back up dates, reminders and photos to one file and restore them. Repeat family and free dates yearly, undo deletions, and benefit from widget, invitation and display fixes. The iPhone widget setup guide is also updated."
+      },
+      "contentEvidence": {
+        "id": "pipi-dday-ios-204-20261227",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
       }
     },
     {
@@ -683,6 +1250,77 @@
       }
     },
     {
+      "id": "pipi-words-ios-115-20261227",
+      "app": "pipi-words",
+      "platform": "ios",
+      "version": "1.1.5",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%8B%A8%EC%96%B4%EB%A3%A8%ED%8B%B4-jlpt-%EC%9D%BC%EB%B3%B8%EC%96%B4-%EB%8B%A8%EC%96%B4%EC%9E%A5/id6770267735?uo=4",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "42",
+      "publication": {
+        "date": "2026-12-27",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-26T21:52:51Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6770267735&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "듣기 다시 듣기와 목표 시험 안내",
+        "ja": "聞き直しと目標試験の案内",
+        "en": "Listen again and clearer exam setup"
+      },
+      "summary": {
+        "ko": "소리만 듣고 입력하는 퀴즈에서 다시 들을 수 있어요. 시험을 바꿔도 이전 진척이 남고, 단어팩 진도와 큰 글씨 화면을 개선했어요. 법으로 정한 일부 지역에서 18세 미만에게는 광고를 표시하지 않아요.",
+        "ja": "音声だけの入力問題を聞き直せます。目標試験を変えても以前の進捗は残り、単語パックの進捗表示や大きな文字の画面も改善しました。一部の地域では法令に従い18歳未満に広告を表示しません。",
+        "en": "Replay audio-only typing questions. Switching exams keeps earlier progress; deck progress and large-text layout are improved. Where required by law, ads are not shown to under-18s."
+      },
+      "contentEvidence": {
+        "id": "pipi-words-ios-115-20261227",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "dialogos-android-116-20261226",
+      "app": "dialogos",
+      "platform": "android",
+      "version": "1.1.6",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.thus&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "26",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-26T14:07:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-26",
+      "title": {
+        "ko": "AI 대화 동의와 연령 보호",
+        "ja": "AI会話の同意と年齢保護",
+        "en": "AI conversation consent and age safeguards"
+      },
+      "summary": {
+        "ko": "AI 대화 전 성인 또는 보호자 동의를 확인해요. 법이 요구하는 지역의 13세 미만은 대화·신고·구매를 이용할 수 없지만 오늘의 한 문장과 원전·위기 자료는 계속 볼 수 있어요. 연령대는 서버나 AI로 보내지 않아요.",
+        "ja": "AI会話の前に成人または保護者の同意を確認します。法令で確認が必要な地域では13歳未満は会話・報告・購入を利用できませんが、今日の一文や原典、危機支援資料は引き続き閲覧できます。年齢層はサーバーやAIへ送りません。",
+        "en": "Confirm adult or parental consent before AI dialogue. In regions requiring the age check, under-13s cannot use dialogue, reporting or purchases; daily quotes, source texts and crisis resources remain open. Age range is not sent to the server or AI."
+      },
+      "contentEvidence": {
+        "id": "dialogos-android-116-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
       "id": "haru-android-151-20261226",
       "app": "haru",
       "platform": "android",
@@ -752,6 +1390,42 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-27",
         "url": "/archive-bridge-android-124-20261227.json"
+      }
+    },
+    {
+      "id": "pipi-dday-android-204-20261226",
+      "app": "pipi-dday",
+      "platform": "android",
+      "version": "2.0.4",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dday&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "52",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-26T14:22:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-26",
+      "title": {
+        "ko": "날짜·사진 백업과 매년 반복",
+        "ja": "日付・写真のバックアップと毎年の繰り返し",
+        "en": "Date and photo backup, yearly recurrence"
+      },
+      "summary": {
+        "ko": "날짜와 알림·사진을 하나의 백업 파일로 만들고 복원할 수 있어요. 가족 행사와 자유 날짜가 매년 반복되며 삭제한 날짜를 되돌릴 수 있어요. 위젯·초대 링크·화면 표시 오류도 고쳤어요.",
+        "ja": "日付・通知・写真を一つのファイルにバックアップして復元できます。家族行事や自由な日付を毎年繰り返し、削除を取り消せます。ウィジェットや招待リンク、表示の不具合も修正しました。",
+        "en": "Back up dates, reminders and photos to one file and restore them. Repeat family and free dates yearly, undo deletions, and benefit from widget, invitation and display fixes."
+      },
+      "contentEvidence": {
+        "id": "pipi-dday-android-204-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
       }
     },
     {
@@ -952,6 +1626,77 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-26",
         "url": "/archive-tide-ios-141-20261226.json"
+      }
+    },
+    {
+      "id": "pipi-words-android-115-20261226",
+      "app": "pipi-words",
+      "platform": "android",
+      "version": "1.1.5",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.words&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "build": "42",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-26T15:58:00+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-26",
+      "title": {
+        "ko": "듣기 다시 듣기와 목표 시험 안내",
+        "ja": "聞き直しと目標試験の案内",
+        "en": "Listen again and clearer exam setup"
+      },
+      "summary": {
+        "ko": "소리만 듣고 입력하는 퀴즈에서 다시 들을 수 있어요. 시험을 바꿔도 이전 진척이 남고, 단어팩 진도와 큰 글씨 화면을 개선했어요. 법으로 정한 일부 지역에서 18세 미만에게는 광고를 표시하지 않아요.",
+        "ja": "音声だけの入力問題を聞き直せます。目標試験を変えても以前の進捗は残り、単語パックの進捗表示や大きな文字の画面も改善しました。一部の地域では法令に従い18歳未満に広告を表示しません。",
+        "en": "Replay audio-only typing questions. Switching exams keeps earlier progress; deck progress and large-text layout are improved. Where required by law, ads are not shown to under-18s."
+      },
+      "contentEvidence": {
+        "id": "pipi-words-android-115-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "starbreak-android-101-20261226",
+      "app": "starbreak",
+      "platform": "android",
+      "version": "1.0.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&gl=KR&hl=ko",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-30",
+      "region": "Play production history",
+      "build": "5",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-26T18:10:00+09:00",
+        "region": "KR"
+      },
+      "title": {
+        "ko": "별빛 방파제 첫 출시",
+        "ja": "Starlight Breakwaterの初公開",
+        "en": "Starlight Breakwater launches"
+      },
+      "summary": {
+        "ko": "등대 빛줄기를 직접 움직이고 포탑을 세워 해역을 지켜요. 해역 8개와 영웅·강철 도전, 광고·결제 없는 오프라인 긴 밤 모드를 즐길 수 있어요.",
+        "ja": "灯台の光を自分で動かし、砲塔を建てて海を守ります。8つの海域、英雄・鉄のチャレンジ、広告や購入なしのオフライン無限モードを楽しめます。",
+        "en": "Aim the lighthouse beam and build towers to defend eight seas, with Heroic and Iron challenges and an offline endless mode without ads or purchases."
+      },
+      "contentEvidence": {
+        "id": "starbreak-android-101-20261226",
+        "kind": "version-release-document",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json"
       }
     },
     {
@@ -1803,6 +2548,42 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-24",
         "url": "/archive-late-releases-20261224.json"
+      }
+    },
+    {
+      "id": "pipi-sudoku-android-104-20261224",
+      "app": "pipi-sudoku",
+      "platform": "android",
+      "version": "1.0.4",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sudoku&gl=KR&hl=ko",
+      "date": "2026-12-24",
+      "observedAt": "2026-12-30",
+      "region": "KR",
+      "build": "16",
+      "publication": {
+        "date": "2026-12-24",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-24T21:47:00+09:00",
+        "region": "KR"
+      },
+      "title": {
+        "ko": "막힌 칸 도움과 다음 퍼즐",
+        "ja": "行き詰まったマスのヒントと次のパズル",
+        "en": "Help when stuck and your next puzzle"
+      },
+      "summary": {
+        "ko": "지금 풀 수 있는 칸을 찾고 틀린 숫자만 지울 수 있어요. 결과 화면과 홈에서 다음 퍼즐을 바로 시작하며, 힌트와 별의 기준을 더 명확히 보여 줘요.",
+        "ja": "今解けるマスを見つけ、間違った数字だけ削除できます。結果やホームから次のパズルを直接始め、ヒントと星の基準がわかりやすくなりました。",
+        "en": "Find a solvable cell and erase only wrong digits. Start the next puzzle directly from results or home, with clearer hint and star rules."
+      },
+      "contentEvidence": {
+        "id": "pipi-sudoku-android-104-20261224",
+        "kind": "version-release-document",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-company-audit-20261230.json",
+        "referenceUrl": "https://github.com/pifl-labs/pipi-sudoku/blob/main/docs/release/1.0.4.md"
       }
     },
     {
