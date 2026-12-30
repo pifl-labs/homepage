@@ -24,7 +24,7 @@ const apps = [
   { app: 'pipi-words', version: '1.1.5' },
   { app: 'pipi-dday', version: '2.0.4', effective: /2026년 12월 30일|December 30, 2026|2026年12月30日/ },
   { app: 'pipi-tide', version: '1.4.2', locales: ['en', 'ko'] },
-  { app: 'pipi-word-voyage', after: '1.5.2', analytics: true, effective: /2026년 12월 30일|December 30, 2026|2026年12月30日/, only: { ko: '광고를 보고 힌트를 열 수는 없으며', en: 'cannot reveal hints by watching an ad', ja: '広告を見てヒントを解放することはできません' } },
+  { app: 'pipi-word-voyage', after: '1.5.2', analytics: true, effective: /2026년 12월 31일|December 31, 2026|2026年12月31日/, only: { ko: '광고를 보고 힌트를 열 수는 없으며', en: 'cannot reveal hints by watching an ad', ja: '広告を見てヒントを解放することはできません' } },
   // 첫 공개본(1.0.0)부터 들어 있어 '어느 버전부터'를 적지 않는다.
   { app: 'pipi-habit', first: true, analytics: true, only: { ko: 'Pro 이용자만 쓸 수 있습니다', en: 'available only to Pro users', ja: 'Proのユーザーのみ使えます' } },
   { app: 'pipi-spend', after: '1.0.0', analytics: true, effective: /2026년 12월 29일|December 29, 2026|2026年12月29日/, only: { ko: 'Pro를 구매해야', en: 'only by buying Pro', ja: 'Proを購入した場合にのみ' } },
