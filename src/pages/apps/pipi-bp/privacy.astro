@@ -16,7 +16,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
             <a href="/" class="legal-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
             <h1><i class="fas fa-shield-alt"></i> <span class="text-gradient">BP Diary &amp; Blood Pressure Log Privacy Policy</span></h1>
             <p class="legal-date">Effective Date: October 27, 2026</p>
-            <p class="legal-date">Last updated: December 21, 2026</p>
+            <p class="legal-date">Last updated: December 29, 2026</p>
         </div>
     </section>
 
@@ -84,6 +84,11 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                             <td>Only if you turn them on (with the usage statistics checkbox on the consent screen before your first reading, or Settings › Privacy › "Share usage statistics"; off by default), sent automatically to Google by the Firebase Analytics SDK while you use the App. Until then the App starts with collection turned off, so not even automatic events such as app opens are sent. Blood pressure and pulse values, categories, tags, notes, names and values read from the Health app are never sent</td>
                         </tr>
                         <tr>
+                            <td>Age range (some regions)</td>
+                            <td>The age range that Google Play or the App Store provides. The App does not store the value the store gives. Only the category the App follows (adult, 13 to 17, under 13, or not confirmed), whether a guardian approval is pending or was declined (the App does not distinguish the two), and the time of the next check stay on your device</td>
+                            <td>Checked by the App on your device, only in some regions where the law requires it (from app version 1.1.4). Not sent to our servers, advertisers or analytics tools. Removed when you delete the App; may be included in your device's own backups (Section 8)</td>
+                        </tr>
+                        <tr>
                             <td>Email inquiries</td>
                             <td>Email address, name (optional), message</td>
                             <td>When you email us</td>
@@ -91,6 +96,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     </tbody>
                 </table>
                 </ScrollableLegalTable>
+                <p>Starting with app version 1.1.4, in some regions where the law requires it, the App checks on your device the age range that Google Play or the App Store provides. The store may ask whether to share your age range with the App. Every feature of the App, including logging your readings, stays available without sharing it. In those regions, if you are <strong>under 18, or the store did not provide the age range</strong>, usage statistics (Firebase Analytics) stay off even if you turned on "Share usage statistics", and are turned off if they were already on. Once you are confirmed to be under 18, this limit may continue for about a year even if you move to another region. This check is used only to comply with the law. However, if the App cannot tell whether you are in one of these regions because your device or app store does not support this check (for example, iOS versions earlier than 26.2) or does not respond, this limit may not apply.</p>
                 <p>When you create a PDF and the needed font is not on your device, the App downloads the font file from Google Fonts. This request passes your device's IP address and other connection details to Google, but none of your readings.</p>
 
                 <h2>3. Retention Period</h2>
@@ -98,6 +104,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                     <li><strong>Readings, profiles, settings and widget content on your device</strong>: until you delete them in the App or uninstall the App. We keep no copy. For copies in device backups, see Section 8.</li>
                     <li><strong>Cache of values read from the Health app (Apple Health or Health Connect)</strong>: until you turn off the Health app connection, use "Delete all data", or uninstall the App. The operating system may remove it earlier if storage runs low.</li>
                     <li><strong>Exported PDF and CSV files</strong>: the App creates the file in your device's temporary folder and hands it to the share sheet. The operating system clears the temporary folder; files you send are yours to manage.</li>
+                    <li><strong>Result of the age range check (on your device)</strong>: until you delete the App at the latest. A later check may change or remove it. "Delete all data" in the App does not remove it.</li>
                     <li><strong>Usage statistics</strong>: deleted after the period set in Google Analytics data retention (up to 14 months). Aggregated reports that do not identify anyone may remain.</li>
                     <li><strong>Email inquiries</strong>: <strong>3 years</strong> after the inquiry is resolved</li>
                 </ul>
@@ -147,8 +154,8 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
                 <h2>8. Device Backups</h2>
                 <ul>
-                    <li><strong>iPhone and iPad</strong>: if you use iCloud Backup, the App's database (readings, profiles, settings) and widget content are included in that backup, so you can restore them on a new device. The cache of values read from the Health app is excluded from backups.</li>
-                    <li><strong>Android</strong>: the App allows Android auto backup, so if your device's Google backup is on, App data (readings, profiles, settings) is included in your Google account backup and may be restored when you move to a new device. The cache of values read from Health Connect is excluded from backups.</li>
+                    <li><strong>iPhone and iPad</strong>: if you use iCloud Backup, the App's database (readings, profiles, settings), widget content and, in some regions, the result of the age range check are included in that backup, so you can restore them on a new device. The cache of values read from the Health app is excluded from backups.</li>
+                    <li><strong>Android</strong>: the App allows Android auto backup, so if your device's Google backup is on, App data (readings, profiles, settings and, in some regions, the result of the age range check) is included in your Google account backup and may be restored when you move to a new device. The cache of values read from Health Connect is excluded from backups.</li>
                     <li>Backups are stored in your own Apple or Google account, and we cannot access them. You can turn backups off or delete them in your device settings.</li>
                 </ul>
 
@@ -174,14 +181,14 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
 
                 <h2>12. Data Destruction</h2>
                 <ul>
-                    <li><strong>Deleting in the App</strong>: you can delete readings one at a time, and deleting a family profile deletes that person's readings too. Settings › Data › "Delete all data" deletes every reading and family profile on the device, clears the "Me" name, turns off the Health app connection and deletes the cache of values read from the Health app. Reminder times, display settings and your Pro purchase remain.</li>
+                    <li><strong>Deleting in the App</strong>: you can delete readings one at a time, and deleting a family profile deletes that person's readings too. Settings › Data › "Delete all data" deletes every reading and family profile on the device, clears the "Me" name, turns off the Health app connection and deletes the cache of values read from the Health app. Reminder times, display settings, your Pro purchase and, in some regions, the result of the age range check remain.</li>
                     <li><strong>Uninstalling</strong>: uninstalling the App removes its data from your device, including widget content. Copies in device backups and values saved in the Health app can be deleted in your backup settings and in the Health app.</li>
                     <li><strong>Information we hold</strong>: email inquiries are permanently deleted in an unrecoverable way after the retention period, and Google deletes usage statistics after the retention period in Section 3.</li>
                 </ul>
 
                 <h2>13. Your Rights</h2>
                 <ul>
-                    <li>We cannot see information on your device, so you can view, edit and delete it yourself in the App (Section 12).</li>
+                    <li>We cannot see information on your device, so you can view, edit and delete it yourself in the App (Section 12). The result of the age range check (some regions) is not shown in the App and is removed when you delete the App.</li>
                     <li>The information we hold is usage statistics and email inquiries. To request access, deletion or suspension of processing, email <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a> and we will act without delay. Usage statistics are identified only by an app-instance ID (and, on iOS, the IDFV) that is not linked to your name or email, so we may not be able to find your records from an email alone. If so, we will tell you and explain why.</li>
                     <li>Usage statistics are off by default, and you can turn them on or off at any time in Settings › Privacy › "Share usage statistics". Turning them off stops collection right away (withdrawing consent); to delete information already sent, email us at the address above.</li>
                     <li>Please add a family member's readings only with their permission. Family members can exercise these rights too.</li>
@@ -246,7 +253,7 @@ import ScrollableLegalTable from '../../../components/ScrollableLegalTable.astro
                 <p>If you are located in the EEA, you have additional rights under the General Data Protection Regulation, including the right to access, rectify, erase, restrict processing, data portability, and object to processing. Contact us at <a href="#" data-email-user="privacy" data-email-domain="pifl-labs.com"><span class="email-text">privacy (at) pifl-labs.com</span></a>.</p>
 
                 <h2>20. Changes to this Policy</h2>
-                <p>This Privacy Policy is effective as of October 27, 2026. Any changes will be announced on this page. Change history: December 21, 2026 — added the Android Health Connect connection (Sections 7, 8 and 10).</p>
+                <p>This Privacy Policy is effective as of October 27, 2026. Any changes will be announced on this page. Change history: December 21, 2026 — added the Android Health Connect connection (Sections 7, 8 and 10). December 29, 2026 — added the store age range check in some regions and the limit on usage statistics that follows from it (Sections 2, 3, 8, 12 and 13).</p>
             </div>
         </div>
     </main>

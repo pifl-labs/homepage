@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-29",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-29 at 18:10 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-bp-android-114-20261229": {
+      "app": "pipi-bp",
+      "platform": "android",
+      "version": "1.1.4",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&gl=KR&hl=ko",
+          "name": "혈압 기록: 혈압 수첩·심박",
+          "version": "1.1.4",
+          "listingUpdated": "2026-12-29",
+          "source": "play-public-listing",
+          "releaseNotes": "1.1.4 개선 사항\n• 법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 스토어가 먼저 물어볼 수 있어요.\n• 그 지역에서 18세 미만이거나 연령대를 알려 주지 않으면 사용 통계를 켜지 않아요.\n• 혈압 기록과 다른 기능은 결과와 관계없이 똑같이 쓸 수 있어요.\n\n참고용 기록이며 의료 조언이 아닙니다."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&gl=JP&hl=ja",
+          "name": "血圧記録：血圧手帳・脈拍",
+          "version": "1.1.4",
+          "listingUpdated": "2026-12-29",
+          "source": "play-public-listing",
+          "releaseNotes": "バージョン1.1.4の改善\n• 法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。ストアが先にたずねることがあります。\n• その地域で18歳未満の場合や、年齢層が知らされない場合は、利用統計をオンにしません。\n• 血圧の記録やそのほかの機能は、確認の結果にかかわらず同じように使えます。\n\n参考用の記録です。医療上の助言ではありません。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp&gl=US&hl=en",
+          "name": "BP Diary & Blood Pressure Log",
+          "version": "1.1.4",
+          "listingUpdated": "2026-12-29",
+          "source": "play-public-listing",
+          "releaseNotes": "New in 1.1.4\n• In some regions where the law requires it, the app checks on your device the age range your app store provides. The store may ask you first.\n• In those regions, if you are under 18 or no age range is shared, usage statistics stay off.\n• Logging readings and every other feature work the same either way.\n\nFor reference only. Not medical advice."
+        }
+      },
+      "notesSummary": "법이 요구하는 일부 지역에서 스토어의 연령대를 기기 안에서 확인. 그 지역에서 18세 미만이거나 연령대를 받지 못하면 사용 통계를 켜지 않음. 혈압 기록과 다른 기능은 그대로. 새 기능 없음."
+    }
+  }
+}

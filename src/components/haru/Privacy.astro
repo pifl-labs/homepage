@@ -37,6 +37,8 @@ interface Props { lang?: Lang; homeHref?: string }
 //   규칙 = 설계서 §13.12, core/age_judge.gd·age_record.gd(기기에 남는 것 {mode, recheckAt, changeLocked, changeId}, 지금 changeId 는 늘 비어 있음),
 //   app/analytics_age.gd(보호면 큐를 지우고 적지도 보내지도 않음, 설정 스위치보다 우선). 의무 지역인지 모르면 보통처럼 보낸다.
 //   같은 날 이벤트 목록도 맞춤: letter(1.2.4부터, app/letter.gd ask·yes·no·granted·denied·open), first_flow 단계 evening·pick·full.
+// - 2026-12-30 시행(haru 1.7.0): 첫 이야기 단계 walk_first·walk_second·walk_home·walk_skip(app/walk_time.gd, 어느 장소인지는 보내지 않음),
+//   산책에서 본 장소는 설정 파일에만 남음(walk_<장소>). 앱을 처음 올리기 전에 공개한다.
 const { lang = 'ko', homeHref = `/${lang}/` } = Astro.props;
 const localName = { ko: '', en: 'Haru Seasons', ja: 'ハルの季節' }[lang];
 
@@ -56,21 +58,21 @@ const chrome = {
     docDesc: '회원가입·광고·추적이 없는 육성 시뮬레이션 게임 하루의 계절의 개인정보처리방침입니다. 진행은 기기에만 저장하고, 설정에서 끌 수 있는 익명 플레이 기록만 회사 서버로 보냅니다.',
     back: '홈으로 돌아가기',
     titleTail: '개인정보처리방침',
-    date: '시행일: 2026년 12월 28일',
+    date: '시행일: 2026년 12월 30일',
   },
   en: {
     docTitle: 'Haru Seasons Privacy Policy - PiFl Labs',
     docDesc: 'Privacy policy for Haru Seasons, a life-sim game with no sign-up, ads or tracking. Progress stays on your device; only anonymous play records, which you can turn off, are sent to our server.',
     back: 'Back to Home',
     titleTail: 'Privacy Policy',
-    date: 'Effective Date: December 28, 2026',
+    date: 'Effective Date: December 30, 2026',
   },
   ja: {
     docTitle: 'ハルの季節 プライバシーポリシー - PiFl Labs',
     docDesc: '会員登録・広告・トラッキングのない育成シミュレーションゲーム「ハルの季節」のプライバシーポリシーです。進行状況は端末にだけ保存し、設定でオフにできる匿名のプレイ記録だけを当社サーバーに送ります。',
     back: 'ホームに戻る',
     titleTail: 'プライバシーポリシー',
-    date: '施行日: 2026年12月28日',
+    date: '施行日: 2026年12月30日',
   },
 }[lang];
 ---
@@ -122,7 +124,7 @@ const chrome = {
           <tbody>
             <tr>
               <td>게임 진행</td>
-              <td>진행 중인 이야기와 그 기록, 엔딩 앨범(앱 1.6.0 버전부터는 둘 다 '함께 그린 종이'에 손가락으로 그린 그림 포함), 앱 설정(소리, 진동, 플레이 기록 보내기), 편지 알림을 받을지에 대한 답, 추가 그림을 받기로 한 선택, 이미 본 안내와 평점 창을 요청한 적이 있는지, 구매 여부</td>
+              <td>진행 중인 이야기와 그 기록, 엔딩 앨범(앱 1.6.0 버전부터는 둘 다 '함께 그린 종이'에 손가락으로 그린 그림 포함), 앱 설정(소리, 진동, 플레이 기록 보내기), 편지 알림을 받을지에 대한 답, 추가 그림을 받기로 한 선택, 이미 본 안내와 평점 창을 요청한 적이 있는지, 산책에서 본 장소(앱 1.7.0 버전부터), 구매 여부</td>
               <td>기기 안의 앱 저장 공간에만 저장하며, 저장한 파일은 회사로 전송되지 않음. 손가락으로 그린 그림도 보내지 않음. 다만 끝난 계절, 엔딩 종류, 편지 알림과 추가 그림에 대한 답처럼 아래 '익명 플레이 기록'에 적은 항목은 플레이 기록으로 따로 보냄</td>
             </tr>
             <tr>
@@ -167,7 +169,7 @@ const chrome = {
           <li><strong>새 이야기 시작</strong>(run2): 새 이야기를 시작할 때 — 이 기기에서 몇 번째 이야기인지</li>
           <li><strong>추가 그림 받기 결과</strong>(pack): 받기 · 나중에(나머지 묶음이나 마지막 묶음만 물었을 때는 어느 묶음이었는지 포함) · 실패(짧은 원인 코드) · 모두 받음(이야기 뒷부분에서 따로 묻는 마지막 묶음은 빼고)</li>
           <li><strong>첫 실행 영상</strong>(intro): 이 기기에서 '옆에 탈게'를 누르기 전까지 새 이야기의 첫 화면 앞에 나오는 짧은 영상 — 시작 · 몇 번째 장면에서 건너뛰었는지 · 끝까지 봄(보다가 앱을 끄면 다음에 다시 나오고 다시 보냅니다)</li>
-          <li><strong>첫 이야기 단계</strong>(first_flow): 이 기기의 첫 이야기에서, 첫날 저녁 식탁에서 게임 주인공 '하루'가 묻는 말에 답했을 때, 집 화면 · 일정 짜기 · 계절 재생 · 이야기 화면에 처음 닿았을 때, 일정 한 칸을 처음 채웠을 때, 세 칸을 처음 모두 채웠을 때(단계마다 한 번) — 단계 이름(고른 답은 보내지 않음). 앱 1.6.0 버전부터는 같은 식탁에서 봄에 할 일을 골랐을 때, 그 일정으로 봄을 시작할지 묻는 창으로 넘어갔을 때, 첫 종이를 직접 칠해 끝냈을 때나 하루에게 맡겼을 때, 하루가 돌려준 그 종이를 닫았을 때도 단계마다 한 번 보냄(고른 일정과 그린 그림은 보내지 않음)</li>
+          <li><strong>첫 이야기 단계</strong>(first_flow): 이 기기의 첫 이야기에서, 첫날 저녁 식탁에서 게임 주인공 '하루'가 묻는 말에 답했을 때, 집 화면 · 일정 짜기 · 계절 재생 · 이야기 화면에 처음 닿았을 때, 일정 한 칸을 처음 채웠을 때, 세 칸을 처음 모두 채웠을 때(단계마다 한 번) — 단계 이름(고른 답은 보내지 않음). 앱 1.6.0 버전부터는 같은 식탁에서 봄에 할 일을 골랐을 때, 그 일정으로 봄을 시작할지 묻는 창으로 넘어갔을 때, 첫 종이를 직접 칠해 끝냈을 때나 하루에게 맡겼을 때, 하루가 돌려준 그 종이를 닫았을 때도 단계마다 한 번 보냄(고른 일정과 그린 그림은 보내지 않음). 앱 1.7.0 버전부터는 6세 가을에 하루와 눈을 감고 걷는 산책에서 눈을 떴을 때(첫 번째 장소 · 두 번째 장소 · 마지막 장소 가운데 어디에서 떴는지)나 산책을 하지 않기로 했을 때도 한 번 보냄(첫 번째와 두 번째가 어떤 장소였는지와 화면을 얼마나 오래 누르고 있었는지는 보내지 않음)</li>
           <li><strong>편지 알림</strong>(letter): '하루'의 편지를 알림으로 받을지 묻는 창이 나왔을 때, 그 창에서 답했을 때, 기기에서 알림이 허용되거나 허용되지 않았을 때, 편지 알림을 눌러 앱을 열었을 때 — 그 가운데 무엇인지와 받을지에 대한 답(편지 내용과 알림 예정 시각은 보내지 않음)</li>
           <li><strong>결제 화면</strong>(pay_view): 구매 버튼이 보였을 때 — 상품 이름</li>
           <li><strong>결제 미완료</strong>(pay_cancel): 결제가 취소·대기·오류로 끝나지 않았을 때 — 상품 이름과 그 까닭</li>
@@ -316,8 +318,9 @@ const chrome = {
         </ul>
 
         <h2>제15조 (개인정보 처리방침 변경)</h2>
-        <p>이 개인정보 처리방침은 2026년 12월 28일부터 적용됩니다(처음 시행: 2026년 11월 25일). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
+        <p>이 개인정보 처리방침은 2026년 12월 30일부터 적용됩니다(처음 시행: 2026년 11월 25일). 변경 사항이 있을 경우 본 페이지를 통하여 공지하겠습니다.</p>
         <ul>
+          <li><strong>2026년 12월 30일 개정</strong>: 앱 1.7.0 버전에 맞춰, 첫 이야기 단계에 산책 항목이 더해진 것과, 산책에서 본 장소는 기기에만 남는다는 점을 적었습니다(제2조). 새로 모으는 정보의 종류는 없습니다.</li>
           <li><strong>2026년 12월 28일 개정</strong>: 앱 1.6.0 버전에 맞춰, 첫 이야기 단계에 더해지는 항목, 손가락으로 그린 그림이 기기에만 남는다는 점, 플레이 기록을 다시 켤 때와 전에 확인한 연령대 결과를 따르는 기간의 바뀐 동작을 적었습니다(제2조). 새로 모으는 정보의 종류는 없습니다.</li>
           <li><strong>2026년 12월 27일 개정</strong>: 앱의 실제 동작과 다시 대조해, 기기에 남는 안내 기록과 선택, 스토어 평점 창, 추가 그림 받기 결과의 자세한 내용, 거부된 기록의 처리, 플레이 기록을 끌 때와 다시 켤 때의 예외, 통계용 사본의 삭제 시점을 더했습니다(제2조·제3조). 앱이 새로 모으는 정보는 없습니다.</li>
           <li><strong>2026년 12월 26일 개정</strong>: 앱이 스토어가 알려 주는 연령대를 어떻게 확인하는지, 무엇을 기기에만 남기는지, 어떤 경우에 플레이 기록을 보내지 않는지를 추가했습니다. 연령대는 회사로 전송되지 않습니다(제1조·제2조·제3조·제8조). 익명 플레이 기록의 이벤트 목록에 빠져 있던 편지 알림과 첫 이야기 단계 일부를 채워 앱이 실제로 보내는 것과 맞췄습니다(제2조).</li>
@@ -356,7 +359,7 @@ const chrome = {
           <tbody>
             <tr>
               <td>Game progress</td>
-              <td>Your current story and its records, the Ending Album (from app version 1.6.0, both include what you draw with your finger in Our Drawings (Korean version: <span lang="ko">함께 그린 종이</span>)), app settings (sound, vibration, sending play records), your answer about letter notifications, your choice to download additional artwork, which guides you have already seen and whether the App has requested the rating prompt, and purchase status</td>
+              <td>Your current story and its records, the Ending Album (from app version 1.6.0, both include what you draw with your finger in Our Drawings (Korean version: <span lang="ko">함께 그린 종이</span>)), app settings (sound, vibration, sending play records), your answer about letter notifications, your choice to download additional artwork, which guides you have already seen and whether the App has requested the rating prompt, which places you have seen on Haru's walk (from app version 1.7.0), and purchase status</td>
               <td>Stored only in the App's storage on your device, and the saved files are never sent to us. What you draw is never sent to us either. The items listed under “Anonymous play records” below, such as finished seasons, which ending you reached and your answers about letter notifications and additional artwork, are sent separately as play records</td>
             </tr>
             <tr>
@@ -401,7 +404,7 @@ const chrome = {
           <li><strong>New story</strong> (run2): when you start a new story — which story number this is on the device</li>
           <li><strong>Artwork download result</strong> (pack): Get Art · Later (if only the remaining pack or only the last pack was offered, the answer includes which one) · failed (a short reason code) · all downloaded (not counting the last pack, which is offered separately later in the story)</li>
           <li><strong>First-launch video</strong> (intro): the short video shown before the first screen of a new story until you tap “I'll ride beside you” on this device — started · which scene it was skipped at · watched to the end (if you close the App while it plays, it is shown and sent again next time)</li>
-          <li><strong>First-story steps</strong> (first_flow): in the first story on this device, when you answer Haru's question at the dinner table on the first evening, when you first reach the home screen · Schedule · season playback · the story screen, when you first fill one slot of the schedule, and when you first have all three slots filled (once per step) — the step name (the answer you chose is not sent). From app version 1.6.0, also once each when you choose what to do in spring at the same table, when you go on to the window that asks whether to start spring with that schedule, when you finish coloring the first sheet of paper yourself or leave it to Haru, and when you close that sheet after Haru brings it back (the schedule you chose and what you drew are not sent)</li>
+          <li><strong>First-story steps</strong> (first_flow): in the first story on this device, when you answer Haru's question at the dinner table on the first evening, when you first reach the home screen · Schedule · season playback · the story screen, when you first fill one slot of the schedule, and when you first have all three slots filled (once per step) — the step name (the answer you chose is not sent). From app version 1.6.0, also once each when you choose what to do in spring at the same table, when you go on to the window that asks whether to start spring with that schedule, when you finish coloring the first sheet of paper yourself or leave it to Haru, and when you close that sheet after Haru brings it back (the schedule you chose and what you drew are not sent). From app version 1.7.0, also once when you open your eyes on the eyes-closed walk with Haru in the autumn she is six (whether it was at the first, second or last stop), or when you choose not to take the walk (which places the first and second stops were and how long you touched the screen are not sent)</li>
           <li><strong>Letter notification</strong> (letter): when the App asks whether you would like Haru's letters as notifications, when you answer, when notifications are allowed or not allowed on your device, and when you open the App by tapping a letter notification — which of these happened, including whether you answered yes or no (the letter's text and the time the notification is scheduled for are not sent)</li>
           <li><strong>Purchase screen</strong> (pay_view): when a buy button is shown — the item name</li>
           <li><strong>Purchase not completed</strong> (pay_cancel): when a payment was cancelled, is pending or failed — the item name and the reason</li>
@@ -550,8 +553,9 @@ const chrome = {
         </ul>
 
         <h2>15. Changes to this Policy</h2>
-        <p>This Privacy Policy is effective from December 28, 2026 (first effective November 25, 2026). Any changes will be announced on this page.</p>
+        <p>This Privacy Policy is effective from December 30, 2026 (first effective November 25, 2026). Any changes will be announced on this page.</p>
         <ul>
+          <li><strong>Revised December 30, 2026</strong>: Updated for app version 1.7.0: the walk added to the first-story steps, and that the places you have seen on the walk stay on your device (Section 2). No new type of information is collected.</li>
           <li><strong>Revised December 28, 2026</strong>: Updated for app version 1.6.0: the first-story steps it adds, that what you draw stays on your device, and how the App now behaves when play records are turned back on and how long an earlier age range result is followed (Section 2). No new type of information is collected.</li>
           <li><strong>Revised December 27, 2026</strong>: After checking this policy against the App again, added the guide records and choices kept on your device, the store rating prompt, details of the artwork download results, what happens to rejected records, the exceptions when you turn play records off and on again, and when copies made for statistics are deleted (Sections 2 and 3). The App does not collect anything new.</li>
           <li><strong>Revised December 26, 2026</strong>: Added how the App checks the age range provided by your app store, what stays only on your device, and when play records are not sent. The age range is never sent to us (Sections 1, 2, 3 and 8). Added the letter notification event and some first-story steps that were missing, so that the list of anonymous play-record events matches what the App actually sends (Section 2).</li>
@@ -590,7 +594,7 @@ const chrome = {
           <tbody>
             <tr>
               <td>ゲームの進行状況</td>
-              <td>進行中の物語とその記録、エンディングアルバム（アプリのバージョン1.6.0からは、どちらも「いっしょに描いた絵」（韓国語版：<span lang="ko">함께 그린 종이</span>）に指で描いた絵を含みます）、アプリの設定（音、振動、プレイ記録の送信）、手紙の通知を受け取るかどうかの答え、追加の絵をダウンロードするという選択、すでに見た案内と評価画面を依頼したことがあるかどうか、購入状況</td>
+              <td>進行中の物語とその記録、エンディングアルバム（アプリのバージョン1.6.0からは、どちらも「いっしょに描いた絵」（韓国語版：<span lang="ko">함께 그린 종이</span>）に指で描いた絵を含みます）、アプリの設定（音、振動、プレイ記録の送信）、手紙の通知を受け取るかどうかの答え、追加の絵をダウンロードするという選択、すでに見た案内と評価画面を依頼したことがあるかどうか、ゲーム内のおさんぽで見た場所（アプリのバージョン1.7.0から）、購入状況</td>
               <td>端末内のアプリの保存領域にのみ保存し、保存したファイルは当社に送信されません。指で描いた絵も送信しません。ただし、終わった季節、エンディングの種類、手紙の通知や追加の絵についての答えなど、下の「匿名のプレイ記録」に記載した項目は、プレイ記録として別に送ります</td>
             </tr>
             <tr>
@@ -635,7 +639,7 @@ const chrome = {
           <li><strong>新しい物語の開始</strong>（run2）: 新しい物語を始めたとき — この端末で何回目の物語か</li>
           <li><strong>追加の絵のダウンロード結果</strong>（pack）: ダウンロード · あとで（残りのパックまたは最後のパックだけをたずねた場合は、どちらだったかを含みます） · 失敗（短い原因コード） · すべて受け取り済み（物語の後半で別にたずねる最後のパックは除きます）</li>
           <li><strong>最初の動画</strong>（intro）: この端末で「となりに乗るよ」を押すまで、新しい物語の最初の画面の前に流れる短い動画 — 再生開始 · 何番目の場面でスキップしたか · 最後まで見た（再生中にアプリを閉じると、次回また流れて再び送ります）</li>
-          <li><strong>最初の物語の段階</strong>（first_flow）: この端末での最初の物語で、最初の日の夕食の食卓でハルの質問に答えたとき、ホーム画面 · 予定を組む · 季節の再生 · 物語の画面に初めて着いたとき、予定の枠を初めて1つ埋めたとき、3枠すべてを初めて埋めたとき（段階ごとに1回） — 段階の名前（選んだ答えは送りません）。アプリのバージョン1.6.0からは、同じ食卓で春にすることを選んだとき、その予定で春を始めるかをたずねる画面に進んだとき、最初の紙を自分でぬり終えたとき、またはハルに任せたとき、ハルが返してくれたその紙を閉じたときにも、段階ごとに1回送ります（選んだ予定と描いた絵は送りません）</li>
+          <li><strong>最初の物語の段階</strong>（first_flow）: この端末での最初の物語で、最初の日の夕食の食卓でハルの質問に答えたとき、ホーム画面 · 予定を組む · 季節の再生 · 物語の画面に初めて着いたとき、予定の枠を初めて1つ埋めたとき、3枠すべてを初めて埋めたとき（段階ごとに1回） — 段階の名前（選んだ答えは送りません）。アプリのバージョン1.6.0からは、同じ食卓で春にすることを選んだとき、その予定で春を始めるかをたずねる画面に進んだとき、最初の紙を自分でぬり終えたとき、またはハルに任せたとき、ハルが返してくれたその紙を閉じたときにも、段階ごとに1回送ります（選んだ予定と描いた絵は送りません）。アプリのバージョン1.7.0からは、6歳の秋にハルと目をつぶって歩くおさんぽで目を開けたとき（1番目 · 2番目 · 最後のうち、何番目で開けたか）、またはおさんぽをしないことにしたときにも1回送ります（1番目と2番目がどの場所だったかと、画面に触れていた時間は送りません）</li>
           <li><strong>手紙の通知</strong>（letter）: ハルの手紙を通知で受け取るかをたずねる画面が出たとき、その画面で答えたとき、端末で通知が許可された、または許可されなかったとき、手紙の通知をタップしてアプリを開いたとき — そのうちのどれに当たるかと、受け取るかどうかの答え（手紙の内容と、通知が届く予定の時刻は送りません）</li>
           <li><strong>購入画面</strong>（pay_view）: 購入ボタンが表示されたとき — 商品名</li>
           <li><strong>購入未完了</strong>（pay_cancel）: 決済がキャンセル・保留・エラーで完了しなかったとき — 商品名とその理由</li>
@@ -784,8 +788,9 @@ const chrome = {
         </ul>
 
         <h2>第15条 (改定)</h2>
-        <p>本プライバシーポリシーは、2026年12月28日から施行します（初回施行日: 2026年11月25日）。変更がある場合は、本ページを通じてお知らせします。</p>
+        <p>本プライバシーポリシーは、2026年12月30日から施行します（初回施行日: 2026年11月25日）。変更がある場合は、本ページを通じてお知らせします。</p>
         <ul>
+          <li><strong>2026年12月30日改定</strong>: アプリのバージョン1.7.0に合わせて、最初の物語の段階に加わるおさんぽの項目と、おさんぽで見た場所が端末にだけ残ることを記載しました（第2条）。新しく集める情報の種類はありません。</li>
           <li><strong>2026年12月28日改定</strong>: アプリのバージョン1.6.0に合わせて、最初の物語の段階に加わる項目、指で描いた絵が端末にだけ残ること、プレイ記録を再びオンにしたときの動作と、以前の年齢層の結果に従う期間の変更を記載しました（第2条）。新しく集める情報の種類はありません。</li>
           <li><strong>2026年12月27日改定</strong>: アプリの実際の動作と改めて照らし合わせ、端末に残る案内の記録と選択、ストアの評価画面、追加の絵のダウンロード結果の詳細、拒否された記録の扱い、プレイ記録をオフにしたときと再びオンにしたときの例外、統計用コピーの削除時期を加えました（第2条・第3条）。アプリが新たに集める情報はありません。</li>
           <li><strong>2026年12月26日改定</strong>: ストアが提供する年齢層の確認方法、端末にだけ残る情報、プレイ記録を送らない場合についての説明を追加しました。年齢層が当社に送信されることはありません（第1条・第2条・第3条・第8条）。匿名のプレイ記録のイベント一覧から抜けていた手紙の通知と、最初の物語の段階の一部を加え、アプリが実際に送るものに合わせました（第2条）。</li>

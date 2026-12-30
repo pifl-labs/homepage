@@ -47,6 +47,7 @@ import legion140 from '../../public/archive-legion-android-140-20261225.json' wi
 import legion160 from '../../public/archive-legion-android-160-20261229.json' with {type:'json'};
 import legion150 from '../../public/archive-legion-android-150-20261228.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
+import hello114 from '../../public/archive-hello-android-114-20261230.json' with {type:'json'};
 import hello114ios from '../../public/archive-hello-ios-114-20261228.json' with {type:'json'};
 import hello113ios from '../../public/archive-hello-ios-113-20261227.json' with {type:'json'};
 import hello113 from '../../public/archive-hello-android-113-20261226.json' with {type:'json'};
@@ -67,6 +68,7 @@ import dream110 from '../../public/archive-dream-android-110-20261224.json' with
 import dream111 from '../../public/archive-dream-android-111-20261228.json' with {type:'json'};
 
 import dec24 from '../../public/archive-store-check-20261224.json' with {type:'json'};
+import bp114 from '../../public/archive-bp-android-114-20261229.json' with {type:'json'};
 import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' with {type:'json'};
 
 import lateDec24 from '../../public/archive-late-releases-20261224.json' with {type:'json'};
@@ -1099,6 +1101,23 @@ const tide141Events = (() => {
  ];
 })();
 
+// BP Diary 1.1.4: the store's age range where the law asks for it; nothing else changes on screen.
+const bp114Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(bp114.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:bp114.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('일부 지역에서 스토어가 알려 주는 연령대를 확인해요','一部の地域で、ストアが知らせる年齢層を確認します','Checks the age range your store provides in some regions'),
+  summary:l(
+   '법이 요구하는 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 그 지역에서 18세 미만이거나 연령대를 알려 주지 않으면 사용 통계를 켜지 않아요. 혈압 기록과 다른 기능은 결과와 관계없이 똑같이 쓸 수 있어요.',
+   '法律で求められる一部の地域では、ストアが知らせる年齢層を端末の中で確認します。その地域で18歳未満の場合や、年齢層が知らされない場合は、利用統計をオンにしません。血圧の記録やそのほかの機能は、確認の結果にかかわらず同じように使えます。',
+   'In some regions where the law requires it, the app checks on your device the age range your app store provides. There, if you are under 18 or no age range is shared, usage statistics stay off. Logging readings and every other feature work the same either way.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:bp114.observedAt,url:'/archive-bp-android-114-20261229.json'},
+ };
+})();
+
 // Spending Log 1.0.1: fixes only, plus the store's age range where the law asks for it. Android only.
 const spend101Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(spend101.releases), date=markets.KR.listingUpdated;
@@ -1419,27 +1438,37 @@ const voyage153Event = (() => {
  };
 })();
 
-// KanaSprout 1.1.4 on the App Store: a more accurate restore message and a fix for the first language choice.
-// Google Play still serves 1.1.3 on its public listing, so this record is iOS only.
-const hello114Event = (() => {
- const {app,observedAt,ios:markets} = hello114ios, ios = checkMarkets(markets);
- return {
-  id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
-  url:ios.storeUrl,date:ios.dateKST,observedAt,region:archivedMarkets(markets),
-  publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},
+// KanaSprout 1.1.4: a more accurate restore message and a fix for the first language choice.
+// Both stores published the same notes; each record keeps its own date and source.
+const hello114Events = (() => {
+ const {app,observedAt,android} = hello114, ios = checkMarkets(hello114ios.ios);
+ const copy = {
   title:l('구매 복원 결과를 더 정확하게 알려 줘요','「購入を復元」の結果を、より正確にお知らせします','Restore Purchases gives a more accurate answer'),
   summary:l(
    '구매 복원을 누르면 스토어에서 이용권을 확인했을 때만 복원됐다고 안내하고, 스토어의 답을 받지 못했을 때는 잠시 후 다시 시도하도록 알려 줘요. 처음 언어를 고를 때 홈 화면이 다른 언어로 열릴 수 있던 문제도 고쳤어요. 법에 따라 연령대를 확인하는 일부 지역에서는 확인 방식을 다듬었어요.',
    'ストアで購入を確認できたときだけ「復元しました」とお伝えし、ストアから回答を得られなかったときは、しばらくしてからもう一度お試しいただくようご案内します。最初にことばを選んだとき、ホームが別の言語で開くことがある問題も直しました。法律にもとづいて年齢層を確認する一部の地域では、確認のしかたを見直しました。',
    "Restore Purchases says your purchase was restored only when the app store confirms it, and asks you to try again later when it can't check. We also fixed a case where the home screen could open in a different language from the one you first chose. In regions where the law requires an age range check, we refined how it works.",
   ),
-  contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url:'/archive-hello-ios-114-20261228.json'},
  };
+ return [
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-hello-android-114-20261230.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+   url:ios.storeUrl,date:ios.dateKST,observedAt:hello114ios.observedAt,region:archivedMarkets(hello114ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:hello114ios.observedAt,url:'/archive-hello-ios-114-20261228.json'},
+  },
+ ];
 })();
 
 export const publicArchiveEvents = [
  ...haruDec29Events,
- hello114Event,
+ ...hello114Events,
  voyage153Event,
  ...log1016Events,
  bridge124Event,
@@ -1452,6 +1481,7 @@ export const publicArchiveEvents = [
  legion150Event,
  legion140Event,
  legion130Event,
+ bp114Event,
  spend101Event,
  gathering134Event,
  gathering133Event,

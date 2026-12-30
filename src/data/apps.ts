@@ -224,10 +224,10 @@ const hello: AppMeta = {
     android: 'https://play.google.com/store/apps/details?id=com.pifl.pipi.hello',
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
-  // iOS 1.1.4: public/archive-hello-ios-114-20261228.json. Android 1.1.3: public/archive-hello-android-113-20261226.json; Android 1.1.4 is not on the public listing yet.
+  // 1.1.4 on both stores: public/archive-hello-ios-114-20261228.json, public/archive-hello-android-114-20261230.json.
   release: {
     ios: { version: '1.1.4', updated: '2026-12-28', checkedAt: '2026-12-28' },
-    android: { version: '1.1.3', updated: '2026-12-26', checkedAt: '2026-12-26' },
+    android: { version: '1.1.4', updated: '2026-12-30', checkedAt: '2026-12-30' },
     since: '2026-06-24',
     checkedAt: '2026-11-02',
   },
@@ -1385,14 +1385,14 @@ const bp: AppMeta = {
   "stores": {
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.bp"
   },
-  // Android only. 1.1.3: public/archive-bp-android-releases-20261224.json
+  // Android only. 1.1.4: public/archive-bp-android-114-20261229.json
   "release": {
     "android": {
-      "version": "1.1.3",
-      "updated": "2026-12-24",
-      "checkedAt": "2026-12-24"
+      "version": "1.1.4",
+      "updated": "2026-12-29",
+      "checkedAt": "2026-12-29"
     },
-    "checkedAt": "2026-12-24"
+    "checkedAt": "2026-12-29"
   },
   "catalogPreview": false,
   "content": {
