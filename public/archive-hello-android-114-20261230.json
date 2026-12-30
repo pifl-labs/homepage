@@ -1,7 +1,7 @@
 {
   "app": "pipi-hello",
   "observedAt": "2026-12-30",
-  "scope": "KanaSprout 1.1.4 on Google Play. The date is the publication time Play Console shows for the production release. The public listing keeps December 28, the day the release was submitted; it served 1.1.3 until Google finished its review. Release notes are quoted as published in each language and are the same as the App Store notes.",
+  "scope": "KanaSprout 1.1.4 on Google Play: the Play Console production release and the public listings in KR, JP and US, read on 2026-12-30 at 14:42 KST. The release day comes from Play Console (published 2026-12-30 14:36 KST); the public listings show December 28, the day the release was submitted, as their update day, which is kept separately. They still served 1.1.3 on December 28 at 16:53 KST. Release notes are quoted as published in each language and are the same as the App Store notes.",
   "android": {
     "id": "pipi-hello-android-114-20261230",
     "kind": "store-release-notes",

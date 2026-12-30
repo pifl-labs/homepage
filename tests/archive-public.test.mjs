@@ -865,8 +865,10 @@ test('KanaSprout 1.1.4: one card for identical store notes, each store with its 
  const {android}=JSON.parse(read('public/archive-hello-android-114-20261230.json')), apple=JSON.parse(read('public/archive-hello-ios-114-20261228.json')).ios;
  for(const [c,lang] of [['KR','ko'],['JP','ja'],['US','en']]) assert.equal(apple[c].releaseNotes,android.releaseNotes[lang],c+': the shared card rests on identical notes');
  assert.deepEqual(archiveReleaseCards.find(c=>c.id==='pipi-hello-shared-1.1.4').releases.map(r=>r.platform),['ios','android']);
- // Google reviewed it for two days: the listing date is the submission, not the publication.
+ // The listing date is the day it was submitted; Play Console has the publication day after the review.
  assert.deepEqual([android.listingUpdated,android.date],['2026-12-28','2026-12-30']);
+ for(const c of ['KR','JP']) assert.equal(android.publicListing.markets[c].updated.match(/\d+/g).join('-'),android.listingUpdated);
+ assert.equal(android.publicListing.markets.US.updated,'Dec 28, 2026');
  // "Restored" only on the store's confirmation; the retry line is only for a missing answer.
  for(const {summary} of mine) {assert.match(summary.ko,/확인했을 때만.*답을 받지 못했을 때/);assert.match(summary.ja,/確認できたときだけ.*回答を得られなかったとき/);assert.match(summary.en,/only when the app store confirms it.*when it can't check/);}
 });
