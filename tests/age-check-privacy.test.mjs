@@ -22,7 +22,7 @@ const limits = {
 // version = 연령 확인이 들어간 공개 버전, after = 아직 공개 전이라 '이 공개본 다음 업데이트부터'로 적은 앱.
 const apps = [
   { app: 'pipi-words', version: '1.1.5' },
-  { app: 'pipi-dday', version: '2.0.4' },
+  { app: 'pipi-dday', version: '2.0.4', effective: /2026년 12월 30일|December 30, 2026|2026年12月30日/ },
   { app: 'pipi-tide', version: '1.4.2', locales: ['en', 'ko'] },
   { app: 'pipi-word-voyage', after: '1.5.2', analytics: true, effective: /2026년 12월 30일|December 30, 2026|2026年12月30日/, only: { ko: '광고를 보고 힌트를 열 수는 없으며', en: 'cannot reveal hints by watching an ad', ja: '広告を見てヒントを解放することはできません' } },
   // 첫 공개본(1.0.0)부터 들어 있어 '어느 버전부터'를 적지 않는다.
