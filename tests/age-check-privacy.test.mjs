@@ -19,12 +19,14 @@ const limits = {
   en: ['under 18, or the store did not provide the age range', 'used only to comply with the law', 'this limit may not apply', 'December 28, 2026'],
   ja: ['満18歳未満の場合、またはストアが年齢層を知らせなかった場合', '法律を守るためだけに使います', 'この制限が適用されないことがあります', '2026年12月28日'],
 };
+// superseded = 연령 확인을 더한 판(12월 28일)이 '이전 방침'에서도 밀려나 그 날짜가 페이지에 남지 않는 앱. 시행일은 effective 로 따로 본다.
+const ADDED = /^(?:2026년 12월 28일|December 28, 2026|2026年12月28日)$/;
 // version = 연령 확인이 들어간 공개 버전, after = 아직 공개 전이라 '이 공개본 다음 업데이트부터'로 적은 앱.
 const apps = [
   { app: 'pipi-words', version: '1.1.5' },
   { app: 'pipi-dday', version: '2.0.4', effective: /2026년 12월 30일|December 30, 2026|2026年12月30日/ },
   { app: 'pipi-tide', version: '1.4.2', locales: ['en', 'ko'] },
-  { app: 'pipi-word-voyage', after: '1.5.2', analytics: true, effective: /2026년 12월 31일|December 31, 2026|2026年12月31日/, only: { ko: '광고를 보고 힌트를 열 수는 없으며', en: 'cannot reveal hints by watching an ad', ja: '広告を見てヒントを解放することはできません' } },
+  { app: 'pipi-word-voyage', after: '1.5.2', analytics: true, superseded: true, effective: /2026년 12월 31일|December 31, 2026|2026年12月31日/, only: { ko: '광고를 보고 힌트를 열 수는 없으며', en: 'cannot reveal hints by watching an ad', ja: '広告を見てヒントを解放することはできません' } },
   // 첫 공개본(1.0.0)부터 들어 있어 '어느 버전부터'를 적지 않는다.
   { app: 'pipi-habit', first: true, analytics: true, only: { ko: 'Pro 이용자만 쓸 수 있습니다', en: 'available only to Pro users', ja: 'Proのユーザーのみ使えます' } },
   { app: 'pipi-spend', after: '1.0.0', analytics: true, effective: /2026년 12월 29일|December 29, 2026|2026年12月29日/, only: { ko: 'Pro를 구매해야', en: 'only by buying Pro', ja: 'Proを購入した場合にのみ' } },
@@ -39,7 +41,7 @@ const analytics = { ko: /추적 허용 요청, [^.]*(?:사용 통계|이용 통�
 for (const a of apps) test(`${a.app}: every language states the store age check, what stays on the device and what is turned off`, () => {
   for (const [lang, path] of pages(a.app, a.locales)) {
     const text = read(path);
-    for (const phrase of [...stored[lang], ...limits[lang], ...(a.first ? [] : [since[lang](a)]), ...(a.only ? [a.only[lang]] : [])]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
+    for (const phrase of [...stored[lang], ...limits[lang].filter(p => !(a.superseded && ADDED.test(p))), ...(a.first ? [] : [since[lang](a)]), ...(a.only ? [a.only[lang]] : [])]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
     // 변경 조항에도 같은 날짜가 있어 머리말 시행일은 따로 본다.
     assert.match((source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '').replace(/<[^>]+>/g, ' '), a.effective ?? EFFECTIVE, `${path}: 머리말 시행일`);
     // 분석 도구가 없는 앱이 '분석을 끈다'고 쓰거나, 있는 앱이 빠뜨리면 안 된다.
