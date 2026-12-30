@@ -5,10 +5,11 @@ import { archiveReleaseCards } from '../src/data/archive-release-cards.mjs';
 import { publicArchiveEvents } from '../src/data/archive-public.mjs';
 
 // Hangul Voyage 1.5.3 (41) is public on Google Play (Play Console: production completed, published 2026-12-28).
-// The App Store serves it later; until then this version has an Android card only.
+// The App Store published it the same day (2026-12-28T06:49:19Z), read later from its version history.
 const bytes = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const store = JSON.parse(bytes('public/archive-voyage-android-153-20261228.json'));
 const { android, cardClarification: extra } = store;
+const { ios, cardClarification: iosExtra } = JSON.parse(bytes('public/archive-voyage-ios-153-20261230.json'));
 const event = publicArchiveEvents.find(e => e.id === android.id);
 const langs = { ko: 'KR', ja: 'JP', en: 'US' };
 
@@ -42,15 +43,20 @@ test('the policy page the card relies on says the same limits', () => {
   }
 });
 
-test('1.5.3 has its own card and 1.5.2 keeps its shared one', () => {
+test('1.5.3 is one card for identical store notes, and 1.5.2 keeps its shared one', () => {
+  for (const [lang, C] of Object.entries(langs)) {
+    assert.deepEqual([ios[C].version, ios[C].releaseTimestamp, ios[C].dateKST, ios[C].source], ['1.5.3', '2026-12-28T06:49:19Z', '2026-12-28', 'apple-version-history']);
+    assert.equal(ios[C].releaseNotes, android.releaseNotes[lang], `${lang}: the shared card rests on identical notes`);
+  }
   const card = archiveReleaseCards.find(c => c.releases.some(r => r.id === android.id));
-  assert.ok(card.releases.some(r => r.platform === 'android' && r.publication.date === '2026-12-28'));
-  assert.equal(card.releases.some(r => r.platform === 'ios'), publicArchiveEvents.some(e => e.app === 'pipi-word-voyage' && e.platform === 'ios' && e.version === '1.5.3'));
+  assert.equal(card.id, 'pipi-word-voyage-shared-1.5.3');
+  assert.deepEqual(iosExtra, extra, 'both receipts name the source of the added sentence');
+  assert.deepEqual(card.releases.map(r => [r.platform, r.publication.date, r.publication.basis]), [['ios', '2026-12-28', 'ios-released-kst'], ['android', '2026-12-28', 'play-console-published']]);
   assert.deepEqual(archiveReleaseCards.find(c => c.id === 'pipi-word-voyage-shared-1.5.2').releases.map(r => [r.platform, r.publication.date]), [['ios', '2026-12-25'], ['android', '2026-12-24']]);
 });
 
 test('public files carry no personal path, address or review detail', () => {
-  for (const p of ['public/archive-voyage-android-153-20261228.json', 'docs/release/voyage-android153-source-deltas-20261228.json']) {
+  for (const p of ['public/archive-voyage-android-153-20261228.json', 'public/archive-voyage-ios-153-20261230.json', 'docs/release/voyage-android153-source-deltas-20261228.json']) {
     assert.doesNotMatch(bytes(p), /\/Users\/|\.cache|@[a-z]+\.|WAITING_FOR_REVIEW|IN_REVIEW/i, p);
   }
 });

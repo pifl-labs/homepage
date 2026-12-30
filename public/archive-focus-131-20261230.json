@@ -1,0 +1,82 @@
+{
+  "app": "pipi-focus",
+  "observedAt": "2026-12-30",
+  "scope": "Pomodoro at Sea (pipi-focus) 1.3.1, read on 2026-12-30 (KST) after 1.3.2 had replaced it on both stores. iOS: the version history on the App Store pages in KR, JP and US, which keeps the release time and the notes of each version. Android: the Play Console production release history (published 2026-12-26 22:03 KST); its notes are the text sent with version code 63. The two sets of notes describe the same changes and name each system's own accessibility features.",
+  "ios": {
+    "KR": {
+      "id": "pipi-focus-ios-131-20261227",
+      "appId": 6762258878,
+      "bundleId": "com.pifl.pipi.focus",
+      "version": "1.3.1",
+      "releaseTimestamp": "2026-12-27T01:10:26Z",
+      "dateKST": "2026-12-27",
+      "source": "apple-version-history",
+      "storeUrl": "https://apps.apple.com/kr/app/%EC%A7%91%EC%A4%91%ED%95%AD%ED%95%B4-%ED%8F%AC%EB%AA%A8%EB%8F%84%EB%A1%9C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6762258878",
+      "releaseNotes": "완주 알림과 접근성을 다듬었어요.\n- 항해가 끝나는 순간에 앱을 나가도 완주 소리와 알림이 빠지지 않아요\n- VoiceOver와 스위치 제어에서 '항해 시작', '정박', '항해 종료' 버튼이 더 확실하게 눌려요\n- 밝은 테마에서 흐릿하던 '다시 시도' 버튼이 또렷하게 보여요\n- 기기의 날짜를 뒤로 돌려도 방파제가 잘못 채워지거나 쓰이지 않아요\n- 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인하고, 18세 미만이거나 나이를 확인할 수 없으면 광고를 꺼요\n항해 기록과 구매 내역은 그대로 유지됩니다."
+    },
+    "JP": {
+      "id": "pipi-focus-ios-131-20261227",
+      "appId": 6762258878,
+      "bundleId": "com.pifl.pipi.focus",
+      "version": "1.3.1",
+      "releaseTimestamp": "2026-12-27T01:10:26Z",
+      "dateKST": "2026-12-27",
+      "source": "apple-version-history",
+      "storeUrl": "https://apps.apple.com/jp/app/%E9%9B%86%E4%B8%AD%E8%88%AA%E6%B5%B7-%E3%83%9D%E3%83%A2%E3%83%89%E3%83%BC%E3%83%AD%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC/id6762258878",
+      "releaseNotes": "完走のお知らせとアクセシビリティを改善しました。\n- 航海が終わる瞬間にアプリを離れても、完走の音と通知が抜けなくなりました\n- VoiceOverとスイッチコントロールで、「出航」「停泊」「航海終了」ボタンをより確実に押せるようになりました\n- ライトテーマで見えにくかった「再試行」ボタンが、はっきり見えるようになりました\n- 端末の日付を戻しても、防波堤が誤って増えたり使われたりしなくなりました\n- 一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、18歳未満または年齢を確認できない場合は広告を表示しません\n航海の記録や購入内容はそのまま引き継がれます。"
+    },
+    "US": {
+      "id": "pipi-focus-ios-131-20261227",
+      "appId": 6762258878,
+      "bundleId": "com.pifl.pipi.focus",
+      "version": "1.3.1",
+      "releaseTimestamp": "2026-12-27T01:10:26Z",
+      "dateKST": "2026-12-27",
+      "source": "apple-version-history",
+      "storeUrl": "https://apps.apple.com/us/app/pomodoro-at-sea-focus-timer/id6762258878",
+      "releaseNotes": "Smoother finishes and better accessibility.\n- Leaving the app right as a voyage ends no longer skips the finish sound and notification\n- Set Sail, Anchor, and End Voyage respond more reliably to VoiceOver and Switch Control\n- The \"Retry\" button is easy to read in the light theme\n- Setting the date back no longer adds or uses up breakwaters by mistake\n- In some regions, as the law requires, the app checks the store's age range and turns ads off if you're under 18 or your age is unknown\nYour voyage history and purchases are kept."
+    }
+  },
+  "android": {
+    "id": "pipi-focus-android-131-20261226",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-30",
+    "platform": "android",
+    "version": "1.3.1",
+    "build": "63",
+    "date": "2026-12-26",
+    "dateBasis": "play-console-published",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=ko&gl=KR",
+    "playConsole": {
+      "track": "production",
+      "status": "Replaced by a newer release",
+      "publishedKST": "2026-12-26 22:03",
+      "versionCodes": [
+        "63"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "완주 알림과 접근성을 다듬었어요.\n• 항해가 끝나는 순간에 앱을 나가도 완주 소리와 알림이 빠지지 않아요\n• TalkBack과 스위치 제어에서 '항해 시작', '정박', '항해 종료' 버튼이 더 확실하게 눌려요\n• 밝은 테마에서 흐릿하던 '다시 시도' 버튼이 또렷하게 보여요\n• 기기의 날짜를 뒤로 돌려도 방파제가 잘못 채워지거나 쓰이지 않아요\n• 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인하고, 18세 미만이거나 나이를 확인할 수 없으면 광고를 꺼요\n항해 기록과 구매 내역은 그대로 유지됩니다.",
+      "ja": "完走のお知らせとアクセシビリティを改善しました。\n• 航海が終わる瞬間にアプリを離れても、完走の音と通知が抜けなくなりました\n• TalkBackとスイッチアクセスで、「出航」「停泊」「航海終了」ボタンをより確実に押せるようになりました\n• ライトテーマで見えにくかった「再試行」ボタンが、はっきり見えるようになりました\n• 端末の日付を戻しても、防波堤が誤って増えたり使われたりしなくなりました\n• 一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、18歳未満または年齢を確認できない場合は広告を表示しません\n航海の記録や購入内容はそのまま引き継がれます。",
+      "en": "Smoother finishes and better accessibility.\n• Leaving the app right as a voyage ends no longer skips the finish sound and notification\n• Set Sail, Anchor, and End Voyage respond more reliably to TalkBack and Switch Access\n• The \"Retry\" button is easy to read in the light theme\n• Setting the date back no longer adds or uses up breakwaters by mistake\n• In some regions, as the law requires, the app checks the store's age range and turns ads off if you're under 18 or your age is unknown"
+    },
+    "notesKind": "version-release-document"
+  },
+  "cardClarification": {
+    "addedOn": "2026-12-30",
+    "text": {
+      "ko": "연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요.",
+      "ja": "年齢確認に対応していない端末では、この制限が適用されないことがあります。",
+      "en": "This limit may not apply on devices that do not support age checks."
+    },
+    "basis": {
+      "kind": "privacy-policy",
+      "urls": {
+        "ko": "https://pifl-labs.com/ko/apps/pipi-focus/privacy/",
+        "ja": "https://pifl-labs.com/ja/apps/pipi-focus/privacy/",
+        "en": "https://pifl-labs.com/en/apps/pipi-focus/privacy/"
+      }
+    },
+    "reason": "Added on the archive card to explain a limit of 1.3.1. It is not part of the published release notes."
+  }
+}

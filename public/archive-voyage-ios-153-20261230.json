@@ -1,0 +1,58 @@
+{
+  "app": "pipi-word-voyage",
+  "observedAt": "2026-12-30",
+  "scope": "Hangul Voyage (pipi-word-voyage) 1.5.3 on the App Store, read on 2026-12-30 (KST) after 1.5.4 had replaced it. The version history on the App Store pages in KR, JP and US keeps the release time and the notes of each version. The notes are the same as the Google Play notes of 1.5.3 in each language.",
+  "ios": {
+    "KR": {
+      "id": "pipi-word-voyage-ios-153-20261228",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "version": "1.5.3",
+      "releaseTimestamp": "2026-12-28T06:49:19Z",
+      "dateKST": "2026-12-28",
+      "source": "apple-version-history",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "releaseNotes": "• 법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 18세 미만이거나 스토어가 연령대를 알려 주지 않으면 광고와 사용 통계를 끄고, 힌트는 코인으로 열 수 있어요.\n• 그 밖의 지역에서는 연령대를 묻지 않아요. 섬 기록과 코인은 그대로 이어져요."
+    },
+    "JP": {
+      "id": "pipi-word-voyage-ios-153-20261228",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "version": "1.5.3",
+      "releaseTimestamp": "2026-12-28T06:49:19Z",
+      "dateKST": "2026-12-28",
+      "source": "apple-version-history",
+      "storeUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E8%88%AA%E6%B5%B7-%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%81%AE%E5%8D%98%E8%AA%9E%E3%83%91%E3%82%BA%E3%83%AB-%E3%82%B2%E3%83%BC%E3%83%A0/id6788949612",
+      "releaseNotes": "・法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認します。18歳未満、またはストアが年齢層を知らせない場合は、広告と利用統計をオフにし、ヒントはコインで開けます。\n・そのほかの地域では、年齢層をたずねることはありません。島の記録やコインはそのまま引き継がれます。"
+    },
+    "US": {
+      "id": "pipi-word-voyage-ios-153-20261228",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "version": "1.5.3",
+      "releaseTimestamp": "2026-12-28T06:49:19Z",
+      "dateKST": "2026-12-28",
+      "source": "apple-version-history",
+      "storeUrl": "https://apps.apple.com/us/app/hangul-voyage-korean-word-game/id6788949612",
+      "releaseNotes": "• In some regions, as the law requires, the app checks the age range your app store provides, on your device. If you're under 18 or the store doesn't provide your age range, ads and usage statistics stay off, and hints open with coins.\n• In other regions, the app doesn't ask for your age range. Your islands and coins carry over as they are."
+    }
+  },
+  "cardClarification": {
+    "addedOn": "2026-12-28",
+    "text": {
+      "ko": "연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요.",
+      "ja": "年齢確認に対応していない端末では、この制限が適用されないことがあります。",
+      "en": "This limit may not apply on devices that do not support age checks."
+    },
+    "basis": {
+      "kind": "privacy-policy",
+      "effective": "2026-12-28",
+      "urls": {
+        "ko": "https://pifl-labs.com/ko/apps/pipi-word-voyage/privacy/",
+        "ja": "https://pifl-labs.com/ja/apps/pipi-word-voyage/privacy/",
+        "en": "https://pifl-labs.com/en/apps/pipi-word-voyage/privacy/"
+      }
+    },
+    "reason": "Added on the archive card to explain a limit of 1.5.3. It is not part of the published release notes."
+  }
+}
