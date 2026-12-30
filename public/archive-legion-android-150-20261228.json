@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-28",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-28 at 19:14 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-legion-android-150-20261228": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.5.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "name": "물레 군단: 로그라이크 디펜스",
+          "version": "1.5.0",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-28T10:14:45Z",
+          "sourceBodySHA256": "4527395d04b6109f117f1760e4838b6eb9d4bb6c593115667eb3cdcc2a981e30",
+          "releaseNotes": "첫 판이 달라졌어요. 큰 버튼이 더 이득인 쪽을 알려 줘요. 처음 싸우는 2웨이브에 아직 영웅이 없으면, 내가 고른 영웅 한 명을 할멈이 선물해요. 져도 얼마나 가까웠는지, 다음에 무엇을 하면 좋은지 한눈에 보이고 ‘다시!’ 한 번이면 바로 이어져요. 마지막 북은 이제 직접 두드려요. 처음 지면 민병이 친구가 되어 줘요. 새 장이 열리면 그 땅의 대장이 타이틀에 나타나고, 지도는 새로 열 수 있는 것부터 알려 줘요. 멈춰 둔 판이 있으면 새 판을 열기 전에 먼저 물어봐요. 너무 어렵던 날의 오늘의 판도 고르게 다듬었어요. 정식판 화면에서는 물레와 병사가 직접 움직이고, 공유 카드에는 그 판에서 있었던 일이 한 줄 남아요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "name": "Spinfantry: ローグライクディフェンス",
+          "version": "1.5.0",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-28T10:14:46Z",
+          "sourceBodySHA256": "d565889d208c5e388a1db37174c510b429a591da59f0188d8ac46963912691b5",
+          "releaseNotes": "最初のランが変わりました。大きなボタンが、得になるほうを教えてくれます。初めて戦う第2ウェーブでまだ英雄がいなければ、選んだ英雄を1人、ばあちゃんが贈ってくれます。負けても、どこまで迫ったか、次に何をするとよいかがひと目でわかり、「もう一度！」ですぐに再開できます。最後の太鼓は自分でたたけるようになりました。初めて負けると民兵が仲間になります。新しい章が開くと、その土地のボスがタイトルに現れます。途中のランがあるときは、新しく始める前に確認します。難しすぎた日の「今日のラン」も整えました。製品版の画面では糸車や兵士が動き、共有カードにはランのできごとがひとこと入ります。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "name": "Spinfantry: Roguelike Defense",
+          "version": "1.5.0",
+          "listingUpdated": "2026-12-28",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-28T10:14:46Z",
+          "sourceBodySHA256": "26ef7ec3a0ed3173c37ed62ec15670c6e52417b0fcb0806e2a681d556886ea25",
+          "releaseNotes": "Your first run has changed. The big button shows the stronger choice, and in wave 2 Granny gives you a hero if you have none yet. After a loss you see how close it was and what to try next, and Again! starts a new run at once. You now hit the last drum yourself, and the Militia joins you after your first loss. A new chapter's boss greets you on the title. The game asks before a new run replaces a paused one. The hardest days of Today's Game are fairer. Share cards tell what happened."
+        }
+      },
+      "notesSummary": "큰 버튼이 더 이득인 쪽을 알려 줌. 처음 싸우는 2웨이브에 영웅이 없으면 고른 영웅 한 명을 선물. 진 화면이 얼마나 가까웠는지와 다음에 할 일을 보여 주고 「다시!」 한 번에 새 판. 마지막 북은 직접 침. 처음 지면 민병이 합류. 새 장의 대장이 타이틀에 나타나고 지도는 새로 열 것부터 알림. 멈춘 판이 있으면 새 판 전에 물음. 너무 어렵던 날의 오늘의 판을 고름. 정식판 화면에서 물레와 병사가 움직이고, 공유 카드에 그 판의 일이 한 줄 남음."
+    }
+  }
+}

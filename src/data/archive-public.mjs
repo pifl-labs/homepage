@@ -43,6 +43,9 @@ import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type
 import hanpok134 from '../../public/archive-hanpok-134-20261228.json' with {type:'json'};
 import spend101 from '../../public/archive-spend-android-101-20261228.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
+import legion140 from '../../public/archive-legion-android-140-20261225.json' with {type:'json'};
+import legion160 from '../../public/archive-legion-android-160-20261229.json' with {type:'json'};
+import legion150 from '../../public/archive-legion-android-150-20261228.json' with {type:'json'};
 import hello112 from '../../public/archive-hello-android-112-20261224.json' with {type:'json'};
 import hello114 from '../../public/archive-hello-android-114-20261230.json' with {type:'json'};
 import hello114ios from '../../public/archive-hello-ios-114-20261228.json' with {type:'json'};
@@ -1183,6 +1186,57 @@ const gathering132Event = (() => {
  };
 })();
 
+// Who leads: one of three soldiers opens each Campaign run on the Wooden Wheel, with a flag, five faces and a glowing one; a journal page for the first win together.
+const legion160Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(legion160.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:legion160.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('이제 누가 앞장설지 골라요','先頭の兵士を選べるようになりました','Choose who leads'),
+  summary:l(
+   '세 번째 판쯤부터 나무 물레로 일반 판을 시작할 때마다 병사 세 명 중 한 명을 앞장세워요. 고른 병사는 금빛 깃발을 들고 바로 전장으로 뛰어나와요. 물레에 그 병사의 얼굴이 다섯 칸 있고, 하나는 처음부터 빛나서 첫 전투부터 기술을 쓸 수 있어요. 처음 함께 이기면 할멈의 일지에 그 병사 이야기가 한 쪽 생기고, 무료 병사 일곱 명을 앞장세워 모두 이기면 엔딩 그림도 달라져요. 빛나는 칸은 하늘색으로 환해졌고, 첫 막에는 지난번 일반 판과 다른 대장이 나와요. 처음 졌을 때 찾아오는 민병은 물레의 빈 돌 세 칸과 자리를 바꿔 들어오고, 연습 전투는 마칠 때까지 다시 나와요. 너무 어렵던 오늘의 판 65일(2027년 1월 15일부터)도 알맞게 고쳤어요.',
+   '3回目のランあたりから、木の糸車で通常のランを始めるたびに、3人の兵士から先頭の1人を選びます。選んだ兵士は、金色の旗を持ってすぐに戦場へ飛び出します。糸車にはその兵士の顔が5マスあり、1つは最初から光っているので、最初の戦いからスキルを使えます。はじめていっしょに勝つと、ばあちゃんの日記にその兵士のページが増え、無料の兵士7人をそれぞれ先頭にして勝つと、エンディングの絵も変わります。光るマスは水色に輝き、最初の幕のボスは前回の通常のランとは必ず別のボスになります。初めて負けたあとに来る民兵は空き石3マスと入れかわり、練習の戦いは終えるまで何度でも出ます。難しすぎた「今日のラン」65日分（2027年1月15日以降）も調整しました。',
+   'From about your third run, pick one of three soldiers to lead each Campaign run on the Wooden Wheel. They leap onto the field at once with a gold flag. They have 5 cells on the wheel and 1 glows from the start, so their skill can fire in the first fight. Your first win together adds a page to Granny’s journal, and a win with each of the seven free soldiers in the lead changes the ending picture. Glowing cells now shine light blue, and the first boss is never the one from your last Campaign run. The Militia who comes after your first loss takes the place of three blank stones, and the practice fight comes again until you finish it. 65 too-hard dates of Today’s Game, from January 15, 2027, are fairer.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:legion160.observedAt,url:'/archive-legion-android-160-20261229.json'},
+ };
+})();
+
+// The first run: a hero as a gift, a big button that shows the stronger choice, a clear loss screen and one tap to start again.
+const legion150Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(legion150.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:legion150.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('첫 판이 달라졌어요','最初のランが変わりました','Your first run has changed'),
+  summary:l(
+   '큰 버튼이 더 이득인 쪽을 알려 줘요. 처음 싸우는 2웨이브에 아직 영웅이 없으면, 내가 고른 영웅 한 명을 할멈이 선물해요. 져도 얼마나 가까웠는지, 다음에 무엇을 하면 좋은지 한눈에 보이고 ‘다시!’ 한 번이면 바로 이어져요. 마지막 북은 직접 두드리고, 처음 지면 민병이 친구가 되어 줘요. 새 장이 열리면 그 땅의 대장이 타이틀에 나타나요. 멈춰 둔 판이 있으면 새 판을 열기 전에 먼저 물어봐요. 너무 어렵던 날의 오늘의 판을 고르게 다듬었고, 공유 카드에는 그 판에서 있었던 일이 한 줄 남아요.',
+   '大きなボタンが、得になるほうを教えてくれます。初めて戦う第2ウェーブでまだ英雄がいなければ、選んだ英雄を1人、ばあちゃんが贈ってくれます。負けても、どこまで迫ったか、次に何をするとよいかがひと目でわかり、「もう一度！」ですぐに再開できます。最後の太鼓は自分でたたけて、初めて負けると民兵が仲間になります。新しい章が開くと、その土地のボスがタイトルに現れます。途中のランがあるときは、新しく始める前に確認します。難しすぎた日の「今日のラン」を整え、共有カードにはランのできごとがひとこと入ります。',
+   'The big button shows the stronger choice, and in wave 2 Granny gives you a hero of your choice if you have none yet. After a loss you see how close it was and what to try next, and Again! starts a new run at once. You hit the last drum yourself, and the Militia joins you after your first loss. A new chapter’s boss greets you on the title. The game asks before a new run replaces a paused one. The hardest days of Today’s Game are fairer, and share cards tell what happened in your run.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:legion150.observedAt,url:'/archive-legion-android-150-20261228.json'},
+ };
+})();
+
+// Bosses leap into the front line, archers and mages attack in ranks, both with their own sounds; two fixes.
+const legion140Event = (() => {
+ const [[id,{app,platform,version,markets}]]=Object.entries(legion140.releases), date=markets.KR.listingUpdated;
+ return {
+  id,app,platform,version,kind:'released',source:'public-store',
+  url:markets.KR.url,date,observedAt:legion140.observedAt,region:archivedMarkets(markets),
+  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
+  title:l('대장이 줄 한가운데로 뛰어들어요','ボスが前列のまん中に飛びこむ','Bosses leap into your line'),
+  summary:l(
+   '대장이 팔이나 집게를 번쩍 들었다가 우리 줄 한가운데로 뛰어들어 내리쳐요. 궁수와 마법사는 넓게 줄지어 서서 한꺼번에 공격하고, 도적은 적에게 뛰어들어 베고 돌아와요. 대장의 한 방과 부대의 일제 공격에 저마다 소리가 생겼어요. 2장부터는 엔딩에서 할멈이 다음 길 이야기를 들려주고, 오늘의 판을 이기면 다음 규칙과 병사를 볼 수 있어요. 이어 할 때 적이 겹쳐 보이던 문제와, 저장됐는데도 저장하지 못했다고 나오던 문제를 고쳤어요.',
+   'ボスが腕やハサミをふり上げ、前列のまん中に飛びこんで打ちおろします。弓兵と魔法使いは横に広がってならび、いっせいに攻撃します。盗賊は敵に飛びかかって斬り、戻ってきます。ボスの一撃と部隊のいっせい攻撃に、それぞれの音がつきました。第2章からはエンディングでばあちゃんが次の道の話をし、「今日のラン」に勝つと次のルールと兵士が見られます。再開したとき敵が重なって見える問題と、保存できているのに「保存できなかった」と出る問題を直しました。',
+   'Bosses raise their arms or claws, leap into your line and slam down. Archers and mages spread out in wide ranks and attack together, while rogues leap at a foe, strike and come back. Boss blows and squad attacks have sounds of their own. From Chapter 2 on, Granny hints at the road ahead in the ending, and winning Today’s Game shows the next rule and soldier. Fixed: foes piling up when you resume a battle, and a false “not saved” note.',
+  ),
+  contentEvidence:{id,kind:'store-release-notes',checkedAt:legion140.observedAt,url:'/archive-legion-android-140-20261225.json'},
+ };
+})();
+
 const legion130Event = (() => {
  const [[id,{app,platform,version,markets}]]=Object.entries(legion130.releases), date=markets.KR.listingUpdated;
  return {
@@ -1423,6 +1477,9 @@ export const publicArchiveEvents = [
  bridge123Event,
  ...voyage152Events,
  ...dialogos115Events,
+ legion160Event,
+ legion150Event,
+ legion140Event,
  legion130Event,
  bp114Event,
  spend101Event,

@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-25",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-25 at 18:15 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-legion-android-140-20261225": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.4.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "name": "물레 군단: 로그라이크 디펜스",
+          "version": "1.4.0",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-25T09:15:18Z",
+          "sourceBodySHA256": "7a252c274fcdc01cf3086fa5dbc68a615d80fdec5e2cf7958bb9ae95728df930",
+          "releaseNotes": "대장이 이제 온몸으로 싸워요. 팔이나 집게를 번쩍 들었다가 우리 줄 한가운데로 뛰어들어 내리쳐요. 뒷줄도 달라졌어요. 궁수와 마법사는 넓게 줄지어 서서 한꺼번에 공격하고, 도적은 적에게 뛰어들어 베고 돌아와요. 대장의 한 방과 부대의 일제 공격에는 저마다 소리가 생겼어요. 2장부터는 엔딩에서 할멈이 다음 길 이야기를 들려줘요. 오늘의 판을 이기면 다음 규칙과 병사를 미리 볼 수 있어요. 이어 할 때 적이 한곳에 겹쳐 보이던 문제와, 저장이 잘 됐는데도 저장하지 못했다고 나오던 문제도 고쳤어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "name": "Spinfantry: ローグライクディフェンス",
+          "version": "1.4.0",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-25T09:15:19Z",
+          "sourceBodySHA256": "214eed3d4a25a83d42e9fe869d1f63d8b82e9cc22248cf737970c435b6adf4f5",
+          "releaseNotes": "ボスが全身で戦うようになりました。腕やハサミをふり上げ、前列のまん中に飛びこんで打ちおろします。後列も軍団らしくなりました。弓兵と魔法使いは横に広がってならび、いっせいに攻撃。盗賊は敵に飛びかかって斬り、戻ってきます。ボスの一撃と部隊のいっせい攻撃に、それぞれの音がつきました。第2章からは、エンディングでばあちゃんが次の道の話をします。「今日のラン」に勝つと、次のルールと兵士が見られます。再開したとき敵が重なって見える問題と、保存できているのに「保存できなかった」と出る問題も直しました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "name": "Spinfantry: Roguelike Defense",
+          "version": "1.4.0",
+          "listingUpdated": "2026-12-25",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-25T09:15:22Z",
+          "sourceBodySHA256": "355265755a613cc045d516510b38fcaa37427a15c8d512c58ad55d47c3b47649",
+          "releaseNotes": "Bosses now fight with their whole body: they raise their arms or claws, leap into your line and slam down. The back row fights as an army, too. Archers and mages spread out in wide ranks and attack together, while rogues leap at a foe, strike and come back. Boss blows and squad attacks have sounds of their own. From Chapter 2 on, endings hint at the road ahead, and winning Today's Game shows the next rule and soldier. Fixed: foes piling up when you resume a battle, and a false \"not saved\" note."
+        }
+      },
+      "notesSummary": "대장이 팔이나 집게를 들었다가 앞줄 한가운데로 뛰어들어 내리침. 궁수와 마법사는 넓게 줄지어 서서 함께 공격하고 도적은 뛰어들어 베고 돌아옴. 대장의 한 방과 부대의 일제 공격에 소리가 생김. 2장부터 엔딩이 다음 길을 들려주고, 오늘의 판을 이기면 다음 규칙과 병사를 보여 줌. 이어 할 때 적이 겹쳐 보이던 것과 저장됐는데 못 했다고 나오던 것을 고침."
+    }
+  }
+}

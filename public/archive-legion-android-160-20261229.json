@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-29",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-29 at 16:17 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "pipi-legion-android-160-20261229": {
+      "app": "pipi-legion",
+      "platform": "android",
+      "version": "1.6.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=KR&hl=ko",
+          "name": "물레 군단: 로그라이크 디펜스",
+          "version": "1.6.0",
+          "listingUpdated": "2026-12-29",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-29T07:17:32Z",
+          "sourceBodySHA256": "00b5a07faadd4a36d1ad3b7953d1f91f32341e576c799bdc6d8fe22b40f80a68",
+          "releaseNotes": "이제 누가 앞장설지 직접 정해요. 세 번째 판쯤부터 나무 물레로 일반 판을 시작할 때마다 병사 세 명 중 한 명을 골라요. 고른 병사는 금빛 깃발을 들고 바로 전장으로 뛰어나와요. 물레에는 그 병사의 얼굴이 다섯 칸 있고, 하나는 처음부터 빛나서 첫 전투부터 기술을 쓸 수 있어요. 앞장선 병사가 그 판에서 처음 쓰는 기술은 두 배로 크게 보여 줘요. 처음 함께 이기면 할멈의 일지에 그 병사 이야기가 한 쪽 생겨요. 무료 병사 일곱 명을 한 번씩 앞장세워 모두 이기면 엔딩 그림도 달라져요. 물레에서 빛나는 칸은 하늘색으로 환해져 한눈에 보여요. 첫 막에는 지난번 일반 판과 다른 대장이 나와요. 처음 졌을 때 찾아오는 민병은 물레의 빈 돌 세 칸과 자리를 바꿔 들어와요. 연습 전투는 도중에 그만둬도 마칠 때까지 다시 나와요. 너무 어렵던 오늘의 판 65일(2027년 1월 15일부터)도 알맞게 고쳤어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=JP&hl=ja",
+          "name": "Spinfantry: ローグライクディフェンス",
+          "version": "1.6.0",
+          "listingUpdated": "2026-12-29",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-29T07:17:32Z",
+          "sourceBodySHA256": "1e9bcb5598f8a44388fbc6b69a2fd79ef66ea3930aaf3e42feef8c356e99b978",
+          "releaseNotes": "だれが先頭に立つかを選べるようになりました。3回目のランあたりから、木の糸車で通常のランを始めるたびに、3人の兵士から1人を選びます。選んだ兵士は、金色の旗を持ってすぐに戦場へ飛び出します。糸車にはその兵士の顔が5マスあり、1つは最初から光っているので、最初の戦いからスキルを使えます。先頭の兵士がそのランで最初に使うスキルは、2倍の大きさで映し出されます。はじめていっしょに勝つと、ばあちゃんの日記にその兵士のページが増えます。無料の兵士7人をそれぞれ先頭にして勝つと、エンディングの絵も変わります。糸車の光るマスは水色に輝き、ひと目でわかるようになりました。最初の幕のボスは、前回の通常のランとは必ず別のボスになります。初めて負けたあとに来る民兵は、糸車の空き石3マスと入れかわって入ります。練習の戦いは、途中でやめても、終えるまでまた出ます。難しすぎた「今日のラン」65日分（2027年1月15日以降）も調整しました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.legion&gl=US&hl=en",
+          "name": "Spinfantry: Roguelike Defense",
+          "version": "1.6.0",
+          "listingUpdated": "2026-12-29",
+          "source": "play-public-listing",
+          "httpStatus": 200,
+          "observedAt": "2026-12-29T07:17:32Z",
+          "sourceBodySHA256": "43cd4ac1e944e110645663823630cb9e44bb68871a3221a5023f020d74cf3d78",
+          "releaseNotes": "Choose who leads! From about your third run, pick one of three soldiers to lead each Campaign run on the wooden wheel. They leap onto the field at once with a gold flag. They have 5 cells on the wheel, 1 glowing from the start, so their skill can fire in the first fight. Your first win together adds a page to Granny's journal. Win with each of the seven free soldiers and the ending changes. The first boss always differs from your last Campaign run. 65 too-hard dates of Today's Game are fairer."
+        }
+      },
+      "notesSummary": "세 번째 판쯤부터 나무 물레의 일반 판마다 병사 세 명 중 앞장설 한 명을 고름. 고른 병사는 금빛 깃발을 들고 바로 전장에 나오고, 물레에 얼굴 다섯 칸(하나는 처음부터 빛남). 그 판의 첫 기술은 두 배로 크게 보임. 처음 함께 이기면 일지 한 쪽, 무료 병사 일곱 명과 모두 이기면 엔딩 그림이 달라짐. 빛나는 칸은 하늘색. 첫 막 대장은 지난번 일반 판과 다름. 처음 진 뒤의 민병은 빈 돌 세 칸과 자리를 바꿈. 연습 전투는 마칠 때까지 다시 나옴. 너무 어렵던 오늘의 판 65일(2027-01-15부터)을 고침."
+    }
+  }
+}
