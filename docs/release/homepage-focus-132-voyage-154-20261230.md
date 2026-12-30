@@ -16,3 +16,7 @@ Both apps are public on the App Store and Google Play in KR, JP and US, read at 
 - Landing texts, pictures and the privacy policies are not changed: both updates only change how ad choices are handled. The Voyage screenshots stay labelled 1.5.2 (40), the version they were made for.
 
 Exact source changes to `src/data/apps.ts` are in [the delta layer](focus-voyage-source-deltas-20261230.json).
+
+## Deployment
+
+Merged as `51327d6` (pifl-labs/homepage#343). The first production build stopped after about five minutes, while the same files had built as the pull request preview and recent builds took under a minute. This note starts a new production build of the same site files.
