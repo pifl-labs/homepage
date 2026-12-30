@@ -22,6 +22,10 @@ import dialogos114Android from '../../public/archive-dialogos-android-114-202612
 import dialogos115 from '../../public/archive-dialogos-115-20261226.json' with {type:'json'};
 import voyage152 from '../../public/archive-voyage-152-20261226.json' with {type:'json'};
 import voyage153 from '../../public/archive-voyage-android-153-20261228.json' with {type:'json'};
+import voyage153ios from '../../public/archive-voyage-ios-153-20261230.json' with {type:'json'};
+import voyage154 from '../../public/archive-voyage-154-20261230.json' with {type:'json'};
+import focus131 from '../../public/archive-focus-131-20261230.json' with {type:'json'};
+import focus132 from '../../public/archive-focus-132-20261230.json' with {type:'json'};
 import log1016 from '../../public/archive-log-1016-20261228.json' with {type:'json'};
 import bridge123 from '../../public/archive-bridge-123-20261226.json' with {type:'json'};
 import bridge124 from '../../public/archive-bridge-android-124-20261227.json' with {type:'json'};
@@ -1366,22 +1370,84 @@ const log1016Events = (() => {
  ];
 })();
 
-// Hangul Voyage 1.5.3 on Google Play: an age range check where the law requires it. The App Store still serves 1.5.2, so this record is Android only.
+// Both stores of one version, with the same copy: each record keeps its own date and source.
+// A version already replaced on Google Play has no public listing of its own, so it carries no region or listing day.
+function storePair({app,observedAt,ios:markets,android}, url, copy) {
+ const ios = checkMarkets(markets), listing = android.publicListing;
+ return [
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt,region:archivedMarkets(markets),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:observedAt,url},
+  },
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,...(listing && {region:archivedMarkets(listing.markets),storeUpdated:android.listingUpdated}),
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url},
+  },
+ ];
+}
+
+// Pomodoro at Sea 1.3.2: the ad consent answer is waited for, and a changed answer also replaces ads already loaded.
+const focus132Events = storePair(focus132,'/archive-focus-132-20261230.json',{
+ title:l('광고 동의 선택을 더 정확하게 반영해요','広告に関する選択を、より正確に反映します','Your ad choices, followed more closely'),
+ summary:l(
+  '광고 동의를 묻는 지역에서는 답을 고르기 전까지 광고를 불러오지 않아요. 설정에서 동의를 바꾸면 미리 받아 둔 광고를 버리고 바뀐 선택으로 새로 받아요. 항해나 휴식 중에는 동의 창이 저절로 뜨지 않아요.',
+  '広告の同意をお聞きする地域では、お答えいただくまで広告を読み込みません。設定で同意を変更すると、読み込み済みの広告を破棄し、新しい選択で読み込み直します。航海中や休憩中に、同意画面が自動で開くことはありません。',
+  'Where the app asks for ad consent, no ads are loaded until you answer. Changing your choice in Settings drops ads that were already loaded and loads new ones with your new choice. The consent form won’t pop up during a voyage or a break.',
+ ),
+});
+
+// Pomodoro at Sea 1.3.1: finish alerts, buttons for screen readers and switches, and an age range check where the law requires it.
+// The last sentence comes from the privacy policy, not from the store notes (see cardClarification in the receipt).
+const focus131Events = storePair(focus131,'/archive-focus-131-20261230.json',{
+ title:l('완주 알림과 접근성을 다듬었어요','完走のお知らせとアクセシビリティを改善しました','Smoother finishes and better accessibility'),
+ summary:l(
+  '항해가 끝나는 순간에 앱을 나가도 완주 소리와 알림이 빠지지 않아요. 화면 낭독기와 스위치 제어에서 항해 버튼이 더 확실하게 눌려요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인하고, 18세 미만이거나 나이를 확인할 수 없으면 광고를 꺼요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요.',
+  '航海が終わる瞬間にアプリを離れても、完走の音と通知が抜けなくなりました。画面読み上げやスイッチでの操作で、航海のボタンをより確実に押せます。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、18歳未満または年齢を確認できない場合は広告を表示しません。年齢確認に対応していない端末では、この制限が適用されないことがあります。',
+  'Leaving the app right as a voyage ends no longer skips the finish sound and notification. The voyage buttons respond more reliably to screen readers and switch controls. In some regions, as the law requires, the app checks the store’s age range on your device and turns ads off if you’re under 18 or your age can’t be confirmed. This limit may not apply on devices that do not support age checks.',
+ ),
+});
+
+// Hangul Voyage 1.5.4: where an ad privacy choice exists, it can be changed in Settings.
+const voyage154Events = storePair(voyage154,'/archive-voyage-154-20261230.json',{
+ title:l('일부 지역에서 광고 개인정보를 다시 고를 수 있어요','一部の地域で、広告のプライバシー設定を選び直せます','Change your ad privacy choices, in regions that offer them'),
+ summary:l(
+  '유럽과 미국 일부 주처럼 광고에 내 정보를 쓸지 고를 수 있는 지역에서는, 설정의 ‘데이터 · 개인정보’에서 그 선택을 언제든 바꿀 수 있어요. 선택을 바꾸면 미리 받아 둔 광고를 버리고, 새 선택에 맞춰 다시 받아요. 연령 확인으로 광고가 꺼져 있으면 이 메뉴는 보이지 않아요.',
+  'ヨーロッパや米国の一部の州など、広告での情報の使い方を選べる地域では、設定の「データとプライバシー」からいつでも選び直せます。選び直すと、読み込み済みの広告を破棄し、新しい選択に合わせて読み込み直します。年齢層の確認により広告がオフのときは、この項目は表示されません。',
+  'Where you can choose how your data is used for ads, such as Europe and some US states, you can change that choice anytime in Settings > Data & Privacy. After you change it, any ads already loaded are discarded and new ones are loaded with your new choice. If ads are off because of the age range check, this option isn’t shown.',
+ ),
+});
+
+// Hangul Voyage 1.5.3: an age range check where the law requires it. Google Play has a 2026-12-28 receipt; the App Store record comes from
+// its version history, read on 2026-12-30. Both stores published the same notes, so the two records share the copy.
 // The sentence about devices without age checks comes from the privacy policy, not from the store notes (see cardClarification in the receipt).
-const voyage153Event = (() => {
- const {app,observedAt,android} = voyage153;
- return {
-  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
-  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
-  publication:{date:android.date,basis:android.dateBasis},
+const voyage153Events = (() => {
+ const copy = {
   title:l('일부 지역에서는 연령대를 확인하고, 18세 미만이면 광고를 꺼요','一部の地域では年齢層を確認し、18歳未満なら広告をオフに','An age range check in some regions, with ads off under 18'),
   summary:l(
    '법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 18세 미만이거나 스토어가 연령대를 알려 주지 않으면 광고와 사용 통계를 끄고, 힌트는 코인으로 열 수 있어요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요. 그 밖의 지역에서는 연령대를 묻지 않아요. 섬 기록과 코인은 그대로 이어져요.',
    '法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認します。18歳未満、またはストアが年齢層を知らせない場合は、広告と利用統計をオフにし、ヒントはコインで開けます。年齢確認に対応していない端末では、この制限が適用されないことがあります。そのほかの地域では、年齢層をたずねることはありません。島の記録やコインはそのまま引き継がれます。',
    'In some regions, as the law requires, the app checks the age range your app store provides, on your device. If you’re under 18 or the store doesn’t provide your age range, ads and usage statistics stay off, and hints open with coins. This limit may not apply on devices that do not support age checks. In other regions, the app doesn’t ask for your age range. Your islands and coins carry over as they are.',
   ),
-  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-voyage-android-153-20261228.json'},
  };
+ const {app,observedAt,android} = voyage153, ios = checkMarkets(voyage153ios.ios);
+ return [
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-voyage-android-153-20261228.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',version:ios.version,kind:'released',source:'public-store',
+   url:ios.storeUrl,date:ios.dateKST,observedAt:voyage153ios.observedAt,region:archivedMarkets(voyage153ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:voyage153ios.observedAt,url:'/archive-voyage-ios-153-20261230.json'},
+  },
+ ];
 })();
 
 // KanaSprout 1.1.4: a more accurate restore message and a fix for the first language choice.
@@ -1413,9 +1479,12 @@ const hello114Events = (() => {
 })();
 
 export const publicArchiveEvents = [
+ ...voyage154Events,
+ ...focus132Events,
+ ...focus131Events,
  ...haruDec29Events,
  ...hello114Events,
- voyage153Event,
+ ...voyage153Events,
  ...log1016Events,
  bridge124Event,
  ...hello113Events,

@@ -9,7 +9,13 @@ const sharedReleasePairs = [
  ['pipi-log-android-1016-20261225','pipi-log-ios-1016-20261226'],
  // Korean Bridge 1.2.3: the same notes in all three languages on both stores, from one build of the app.
  ['pipi-bridge-android-123-20261225','pipi-bridge-ios-123-20261224'],
- // Hangul Voyage 1.5.2: the same notes in all three languages on both stores, from one build of the app.
+ // Pomodoro at Sea 1.3.2: the same notes in all three languages on both stores, from one build of the app.
+ ['pipi-focus-android-132-20261229','pipi-focus-ios-132-20261230'],
+ // Pomodoro at Sea 1.3.1: the same changes on both stores; the notes differ only in the names of each system's accessibility features.
+ ['pipi-focus-android-131-20261226','pipi-focus-ios-131-20261227'],
+ // Hangul Voyage 1.5.4, 1.5.3 and 1.5.2: the same notes in all three languages on both stores, from one build of the app each.
+ ['pipi-word-voyage-android-154-20261230','pipi-word-voyage-ios-154-20261230'],
+ ['pipi-word-voyage-android-153-20261228','pipi-word-voyage-ios-153-20261228'],
  ['pipi-word-voyage-android-152-20261226','pipi-word-voyage-ios-152-20261226'],
  // Dialogos 1.1.5: the same notes in all three languages on both stores, from one build of the app.
  ['dialogos-android-115-20261226','dialogos-ios-115-20261226'],
@@ -45,8 +51,8 @@ const sharedReleasePairs = [
  // Both stores document the AI four-panel comic and AI Sketch picture cards.
  ['pipi-draw-android-130-20261211','pipi-draw-ios-130-20261212'],
  ['dialogos-android-1.1.3-dec09','dialogos-ios-1.1.3-dec09'],
- // Skylayer's iOS approximate-location change is platform-specific. Focus also
- // has different store-noted changes, so both keep separate platform cards.
+ // Skylayer's iOS approximate-location change is platform-specific. Earlier Focus
+ // versions also have different store-noted changes, so both keep separate platform cards.
 
  ...auditedHistory.matchedPairs,
  // Store notes confirm the same Dialogue scope; timestamps remain platform-specific.

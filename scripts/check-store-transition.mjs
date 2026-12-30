@@ -36,8 +36,7 @@ const draw140=JSON.parse(readFileSync(new URL('../public/archive-draw-140-202612
 const dec24Store=JSON.parse(readFileSync(new URL('../public/archive-store-check-20261224.json',import.meta.url),'utf8'));
 // 2026-12-26: Dialogos 1.1.5 (25) on both stores (Apple Lookup in KR/JP/US, Play production release).
 const dialogos115=JSON.parse(readFileSync(new URL('../public/archive-dialogos-115-20261226.json',import.meta.url),'utf8'));
-// 2026-12-26: Hangul Voyage 1.5.2 (40) on both stores (Apple Lookup in KR/JP/US, Play production release), its store names and listing images.
-const voyage152=JSON.parse(readFileSync(new URL('../public/archive-voyage-152-20261226.json',import.meta.url),'utf8'));
+// 2026-12-26: Hangul Voyage listing images, unchanged since 1.5.2 (40).
 const voyageListing=JSON.parse(readFileSync(new URL('../docs/release/voyage-152-listing-media-20261226.json',import.meta.url),'utf8'));
 // 2026-12-26: Korean Bridge 1.2.3 (32); its Apple Lookup in KR/JP/US is the current iOS version.
 const bridge123=JSON.parse(readFileSync(new URL('../public/archive-bridge-123-20261226.json',import.meta.url),'utf8'));
@@ -45,7 +44,10 @@ const bridge123=JSON.parse(readFileSync(new URL('../public/archive-bridge-123-20
 const hello114ios=JSON.parse(readFileSync(new URL('../public/archive-hello-ios-114-20261228.json',import.meta.url),'utf8'));
 // 2026-12-28: Mood Tile 1.0.16 (31) on both stores (Apple Lookup in KR/JP/US, Play production release).
 const log1016=JSON.parse(readFileSync(new URL('../public/archive-log-1016-20261228.json',import.meta.url),'utf8'));
-const recentIOS=slug=>slug==='pipi-log'?log1016.ios.KR:slug==='pipi-hello'?hello114ios.ios.KR:slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage152.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide142ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
+// 2026-12-30: Focus 1.3.2 (64) and Hangul Voyage 1.5.4 (42) on both stores (Apple Lookup and public Play listings in KR/JP/US, Play production releases).
+const focus132=JSON.parse(readFileSync(new URL('../public/archive-focus-132-20261230.json',import.meta.url),'utf8'));
+const voyage154=JSON.parse(readFileSync(new URL('../public/archive-voyage-154-20261230.json',import.meta.url),'utf8'));
+const recentIOS=slug=>slug==='pipi-focus'?focus132.ios.KR:slug==='pipi-log'?log1016.ios.KR:slug==='pipi-hello'?hello114ios.ios.KR:slug==='pipi-bridge'?bridge123.ios.KR:slug==='pipi-word-voyage'?voyage154.ios.KR:slug==='dialogos'?dialogos115.ios.KR:slug==='pipi-draw'?draw140.ios.KR:slug==='pipi-tide'?tide142ios.ios.KR:slug==='haru'?haruStore.ios.KR:(dec24Store.ios[slug]??newestIOS.ios[slug]??recent.ios[slug])?.markets.KR;
 const iosRecord = slug => recentIOS(slug)?{...recentIOS(slug),currentVersionReleaseDate:recentIOS(slug).releaseTimestamp}:slug==='pipi-draw'
   ? {...draw126.markets.KR,currentVersionReleaseDate:draw126.markets.KR.releaseTimestamp}
   : slug==='pipi-sky'
@@ -79,9 +81,7 @@ const tide142 = exactPlayReceipt('archive-tide-android-142-20261226.json');
 const draw142 = exactPlayReceipt('archive-draw-android-142-20261226.json');
 // 2026-12-27: Korean Bridge Android 1.2.4 (33), Play production release plus the public listing in KR/JP/US. iOS stays at 1.2.3.
 const bridge124 = exactPlayReceipt('archive-bridge-android-124-20261227.json');
-// 2026-12-28: Hangul Voyage Android 1.5.3 (41), Play production release plus the public listing in KR/JP/US. iOS stays at 1.5.2.
-const voyage153 = exactPlayReceipt('archive-voyage-android-153-20261228.json');
-const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':hello114.android,'pipi-bp':{...bp114,date:bp114.listingUpdated,checkedAt:bpStore.observedAt},'pipi-dream':{...dream111,date:dream111.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok134,date:hanpok134.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-word-voyage':voyage153.android,'pipi-bridge':bridge124.android,'pipi-log':log1016.android,'pipi-spend':{...spend101,date:spend101.listingUpdated,checkedAt:spendStore.observedAt}};
+const newestPlay = {'pipi-legion':{...legion130,date:legion130.listingUpdated,checkedAt:legionStore.observedAt},'pipi-hello':hello114.android,'pipi-bp':{...bp114,date:bp114.listingUpdated,checkedAt:bpStore.observedAt},'pipi-dream':{...dream111,date:dream111.listingUpdated,checkedAt:dreamStore.observedAt},'pipi-draw':draw142.android,'gathering-scroll':{...hanpok134,date:hanpok134.listingUpdated,checkedAt:hanpokStore.observedAt},'pipi-tide':tide142.android.KR,dialogos:dialogos115.android,'pipi-focus':focus132.android,'pipi-word-voyage':voyage154.android,'pipi-bridge':bridge124.android,'pipi-log':log1016.android,'pipi-spend':{...spend101,date:spend101.listingUpdated,checkedAt:spendStore.observedAt}};
 for (const [slug,row] of Object.entries(newestPlay)) assert.equal(new URL(row.url).searchParams.get('id'),packageFor(slug));
 const androidRecord = slug => slug==='haru' ? {...haruStore.android.KR,updated:haruStore.android.KR.listingUpdated} : newestPlay[slug] ? {...newestPlay[slug],updated:newestPlay[slug].date} : (dec24Store.android[slug]??recent.android[slug])?{...(dec24Store.android[slug]??recent.android[slug]).markets.KR,updated:(dec24Store.android[slug]??recent.android[slug]).markets.KR.listingUpdated}:(playReceipts[slug] ? {...playReceipts[slug],updated:playReceipts[slug].date} : null) ?? latest.android.find(a=>a.app===slug) ?? recheckPublic.android.find(a=>a.package===packageFor(slug)) ?? currentPublic.android.find(a=>a.package===packageFor(slug));
 const marketUpdates = exactPlayReceipt('archive-ios-market-updates-20261202.json');
@@ -130,8 +130,8 @@ const unchanged = {
   'pipi-hello': ['말놀이 새싹: 어린이 일본어', 'ハングルの芽：子どもの韓国語', 'KanaSprout: Japanese for Kids'],
 };
 const voyageNames = ['KR', 'JP', 'US'].map((country) => {
-  const {name} = voyage152.ios[country];
-  assert.equal(voyage152.android.publicListing.markets[country].name, name, `${country}: both stores list Voyage under one name`);
+  const {name} = voyage154.ios[country];
+  assert.equal(voyage154.android.publicListing.markets[country].name, name, `${country}: both stores list Voyage under one name`);
   return name;
 });
 assert.deepEqual(voyageNames, ['낱말항해: 한글 단어 퍼즐·초성 퀴즈', 'ハングル航海：韓国語の単語パズル・ゲーム', 'Hangul Voyage—Korean Word Game']);

@@ -3,6 +3,39 @@
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
     {
+      "id": "pipi-focus-ios-132-20261230",
+      "app": "pipi-focus",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.3.2",
+      "url": "https://apps.apple.com/kr/app/%EC%A7%91%EC%A4%91%ED%95%AD%ED%95%B4-%ED%8F%AC%EB%AA%A8%EB%8F%84%EB%A1%9C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6762258878",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-30",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-29T19:15:33Z"
+      },
+      "title": {
+        "ko": "광고 동의 선택을 더 정확하게 반영해요",
+        "ja": "広告に関する選択を、より正確に反映します",
+        "en": "Your ad choices, followed more closely"
+      },
+      "summary": {
+        "ko": "광고 동의를 묻는 지역에서는 답을 고르기 전까지 광고를 불러오지 않아요. 설정에서 동의를 바꾸면 미리 받아 둔 광고를 버리고 바뀐 선택으로 새로 받아요. 항해나 휴식 중에는 동의 창이 저절로 뜨지 않아요.",
+        "ja": "広告の同意をお聞きする地域では、お答えいただくまで広告を読み込みません。設定で同意を変更すると、読み込み済みの広告を破棄し、新しい選択で読み込み直します。航海中や休憩中に、同意画面が自動で開くことはありません。",
+        "en": "Where the app asks for ad consent, no ads are loaded until you answer. Changing your choice in Settings drops ads that were already loaded and loads new ones with your new choice. The consent form won’t pop up during a voyage or a break."
+      },
+      "contentEvidence": {
+        "id": "pipi-focus-ios-132-20261230",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-focus-132-20261230.json"
+      }
+    },
+    {
       "id": "pipi-hello-android-114-20261230",
       "app": "pipi-hello",
       "platform": "android",
@@ -34,6 +67,73 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-30",
         "url": "/archive-hello-android-114-20261230.json"
+      }
+    },
+    {
+      "id": "pipi-word-voyage-android-154-20261230",
+      "app": "pipi-word-voyage",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.5.4",
+      "build": "42",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-30",
+      "publication": {
+        "date": "2026-12-30",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "일부 지역에서 광고 개인정보를 다시 고를 수 있어요",
+        "ja": "一部の地域で、広告のプライバシー設定を選び直せます",
+        "en": "Change your ad privacy choices, in regions that offer them"
+      },
+      "summary": {
+        "ko": "유럽과 미국 일부 주처럼 광고에 내 정보를 쓸지 고를 수 있는 지역에서는, 설정의 ‘데이터 · 개인정보’에서 그 선택을 언제든 바꿀 수 있어요. 선택을 바꾸면 미리 받아 둔 광고를 버리고, 새 선택에 맞춰 다시 받아요. 연령 확인으로 광고가 꺼져 있으면 이 메뉴는 보이지 않아요.",
+        "ja": "ヨーロッパや米国の一部の州など、広告での情報の使い方を選べる地域では、設定の「データとプライバシー」からいつでも選び直せます。選び直すと、読み込み済みの広告を破棄し、新しい選択に合わせて読み込み直します。年齢層の確認により広告がオフのときは、この項目は表示されません。",
+        "en": "Where you can choose how your data is used for ads, such as Europe and some US states, you can change that choice anytime in Settings > Data & Privacy. After you change it, any ads already loaded are discarded and new ones are loaded with your new choice. If ads are off because of the age range check, this option isn’t shown."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-android-154-20261230",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-voyage-154-20261230.json"
+      }
+    },
+    {
+      "id": "pipi-word-voyage-ios-154-20261230",
+      "app": "pipi-word-voyage",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.5.4",
+      "url": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-30",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-30T06:29:08Z"
+      },
+      "title": {
+        "ko": "일부 지역에서 광고 개인정보를 다시 고를 수 있어요",
+        "ja": "一部の地域で、広告のプライバシー設定を選び直せます",
+        "en": "Change your ad privacy choices, in regions that offer them"
+      },
+      "summary": {
+        "ko": "유럽과 미국 일부 주처럼 광고에 내 정보를 쓸지 고를 수 있는 지역에서는, 설정의 ‘데이터 · 개인정보’에서 그 선택을 언제든 바꿀 수 있어요. 선택을 바꾸면 미리 받아 둔 광고를 버리고, 새 선택에 맞춰 다시 받아요. 연령 확인으로 광고가 꺼져 있으면 이 메뉴는 보이지 않아요.",
+        "ja": "ヨーロッパや米国の一部の州など、広告での情報の使い方を選べる地域では、設定の「データとプライバシー」からいつでも選び直せます。選び直すと、読み込み済みの広告を破棄し、新しい選択に合わせて読み込み直します。年齢層の確認により広告がオフのときは、この項目は表示されません。",
+        "en": "Where you can choose how your data is used for ads, such as Europe and some US states, you can change that choice anytime in Settings > Data & Privacy. After you change it, any ads already loaded are discarded and new ones are loaded with your new choice. If ads are off because of the age range check, this option isn’t shown."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-ios-154-20261230",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-voyage-154-20261230.json"
       }
     },
     {
@@ -103,6 +203,40 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-29",
         "url": "/archive-bp-android-114-20261229.json"
+      }
+    },
+    {
+      "id": "pipi-focus-android-132-20261229",
+      "app": "pipi-focus",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.3.2",
+      "build": "64",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=ko&gl=KR",
+      "date": "2026-12-29",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "storeUpdated": "2026-12-29",
+      "publication": {
+        "date": "2026-12-29",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "광고 동의 선택을 더 정확하게 반영해요",
+        "ja": "広告に関する選択を、より正確に反映します",
+        "en": "Your ad choices, followed more closely"
+      },
+      "summary": {
+        "ko": "광고 동의를 묻는 지역에서는 답을 고르기 전까지 광고를 불러오지 않아요. 설정에서 동의를 바꾸면 미리 받아 둔 광고를 버리고 바뀐 선택으로 새로 받아요. 항해나 휴식 중에는 동의 창이 저절로 뜨지 않아요.",
+        "ja": "広告の同意をお聞きする地域では、お答えいただくまで広告を読み込みません。設定で同意を変更すると、読み込み済みの広告を破棄し、新しい選択で読み込み直します。航海中や休憩中に、同意画面が自動で開くことはありません。",
+        "en": "Where the app asks for ad consent, no ads are loaded until you answer. Changing your choice in Settings drops ads that were already loaded and loads new ones with your new choice. The consent form won’t pop up during a voyage or a break."
+      },
+      "contentEvidence": {
+        "id": "pipi-focus-android-132-20261229",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-focus-132-20261230.json"
       }
     },
     {
@@ -313,6 +447,39 @@
       }
     },
     {
+      "id": "pipi-word-voyage-ios-153-20261228",
+      "app": "pipi-word-voyage",
+      "platform": "ios",
+      "version": "1.5.3",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "date": "2026-12-28",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-28",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-28T06:49:19Z"
+      },
+      "title": {
+        "ko": "일부 지역에서는 연령대를 확인하고, 18세 미만이면 광고를 꺼요",
+        "ja": "一部の地域では年齢層を確認し、18歳未満なら広告をオフに",
+        "en": "An age range check in some regions, with ads off under 18"
+      },
+      "summary": {
+        "ko": "법으로 정한 일부 지역에서는 스토어가 알려 주는 연령대를 기기 안에서 확인해요. 18세 미만이거나 스토어가 연령대를 알려 주지 않으면 광고와 사용 통계를 끄고, 힌트는 코인으로 열 수 있어요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요. 그 밖의 지역에서는 연령대를 묻지 않아요. 섬 기록과 코인은 그대로 이어져요.",
+        "ja": "法律で定められた一部の地域では、ストアが知らせる年齢層を端末の中で確認します。18歳未満、またはストアが年齢層を知らせない場合は、広告と利用統計をオフにし、ヒントはコインで開けます。年齢確認に対応していない端末では、この制限が適用されないことがあります。そのほかの地域では、年齢層をたずねることはありません。島の記録やコインはそのまま引き継がれます。",
+        "en": "In some regions, as the law requires, the app checks the age range your app store provides, on your device. If you’re under 18 or the store doesn’t provide your age range, ads and usage statistics stay off, and hints open with coins. This limit may not apply on devices that do not support age checks. In other regions, the app doesn’t ask for your age range. Your islands and coins carry over as they are."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-ios-153-20261228",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-voyage-ios-153-20261230.json"
+      }
+    },
+    {
       "id": "haru-ios-151-20261227",
       "app": "haru",
       "platform": "ios",
@@ -346,6 +513,39 @@
         "checkedAt": "2026-12-27",
         "url": "/archive-haru-releases-20261229.json",
         "referenceUrl": "https://github.com/pifl-labs/haru/pull/220"
+      }
+    },
+    {
+      "id": "pipi-focus-ios-131-20261227",
+      "app": "pipi-focus",
+      "platform": "ios",
+      "kind": "released",
+      "source": "public-store",
+      "version": "1.3.1",
+      "url": "https://apps.apple.com/kr/app/%EC%A7%91%EC%A4%91%ED%95%AD%ED%95%B4-%ED%8F%AC%EB%AA%A8%EB%8F%84%EB%A1%9C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6762258878",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-30",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-27",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-27T01:10:26Z"
+      },
+      "title": {
+        "ko": "완주 알림과 접근성을 다듬었어요",
+        "ja": "完走のお知らせとアクセシビリティを改善しました",
+        "en": "Smoother finishes and better accessibility"
+      },
+      "summary": {
+        "ko": "항해가 끝나는 순간에 앱을 나가도 완주 소리와 알림이 빠지지 않아요. 화면 낭독기와 스위치 제어에서 항해 버튼이 더 확실하게 눌려요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인하고, 18세 미만이거나 나이를 확인할 수 없으면 광고를 꺼요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요.",
+        "ja": "航海が終わる瞬間にアプリを離れても、完走の音と通知が抜けなくなりました。画面読み上げやスイッチでの操作で、航海のボタンをより確実に押せます。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、18歳未満または年齢を確認できない場合は広告を表示しません。年齢確認に対応していない端末では、この制限が適用されないことがあります。",
+        "en": "Leaving the app right as a voyage ends no longer skips the finish sound and notification. The voyage buttons respond more reliably to screen readers and switch controls. In some regions, as the law requires, the app checks the store’s age range on your device and turns ads off if you’re under 18 or your age can’t be confirmed. This limit may not apply on devices that do not support age checks."
+      },
+      "contentEvidence": {
+        "id": "pipi-focus-ios-131-20261227",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-focus-131-20261230.json"
       }
     },
     {
@@ -518,6 +718,38 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-26",
         "url": "/archive-draw-android-142-20261226.json"
+      }
+    },
+    {
+      "id": "pipi-focus-android-131-20261226",
+      "app": "pipi-focus",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.3.1",
+      "build": "63",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=ko&gl=KR",
+      "date": "2026-12-26",
+      "observedAt": "2026-12-30",
+      "publication": {
+        "date": "2026-12-26",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "완주 알림과 접근성을 다듬었어요",
+        "ja": "完走のお知らせとアクセシビリティを改善しました",
+        "en": "Smoother finishes and better accessibility"
+      },
+      "summary": {
+        "ko": "항해가 끝나는 순간에 앱을 나가도 완주 소리와 알림이 빠지지 않아요. 화면 낭독기와 스위치 제어에서 항해 버튼이 더 확실하게 눌려요. 일부 지역에서는 법에 따라 스토어가 알려 주는 연령대를 기기 안에서 확인하고, 18세 미만이거나 나이를 확인할 수 없으면 광고를 꺼요. 연령 확인을 지원하지 않는 기기에서는 이 제한이 적용되지 않을 수 있어요.",
+        "ja": "航海が終わる瞬間にアプリを離れても、完走の音と通知が抜けなくなりました。画面読み上げやスイッチでの操作で、航海のボタンをより確実に押せます。一部の地域では、法律にもとづいてストアが知らせる年齢層を端末の中で確認し、18歳未満または年齢を確認できない場合は広告を表示しません。年齢確認に対応していない端末では、この制限が適用されないことがあります。",
+        "en": "Leaving the app right as a voyage ends no longer skips the finish sound and notification. The voyage buttons respond more reliably to screen readers and switch controls. In some regions, as the law requires, the app checks the store’s age range on your device and turns ads off if you’re under 18 or your age can’t be confirmed. This limit may not apply on devices that do not support age checks."
+      },
+      "contentEvidence": {
+        "id": "pipi-focus-android-131-20261226",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-30",
+        "url": "/archive-focus-131-20261230.json"
       }
     },
     {

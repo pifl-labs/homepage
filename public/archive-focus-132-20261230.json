@@ -1,0 +1,97 @@
+{
+  "app": "pipi-focus",
+  "observedAt": "2026-12-30",
+  "scope": "Pomodoro at Sea (pipi-focus) 1.3.2 on both stores, read on 2026-12-30 (KST). iOS: Apple Lookup for KR, JP and US. Android: the Play Console production release and the public listings in KR, JP and US. Both stores carry the same name and the same notes in each language. The Android release day comes from Play Console (published 2026-12-29 23:39 KST).",
+  "ios": {
+    "KR": {
+      "id": "pipi-focus-ios-132-20261230",
+      "appId": 6762258878,
+      "bundleId": "com.pifl.pipi.focus",
+      "name": "집중항해: 포모도로 타이머",
+      "version": "1.3.2",
+      "releaseTimestamp": "2026-12-29T19:15:33Z",
+      "dateKST": "2026-12-30",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6762258878&country=kr&entity=software",
+      "storeUrl": "https://apps.apple.com/kr/app/%EC%A7%91%EC%A4%91%ED%95%AD%ED%95%B4-%ED%8F%AC%EB%AA%A8%EB%8F%84%EB%A1%9C-%ED%83%80%EC%9D%B4%EB%A8%B8/id6762258878",
+      "releaseNotes": "광고 동의 선택을 더 정확하게 반영해요.\n- 광고 동의를 묻는 지역에서는 답을 고르기 전까지 광고를 불러오지 않아요\n- 설정에서 광고 동의를 바꾸면, 미리 받아 둔 광고를 버리고 바뀐 선택으로 새로 받아요\n- 항해나 휴식 중에는 광고 동의 창이 저절로 뜨지 않아요\n- 법에 따른 연령 확인으로 광고가 꺼진 기기에서는 이제 설정에 광고 제거 상품이 보이지 않아요\n항해 기록과 구매 내역은 그대로 유지됩니다.",
+      "observedAt": "2026-12-30T07:26:43Z"
+    },
+    "JP": {
+      "id": "pipi-focus-ios-132-20261230",
+      "appId": 6762258878,
+      "bundleId": "com.pifl.pipi.focus",
+      "name": "集中航海：ポモドーロタイマー",
+      "version": "1.3.2",
+      "releaseTimestamp": "2026-12-29T19:15:33Z",
+      "dateKST": "2026-12-30",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6762258878&country=jp&entity=software",
+      "storeUrl": "https://apps.apple.com/jp/app/%E9%9B%86%E4%B8%AD%E8%88%AA%E6%B5%B7-%E3%83%9D%E3%83%A2%E3%83%89%E3%83%BC%E3%83%AD%E3%82%BF%E3%82%A4%E3%83%9E%E3%83%BC/id6762258878",
+      "releaseNotes": "広告に関する選択を、より正確に反映するようにしました。\n- 広告の同意をお聞きする地域では、お答えいただくまで広告を読み込みません\n- 設定で広告の同意を変更すると、読み込み済みの広告を破棄し、新しい選択で読み込み直します\n- 航海中や休憩中に、広告の同意画面が自動で開くことはありません\n- 法律にもとづく年齢確認により広告を表示していない端末では、設定に広告削除の商品を表示しないようにしました\n航海の記録や購入内容はそのまま引き継がれます。",
+      "observedAt": "2026-12-30T07:26:43Z"
+    },
+    "US": {
+      "id": "pipi-focus-ios-132-20261230",
+      "appId": 6762258878,
+      "bundleId": "com.pifl.pipi.focus",
+      "name": "Pomodoro at Sea: Focus Timer",
+      "version": "1.3.2",
+      "releaseTimestamp": "2026-12-29T19:15:33Z",
+      "dateKST": "2026-12-30",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6762258878&country=us&entity=software",
+      "storeUrl": "https://apps.apple.com/us/app/pomodoro-at-sea-focus-timer/id6762258878",
+      "releaseNotes": "Your ad choices, followed more closely.\n- Where the app asks for ad consent, no ads are loaded until you answer\n- Changing your ad choice in Settings now drops ads that were already loaded and loads new ones with your new choice\n- The ad consent form won't pop up during a voyage or a break\n- On devices where ads are off after the age check required by law, the ad-removal purchase no longer appears in Settings\nYour voyage history and purchases are kept.",
+      "observedAt": "2026-12-30T07:26:43Z"
+    }
+  },
+  "android": {
+    "id": "pipi-focus-android-132-20261229",
+    "kind": "store-release-notes",
+    "checkedAt": "2026-12-30",
+    "platform": "android",
+    "version": "1.3.2",
+    "build": "64",
+    "date": "2026-12-29",
+    "dateBasis": "play-console-published",
+    "listingUpdated": "2026-12-29",
+    "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=ko&gl=KR",
+    "playConsole": {
+      "track": "production",
+      "status": "Available on Google Play",
+      "publishedKST": "2026-12-29 23:39",
+      "versionCodes": [
+        "64"
+      ]
+    },
+    "releaseNotes": {
+      "ko": "광고 동의 선택을 더 정확하게 반영해요.\n• 광고 동의를 묻는 지역에서는 답을 고르기 전까지 광고를 불러오지 않아요\n• 설정에서 광고 동의를 바꾸면, 미리 받아 둔 광고를 버리고 바뀐 선택으로 새로 받아요\n• 항해나 휴식 중에는 광고 동의 창이 저절로 뜨지 않아요\n• 법에 따른 연령 확인으로 광고가 꺼진 기기에서는 이제 설정에 광고 제거 상품이 보이지 않아요\n항해 기록과 구매 내역은 그대로 유지됩니다.",
+      "ja": "広告に関する選択を、より正確に反映するようにしました。\n• 広告の同意をお聞きする地域では、お答えいただくまで広告を読み込みません\n• 設定で広告の同意を変更すると、読み込み済みの広告を破棄し、新しい選択で読み込み直します\n• 航海中や休憩中に、広告の同意画面が自動で開くことはありません\n• 法律にもとづく年齢確認により広告を表示していない端末では、設定に広告削除の商品を表示しないようにしました\n航海の記録や購入内容はそのまま引き継がれます。",
+      "en": "Your ad choices, followed more closely.\n• Where the app asks for ad consent, no ads are loaded until you answer\n• Changing your ad choice in Settings now drops ads that were already loaded and loads new ones with your new choice\n• The ad consent form won't pop up during a voyage or a break\n• On devices where ads are off after the age check required by law, the ad-removal purchase no longer appears in Settings\nYour voyage history and purchases are kept."
+    },
+    "publicListing": {
+      "observedAt": "2026-12-30T07:26:46Z",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=ko&gl=KR",
+          "name": "집중항해: 포모도로 타이머",
+          "version": "1.3.2",
+          "updated": "2026. 12. 29.",
+          "releaseNotesLanguage": "ko"
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=ja&gl=JP",
+          "name": "集中航海：ポモドーロタイマー",
+          "version": "1.3.2",
+          "updated": "2026/12/29",
+          "releaseNotesLanguage": "ja"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.focus&hl=en&gl=US",
+          "name": "Pomodoro at Sea: Focus Timer",
+          "version": "1.3.2",
+          "updated": "Dec 29, 2026",
+          "releaseNotesLanguage": "en"
+        }
+      }
+    }
+  }
+}

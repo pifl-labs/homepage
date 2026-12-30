@@ -1,0 +1,16 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "97d2e59be87fce8d797b44067a99b974704b8321020a6fe8ad59bd79cfb390ac",
+    "afterSHA256": "b407174a316c06aeaa236ffb1266860b08d2e1e712d9876538b7a300cb2ecb09",
+    "deltas": [
+      {
+        "old": "    // 1.3.0 on both stores: public/archive-store-check-20261224.json\n    ios: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },\n    android: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },",
+        "new": "    // 1.3.2 on both stores, days in Korean time: public/archive-focus-132-20261230.json\n    ios: { version: '1.3.2', updated: '2026-12-30', checkedAt: '2026-12-30' },\n    android: { version: '1.3.2', updated: '2026-12-29', checkedAt: '2026-12-30' },"
+      },
+      {
+        "old": "    ios: { version: '1.5.2', updated: '2026-12-25', checkedAt: '2026-12-26' },\n    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.5.3', updated: '2026-12-28', checkedAt: '2026-12-28' },",
+        "new": "    // 1.5.4 on both stores: public/archive-voyage-154-20261230.json\n    ios: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },\n    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },"
+      }
+    ]
+  }
+}

@@ -127,9 +127,9 @@ const focus: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // 1.3.0 on both stores: public/archive-store-check-20261224.json
-    ios: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },
-    android: { version: '1.3.0', updated: '2026-12-23', checkedAt: '2026-12-24' },
+    // 1.3.2 on both stores, days in Korean time: public/archive-focus-132-20261230.json
+    ios: { version: '1.3.2', updated: '2026-12-30', checkedAt: '2026-12-30' },
+    android: { version: '1.3.2', updated: '2026-12-29', checkedAt: '2026-12-30' },
     // First release date unverified: May 15 was a review receipt, not launch.
     checkedAt: '2026-11-02',
   },
@@ -792,9 +792,10 @@ const wordVoyage: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    ios: { version: '1.5.2', updated: '2026-12-25', checkedAt: '2026-12-26' },
+    // 1.5.4 on both stores: public/archive-voyage-154-20261230.json
+    ios: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },
     // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.
-    android: { version: '1.5.3', updated: '2026-12-28', checkedAt: '2026-12-28' },
+    android: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },
     since: '2026-07-13',
     checkedAt: '2026-11-02',
   },
