@@ -13,8 +13,8 @@ const card = archiveReleaseCards.find(c => c.id === 'pipi-log-shared-1.0.16');
 
 test('the app page and the archive share 1.0.16, each store with its own date', () => {
   const rel = apps['pipi-log'].release;
-  assert.deepEqual([rel.ios.version, rel.ios.updated], ['1.0.16', store.ios.KR.dateKST]);
-  assert.deepEqual([rel.android.version, rel.android.updated], ['1.0.16', store.android.date]);
+  assert.deepEqual([rel.ios.version, rel.ios.updated], ['1.0.17', '2026-12-28']);
+  assert.deepEqual([rel.android.version, rel.android.updated], ['1.0.17', '2026-12-28']);
   assert.deepEqual(card.releases.map(r => [r.platform, r.publication.date, r.publication.basis]), [['ios', '2026-12-26', 'ios-released-kst'], ['android', '2026-12-25', 'play-console-published']]);
   const row = { app: card.app, year: '2026', platform: card.releases.map(r => r.platform).join(' '), kind: card.kind };
   for (const platform of ['ios', 'android']) assert.ok(matchesRecord(row, new Set(['pipi-log']), { year: 'all', platform, kind: 'all' }), platform);
@@ -44,7 +44,7 @@ test('public files carry no personal path, address or review detail', () => {
 
 for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built pages show 1.0.16 and its archive card`, () => {
   const landing = read(`dist/${lang}/apps/pipi-log/index.html`);
-  assert.match(landing, /<span class="app-rel-ver"[^>]*>v1\.0\.16<\/span>/);
+  assert.match(landing, /<span class="app-rel-ver"[^>]*>v1\.0\.17<\/span>/);
   assert.doesNotMatch(landing, /v1\.0\.15/);
   const archive = read(`dist/${lang}/archive/index.html`);
   // The title and the summary are read inside this card, not anywhere on the page.

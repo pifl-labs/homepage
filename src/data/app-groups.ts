@@ -10,9 +10,9 @@ export const APP_GROUPS: AppGroup[] = [
   { key: 'learn', label: { ko: '배움', ja: '学び', en: 'Learn' },
     slugs: ['pipi-bridge', 'pipi-hello', 'pipi-words', 'pipi-word-voyage'] },
   { key: 'focus', label: { ko: '집중·시간', ja: '集中・時間', en: 'Focus & time' },
-    slugs: ['pipi-focus', 'pipi-dday', 'pipi-tide'] },
+    slugs: ['pipi-focus', 'pipi-dday', 'pipi-tide', 'pipi-habit'] },
   { key: 'create', label: { ko: '그림·퍼즐', ja: 'お絵描き・パズル', en: 'Create & play' },
-    slugs: ['pipi-draw', 'pipi-sudoku', 'haru', 'pipi-legion'] },
+    slugs: ['pipi-draw', 'pipi-sudoku', 'haru', 'pipi-legion', 'starbreak'] },
   { key: 'life', label: { ko: '기록·생활', ja: '記録・暮らし', en: 'Journal & life' },
     slugs: ['pipi-log', 'gathering-scroll', 'dialogos', 'pipi-dream', 'kkachi', 'pipi-spend', 'pipi-bp', 'pipi-sky'] },
 ];

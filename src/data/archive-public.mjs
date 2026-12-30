@@ -77,6 +77,7 @@ import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' wit
 
 import lateDec24 from '../../public/archive-late-releases-20261224.json' with {type:'json'};
 import haruDec29 from '../../public/archive-haru-releases-20261229.json' with {type:'json'};
+import auditDec30 from '../../public/archive-company-audit-20261230.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
 
@@ -965,7 +966,7 @@ const dec24Events = Object.entries(dec24.android).map(([app,{markets}]) => {
 });
 
 const storedReleaseEvents = (proof,file) => Object.entries(proof.releases).map(([id,r]) => {
- const region=Object.keys(r.markets).join(' · ');
+ const region=r.region ?? Object.keys(r.markets).join(' · ');
  const url=(r.markets.KR??r.markets.US).url;
  return {
   id,app:r.app,platform:r.platform,version:r.version,kind:'released',source:'public-store',
@@ -982,6 +983,7 @@ const storedReleaseEvents = (proof,file) => Object.entries(proof.releases).map((
 const lateDec24Events = storedReleaseEvents(lateDec24,'/archive-late-releases-20261224.json');
 // Haru 1.6.0 (paper drawings) and 1.5.1 (store age checks) on both stores.
 const haruDec29Events = storedReleaseEvents(haruDec29,'/archive-haru-releases-20261229.json');
+const auditDec30Events = storedReleaseEvents(auditDec30,'/archive-company-audit-20261230.json');
 
 // KanaSprout 1.1.2: sounds only. Both stores published the same notes; each record keeps its own date and source.
 // Picture books exist in the Korean and Japanese editions, so English leaves them out.
@@ -1536,6 +1538,7 @@ export const publicArchiveEvents = [
  ...voyage154Events,
  ...focus132Events,
  ...focus131Events,
+ ...auditDec30Events,
  ...haruDec29Events,
  ...hello114Events,
  ...voyage153Events,

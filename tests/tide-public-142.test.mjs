@@ -17,9 +17,9 @@ const mine = e => e.app === app.slug && e.version === '1.4.2';
 const on = platform => publicArchiveEvents.find(e => mine(e) && e.platform === platform);
 
 test('Tidewalk 1.4.2 is on both Korean stores, each with its own date', () => {
-  assert.deepEqual(app.release.android, {version:'1.4.2', updated:'2026-12-26', checkedAt:'2026-12-26'});
-  assert.deepEqual(app.release.ios, {version:'1.4.2', updated:'2026-12-27', checkedAt:'2026-12-27'});
-  assert.equal(displayVersion(app), '1.4.2');
+  assert.deepEqual(app.release.android, {version:'1.4.3', updated:'2026-12-28', checkedAt:'2026-12-30'});
+  assert.deepEqual(app.release.ios, {version:'1.4.3', updated:'2026-12-29', checkedAt:'2026-12-30'});
+  assert.equal(displayVersion(app), '1.4.3');
   assert.equal(play.packageId, new URL(app.stores.android).searchParams.get('id'));
   assert.deepEqual(play.playConsole, {track:'production', status:'Available on Google Play', publishedKST:'2026-12-26 16:44', versionCodes:['21']});
   assert.equal(apple.storeUrl, app.stores.ios);
@@ -27,8 +27,8 @@ test('Tidewalk 1.4.2 is on both Korean stores, each with its own date', () => {
   assert.equal(new Date(Date.parse(apple.releaseTimestamp)+9*3600000).toISOString().slice(0,10), '2026-12-27');
   for (const lang of langs) {
     const page = read('dist/'+lang+'/apps/pipi-tide/index.html');
-    assert.match(page.match(/class="app-rel-ver"[^>]*>([^<]*)</)[1], /^v1\.4\.2$/);
-    assert.match(page, /"softwareVersion":"1\.4\.2"/);
+    assert.match(page.match(/class="app-rel-ver"[^>]*>([^<]*)</)[1], /^v1\.4\.3$/);
+    assert.match(page, /"softwareVersion":"1\.4\.3"/);
     assert.doesNotMatch(page, /v1\.4\.1/);
   }
 });

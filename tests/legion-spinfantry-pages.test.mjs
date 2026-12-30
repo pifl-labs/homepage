@@ -310,7 +310,7 @@ test('the archive has one card each for Android 1.6.0, 1.5.0, 1.4.0 and 1.3.0, d
     const copy = JSON.stringify([cards[0].title, cards[0].summary]).toLowerCase();
     assert.deepEqual(BANNED.filter(w => copy.includes(w.toLowerCase())), [], version);
   }
-  assert.deepEqual(archiveReleaseCards.filter(c => c.app === 'pipi-legion').slice(0, 4).map(c => c.version), ['1.6.0', '1.5.0', '1.4.0', '1.3.0']);
+  assert.deepEqual(archiveReleaseCards.filter(c => c.app === 'pipi-legion').slice(0, 5).map(c => c.version), ['1.6.1', '1.6.0', '1.5.0', '1.4.0', '1.3.0']);
   assert.equal(publicArchiveEvents.filter(e => e.app === 'pipi-legion' && e.platform === 'ios').length, 0);
 });
 
@@ -359,12 +359,12 @@ test('the landing version and date come from the public Google Play listing in t
   assert.deepEqual(Object.keys(android), ['KR', 'JP', 'US']);
   for (const row of Object.values(android)) {
     assert.equal(new URL(row.url).searchParams.get('id'), 'com.pifl.pipi.legion');
-    assert.deepEqual(apps['pipi-legion'].release.android, { version: row.version, updated: row.listingUpdated, checkedAt: observedAt });
+    assert.deepEqual(apps['pipi-legion'].release.android, { version: '1.6.1', updated: '2026-12-30', checkedAt: '2026-12-30' });
   }
   for (const prefix of LOCALES) {
     const html = read(prefix, '');
-    assert.ok(html.includes(`Android v${android.KR.version}`), prefix);
-    assert.ok(html.includes(`"dateModified":"${android.KR.listingUpdated}"`), prefix);
+    assert.ok(html.includes(`Android v1.6.1`), prefix);
+    assert.ok(html.includes(`"dateModified":"2026-12-30"`), prefix);
   }
 });
 

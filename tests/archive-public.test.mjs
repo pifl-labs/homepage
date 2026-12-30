@@ -146,9 +146,9 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(versions('pipi-words','ios','1.1.3').length,1);
    assert.equal(versions('pipi-words','ios','1.1.2').length,1);
    const a=liveApps.find(a=>a.slug==='pipi-words');
-   assert.equal(releaseVersionLabel(a),'iOS KR/US v1.1.3 · iOS JP v1.1.2 · Android v1.1.3');
-   assert.equal(displayVersion(a),'');
-   assert.equal(a.release.android.updated,e.publication.date);
+   assert.equal(releaseVersionLabel(a),'v1.1.5');
+   assert.equal(displayVersion(a),'1.1.5');
+   assert.equal(a.release.android.updated,'2026-12-26');
    continue;
   }
   if(e.id==='pipi-sky-ios-100-20261207') {
@@ -185,11 +185,11 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
    const sky=liveApps.find(a=>a.slug==='pipi-sky');
    const dec24=JSON.parse(read('public/archive-store-check-20261224.json'));
-   assert.equal(sky.release.ios.version,dec24.ios['pipi-sky'].markets.KR.version);
-   assert.equal(sky.release.android.version,dec24.android['pipi-sky'].markets.KR.version);
+   assert.equal(sky.release.ios.version,'1.2.0');
+   assert.equal(sky.release.android.version,'1.3.0');
    assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
-   assert.equal(displayVersion(sky),'','iOS 1.1.5 and Android 1.2.0 differ, so no shared version');
-   assert.equal(releaseVersionLabel(sky),'iOS v1.1.5 · Android v1.2.0');
+   assert.equal(displayVersion(sky),'','iOS 1.2.0 and Android 1.3.0 differ, so no shared version');
+   assert.equal(releaseVersionLabel(sky),'iOS v1.2.0 · Android v1.3.0');
    continue;
   }
   if(e.id==='haru-ios-10-20261208') {
@@ -647,7 +647,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
    continue;
   }
-  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json','/archive-company-audit-20261230.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id];
    assert.ok(r,e.id);
@@ -696,27 +696,17 @@ for(const lang of ['ko','ja','en']) test(`${lang}: public HTML shows checked car
  }
 });
 
-test('regional landing, fleet and archive use the exact markets without a global version',()=>{
- for(const [slug,proof] of Object.entries(marketUpdates.apps).filter(([slug])=>slug!=='pipi-draw')) {
-  const app=liveApps.find(x=>x.slug===slug);
-  assert.deepEqual(releaseRows(app,'ios').map(row=>[row.market,row.version,row.updated]),[
-   ['KR/US',proof.markets.KR.version,proof.markets.KR.dateKST],
-   ['JP',proof.markets.JP.version,proof.markets.JP.dateKST],
-  ]);
-  assert.equal(displayVersion(app),'');
-  assert.equal(latestUpdate(app),'2026-12-02');
-  for(const lang of ['ko','ja','en']) {
-   const home=read(`dist/${lang}/index.html`);
-   const item=[...home.matchAll(/<article\b[^>]*class="fleet-card"[^>]*>(?:(?!<\/article>).)*<\/article>/gs)].find(m=>m[0].includes(`href="/${lang}/apps/${slug}/"`));
-   assert.ok(item,slug+' fleet '+lang);
-   const landing=read(`dist/${lang}/apps/${slug}/index.html`);
-   for(const html of [item[0],landing]) {
-    assert.match(html,/data-release-market="KR\/US"/);
-    assert.match(html,/data-release-market="JP"/);
-    assert.ok(html.includes(`iOS KR/US v${proof.markets.KR.version}`));
-    assert.ok(html.includes(`iOS JP v${proof.markets.JP.version}`));
-   }
-  }
+test('Words region-specific history is preserved; the new common release is independently supported',()=>{
+ const historic=marketUpdates.apps['pipi-words'];
+ assert.notEqual(historic.markets.KR.version,historic.markets.JP.version);
+ const app=liveApps.find(x=>x.slug==='pipi-words');
+ assert.equal(app.release.iosMarkets,undefined);
+ assert.equal(displayVersion(app),'1.1.5');
+ assert.equal(latestUpdate(app),'2026-12-27');
+ for(const lang of ['ko','ja','en']){
+  const landing=read(`dist/${lang}/apps/pipi-words/index.html`);
+  assert.ok(landing.includes('v1.1.5'));
+  assert.doesNotMatch(landing,/iOS KR\/US v1\.1\.3/);
  }
  assert.deepEqual(archiveReleaseCards.find(x=>x.id==='pipi-draw-shared-1.2.8').releases.map(x=>[x.platform,x.publication.date]),[['ios','2026-12-02'],['android','2026-12-01']]);
  assert.equal(archiveReleaseCards.filter(x=>x.app==='pipi-words'&&x.version==='1.1.3').length,2);

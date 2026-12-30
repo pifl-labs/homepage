@@ -56,8 +56,8 @@ test('submission images are made from the files the 1.1.5 listing carries; the r
 
 test('the app page and the archive share 1.1.5, each store with its own date', () => {
   const rel = apps.dialogos.release;
-  assert.deepEqual([rel.ios.version, rel.ios.updated], ['1.1.5', store.ios.KR.dateKST]);
-  assert.deepEqual([rel.android.version, rel.android.updated], ['1.1.5', store.android.date]);
+  assert.deepEqual([rel.ios.version, rel.ios.updated], ['1.1.6', '2026-12-27']);
+  assert.deepEqual([rel.android.version, rel.android.updated], ['1.1.6', '2026-12-26']);
   const card = archiveReleaseCards.find(c => c.id === 'dialogos-shared-1.1.5');
   assert.deepEqual(card.releases.map(r => [r.platform, r.publication.date, r.publication.basis]), [['ios', '2026-12-25', 'ios-released-kst'], ['android', '2026-12-24', 'play-console-published']]);
   assert.doesNotMatch(JSON.stringify([card.title, card.summary]), /Flutter|Gradle|안정성|安定性|stability/i);
@@ -66,7 +66,7 @@ test('the app page and the archive share 1.1.5, each store with its own date', (
 for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built landing shows 1.1.5 and its listing images, without the older-screens note`, () => {
   const landing = bytes(`dist/${lang}/apps/dialogos/index.html`).toString('utf8');
   assert.ok(landing.includes('iOS 1.1.5 (25)'), `${lang}: listing version`);
-  assert.match(landing, /<span class="app-rel-ver"[^>]*>v1\.1\.5<\/span>/);
+  assert.match(landing, /<span class="app-rel-ver"[^>]*>v1\.1\.6<\/span>/);
   assert.doesNotMatch(landing, /v1\.1\.4|iOS 1\.1\.4/);
   for (const src of listing) assert.ok(landing.includes(src), `${lang}: ${src}`);
   assert.match(landing, /<meta property="og:image" content="[^"]*\/assets\/apps\/dialogos\/submission\/20261224-1\.webp"/);

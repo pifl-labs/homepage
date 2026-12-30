@@ -93,5 +93,15 @@
     "file": "icon-0d867ec7af40.webp",
     "sourceSha256": "0d867ec7af40b6729985595d0fee351e43fd89ab6093b55bd25765beaf6dbcdd",
     "webpSha256": "56d1047fde8fe1b495f75b167f3935d7bfc51652ae1dc8fbce055b3c543719b8"
+  },
+  "pipi-habit": {
+    "file": "icon-7b4d09c2314b.webp",
+    "sourceSha256": "7b4d09c2314b32feeccb4d74c94030ab426cb08b808d7bb190c3c77396cd1762",
+    "webpSha256": "caf1096620c253d0e72c22150a331f51ed72ff22c18032bc0033dfffe069ec27"
+  },
+  "starbreak": {
+    "file": "icon-f350a2d20bfa.webp",
+    "sourceSha256": "f350a2d20bfa18237b67b7272f7b0a05c130821673d9dc5145cf7906740603a7",
+    "webpSha256": "20a8a742064ff557570d41c7ccbf5ef2bbd53c70e699f70e66fb6b9b203704c5"
   }
 }

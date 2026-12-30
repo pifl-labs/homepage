@@ -32,7 +32,7 @@ test('the receipt holds one public version, one name and one set of notes per la
 });
 
 test('the app page keeps iOS 1.2.3, and the archive card keeps each store’s own day', () => {
-  assert.deepEqual([bridge.release.ios.version, bridge.release.ios.updated], ['1.2.3', '2026-12-24']);
+  assert.deepEqual([bridge.release.ios.version, bridge.release.ios.updated], ['1.2.4', '2026-12-29']);
   assert.deepEqual(card.releases.map((r) => [r.platform, r.publication.date, r.publication.basis]), [['ios', '2026-12-24', 'ios-released-kst'], ['android', '2026-12-25', 'play-console-published']]);
   assert.equal(publicArchiveEvents.filter((e) => e.app === 'pipi-bridge' && e.version === '1.2.3').length, 2, 'one record per platform');
   const row = { app: card.app, year: '2026', platform: card.releases.map((r) => r.platform).join(' '), kind: card.kind };
@@ -64,7 +64,7 @@ test('topic cards carry the tips and missions of the app 1.2.3 (a4019f5), read f
 
 for (const lang of ['ko', 'ja', 'en']) test(`${lang}: built app page and archive still show 1.2.3`, () => {
   const landing = read(`dist/${lang}/apps/pipi-bridge/index.html`);
-  assert.match(landing, /iOS v1\.2\.3<\/span>/);
+  assert.match(landing, /v1\.2\.4<\/span>/);
   for (const f of bridge.content[lang].features) assert.ok(landing.includes(f.desc.replace(/'/g, '&#39;')) || landing.includes(f.desc), f.title);
   const archive = read(`dist/${lang}/archive/index.html`);
   assert.match(archive, /data-event-id="pipi-bridge-shared-1\.2\.3"[^>]*data-platform="ios android"/);
