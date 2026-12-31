@@ -1,0 +1,38 @@
+{
+  "observedAt": "2026-12-31",
+  "scope": "Public Korean, Japanese and US Google Play listings of one app, read on 2026-12-31 at 10:02 KST. The date is the listing update date Google Play shows, not a rollout timestamp. The public listing does not show a build number. Release notes are quoted as published in each language.",
+  "releases": {
+    "gathering-scroll-android-140-20261231": {
+      "app": "gathering-scroll",
+      "platform": "android",
+      "version": "1.4.0",
+      "markets": {
+        "KR": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=KR&hl=ko",
+          "name": "한 폭: 그림일기 엽서",
+          "version": "1.4.0",
+          "listingUpdated": "2026-12-31",
+          "source": "play-public-listing",
+          "releaseNotes": "그날의 물건을 이제 손가락으로 직접 만들 수 있어요.\n· 종이오리기: 접은 종이를 몇 번 오려 펼쳐요.\n· 가몬: 꽃잎 하나만 그으면 문양 하나가 돼요.\n· 청백 타일: 그릇에 붓질 몇 번, 가마에 구우면 완성이에요.\n· 모임 한 폭의 손님에게도 하나씩 만들어 줄 수 있어요.\n· 저장한 엽서와 완성한 모임에 쓴 작품은 기록을 옮길 때 함께 가요.\n· 저장하지 못했을 때의 안내를 정확하게 하고, 큰 글자에서 확인창을 읽기 좋게 다듬었어요."
+        },
+        "JP": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=JP&hl=ja",
+          "name": "一幅 — 絵日記はがき",
+          "version": "1.4.0",
+          "listingUpdated": "2026-12-31",
+          "source": "play-public-listing",
+          "releaseNotes": "その日の物を、自分の指で作れるようになりました。\n・剪紙：折った紙を何度か切って、ひらきます。\n・家紋：花びらをひとつ描くだけで、紋がひとつ。\n・青い絵タイル：器に筆を数回、窯で焼いて仕上げます。\n・「集いの一幅」のひとりひとりにも作れます。\n・保存した絵はがきと完成した集いの一幅に使った作品は、記録を新しい端末に移すときも一緒です。\n・保存できなかったときの案内を正確にし、大きな文字でも確認の画面を読みやすくしました。"
+        },
+        "US": {
+          "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gathering&gl=US&hl=en",
+          "name": "Hanpok: Picture Diary Postcard",
+          "version": "1.4.0",
+          "listingUpdated": "2026-12-31",
+          "source": "play-public-listing",
+          "releaseNotes": "Now you can make the day's thing with your own finger.\n• Paper-cut: snip a folded sheet a few times and open it up.\n• Kamon: draw one petal and a whole crest comes round.\n• Blue tiles: brush a few strokes on a pot and fire it.\n• Make one for each guest of a gathering scroll, too.\n• Pieces on saved postcards and finished gathering scrolls go along when you move your records to a new phone.\n• Clearer words where something could not be saved, and dialogs that read well with large text."
+        }
+      },
+      "notesSummary": "세 그림체(종이오리기, 가몬, 청백 타일)에서 그날의 물건을 손가락으로 직접 만들 수 있음. 모임 한 폭의 손님에게도 만들 수 있고, 저장한 엽서와 완성한 모임에 쓴 작품은 기록을 옮길 때 함께 감. 저장하지 못했을 때의 안내와 큰 글자에서의 확인창을 고침."
+    }
+  }
+}

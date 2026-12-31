@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {apps,liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
 import supplemental from '../public/archive-additional-releases-20261202.json' with {type:'json'};
@@ -489,7 +490,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    }
    continue;
   }
-  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-hanpok-134-20261228.json','/archive-spend-android-101-20261228.json','/archive-bp-android-114-20261229.json','/archive-legion-android-130-20261225.json','/archive-hello-android-112-20261224.json','/archive-hello-android-113-20261226.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json','/archive-dream-android-111-20261228.json','/archive-legion-android-140-20261225.json','/archive-legion-android-150-20261228.json','/archive-legion-android-160-20261229.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-store-check-20261219.json','/archive-store-check-20261220.json','/archive-store-check-20261223.json','/archive-hanpok-120-20261223.json','/archive-hanpok-130-20261224.json','/archive-hanpok-131-20261224.json','/archive-hanpok-132-20261225.json','/archive-hanpok-133-20261225.json','/archive-hanpok-134-20261228.json','/archive-hanpok-140-20261231.json','/archive-spend-android-101-20261228.json','/archive-bp-android-114-20261229.json','/archive-legion-android-130-20261225.json','/archive-hello-android-112-20261224.json','/archive-hello-android-113-20261226.json','/archive-dream-android-101-20261223.json','/archive-dream-android-110-20261224.json','/archive-dream-android-111-20261228.json','/archive-legion-android-140-20261225.json','/archive-legion-android-150-20261228.json','/archive-legion-android-160-20261229.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id], kr=r.markets.KR;
    assert.equal(e.source,'public-store');
@@ -957,9 +958,9 @@ test('KanaSprout 1.1.2: one card for identical store notes, each store with its 
  assert.match(ios.summary.ko,/그림책/);assert.match(ios.summary.ja,/絵本/);assert.doesNotMatch(ios.summary.en,/book/i);
 });
 
-test('Hanpok has its eight public releases, Android only, under the name each one was published with',()=>{
+test('Hanpok has its nine public releases, Android only, under the name each one was published with',()=>{
  const mine=publicArchiveEvents.filter(e=>e.app==='gathering-scroll');
- assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.3.4','2026-12-28'],['android','1.3.2','2026-12-25'],['android','1.3.3','2026-12-25'],['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
+ assert.deepEqual(mine.map(e=>[e.platform,e.version,e.publication.date]),[['android','1.4.0','2026-12-31'],['android','1.3.4','2026-12-28'],['android','1.3.2','2026-12-25'],['android','1.3.3','2026-12-25'],['android','1.3.0','2026-12-24'],['android','1.3.1','2026-12-24'],['android','1.2.0','2026-12-23'],['android','1.1.0','2026-12-22'],['android','1.0.0','2026-11-19']]);
  // Only new weeks change, in 1.2.0 the quilt and in 1.3.0 every style; both records say earlier postcards stay as they were.
  for(const [lang,kept] of Object.entries({ko:/이미 만든 엽서는 그대로/,ja:/これまでの絵はがきはそのまま/,en:/postcards you already have stay as they are/})) for(const e of mine.filter(e=>['1.2.0','1.3.0'].includes(e.version))) assert.match(e.summary[lang],kept,lang+' '+e.version);
  assert.ok(liveApps.some(a=>a.slug==='gathering-scroll'&&!a.stores.ios));
@@ -985,7 +986,8 @@ test('Hanpok has its eight public releases, Android only, under the name each on
  // No two versions share their notes, in any language; and 1.3.4's are the ones about the age range.
  const notes=[...Object.values(first.releaseNotes),...mine.filter(e=>e.version!=='1.0.0').flatMap(e=>Object.values(JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id].markets).map(m=>m.releaseNotes))];
  assert.equal(new Set(notes).size,mine.length*3);
- for(const e of mine.filter(e=>e.version!=='1.0.0')) assert.equal(/age range/.test(JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id].markets.US.releaseNotes),e.version==='1.3.4',e.version);
+ const notesOf=e=>e.version==='1.0.0'?first.releaseNotes:Object.fromEntries(Object.entries({ko:'KR',ja:'JP',en:'US'}).map(([lang,region])=>[lang,JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id].markets[region].releaseNotes]));
+ for(const [lang,age] of Object.entries({ko:/연령대/,ja:/年齢層/,en:/age range/})) for(const e of mine) assert.equal(age.test(notesOf(e)[lang]),e.version==='1.3.4',lang+' '+e.version);
  const names={ko:['한 폭: 그림일기 엽서','모임 한 폭'],ja:['一幅 — 絵日記はがき','集いの一幅'],en:['Hanpok: Picture Diary Postcard','Gathering Scroll']};
  for(const [lang,[name,former]] of Object.entries(names)) {
   assert.ok(mine.at(-1).summary[lang].includes(former),lang+' first release keeps its old name');
@@ -996,6 +998,27 @@ test('Hanpok has its eight public releases, Android only, under the name each on
   assert.ok(button.includes(`aria-label="${name}"`),lang);
   assert.match(button,new RegExp(`<span[^>]*>${name.split(/[:]| — /)[0]}</span>`),lang);
  }
+});
+test('Hanpok 1.4.0: three of the nine styles, what moves to a new phone, and the new picture in its own language',()=>{
+ const e=publicArchiveEvents.find(e=>e.id==='gathering-scroll-android-140-20261231'), {markets}=JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id];
+ const told={
+  ko:{region:'KR',crafts:[/종이오리기/,/가몬/,/청백 타일/],three:/^세 가지 그림체/,intro:/아홉 가지 그림체 중 세 가지/,shot:/^세 가지 그림체/,moves:/저장한 엽서와 완성한 모임/,all:/모든 그림체|아홉 가지 (모두|그림체에서)/},
+  ja:{region:'JP',crafts:[/剪紙/,/家紋/,/青い絵タイル/],three:/^三つの画風/,intro:/九つの画風のうち三つ/,shot:/^三つの画風/,moves:/保存した絵はがきと完成した集いの一幅/,all:/すべての画風|九つの画風(すべて|で)/},
+  en:{region:'US',crafts:[/paper-cut/i,/kamon/i,/blue tiles/i],three:/^Three of the styles/,intro:/three of the nine styles/,shot:/^Three of the styles/,moves:/saved postcards and finished (gathering )?scrolls/,all:/(all|every|each)( of the)? (nine )?styles?/i},
+ };
+ const pictures=new Set();
+ for(const [lang,t] of Object.entries(told)) {
+  // The card says what the published notes say: the three crafts, and that only pieces in use go along.
+  for(const text of [markets[t.region].releaseNotes,e.summary[lang]]) {for(const craft of t.crafts) assert.match(text,craft,lang);assert.match(text,t.moves,lang);}
+  assert.match(e.summary[lang],t.three,lang);assert.doesNotMatch(e.title[lang]+e.summary[lang],t.all,lang);
+  const landing=apps['gathering-scroll'].content[lang], shot=landing.shots[2];
+  assert.equal(shot.file,'handmade-140',lang);assert.match(shot.desc,t.shot,lang);assert.match(landing.lede,t.intro,lang);
+  const shown=[...read(`dist/${lang}/apps/gathering-scroll/index.html`).matchAll(/<img class="app-shot-img" src="([^"]*)"/g)].map(m=>m[1]);
+  assert.deepEqual(shown,landing.shots.map(s=>`/assets/apps/gathering-scroll/${lang}/${s.file}.webp`),lang);
+  pictures.add(createHash('sha256').update(readFileSync(new URL(`../public${shown[2]}`,import.meta.url))).digest('hex'));
+ }
+ assert.equal(pictures.size,3,'each language has a picture of its own');
+ assert.doesNotMatch(apps['gathering-scroll'].content.en.features.map(f=>f.desc).join(' '),/Save everything/);
 });
 // 2026-12-24: a Focus iOS release was filed under pipi-bp, so BP Diary showed a voyage game it never had.
 test('every archive record links to the store page of the app it is filed under',()=>{
