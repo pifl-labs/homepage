@@ -21,8 +21,9 @@ test('the app pages carry the public version and day of each store', () => {
   for (const [slug, store, version, android] of [['pipi-focus', focus132, '1.3.2', '2026-12-29'], ['pipi-word-voyage', voyage154, '1.5.4', '2026-12-30']]) {
     const { release } = apps[slug];
     assert.deepEqual([release.ios.version, release.ios.updated], [version, store.ios.KR.dateKST], slug);
-    assert.deepEqual([release.android.version, release.android.updated], [version, android], slug);
     assert.equal(store.android.playConsole.publishedKST.slice(0, 10), android, slug);
+    if (slug === 'pipi-word-voyage') continue; // Android moved on to 1.5.6 on Dec 31: voyage-156-public.test.mjs
+    assert.deepEqual([release.android.version, release.android.updated], [version, android], slug);
     assert.equal(displayVersion(apps[slug]), version, slug);
   }
 });
@@ -97,7 +98,7 @@ test('public files carry no personal path, address or review detail', () => {
 });
 
 for (const lang of Object.keys(langs)) test(`${lang}: built pages show the new versions and their archive cards`, () => {
-  for (const [slug, version] of [['pipi-focus', '1.3.2'], ['pipi-word-voyage', '1.5.4']]) {
+  for (const [slug, version] of [['pipi-focus', '1.3.2']]) {
     assert.equal(read(`dist/${lang}/apps/${slug}/index.html`).match(/<span class="app-rel-ver"[^>]*>([^<]*)<\/span>/)[1], `v${version}`, slug);
   }
   const archive = read(`dist/${lang}/archive/index.html`);

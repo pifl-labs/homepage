@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "f0f354e8bfa14ef21d771a5a3521b6ae7143498571520fb259558ec1b8ab3ca3",
+    "afterSHA256": "574a365c972dbb6102b400e5e5648c6e42ca9c726b92cccd89038dd0b8357cad",
+    "deltas": [
+      {
+        "old": "    // 1.5.4 on both stores: public/archive-voyage-154-20261230.json\n    ios: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },\n    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },",
+        "new": "    // iOS 1.5.4: public/archive-voyage-154-20261230.json. Android 1.5.6: public/archive-voyage-android-156-20261231.json\n    ios: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },\n    // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.\n    android: { version: '1.5.6', updated: '2026-12-31', checkedAt: '2026-12-31' },"
+      }
+    ]
+  }
+}
