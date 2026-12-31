@@ -1153,11 +1153,11 @@ const gathering140Event = (() => {
   id,app,platform,version,kind:'released',source:'public-store',
   url:markets.KR.url,date,observedAt:hanpok140.observedAt,region:archivedMarkets(markets),
   publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
-  title:l('그날의 물건을 손가락으로 직접 만들어요','その日の物を、自分の指で作れます','Make the day’s thing with your own finger'),
+  title:l('그날의 물건을 손가락으로 직접 만들어요','その日の物を、自分の指で作れます','Make the day’s piece yourself'),
   summary:l(
    '세 가지 그림체에서 할 수 있어요. 종이오리기는 접은 종이를 오려 펼치고, 가몬은 꽃잎 하나만 그으면 문양이 돼요. 청백 타일은 그릇에 붓질한 뒤 가마에 구워요. 모임 한 폭의 손님에게도 하나씩 만들어 줄 수 있어요. 저장한 엽서와 완성한 모임에 쓴 작품은 기록을 옮길 때 함께 가요.',
    '三つの画風でできます。剪紙は折った紙を切ってひらき、家紋は花びらをひとつ描くだけで紋になります。青い絵タイルは器に筆で描いて、窯で焼きます。「集いの一幅」のひとりひとりにも作れます。保存した絵はがきと完成した集いの一幅に使った作品は、記録を移すときも一緒です。',
-   'Three of the styles let you do it. Snip folded paper and open it into a paper-cut, draw one petal for a whole kamon crest, or brush a pot and fire it for the blue tiles. You can make one for each guest of a gathering scroll, too. Pieces on saved postcards and finished scrolls go along when you move your records.',
+   'Three of the styles let you do it. Snip folded paper and open it into a paper-cut, draw one petal for a whole kamon crest, or paint a pot and fire it for the blue tiles. You can make one for each guest of a gathering scroll, too. Pieces on saved postcards and finished scrolls go along when you move your records.',
   ),
   contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok140.observedAt,url:'/archive-hanpok-140-20261231.json'},
  };

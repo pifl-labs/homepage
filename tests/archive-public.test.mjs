@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {apps,liveApps,displayVersion,releaseVersionLabel,releaseRows,latestUpdate} from '../src/data/apps.ts';
 import supplemental from '../public/archive-additional-releases-20261202.json' with {type:'json'};
@@ -997,6 +998,27 @@ test('Hanpok has its nine public releases, Android only, under the name each one
   assert.ok(button.includes(`aria-label="${name}"`),lang);
   assert.match(button,new RegExp(`<span[^>]*>${name.split(/[:]| — /)[0]}</span>`),lang);
  }
+});
+test('Hanpok 1.4.0: three of the nine styles, what moves to a new phone, and the new picture in its own language',()=>{
+ const e=publicArchiveEvents.find(e=>e.id==='gathering-scroll-android-140-20261231'), {markets}=JSON.parse(read('public'+e.contentEvidence.url)).releases[e.id];
+ const told={
+  ko:{region:'KR',crafts:[/종이오리기/,/가몬/,/청백 타일/],three:/^세 가지 그림체/,intro:/아홉 가지 그림체 중 세 가지/,shot:/^세 가지 그림체/,moves:/저장한 엽서와 완성한 모임/,all:/모든 그림체|아홉 가지 (모두|그림체에서)/},
+  ja:{region:'JP',crafts:[/剪紙/,/家紋/,/青い絵タイル/],three:/^三つの画風/,intro:/九つの画風のうち三つ/,shot:/^三つの画風/,moves:/保存した絵はがきと完成した集いの一幅/,all:/すべての画風|九つの画風(すべて|で)/},
+  en:{region:'US',crafts:[/paper-cut/i,/kamon/i,/blue tiles/i],three:/^Three of the styles/,intro:/three of the nine styles/,shot:/^Three of the styles/,moves:/saved postcards and finished (gathering )?scrolls/,all:/(all|every|each)( of the)? (nine )?styles?/i},
+ };
+ const pictures=new Set();
+ for(const [lang,t] of Object.entries(told)) {
+  // The card says what the published notes say: the three crafts, and that only pieces in use go along.
+  for(const text of [markets[t.region].releaseNotes,e.summary[lang]]) {for(const craft of t.crafts) assert.match(text,craft,lang);assert.match(text,t.moves,lang);}
+  assert.match(e.summary[lang],t.three,lang);assert.doesNotMatch(e.title[lang]+e.summary[lang],t.all,lang);
+  const landing=apps['gathering-scroll'].content[lang], shot=landing.shots[2];
+  assert.equal(shot.file,'handmade-140',lang);assert.match(shot.desc,t.shot,lang);assert.match(landing.lede,t.intro,lang);
+  const shown=[...read(`dist/${lang}/apps/gathering-scroll/index.html`).matchAll(/<img class="app-shot-img" src="([^"]*)"/g)].map(m=>m[1]);
+  assert.deepEqual(shown,landing.shots.map(s=>`/assets/apps/gathering-scroll/${lang}/${s.file}.webp`),lang);
+  pictures.add(createHash('sha256').update(readFileSync(new URL(`../public${shown[2]}`,import.meta.url))).digest('hex'));
+ }
+ assert.equal(pictures.size,3,'each language has a picture of its own');
+ assert.doesNotMatch(apps['gathering-scroll'].content.en.features.map(f=>f.desc).join(' '),/Save everything/);
 });
 // 2026-12-24: a Focus iOS release was filed under pipi-bp, so BP Diary showed a voyage game it never had.
 test('every archive record links to the store page of the app it is filed under',()=>{

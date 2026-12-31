@@ -1,7 +1,7 @@
 {
   "src/data/apps.ts": {
     "beforeSHA256": "b97866b35133bd579bebe57c3faa46a53e59791588355360e85feabae8aadf5e",
-    "afterSHA256": "3be8d81b0371f29a6b967105c9af77f1e5740535b50098b4a79068cd59327798",
+    "afterSHA256": "f0f354e8bfa14ef21d771a5a3521b6ae7143498571520fb259558ec1b8ab3ca3",
     "deltas": [
       {
         "old": "  // Android only. 1.3.4: public/archive-hanpok-134-20261228.json; first production date: public/archive-gathering-android-100-20261120.json.\n  release: { android: { version: '1.3.4', updated: '2026-12-28', checkedAt: '2026-12-28' }, since: '2026-11-19', checkedAt: '2026-12-28' },",
@@ -9,7 +9,7 @@
       },
       {
         "old": "착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 여럿이 모인 날에는 그림 한 폭을 함께 만들어 한 부씩",
-        "new": "착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 만들고 싶은 날엔 손가락으로 직접 만들어 넣을 수도 있어요. 여럿이 모인 날에는 그림 한 폭을 함께 만들어 한 부씩"
+        "new": "착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 아홉 가지 그림체 중 세 가지에서는 그날의 물건을 손가락으로 직접 만들 수도 있어요. 여럿이 모인 날에는 그림 한 폭을 함께 만들어 한 부씩"
       },
       {
         "old": "        { file: 'pick-130',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },",
@@ -21,7 +21,7 @@
       },
       {
         "old": "枚届きます。絵が描けなくても、長い文章を書かなくても大丈夫。みんなで集まった日は、一枚の絵にまとめて、ひとりに一枚ずつ渡",
-        "new": "枚届きます。絵が描けなくても、長い文章を書かなくても大丈夫。作りたい日には、指でひとつ作って載せることもできます。みんなで集まった日は、一枚の絵にまとめて、ひとりに一枚ずつ渡"
+        "new": "枚届きます。絵が描けなくても、長い文章を書かなくても大丈夫。九つの画風のうち三つでは、その日の物を指で作って載せることもできます。みんなで集まった日は、一枚の絵にまとめて、ひとりに一枚ずつ渡"
       },
       {
         "old": "        { file: 'pick-130',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },",
@@ -32,16 +32,16 @@
         "new": "のときは、記録をファイル一つに保存して新しい端末に移せます。はじめから入っている絵はあらかじめ用意したもので、端末上でAIが絵を描くことはありません。' },"
       },
       {
-        "old": "No drawing and no long entries. On a day you spend together,",
-        "new": "No drawing and no long entries needed, though you can make a piece with your own finger when you want to. On a day you spend together,"
+        "old": "rrives in the app. No drawing and no long entries. On a day you spend together,",
+        "new": "rrives in the app. No drawing or long entries required. In three of the nine styles, you can also make the day’s piece yourself. On a day you spend together,"
       },
       {
         "old": "        { file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },",
         "new": "        { file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },\n        { file: 'handmade-140',  label: 'Make one yourself',         desc: 'Three of the styles let you make the piece: snip folded paper and open it, draw one petal for a whole crest, or paint a pot and fire it.' },"
       },
       {
-        "old": " bring it to the new one. The art was prepared in advance; nothing is generated on your phone.' },",
-        "new": " bring it to the new one. The built-in art was prepared in advance; nothing is drawn by AI on your phone.' },"
+        "old": "e them. Changing phones? Save everything to one file and bring it to the new one. The art was prepared in advance; nothing is generated on your phone.' },",
+        "new": "e them. Changing phones? Save your records to one file and bring it to the new one. The built-in art was prepared in advance; nothing is drawn by AI on your phone.' },"
       }
     ]
   }

@@ -1696,7 +1696,7 @@ const gathering: AppMeta = {
   content: {
     ko: {
       tagline: '하루에 기분\u00a0하나, 물건\u00a0하나.\n일주일이면 그림엽서\u00a0한\u00a0장.',
-      lede: '오늘 기분을 고르고, 오늘을 닮은 물건을 하나 올려요. 한 주가 끝나면 앱에 그림엽서 한 장이 도착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 만들고 싶은 날엔 손가락으로 직접 만들어 넣을 수도 있어요. 여럿이 모인 날에는 그림 한 폭을 함께 만들어 한 부씩 나눠 가져요.',
+      lede: '오늘 기분을 고르고, 오늘을 닮은 물건을 하나 올려요. 한 주가 끝나면 앱에 그림엽서 한 장이 도착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 아홉 가지 그림체 중 세 가지에서는 그날의 물건을 손가락으로 직접 만들 수도 있어요. 여럿이 모인 날에는 그림 한 폭을 함께 만들어 한 부씩 나눠 가져요.',
       metaDesc: '하루에 기분 하나와 물건 하나를 고르면 일주일이 그림엽서 한 장이 되는 그림일기. 여럿이 모인 날에는 그림 한 폭을 함께 만들어요. 광고·계정·인앱 결제 없이 무료. Android.',
       shotsTitle: '일주일이 엽서가 되기까지',
       featuresTitle: '이렇게 써요',
@@ -1721,7 +1721,7 @@ const gathering: AppMeta = {
     },
     ja: {
       tagline: '一日に気分ひとつ、物ひとつ。\n一週間で絵はがき一枚。',
-      lede: '今日の気分を選んで、今日に似合う物をひとつ置きます。週が終わると、アプリに絵はがきが一枚届きます。絵が描けなくても、長い文章を書かなくても大丈夫。作りたい日には、指でひとつ作って載せることもできます。みんなで集まった日は、一枚の絵にまとめて、ひとりに一枚ずつ渡せます。',
+      lede: '今日の気分を選んで、今日に似合う物をひとつ置きます。週が終わると、アプリに絵はがきが一枚届きます。絵が描けなくても、長い文章を書かなくても大丈夫。九つの画風のうち三つでは、その日の物を指で作って載せることもできます。みんなで集まった日は、一枚の絵にまとめて、ひとりに一枚ずつ渡せます。',
       metaDesc: '一日に気分と物をひとつずつ選ぶと、一週間が一枚の絵はがきになる絵日記。みんなで集まった日も、一枚の絵に。広告・アカウント・アプリ内課金なしで無料。Android用。',
       shotsTitle: '絵はがきになるまで',
       featuresTitle: '使い方',
@@ -1746,7 +1746,7 @@ const gathering: AppMeta = {
     },
     en: {
       tagline: 'One mood, one thing a day.\nEvery week, a\u00a0postcard.',
-      lede: 'Pick how today felt, then one thing that stands for it. When the week ends, a picture postcard arrives in the app. No drawing and no long entries needed, though you can make a piece with your own finger when you want to. On a day you spend together, make one picture for the group and give each person a copy.',
+      lede: 'Pick how today felt, then one thing that stands for it. When the week ends, a picture postcard arrives in the app. No drawing or long entries required. In three of the nine styles, you can also make the day’s piece yourself. On a day you spend together, make one picture for the group and give each person a copy.',
       metaDesc: 'A picture diary for Android: pick one mood and one thing a day, and your week becomes a picture postcard. Make one picture for a gathering, too. Free, no ads, no account.',
       shotsTitle: 'How a week becomes a postcard',
       featuresTitle: 'How it works',
@@ -1766,7 +1766,7 @@ const gathering: AppMeta = {
         { icon: 'fa-calendar-day',       title: 'One square a day',          desc: 'Pick a mood and a thing, and the day is filled in. Missed one? Add it later or leave it empty; the postcard still comes. Get a reminder every day, or only when a postcard arrives.' },
         { icon: 'fa-envelope-open-text', title: 'Send it or keep it',        desc: 'Send a postcard as a picture or save it to your photos. It is postcard size (100 × 148 mm), so you can print it at home. Like one? Have it come back to you a year later.' },
         { icon: 'fa-users',              title: 'One picture for a gathering', desc: 'For a farewell, a retirement, a wedding or a birthday. The limit is 8 to 12 people, depending on the style. Each person picks a symbol, adds a name and a line, and gets a numbered copy. You can keep that day as a square in your own week, too.' },
-        { icon: 'fa-lock',               title: 'Kept on your phone',        desc: 'Your diary and group pictures are saved on your phone and leave the app only when you send or save them. Your own device backup may include them. Changing phones? Save everything to one file and bring it to the new one. The built-in art was prepared in advance; nothing is drawn by AI on your phone.' },
+        { icon: 'fa-lock',               title: 'Kept on your phone',        desc: 'Your diary and group pictures are saved on your phone and leave the app only when you send or save them. Your own device backup may include them. Changing phones? Save your records to one file and bring it to the new one. The built-in art was prepared in advance; nothing is drawn by AI on your phone.' },
       ],
     },
   },
