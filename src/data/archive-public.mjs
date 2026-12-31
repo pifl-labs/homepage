@@ -81,6 +81,7 @@ import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' wit
 import lateDec24 from '../../public/archive-late-releases-20261224.json' with {type:'json'};
 import haruDec29 from '../../public/archive-haru-releases-20261229.json' with {type:'json'};
 import haruDec31 from '../../public/archive-haru-releases-20261231.json' with {type:'json'};
+import sky130ios from '../../public/archive-sky-ios-130-20261231.json' with {type:'json'};
 import auditDec30 from '../../public/archive-company-audit-20261230.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
@@ -989,6 +990,8 @@ const lateDec24Events = storedReleaseEvents(lateDec24,'/archive-late-releases-20
 const haruDec29Events = storedReleaseEvents(haruDec29,'/archive-haru-releases-20261229.json');
 // Haru 1.7.0 on the App Store; the Android record of the same version is in the Dec 30 audit.
 const haruDec31Events = storedReleaseEvents(haruDec31,'/archive-haru-releases-20261231.json');
+// Skylayer 1.3.0 on the App Store; the Android record of the same version is in the Dec 30 audit.
+const sky130Events = storedReleaseEvents(sky130ios,'/archive-sky-ios-130-20261231.json');
 const auditDec30Events = storedReleaseEvents(auditDec30,'/archive-company-audit-20261230.json');
 
 // KanaSprout 1.1.2: sounds only. Both stores published the same notes; each record keeps its own date and source.
@@ -1599,6 +1602,7 @@ export const publicArchiveEvents = [
  ...focus132Events,
  ...focus131Events,
  ...auditDec30Events,
+ ...sky130Events,
  ...haruDec31Events,
  ...haruDec29Events,
  ...hello114Events,
