@@ -47,7 +47,7 @@ test('27 observation records retain independent public URLs, versions and date s
   const actual=archiveEvents.find(a=>a.id===e.id);assert.equal(actual.timeBasis,'observation-date');
   for(const lang of ['ko','ja','en'])assert.ok(e.summary[lang]&&e.title[lang]);
  }
- assert.deepEqual([...archiveApps].sort(),Object.keys(apps).filter(slug=>!['haru','gathering-scroll','pipi-habit','starbreak'].includes(slug)).sort());
+ assert.deepEqual([...archiveApps].sort(),Object.keys(apps).filter(slug=>!['haru','gathering-scroll','pipi-habit','starbreak','snapdrill'].includes(slug)).sort());
  for(const slug of ['pipi-spend','pipi-bp','pipi-dream'])assert.ok(archiveEvents.some(e=>e.app===slug&&e.platform==='android'));
 });
 test('archive adds to the prior 41 records without manufacturing releases for the upcoming app',()=>{

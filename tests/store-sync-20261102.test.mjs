@@ -19,8 +19,8 @@ const packages = { 'pipi-focus': 'focus', 'pipi-draw': 'draw', 'pipi-word-voyage
 
 test('the dated receipt preserves fourteen observed products; the later Spend entry has separate evidence', () => {
   assert.equal(current.length, 14);
-  assert.deepEqual(new Set([...current.map(a=>a.slug),'pipi-spend','pipi-bp','pipi-dream','haru','gathering-scroll','pipi-habit','starbreak']), new Set(appList.map(a=>a.slug)));
-  assert.equal(appList.length,21);
+  assert.deepEqual(new Set([...current.map(a=>a.slug),'pipi-spend','pipi-bp','pipi-dream','haru','gathering-scroll','pipi-habit','starbreak','snapdrill']), new Set(appList.map(a=>a.slug)));
+  assert.equal(appList.length,22);
   for (const seen of current) {
     assert.equal(seen.observedAt, receipt.observedAt);
     assert.deepEqual(Object.keys(seen.android).sort(), [...langs].sort(), `${seen.slug}: three Play locales`);
@@ -130,6 +130,6 @@ test('dated unlisted accounts remain unpublished unless separate later public ev
       assert.equal(later.apps.length,3);assert.ok(later.apps.every(x=>x.status===200&&new URL(x.url).searchParams.get('id')===extra.bundleId));
       assert.equal(appList.find(a=>a.slug==='pipi-spend').stores.ios,undefined);
       assert.equal(new URL(appList.find(a=>a.slug==='pipi-spend').stores.android).searchParams.get('id'),extra.bundleId);
-    }else if(extra.bundleId==='com.pifl.pipi.habit'){assert.equal(currentAndroid('pipi-habit').package,extra.bundleId);assert.equal(appList.find(a=>a.slug==='pipi-habit').stores.ios,undefined);}else assert.equal(appList.some((a) => a.stores.android?.endsWith(`id=${extra.bundleId}`)), false);
+    }else if(extra.bundleId==='com.pifl.pipi.habit'){assert.equal(currentAndroid('pipi-habit').package,extra.bundleId);assert.equal(appList.find(a=>a.slug==='pipi-habit').stores.ios,undefined);}else if(extra.bundleId==='com.pifl.pipi.drill'){assert.equal(currentAndroid('snapdrill').package,extra.bundleId);assert.equal(appList.find(a=>a.slug==='snapdrill').stores.ios,undefined);}else assert.equal(appList.some((a) => a.stores.android?.endsWith(`id=${extra.bundleId}`)), false);
   }
 });

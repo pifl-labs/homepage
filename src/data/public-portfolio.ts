@@ -34,5 +34,5 @@ export const exactIosPublicProducts = Object.freeze([haru100Evidence.markets.KR.
 // separately verified public listings extend it without changing its date
 // (Haru: public/archive-haru-android-10-20261213.json, docs/release/haru-store-20261222.json;
 // Hanpok, formerly Gathering Scroll: public/archive-gathering-android-100-20261120.json, archive-store-check-20261223.json).
-export const laterAndroidPublicProducts = Object.freeze(['com.pifl.pipi.legion', 'com.pifl.pipi.haru', 'com.pifl.pipi.gathering', 'com.pifl.pipi.habit', 'com.pifl.pipi.gullshoal']);
+export const laterAndroidPublicProducts = Object.freeze(['com.pifl.pipi.legion', 'com.pifl.pipi.haru', 'com.pifl.pipi.gathering', 'com.pifl.pipi.habit', 'com.pifl.pipi.gullshoal', 'com.pifl.pipi.drill']);
 export const verifiedPublicAppCount = new Set([...publicPortfolioEvidence.packages, ...laterAndroidPublicProducts, ...exactIosPublicProducts]).size;
