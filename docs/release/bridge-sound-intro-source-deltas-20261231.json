@@ -1,0 +1,20 @@
+{
+ "src/data/apps.ts": {
+  "beforeSHA256": "920b19b80fbae94b136fa550367b5f4122d674ee4231d1b7d9bee882774ba4c0",
+  "afterSHA256": "6f762a2164ef43210c4db572b824c66aa761338c6c9460447392eb87c87b80f5",
+  "deltas": [
+   {
+    "old": "300개 학습 목표의 한국어 음성을 앱에 담아, 인터넷 없이도 발음을 들려줍니다.",
+    "new": "300개 학습 목표의 한국어 음성을 앱에 담아, 인터넷 없이도 발음을 들려줍니다. 놀이 게임에서는 짧은 효과음이 나오지만, 한국어 음성과 겹치지 않습니다."
+   },
+   {
+    "old": "300の学習目標すべての韓国語音声をアプリに収録。ネットがなくても発音を聞けます。",
+    "new": "300の学習目標すべての韓国語音声をアプリに収録。ネットがなくても発音を聞けます。「あそぶ」のゲームには短い効果音がありますが、韓国語の音声が流れている間は鳴りません。"
+   },
+   {
+    "old": "Korean audio for all 300 learning goals ships inside the app, so pronunciation works offline.",
+    "new": "Korean audio for all 300 learning goals ships inside the app, so pronunciation works offline. The app’s games have short sound effects, but never over the Korean voice."
+   }
+  ]
+ }
+}

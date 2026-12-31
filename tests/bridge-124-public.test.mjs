@@ -7,7 +7,7 @@ import { publicArchiveEvents } from '../src/data/archive-public.mjs';
 import { matchesRecord } from '../public/archive-filters.mjs';
 
 // Korean Bridge 1.2.4 (33) is public on Google Play (Play Console: production, published 2026-12-26 17:12 KST).
-// The App Store still serves 1.2.3, so nothing on the site may give iOS this version.
+// The App Store has served 1.2.4 since 2026-12-29 (see public/archive-company-audit-20261230.json), so both platforms share one card.
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const receipt = read('public/archive-bridge-android-124-20261227.json');
 const { observedAt, android } = JSON.parse(receipt);
@@ -54,8 +54,24 @@ test('the card says only what the store notes say, with their limits', () => {
   for (const [lang, games] of Object.entries({ ko: ['메아리 북', '소리 우체국', '한글 소리 레일'], ja: ['まねっこドラム', 'ことばの郵便局', 'ハングル音レール'], en: ['Echo Drums', 'Sound Post Office', 'Hangul Sound Rail'] })) for (const g of games) assert.ok(android.releaseNotes[lang].includes(g), g);
 });
 
-test('the existing introduction does not imply new platform-only behavior', () => {
-  for (const lang of Object.keys(markets)) assert.doesNotMatch(JSON.stringify(bridge.content[lang]), /효과음|연령대|効果音|年齢層|sound effect|age range/i, lang);
+// Both stores have the sound effects of 1.2.4, so the introduction may name them: once, in the audio card, with their limit.
+// The store age check is a legal duty in some regions, not a feature, so the introduction stays silent about it.
+const soundSentences = {
+  ko: '놀이 게임에서는 짧은 효과음이 나오지만, 한국어 음성과 겹치지 않습니다.',
+  ja: '「あそぶ」のゲームには短い効果音がありますが、韓国語の音声が流れている間は鳴りません。',
+  en: 'The app’s games have short sound effects, but never over the Korean voice.',
+};
+const count = (text, part) => text.split(part).length - 1;
+
+test('the introduction names the sound effects once, next to the Korean audio, and not the age check', () => {
+  for (const lang of Object.keys(markets)) {
+    const intro = JSON.stringify(bridge.content[lang]);
+    const audio = bridge.content[lang].features.filter((f) => f.icon === 'fa-volume-high');
+    assert.equal(audio.length, 1, lang);
+    assert.ok(audio[0].desc.endsWith(soundSentences[lang]), lang);
+    assert.equal((intro.match(/효과음|効果音|sound effect/gi) ?? []).length, 1, lang);
+    assert.doesNotMatch(intro, /연령대|年齢層|age range|Play games/i, lang);
+  }
 });
 
 for (const lang of Object.keys(markets)) test(`${lang}: built app page, home and archive reflect both 1.2.4 releases`, () => {
@@ -67,4 +83,5 @@ for (const lang of Object.keys(markets)) test(`${lang}: built app page, home and
   assert.match(archive, /data-event-id="pipi-bridge-shared-1\.2\.4"[^>]*data-platform="ios android"/);
   assert.match(archive, /data-event-id="pipi-bridge-shared-1\.2\.3"[^>]*data-platform="ios android"/);
   assert.ok(archive.includes(card.title[lang]));
+  assert.equal(count(landing.replace(/<script[\s\S]*?<\/script>/g, ''), soundSentences[lang]), 1);
 });
