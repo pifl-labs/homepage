@@ -1,4 +1,4 @@
-import {currentIOS,currentAndroid,androidDay,checkedAtFor,expectedRelease,voyage154Store,voyage157Store} from './helpers/release-sync-20261116.mjs';
+import {currentIOS,currentAndroid,androidDay,checkedAtFor,expectedRelease,voyage156IOSStore,voyage157Store} from './helpers/release-sync-20261116.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -8,7 +8,7 @@ const wordVoyage = apps.match(/const wordVoyage: AppMeta = \{([\s\S]*?)\n\};\n\n
 
 test('Word Voyage landing is present and names match both public stores in all locales', () => {
   assert.ok(wordVoyage, 'Word Voyage app metadata must exist');
-  const [ko, ja, en] = ['KR', 'JP', 'US'].map(country => voyage154Store.ios[country].name);
+  const [ko, ja, en] = ['KR', 'JP', 'US'].map(country => voyage156IOSStore.ios[country].name);
   assert.deepEqual([ko, ja, en], ['낱말항해: 한글 단어 퍼즐·초성 퀴즈', 'ハングル航海：韓国語の単語パズル・ゲーム', 'Hangul Voyage—Korean Word Game']);
   assert.deepEqual(['KR', 'JP', 'US'].map(country => voyage157Store.android.publicListing.markets[country].name), [ko, ja, en], 'both stores share one name per language');
   assert.ok(wordVoyage.includes(`  name: '${en}',\n  nameByLang: { ko: '${ko}', ja: '${ja}' },\n  previousName: 'PiPi Word Voyage',`));

@@ -1,0 +1,46 @@
+{
+  "app": "pipi-word-voyage",
+  "observedAt": "2027-01-01",
+  "scope": "Hangul Voyage (pipi-word-voyage) 1.5.6 on the App Store: Apple Lookup for KR, JP and US, read on 2027-01-01 (KST). The release time is the one Apple gives (2027-01-01 07:41 KST). The name and the notes are the same as on Google Play in each language. Apple Lookup carries no build number, so none is recorded.",
+  "ios": {
+    "KR": {
+      "id": "pipi-word-voyage-ios-156-20270101",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "name": "낱말항해: 한글 단어 퍼즐·초성 퀴즈",
+      "version": "1.5.6",
+      "releaseTimestamp": "2026-12-31T22:41:50Z",
+      "dateKST": "2027-01-01",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6788949612&country=kr&entity=software",
+      "storeUrl": "https://apps.apple.com/kr/app/%EB%82%B1%EB%A7%90%ED%95%AD%ED%95%B4-%ED%95%9C%EA%B8%80-%EB%8B%A8%EC%96%B4-%ED%8D%BC%EC%A6%90-%EC%B4%88%EC%84%B1-%ED%80%B4%EC%A6%88/id6788949612",
+      "releaseNotes": "• 새 섬을 5개 깰 때마다 항해 상자가 열려 코인을 받아요. 힌트 없이 5섬을 이어 깨면 코인을 더 드려요.\n• 오늘의 퍼즐로 점수를 모아 메달을 받는 '이번 주 항해'가 생겼어요.\n• 1월 4일에 28일짜리 시즌이 시작돼요. 퍼즐을 푼 날이 쌓이면 휘장과 휠 색을 얻어요.\n• 갑자기 어려워지던 섬을 새 퍼즐로 바꿨어요. 깬 섬 기록은 그대로예요.\n• 설정에 '고대비'를 넣었어요. 글자와 칸이 더 또렷해져요.\n• 항해와 오늘의 퍼즐에서 힌트를 쓰면 그 낱말의 뜻도 보여 드려요.\n• 글자를 빠르게 이을 때 첫 글자가 빠지던 문제를 고쳤어요.",
+      "observedAt": "2026-12-31T22:53:15Z"
+    },
+    "JP": {
+      "id": "pipi-word-voyage-ios-156-20270101",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "name": "ハングル航海：韓国語の単語パズル・ゲーム",
+      "version": "1.5.6",
+      "releaseTimestamp": "2026-12-31T22:41:50Z",
+      "dateKST": "2027-01-01",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6788949612&country=jp&entity=software",
+      "storeUrl": "https://apps.apple.com/jp/app/%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AB%E8%88%AA%E6%B5%B7-%E9%9F%93%E5%9B%BD%E8%AA%9E%E3%81%AE%E5%8D%98%E8%AA%9E%E3%83%91%E3%82%BA%E3%83%AB-%E3%82%B2%E3%83%BC%E3%83%A0/id6788949612",
+      "releaseNotes": "・新しい島を5つクリアするたびに航海の宝箱が開き、コインをもらえます。ヒントを使わずに5島続けてクリアすると、コインをさらにもらえます。\n・今日のパズルで点数をためてメダルを獲得する「今週の航海」を追加しました。\n・1月4日から28日間のシーズンが始まります。パズルを解いた日がたまると、記章とホイールの色をもらえます。\n・急に難しくなっていた島を新しいパズルに替えました。クリアした記録はそのままです。\n・設定に「ハイコントラスト」を追加しました。文字とマスがくっきり見えます。\n・航海と今日のパズルでヒントを使うと、その言葉の意味も表示します。\n・文字を素早くつなぐと最初の文字が抜けることがある問題を直しました。",
+      "observedAt": "2026-12-31T22:53:15Z"
+    },
+    "US": {
+      "id": "pipi-word-voyage-ios-156-20270101",
+      "appId": 6788949612,
+      "bundleId": "com.pifl.pipi.wordvoyage",
+      "name": "Hangul Voyage—Korean Word Game",
+      "version": "1.5.6",
+      "releaseTimestamp": "2026-12-31T22:41:50Z",
+      "dateKST": "2027-01-01",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6788949612&country=us&entity=software",
+      "storeUrl": "https://apps.apple.com/us/app/hangul-voyage-korean-word-game/id6788949612",
+      "releaseNotes": "• A voyage chest with coins opens every 5 new islands. Clear 5 in a row without hints for more.\n• This week's voyage: earn points and medals with the Daily Puzzle.\n• From January 4, days you play in a 28-day season earn a badge and a wheel color.\n• Islands that got hard too suddenly have new puzzles. Your progress is kept.\n• New High contrast option in Settings.\n• Voyage and Daily Puzzle hints also show the word's meaning.\n• Fixed the first letter sometimes being missed when linking fast.",
+      "observedAt": "2026-12-31T22:53:15Z"
+    }
+  }
+}

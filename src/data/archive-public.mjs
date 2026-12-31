@@ -25,6 +25,7 @@ import voyage153 from '../../public/archive-voyage-android-153-20261228.json' wi
 import voyage153ios from '../../public/archive-voyage-ios-153-20261230.json' with {type:'json'};
 import voyage154 from '../../public/archive-voyage-154-20261230.json' with {type:'json'};
 import voyage156 from '../../public/archive-voyage-android-156-20261231.json' with {type:'json'};
+import voyage156ios from '../../public/archive-voyage-ios-156-20270101.json' with {type:'json'};
 import voyage157 from '../../public/archive-voyage-android-157-20270101.json' with {type:'json'};
 import focus131 from '../../public/archive-focus-131-20261230.json' with {type:'json'};
 import focus132 from '../../public/archive-focus-132-20261230.json' with {type:'json'};
@@ -1494,7 +1495,7 @@ const focus131Events = storePair(focus131,'/archive-focus-131-20261230.json',{
 });
 
 // Hangul Voyage 1.5.7 on Google Play: a one-time purchase that removes ads.
-// The App Store still served 1.5.4 that day, so this record is Android only.
+// The App Store served an earlier version when this was read, so this record is Android only.
 const voyage157Event = (() => {
  const {app,observedAt,android} = voyage157;
  return {
@@ -1511,22 +1512,32 @@ const voyage157Event = (() => {
  };
 })();
 
-// Hangul Voyage 1.5.6 on Google Play: voyage chests, a weekly voyage, a season from January 4 and a High contrast option.
-// The App Store still served 1.5.4 that day, so this record is Android only.
-const voyage156Event = (() => {
- const {app,observedAt,android} = voyage156;
- return {
-  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
-  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
-  publication:{date:android.date,basis:android.dateBasis},
+// Hangul Voyage 1.5.6: voyage chests, a weekly voyage, a season from January 4 and a High contrast option.
+// Google Play published it on 2026-12-31 and the App Store on 2027-01-01, with the same notes; each record keeps its own date and source.
+const voyage156Events = (() => {
+ const copy = {
   title:l('항해 상자와 ‘이번 주 항해’가 생기고, 고대비로 볼 수 있어요','航海の宝箱と「今週の航海」が加わり、ハイコントラスト表示も選べます','Voyage chests, a weekly voyage and a High contrast option'),
   summary:l(
    '새 섬을 5개 깰 때마다 항해 상자가 열려 코인을 받고, 오늘의 퍼즐로 점수를 모아 ‘이번 주 항해’의 메달을 받아요. 1월 4일에 시작하는 28일 시즌에서는 퍼즐을 푼 날이 쌓이면 휘장과 휠 색을 얻어요. 갑자기 어려워지던 섬은 새 퍼즐로 바꿨고, 깬 섬 기록은 그대로예요. 설정에서 고대비를 고를 수 있고, 항해와 오늘의 퍼즐에서 힌트를 쓰면 그 낱말의 뜻도 보여 드려요.',
    '新しい島を5つクリアするたびに航海の宝箱が開いてコインをもらえ、今日のパズルで点数をためると「今週の航海」のメダルを獲得できます。1月4日に始まる28日間のシーズンでは、パズルを解いた日がたまると、記章とホイールの色をもらえます。急に難しくなっていた島は新しいパズルに替え、クリアした記録はそのままです。設定でハイコントラストを選べ、航海と今日のパズルでヒントを使うと、その言葉の意味も表示します。',
    'A voyage chest with coins opens every 5 new islands, and points from the Daily Puzzle earn medals in this week’s voyage. From January 4, days you play in a 28-day season earn a badge and a wheel color. Islands that got hard too suddenly have new puzzles, and your progress is kept. You can turn on High contrast in Settings, and hints in Voyage and the Daily Puzzle also show the word’s meaning.',
   ),
-  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-voyage-android-156-20261231.json'},
  };
+ const {app,observedAt,android} = voyage156, ios = checkMarkets(voyage156ios.ios);
+ return [
+  {
+   id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+   url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+   publication:{date:android.date,basis:android.dateBasis},...copy,
+   contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-voyage-android-156-20261231.json'},
+  },
+  {
+   id:ios.id,app,platform:'ios',kind:'released',source:'public-store',version:ios.version,
+   url:ios.storeUrl,date:ios.dateKST,observedAt:voyage156ios.observedAt,region:archivedMarkets(voyage156ios.ios),
+   publication:{date:ios.dateKST,basis:'ios-released-kst',timestamp:ios.releaseTimestamp},...copy,
+   contentEvidence:{id:ios.id,kind:'store-release-notes',checkedAt:voyage156ios.observedAt,url:'/archive-voyage-ios-156-20270101.json'},
+  },
+ ];
 })();
 
 // Hangul Voyage 1.5.4: where an ad privacy choice exists, it can be changed in Settings.
@@ -1598,7 +1609,7 @@ const hello114Events = (() => {
 
 export const publicArchiveEvents = [
  voyage157Event,
- voyage156Event,
+ ...voyage156Events,
  ...voyage154Events,
  ...focus132Events,
  ...focus131Events,
