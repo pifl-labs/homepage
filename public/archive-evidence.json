@@ -13,9 +13,11 @@
       "date": "2026-12-31",
       "observedAt": "2026-12-31",
       "region": "KR · JP · US",
+      "build": "17",
       "publication": {
         "date": "2026-12-31",
-        "basis": "play-updated",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-31T09:58+09:00",
         "region": "KR"
       },
       "storeUpdated": "2026-12-31",
@@ -33,7 +35,7 @@
         "id": "gathering-scroll-android-140-20261231",
         "kind": "store-release-notes",
         "checkedAt": "2026-12-31",
-        "url": "/archive-hanpok-140-20261231.json"
+        "url": "/archive-company-audit-20261231.json"
       }
     },
     {
@@ -72,6 +74,42 @@
       }
     },
     {
+      "id": "pipi-dday-android-205-20261231",
+      "app": "pipi-dday",
+      "platform": "android",
+      "version": "2.0.5",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.dday&hl=ko&gl=KR",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US",
+      "build": "54",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-31T14:01+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-31",
+      "title": {
+        "ko": "광고 동의와 날짜별 알림 안내 개선",
+        "ja": "広告同意と日付ごとの通知案内を改善",
+        "en": "Ad consent and clearer reminder settings"
+      },
+      "summary": {
+        "ko": "광고 동의가 필요한 지역에서는 답변 전 광고를 불러오지 않고 선택이 바뀌면 기존 광고를 교체해요. 알림이 꺼져 있거나 시점이 지난 경우를 안내하고, 윤년 2월 29일 주년 안내는 해당 날짜만 표시해요. 날짜와 사진, 알림은 유지돼요.",
+        "ja": "広告同意が必要な地域では回答前に広告を読み込まず、選択を変えると広告を入れ替えます。通知がオフの時や過ぎた日時の案内を改善し、2月29日の周年案内は該当する日付だけに表示します。保存内容はそのままです。",
+        "en": "In regions that require ad consent, ads wait until a choice and are replaced if that choice changes. Reminder settings explain disabled notifications and past times; leap-day anniversary guidance appears only when relevant. Saved dates, photos and reminders are retained."
+      },
+      "contentEvidence": {
+        "id": "pipi-dday-android-205-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-company-audit-20261231.json"
+      }
+    },
+    {
       "id": "pipi-draw-android-200-20261231",
       "app": "pipi-draw",
       "platform": "android",
@@ -106,6 +144,40 @@
       }
     },
     {
+      "id": "pipi-sky-ios-130-20261231",
+      "app": "pipi-sky",
+      "platform": "ios",
+      "version": "1.3.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159?uo=4",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-31T11:37:57Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6797726159&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "다른 도시로 이어지는 구름 비행",
+        "ja": "別の街へ続く雲の上の飛行",
+        "en": "Carry your cloud flight to another city"
+      },
+      "summary": {
+        "ko": "비행기 모드에서 최대 세 곳의 다른 도시 하늘을 골라 이어 날거나 내 하늘로 돌아올 수 있어요. 도시 사이 거리는 건너뛰어요. 조종사 목도리와 구름 접촉 진동, 구름층 상단의 잔 점 현상과 성층권 상승 시 구름 표현을 개선했어요. 법이 요구하는 일부 지역에서 스토어 연령대를 확인하되 앱 기능은 그대로예요.",
+        "ja": "飛行機モードで最大3つの別の街の空へ移動し、元の空に戻れます。都市間の距離はスキップします。操縦士のマフラー、雲への接触時の振動、雲の上面の粒状表示や成層圏上昇中の描画を改善。法令で必要な地域では年齢層を確認しますが、機能は変わりません。",
+        "en": "In plane mode, choose from up to three other cities and return to your own sky; the distance is skipped. The pilot’s scarf, cloud-contact vibration, grainy cloud tops and clouds during climbs to the stratosphere are improved. In regions where age checks are required, the app works the same regardless of the result."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-ios-130-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-company-audit-20261231.json"
+      }
+    },
+    {
       "id": "pipi-word-voyage-android-156-20261231",
       "app": "pipi-word-voyage",
       "platform": "android",
@@ -137,6 +209,111 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-31",
         "url": "/archive-voyage-android-156-20261231.json"
+      }
+    },
+    {
+      "id": "snapdrill-android-100-20261231",
+      "app": "snapdrill",
+      "platform": "android",
+      "version": "1.0.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.drill&hl=ko&gl=KR",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US · TW · HK · SG",
+      "build": "9",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-31T10:30+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-26",
+      "title": {
+        "ko": "사진으로 만드는 오답노트 첫 출시",
+        "ja": "写真で作る復習ノートの初公開",
+        "en": "First release of the photo question notebook"
+      },
+      "summary": {
+        "ko": "사진으로 오답을 모으고 시험일까지 계획해요. 문제별 저장, 1·3·7·14·30일 간격 복습, 시험일과 복습 알림, 내 문제로 만드는 시간제한 모의고사를 제공해요.",
+        "ja": "写真から問題を切り出して、試験日まで計画的に復習。1・3・7・14・30日の間隔復習や復習のお知らせ、自分の問題で制限時間つき模試ができます。",
+        "en": "Turn photos into a question notebook, plan review through your exam date, and practice at 1-, 3-, 7-, 14- and 30-day intervals, with optional reminders and timed mock exams."
+      },
+      "contentEvidence": {
+        "id": "snapdrill-android-100-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-company-audit-20261231.json"
+      }
+    },
+    {
+      "id": "starbreak-android-201-20261231",
+      "app": "starbreak",
+      "platform": "android",
+      "version": "2.0.1",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&hl=ko&gl=KR",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US",
+      "build": "12",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-31T12:07+09:00",
+        "region": "KR"
+      },
+      "storeUpdated": "2026-12-31",
+      "title": {
+        "ko": "등대 불빛을 삼키려는 고래 아이콘",
+        "ja": "灯台の光を飲み込もうとするクジラのアイコン",
+        "en": "A new whale-and-lighthouse icon"
+      },
+      "summary": {
+        "ko": "등대 불빛을 한입에 삼키려는 고래로 앱 아이콘이 바뀌었어요. 2.0의 새 그림과 기존 기록·저장은 그대로 유지돼요.",
+        "ja": "灯台の光をひと飲みにしようとするクジラのアイコンになりました。2.0の新しい絵と記録・セーブはそのままです。",
+        "en": "The app icon now shows a whale about to swallow the lighthouse light. The art from 2.0, records and saves remain intact."
+      },
+      "contentEvidence": {
+        "id": "starbreak-android-201-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-company-audit-20261231.json"
+      }
+    },
+    {
+      "id": "starbreak-ios-200-20261231",
+      "app": "starbreak",
+      "platform": "ios",
+      "version": "2.0.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%EB%B3%84%EB%B9%9B-%EB%B0%A9%ED%8C%8C%EC%A0%9C/id6850908113?uo=4",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-30T19:42:29Z"
+      },
+      "title": {
+        "ko": "새로 그린 바다, 빛과 그림자",
+        "ja": "描き直した海、光と影",
+        "en": "A repainted sea with light and shadows"
+      },
+      "summary": {
+        "ko": "바다와 포탑, 적, 이야기와 편지 열한 통의 그림이 새로워졌어요. 등대 빛으로 낮의 색과 잠긴 마을을 발견하고, 고래를 이기면 빛을 되찾아요. 메뉴와 글자, 음악과 소리도 바뀌고 기존 저장은 유지돼요.",
+        "ja": "海や砲塔、敵、物語、11通の手紙の絵を一新。灯台の光で昼の色や沈んだ村が見え、クジラに勝つと光が戻ります。メニュー、文字、音楽と効果音も刷新され、セーブはそのままです。",
+        "en": "New art for seas, towers, enemies, the story and eleven letters. The lighthouse beam reveals daylight colors and the drowned village; defeating the whale restores its stolen light. Menus, lettering, music and sound have been refreshed, and saves are kept."
+      },
+      "contentEvidence": {
+        "id": "starbreak-ios-200-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-company-audit-20261231.json"
       }
     },
     {
@@ -379,6 +556,41 @@
         "kind": "store-release-notes",
         "checkedAt": "2026-12-30",
         "url": "/archive-company-audit-20261230.json"
+      }
+    },
+    {
+      "id": "starbreak-android-200-20261230",
+      "app": "starbreak",
+      "platform": "android",
+      "version": "2.0.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.gullshoal&hl=ko&gl=KR",
+      "date": "2026-12-30",
+      "observedAt": "2026-12-31",
+      "region": "KR · US",
+      "build": "11",
+      "publication": {
+        "date": "2026-12-30",
+        "basis": "play-console-published",
+        "timestamp": "2026-12-30T19:36+09:00",
+        "region": "KR"
+      },
+      "title": {
+        "ko": "새로 그린 밤바다와 이야기",
+        "ja": "描き直した夜の海と物語",
+        "en": "A fully repainted sea and story"
+      },
+      "summary": {
+        "ko": "바다, 포탑, 적과 이야기, 편지 열한 통의 그림을 새로 그렸어요. 등대 빛이 닿으면 낮의 색이 돌아오고 메뉴와 글자도 보기 쉬워졌어요. 규칙과 기록, 저장은 그대로예요.",
+        "ja": "海、砲塔、敵、物語、11通の手紙の絵を一新。灯台の光が当たると昼の色が戻り、メニューや文字も見やすくなりました。ルールと記録、セーブはそのままです。",
+        "en": "Every sea, tower, creature, story scene and eleven letters have new artwork. The beam restores daylight colors, and menus and text are easier to read. Rules, records and saves stay intact."
+      },
+      "contentEvidence": {
+        "id": "starbreak-android-200-20261230",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-company-audit-20261231.json"
       }
     },
     {
@@ -928,9 +1140,9 @@
         "en": "Carry your cloud flight to another city"
       },
       "summary": {
-        "ko": "비행기 모드에서 다른 하늘을 최대 세 곳 중 골라 이어 날고 내 하늘로 돌아올 수 있어요. 조종사 목도리와 구름에 닿을 때의 진동을 개선했어요. 도시 사이의 거리는 비행하지 않고 건너뛰어요.",
-        "ja": "飛行機モードで最大3つの別の空から選んで飛行を続け、元の空に戻れます。操縦士のマフラーや雲に触れた際の振動も改善。都市間の距離は飛ばずにスキップします。",
-        "en": "Choose from up to three other skies in plane mode and return to your own sky. The pilot’s scarf and cloud-contact vibration are refined. The distance between cities is skipped, not flown."
+        "ko": "비행기 모드에서 최대 세 곳의 다른 도시 하늘을 골라 이어 날거나 내 하늘로 돌아올 수 있어요. 도시 사이 거리는 건너뛰어요. 조종사 목도리와 구름 접촉 진동, 구름층 상단의 잔 점 현상과 성층권 상승 시 구름 표현을 개선했어요. 법이 요구하는 일부 지역에서 스토어 연령대를 확인하되 앱 기능은 그대로예요.",
+        "ja": "飛行機モードで最大3つの別の街の空へ移動し、元の空に戻れます。都市間の距離はスキップします。操縦士のマフラー、雲への接触時の振動、雲の上面の粒状表示や成層圏上昇中の描画を改善。法令で必要な地域では年齢層を確認しますが、機能は変わりません。",
+        "en": "In plane mode, choose from up to three other cities and return to your own sky; the distance is skipped. The pilot’s scarf, cloud-contact vibration, grainy cloud tops and clouds during climbs to the stratosphere are improved. In regions where age checks are required, the app works the same regardless of the result."
       },
       "contentEvidence": {
         "id": "pipi-sky-android-130-20261228",

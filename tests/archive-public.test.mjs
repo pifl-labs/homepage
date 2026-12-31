@@ -186,11 +186,11 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.deepEqual(Object.keys(proof.markets),Object.keys(names));
    const sky=liveApps.find(a=>a.slug==='pipi-sky');
    const dec24=JSON.parse(read('public/archive-store-check-20261224.json'));
-   assert.equal(sky.release.ios.version,'1.2.0');
+   assert.equal(sky.release.ios.version,'1.3.0');
    assert.equal(sky.release.android.version,'1.3.0');
    assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
-   assert.equal(displayVersion(sky),'','iOS 1.2.0 and Android 1.3.0 differ, so no shared version');
-   assert.equal(releaseVersionLabel(sky),'iOS v1.2.0 · Android v1.3.0');
+   assert.equal(displayVersion(sky),'1.3.0','both public stores now match');
+   assert.equal(releaseVersionLabel(sky),'v1.3.0');
    continue;
   }
   if(e.id==='haru-ios-10-20261208') {
@@ -663,7 +663,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
    continue;
   }
-  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json','/archive-haru-releases-20261231.json','/archive-company-audit-20261230.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json','/archive-haru-releases-20261231.json','/archive-company-audit-20261230.json','/archive-company-audit-20261231.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id];
    assert.ok(r,e.id);
