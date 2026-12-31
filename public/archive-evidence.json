@@ -1,7 +1,41 @@
 {
-  "checkedAt": "2026-12-31",
+  "checkedAt": "2027-01-01",
   "scope": "Public App Store and Google Play releases and updates with documented user-facing changes or maintenance notes.",
   "events": [
+    {
+      "id": "pipi-word-voyage-android-157-20270101",
+      "app": "pipi-word-voyage",
+      "platform": "android",
+      "kind": "released",
+      "source": "play-console",
+      "version": "1.5.7",
+      "build": "48",
+      "url": "https://play.google.com/store/apps/details?id=com.pifl.pipi.wordvoyage&hl=ko&gl=KR",
+      "date": "2027-01-01",
+      "observedAt": "2027-01-01",
+      "region": "KR · JP · US",
+      "storeUpdated": "2027-01-01",
+      "publication": {
+        "date": "2027-01-01",
+        "basis": "play-console-published"
+      },
+      "title": {
+        "ko": "판 사이 광고와 배너를 없애는 ‘광고 제거’가 생겼어요",
+        "ja": "パズルの合間の広告やバナーをなくす「広告を外す」を追加しました",
+        "en": "A one-time purchase that removes the ads between puzzles and under lists"
+      },
+      "summary": {
+        "ko": "설정에 ‘광고 제거’가 생겼어요. 한 번 사면 판 사이 광고, 목록 아래 배너, 결과 화면 광고가 사라져요. 힌트를 무료로 여는 광고는 보고 싶을 때만 볼 수 있게 남겨 뒀어요. 앱을 다시 깔아도 같은 스토어 계정이면 다시 적용되고, 안 되면 설정의 ‘구매 복원’을 누르면 돼요.",
+        "ja": "設定に「広告を外す」を追加しました。一度購入すると、パズルの合間の広告、一覧の下のバナー、結果画面の広告がなくなります。ヒントを無料で開く広告は、見たいときだけ見られるように残しました。アプリを入れ直しても、同じストアのアカウントなら再び適用されます。反映されないときは、設定の「購入を復元」を押してください。",
+        "en": "Settings now has Remove ads. Buy it once, and the ads between puzzles, under lists and on result screens are gone. Ads you choose to watch for a free hint stay. If you reinstall the app, it applies again with the same store account. If it doesn’t, tap “Restore purchase” in Settings."
+      },
+      "contentEvidence": {
+        "id": "pipi-word-voyage-android-157-20270101",
+        "kind": "store-release-notes",
+        "checkedAt": "2027-01-01",
+        "url": "/archive-voyage-android-157-20270101.json"
+      }
+    },
     {
       "id": "gathering-scroll-android-140-20261231",
       "app": "gathering-scroll",

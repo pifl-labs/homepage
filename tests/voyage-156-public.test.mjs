@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { apps, displayVersion, releaseVersionLabel } from '../src/data/apps.ts';
 import { archiveReleaseCards } from '../src/data/archive-release-cards.mjs';
 import { publicArchiveEvents } from '../src/data/archive-public.mjs';
 import { matchesRecord } from '../public/archive-filters.mjs';
 
-// Hangul Voyage 1.5.6 (45) is public on Google Play (Play Console: published 2026-12-31 16:18 KST). The App Store still serves 1.5.4.
+// Hangul Voyage 1.5.6 (45) became public on Google Play on 2026-12-31 (Play Console: published 16:18 KST). The App Store still served 1.5.4.
+// The app page has moved on: voyage-157-public.test.mjs.
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const { observedAt, android } = JSON.parse(read('public/archive-voyage-android-156-20261231.json'));
 const event = publicArchiveEvents.find(e => e.id === android.id);
@@ -21,14 +21,6 @@ test('the receipt is the public Play release in three markets, seen after it was
     assert.deepEqual([m.version, m.releaseNotesLanguage, url.searchParams.get('id'), url.searchParams.get('gl')], ['1.5.6', lang, 'com.pifl.pipi.wordvoyage', C]);
   }
   assert.deepEqual(Object.values(android.publicListing.markets).map(m => m.updated), ['2026. 12. 31.', '2026/12/31', 'Dec 31, 2026']);
-});
-
-test('the app page shows each store on its own version until both match', () => {
-  const { release } = apps['pipi-word-voyage'];
-  assert.deepEqual(release.android, { version: '1.5.6', updated: android.date, checkedAt: observedAt });
-  assert.equal(release.ios.version, '1.5.4');
-  assert.equal(displayVersion(apps['pipi-word-voyage']), '');
-  assert.equal(releaseVersionLabel(apps['pipi-word-voyage']), 'iOS v1.5.4 · Android v1.5.6');
 });
 
 test('the card is Android only', () => {
@@ -49,7 +41,7 @@ test('every fact on the card is in the store notes', () => {
     assert.ok((event.title[lang] + event.summary[lang]).includes(term), `${lang} card: ${term}`);
     assert.ok(curly(android.releaseNotes[lang]).includes(term), `${lang} notes: ${term}`);
   }
-  // 1.5.7 is not public: nothing about buying ad removal. Play only: no Apple device named.
+  // Buying ad removal came in 1.5.7, not here. Play only: no Apple device named.
   assert.doesNotMatch(JSON.stringify([event.title, event.summary]), /광고|広告|\bads?\b|구매|購入|purchase|iPhone|iPad|iOS/i);
 });
 
@@ -59,8 +51,7 @@ test('public files carry no personal path, address or review detail', () => {
   }
 });
 
-for (const lang of Object.keys(langs)) test(`${lang}: built pages show both versions and the new card`, () => {
-  assert.equal(read(`dist/${lang}/apps/pipi-word-voyage/index.html`).match(/class="app-rel-ver"[^>]*>([^<]+)</)[1].trim(), 'iOS v1.5.4 · Android v1.5.6');
+for (const lang of Object.keys(langs)) test(`${lang}: the built archive shows the card`, () => {
   const card = archiveReleaseCards.find(c => c.releases.some(r => r.id === android.id));
   const [, attributes, body] = read(`dist/${lang}/archive/index.html`).match(new RegExp(`<li\\b([^>]*data-event-id="${card.id.replaceAll('.', '\\.')}"[^>]*)>([\\s\\S]*?)</li>`));
   assert.match(attributes, /data-platform="android"/);

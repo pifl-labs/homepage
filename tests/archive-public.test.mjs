@@ -562,6 +562,13 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-voyage-android-157-20270101.json') {
+   const proof=JSON.parse(read('public/archive-voyage-android-157-20270101.json')), r=proof.android;
+   assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-word-voyage','android','1.5.7','48','play-console']);
+   assert.deepEqual([e.observedAt,e.region,e.storeUpdated],[proof.observedAt,'KR · JP · US',r.listingUpdated]);
+   assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-voyage-android-156-20261231.json') {
    const proof=JSON.parse(read('public/archive-voyage-android-156-20261231.json')), r=proof.android;
    assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-word-voyage','android','1.5.6','45','play-console']);

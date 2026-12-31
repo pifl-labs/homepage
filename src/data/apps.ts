@@ -795,10 +795,10 @@ const wordVoyage: AppMeta = {
   },
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
-    // iOS 1.5.4: public/archive-voyage-154-20261230.json. Android 1.5.6: public/archive-voyage-android-156-20261231.json
+    // iOS 1.5.4: public/archive-voyage-154-20261230.json. Android 1.5.7: public/archive-voyage-android-157-20270101.json
     ios: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },
     // 2026-11-13: visible Google Play About dialogs agree in KR/JP/US; iOS observation is unchanged.
-    android: { version: '1.5.6', updated: '2026-12-31', checkedAt: '2026-12-31' },
+    android: { version: '1.5.7', updated: '2027-01-01', checkedAt: '2027-01-01' },
     since: '2026-07-13',
     checkedAt: '2026-11-02',
   },
