@@ -47,7 +47,8 @@ test('the card spans two years, so each platform filter puts it in the year of t
   assert.deepEqual(['all', 'ios', 'android'].map(yearFor), ['2027', '2027', '2026']);
   const shown = (year, platform) => matchesRecord({ app: card.app, year: yearFor(platform), platform: 'ios android', kind: card.kind }, new Set([card.app]), { year, platform, kind: 'all' });
   assert.deepEqual([shown('2026', 'android'), shown('2027', 'ios'), shown('2027', 'all')], [true, true, true]);
-  assert.deepEqual([shown('2027', 'android'), shown('2026', 'ios')], [false, false]);
+  // A card sits in the year of its latest release, so 2026 without a platform does not list it.
+  assert.deepEqual([shown('2027', 'android'), shown('2026', 'ios'), shown('2026', 'all')], [false, false, false]);
 });
 
 test('every fact on the card is in the store notes', () => {

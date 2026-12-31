@@ -182,7 +182,7 @@ const focusVoyageDeltas=JSON.parse(readFileSync(new URL('../../docs/release/focu
 /** 2026-12-31: Hangul Voyage Android 1.5.6 (45), Play production release plus the public listing in three markets; voyage release rows only. iOS stays at 1.5.4. */
 export const voyage156Store=JSON.parse(readFileSync(new URL('../../public/archive-voyage-android-156-20261231.json',import.meta.url),'utf8'));
 const voyage156Deltas=JSON.parse(readFileSync(new URL('../../docs/release/voyage-android156-source-deltas-20261231.json',import.meta.url),'utf8'));
-/** 2027-01-01: Hangul Voyage Android 1.5.7 (48), Play production release plus the public listing in three markets; voyage release rows only. iOS stays at 1.5.4. */
+/** 2027-01-01: Hangul Voyage Android 1.5.7 (48), Play production release plus the public listing in three markets; voyage release rows only. */
 export const voyage157Store=JSON.parse(readFileSync(new URL('../../public/archive-voyage-android-157-20270101.json',import.meta.url),'utf8'));
 const voyage157Deltas=JSON.parse(readFileSync(new URL('../../docs/release/voyage-android157-source-deltas-20270101.json',import.meta.url),'utf8'));
 /** 2027-01-01: Hangul Voyage iOS 1.5.6 (Apple Lookup, KR/JP/US); voyage release rows only. Android stays at 1.5.7. */
