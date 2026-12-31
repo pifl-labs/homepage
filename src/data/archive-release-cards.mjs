@@ -5,6 +5,7 @@ import auditedHistory from './archive-history-20261119.json' with {type:'json'};
 // The audit pairs exact versions only when official notes or build-specific
 // review establish the same scope. Separate Android builds can share a label.
 const sharedReleasePairs = [
+ // Skylayer 1.3.0: KR/JP/US notes agree; retain separate release dates.
  // 12/30 audit: matching store notes or production notes, per-platform dates kept.
  ["pipi-words-android-115-20261226", "pipi-words-ios-115-20261227"],
  ["pipi-log-android-1017-20261228", "pipi-log-ios-1017-20261228"],

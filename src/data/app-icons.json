@@ -100,8 +100,13 @@
     "webpSha256": "caf1096620c253d0e72c22150a331f51ed72ff22c18032bc0033dfffe069ec27"
   },
   "starbreak": {
-    "file": "icon-f350a2d20bfa.webp",
-    "sourceSha256": "f350a2d20bfa18237b67b7272f7b0a05c130821673d9dc5145cf7906740603a7",
-    "webpSha256": "20a8a742064ff557570d41c7ccbf5ef2bbd53c70e699f70e66fb6b9b203704c5"
+    "file": "icon-d5d23e2d9951.webp",
+    "sourceSha256": "d5d23e2d99513669a9235ba1bf0f92f83a5c268f9000f63529f57df66b8f5a48",
+    "webpSha256": "4f638f5c59ef79650d748bd72828d981e47a81c29e88a93509875aeebe1540ab"
+  },
+  "snapdrill": {
+    "file": "icon-64c048e5cdd2.webp",
+    "sourceSha256": "64c048e5cdd2007e9a4e2011d2cc0723bfc01928d0f3431015e8b609bce11a6f",
+    "webpSha256": "31a0aa93b8937292c78ffce72ae03906ac6909b27fa56efc7e0f4f780bbf1e9e"
   }
 }

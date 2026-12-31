@@ -45,7 +45,7 @@ for(const l of ['ko','ja','en'])test(`${l}: landing list only features verified 
  const home=readFileSync(`dist/${l}/index.html`,'utf8');
  const archive=readFileSync(`dist/${l}/archive/index.html`,'utf8');
  assert.doesNotMatch(home,/app-card--soon/);
- assert.match(home,/iOS v2\.0\.4.*Android v2\.0\.4/s);
+ assert.match(home,/iOS v2\.0\.4.*Android v2\.0\.5/s);
  const pairs=[...archive.matchAll(/data-event-id="pipi-log-shared-1\.0\.15"[^>]*>(.*?)<\/li>/gs)];
  assert.equal(pairs.length,1);
  assert.match(pairs[0][1],/data-release-platform="ios".*datetime="2026-11-17".*data-release-platform="android".*datetime="2026-11-16"/s);

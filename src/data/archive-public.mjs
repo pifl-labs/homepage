@@ -47,7 +47,6 @@ import hanpok131 from '../../public/archive-hanpok-131-20261224.json' with {type
 import hanpok132 from '../../public/archive-hanpok-132-20261225.json' with {type:'json'};
 import hanpok133 from '../../public/archive-hanpok-133-20261225.json' with {type:'json'};
 import hanpok134 from '../../public/archive-hanpok-134-20261228.json' with {type:'json'};
-import hanpok140 from '../../public/archive-hanpok-140-20261231.json' with {type:'json'};
 import spend101 from '../../public/archive-spend-android-101-20261228.json' with {type:'json'};
 import legion130 from '../../public/archive-legion-android-130-20261225.json' with {type:'json'};
 import legion140 from '../../public/archive-legion-android-140-20261225.json' with {type:'json'};
@@ -81,7 +80,7 @@ import bpDec24 from '../../public/archive-bp-android-releases-20261224.json' wit
 import lateDec24 from '../../public/archive-late-releases-20261224.json' with {type:'json'};
 import haruDec29 from '../../public/archive-haru-releases-20261229.json' with {type:'json'};
 import haruDec31 from '../../public/archive-haru-releases-20261231.json' with {type:'json'};
-import sky130ios from '../../public/archive-sky-ios-130-20261231.json' with {type:'json'};
+import auditDec31 from '../../public/archive-company-audit-20261231.json' with {type:'json'};
 import auditDec30 from '../../public/archive-company-audit-20261230.json' with {type:'json'};
 
 const l = (ko, ja, en) => ({ko, ja, en});
@@ -990,9 +989,8 @@ const lateDec24Events = storedReleaseEvents(lateDec24,'/archive-late-releases-20
 const haruDec29Events = storedReleaseEvents(haruDec29,'/archive-haru-releases-20261229.json');
 // Haru 1.7.0 on the App Store; the Android record of the same version is in the Dec 30 audit.
 const haruDec31Events = storedReleaseEvents(haruDec31,'/archive-haru-releases-20261231.json');
-// Skylayer 1.3.0 on the App Store; the Android record of the same version is in the Dec 30 audit.
-const sky130Events = storedReleaseEvents(sky130ios,'/archive-sky-ios-130-20261231.json');
-const auditDec30Events = storedReleaseEvents(auditDec30,'/archive-company-audit-20261230.json');
+const auditDec31Events = storedReleaseEvents(auditDec31,'/archive-company-audit-20261231.json');
+const auditDec30Events = storedReleaseEvents(auditDec30,'/archive-company-audit-20261230.json').map(e => e.id==='pipi-sky-android-130-20261228' ? {...e,summary:auditDec31.releases['pipi-sky-ios-130-20261231'].summary} : e);
 
 // KanaSprout 1.1.2: sounds only. Both stores published the same notes; each record keeps its own date and source.
 // Picture books exist in the Korean and Japanese editions, so English leaves them out.
@@ -1147,23 +1145,6 @@ const spend101Event = (() => {
    'Amounts without thousands separators or ending in .00 are filled in as they are. Tapping Save twice records an expense once, and changing a recurring expense’s payment day more than once no longer drops a record still due that month. Backup restore and undo are more reliable. In some regions where the law requires it, the app checks the age range from your app store on your device.',
   ),
   contentEvidence:{id,kind:'store-release-notes',checkedAt:spend101.observedAt,url:'/archive-spend-android-101-20261228.json'},
- };
-})();
-
-// Three of the nine styles let the day's thing be made by hand.
-const gathering140Event = (() => {
- const [[id,{app,platform,version,markets}]]=Object.entries(hanpok140.releases), date=markets.KR.listingUpdated;
- return {
-  id,app,platform,version,kind:'released',source:'public-store',
-  url:markets.KR.url,date,observedAt:hanpok140.observedAt,region:archivedMarkets(markets),
-  publication:{date,basis:'play-updated',region:'KR'},storeUpdated:date,
-  title:l('그날의 물건을 손가락으로 직접 만들어요','その日の物を、自分の指で作れます','Make the day’s piece yourself'),
-  summary:l(
-   '세 가지 그림체에서 할 수 있어요. 종이오리기는 접은 종이를 오려 펼치고, 가몬은 꽃잎 하나만 그으면 문양이 돼요. 청백 타일은 그릇에 붓질한 뒤 가마에 구워요. 모임 한 폭의 손님에게도 하나씩 만들어 줄 수 있어요. 저장한 엽서와 완성한 모임에 쓴 작품은 기록을 옮길 때 함께 가요.',
-   '三つの画風でできます。剪紙は折った紙を切ってひらき、家紋は花びらをひとつ描くだけで紋になります。青い絵タイルは器に筆で描いて、窯で焼きます。「集いの一幅」のひとりひとりにも作れます。保存した絵はがきと完成した集いの一幅に使った作品は、記録を移すときも一緒です。',
-   'Three of the styles let you do it. Snip folded paper and open it into a paper-cut, draw one petal for a whole kamon crest, or paint a pot and fire it for the blue tiles. You can make one for each guest of a gathering scroll, too. Pieces on saved postcards and finished scrolls go along when you move your records.',
-  ),
-  contentEvidence:{id,kind:'store-release-notes',checkedAt:hanpok140.observedAt,url:'/archive-hanpok-140-20261231.json'},
  };
 })();
 
@@ -1601,8 +1582,8 @@ export const publicArchiveEvents = [
  ...voyage154Events,
  ...focus132Events,
  ...focus131Events,
+ ...auditDec31Events,
  ...auditDec30Events,
- ...sky130Events,
  ...haruDec31Events,
  ...haruDec29Events,
  ...hello114Events,
@@ -1621,7 +1602,6 @@ export const publicArchiveEvents = [
  legion130Event,
  bp114Event,
  spend101Event,
- gathering140Event,
  gathering134Event,
  gathering133Event,
  gathering132Event,

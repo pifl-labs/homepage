@@ -8,7 +8,7 @@ export interface AppGroup { key: string; label: Record<Lang, string>; slugs: str
 
 export const APP_GROUPS: AppGroup[] = [
   { key: 'learn', label: { ko: '배움', ja: '学び', en: 'Learn' },
-    slugs: ['pipi-bridge', 'pipi-hello', 'pipi-words', 'pipi-word-voyage'] },
+    slugs: ['pipi-bridge', 'pipi-hello', 'pipi-words', 'pipi-word-voyage', 'snapdrill'] },
   { key: 'focus', label: { ko: '집중·시간', ja: '集中・時間', en: 'Focus & time' },
     slugs: ['pipi-focus', 'pipi-dday', 'pipi-tide', 'pipi-habit'] },
   { key: 'create', label: { ko: '그림·퍼즐', ja: 'お絵描き・パズル', en: 'Create & play' },

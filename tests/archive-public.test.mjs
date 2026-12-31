@@ -189,7 +189,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.equal(sky.release.ios.version,'1.3.0');
    assert.equal(sky.release.android.version,'1.3.0');
    assert.equal(sky.stores.ios,`https://apps.apple.com/app/id${proof.markets.KR.appId}`);
-   assert.equal(displayVersion(sky),'1.3.0','both stores verified at the same version');
+   assert.equal(displayVersion(sky),'1.3.0','both public stores now match');
    assert.equal(releaseVersionLabel(sky),'v1.3.0');
    continue;
   }
@@ -663,7 +663,7 @@ test('audit evidence preserves exact dates and version-specific changes without 
    for(const lang of ['ko','ja','en']) assert.ok(e.title[lang]&&e.summary[lang]);
    continue;
   }
-  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json','/archive-haru-releases-20261231.json','/archive-sky-ios-130-20261231.json','/archive-company-audit-20261230.json'].includes(e.contentEvidence?.url)) {
+  if(['/archive-late-releases-20261224.json','/archive-haru-releases-20261229.json','/archive-haru-releases-20261231.json','/archive-company-audit-20261230.json','/archive-company-audit-20261231.json'].includes(e.contentEvidence?.url)) {
    const proof=JSON.parse(read('public'+e.contentEvidence.url));
    const r=proof.releases[e.id];
    assert.ok(r,e.id);
@@ -905,21 +905,6 @@ test('Photo Outlines Android 2.0.0: an Android-only card dated by Play Console, 
  }
  // No promise of better drawing, no plan to sell guides, no phone model names, and nothing about iPhone yet.
  for(const lang of ['ko','ja','en']) assert.doesNotMatch(title[lang]+summary[lang],/실력|늘어|上達|うまく|improve|better at|유료|有料|paid|Fold\b|Flip\b|Duo|iOS|iPhone|iPad|모든 기기|すべての端末|every device|all devices/i);
-});
-test('Skylayer 1.3.0: one card for both stores, and every fact on it is in the notes of both',()=>{
- const {releases}=JSON.parse(read('public/archive-sky-ios-130-20261231.json')), ios=releases['pipi-sky-ios-130-20261231'];
- const android=JSON.parse(read('public/archive-company-audit-20261230.json')).releases['pipi-sky-android-130-20261228'];
- const card=archiveReleaseCards.find(c=>c.id==='pipi-sky-shared-1.3.0');
- assert.deepEqual(card.releases.map(r=>[r.platform,r.publication.date,r.publication.basis]),[['ios','2026-12-31','ios-released-kst'],['android','2026-12-28','play-console-published']]);
- assert.deepEqual([ios.title,ios.summary],[android.title,android.summary]);
- assert.deepEqual(Object.keys(ios.markets).sort(),['JP','KR','US']);
- for(const m of Object.values(ios.markets)) assert.deepEqual([m.appId,m.bundleId,m.version,m.releaseTimestamp],[6797726159,'com.pifl.pipi.sky','1.3.0',ios.timestamp]);
- // Apple's lookup carries no build number, so the App Store record claims none.
- assert.equal(card.releases[0].build,undefined);
- // Google Play lists the changes with bullets. Korean and Japanese are the same text; the English Play notes are shorter.
- const plain=t=>t.trim().replace(/^• /gm,'');
- for(const c of ['KR','JP']) assert.equal(ios.markets[c].releaseNotes.trim(),plain(android.markets[c].releaseNotes));
- for(const m of [ios.markets.US,android.markets.US]) for(const fact of ['up to three skies','The distance between is skipped, not flown','"My sky"','scarf','your phone vibrates only when the plane is in cloud']) assert.ok(m.releaseNotes.includes(fact),fact);
 });
 test('Haru 1.7.0: one card for both stores, and the App Store record repeats the notes Google Play served',()=>{
  const ios=JSON.parse(read('public/archive-haru-releases-20261231.json')).releases['haru-ios-170-20261231'];

@@ -16,7 +16,7 @@ function fixture(t, routes) {
   return root;
 }
 test('catalog inventory is nonempty and includes formerly omitted Tide', () => {
-  assert.equal(appSlugs.length,21);
+  assert.equal(appSlugs.length,22);
   assert.ok(appSlugs.includes('pipi-draw'));
   assert.ok(appSlugs.includes('pipi-tide'));
   assert.ok(appSlugs.includes('haru'));

@@ -419,7 +419,7 @@ const dday: AppMeta = {
   // 2026-11-02: Apple public KR/JP/US lookup + Google Play KO/JA/EN listing, cross-checked with both consoles.
   release: {
     ios: { version: '2.0.4', updated: '2026-12-27', checkedAt: '2026-12-30' },
-    android: { version: '2.0.4', updated: '2026-12-26', checkedAt: '2026-12-30' },
+    android: { version: '2.0.5', updated: '2026-12-31', checkedAt: '2026-12-31' },
     since: '2026-06-02',
     checkedAt: '2026-11-02',
   },
@@ -1881,14 +1881,14 @@ const starbreak: AppMeta = {
   },
   "release": {
     "android": {
-      "version": "1.4.0",
-      "updated": "2026-12-30",
-      "checkedAt": "2026-12-30"
+      "version": "2.0.1",
+      "updated": "2026-12-31",
+      "checkedAt": "2026-12-31"
     },
     "ios": {
-      "version": "1.2.0",
-      "updated": "2026-12-29",
-      "checkedAt": "2026-12-30"
+      "version": "2.0.0",
+      "updated": "2026-12-31",
+      "checkedAt": "2026-12-31"
     },
     "since": "2026-12-26",
     "checkedAt": "2026-12-30"
@@ -1928,9 +1928,70 @@ const starbreak: AppMeta = {
   }
 };
 
-export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru, 'gathering-scroll': gathering, 'pipi-habit': habit, starbreak };
+const snapdrill: AppMeta = {
+  slug: 'snapdrill',
+  "name": "Snapdrill: Photo Quiz Notebook",
+  "nameByLang": {
+    "ko": "스냅드릴: 찍어서 푸는 오답노트",
+    "ja": "スナップドリル：写真で問題集"
+  },
+  "status": "live",
+  "category": {
+    "ko": "교육 · 학습",
+    "ja": "教育・学習",
+    "en": "Education · Study"
+  },
+  "schemaCategory": "EducationalApplication",
+  "stores": {
+    "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.drill"
+  },
+  "release": {
+    "android": {
+      "version": "1.0.0",
+      "updated": "2026-12-31",
+      "checkedAt": "2026-12-31"
+    },
+    "since": "2026-12-31",
+    "checkedAt": "2026-12-31"
+  },
+  "catalogPreview": false,
+  "content": {
+    "ko": {
+      "tagline": "사진으로 모으는 나만의 오답노트",
+      "lede": "사진으로 오답을 모으고 시험일까지 계획해요. 문제별 저장, 1·3·7·14·30일 간격 복습, 시험일과 복습 알림, 내 문제로 만드는 시간제한 모의고사를 제공해요.",
+      "shotsTitle": "스냅드릴: 찍어서 푸는 오답노트",
+      "featuresTitle": "사진으로 모으는 나만의 오답노트",
+      "ctaTitle": "공식 스토어에서 받기",
+      "ctaSub": "사진으로 오답을 모으고 시험일까지 계획해요. 문제별 저장, 1·3·7·14·30일 간격 복습, 시험일과 복습 알림, 내 문제로 만드는 시간제한 모의고사를 제공해요.",
+      "shots": [],
+      "features": []
+    },
+    "ja": {
+      "tagline": "写真でつくる自分だけの復習ノート",
+      "lede": "写真から問題を切り出して、試験日まで計画的に復習。1・3・7・14・30日の間隔復習や復習のお知らせ、自分の問題で制限時間つき模試ができます。",
+      "shotsTitle": "スナップドリル：写真で問題集",
+      "featuresTitle": "写真でつくる自分だけの復習ノート",
+      "ctaTitle": "公式ストアで入手",
+      "ctaSub": "写真から問題を切り出して、試験日まで計画的に復習。1・3・7・14・30日の間隔復習や復習のお知らせ、自分の問題で制限時間つき模試ができます。",
+      "shots": [],
+      "features": []
+    },
+    "en": {
+      "tagline": "Your own photo question notebook",
+      "lede": "Turn photos into a question notebook, plan review through your exam date, and practice at 1-, 3-, 7-, 14- and 30-day intervals, with optional reminders and timed mock exams.",
+      "shotsTitle": "Snapdrill: Photo Quiz Notebook",
+      "featuresTitle": "Your own photo question notebook",
+      "ctaTitle": "Get the app",
+      "ctaSub": "Turn photos into a question notebook, plan review through your exam date, and practice at 1-, 3-, 7-, 14- and 30-day intervals, with optional reminders and timed mock exams.",
+      "shots": [],
+      "features": []
+    }
+  }
+};
+
+export const apps: Record<string, AppMeta> = { 'pipi-focus': focus, 'pipi-draw': draw, 'pipi-word-voyage': wordVoyage, 'pipi-hello': hello, 'pipi-words': words, 'pipi-dday': dday, 'pipi-log': log, 'dialogos': dialogos, 'pipi-bridge': bridge, 'pipi-legion': legion, 'pipi-tide': tide, 'pipi-sudoku': sudoku, 'kkachi': kkachi, 'pipi-sky': sky, 'pipi-spend': spend, 'pipi-dream': dream, 'pipi-bp': bp, 'haru': haru, 'gathering-scroll': gathering, 'pipi-habit': habit, starbreak, snapdrill };
 // 출시 앱을 먼저, 출시 예정 앱을 뒤에 둔다. Bridge는 공개 앱이다.
-export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion, gathering, habit, starbreak];
+export const appList: AppMeta[] = [bridge, focus, draw, wordVoyage, hello, words, dday, log, dialogos, tide, sudoku, kkachi, spend, bp, sky, dream, haru, legion, gathering, habit, starbreak, snapdrill];
 /** 출시 완료 앱 수 — 카피·구조화 데이터가 수동 숫자를 들고 있지 않게 파생시킨다. */
 export const liveAppCount: number = appList.filter((a) => a.status === 'live').length;
 /** 출시 완료 앱만 — 함대 정비 기록·구조화 데이터가 공유한다. */
