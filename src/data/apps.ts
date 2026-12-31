@@ -1508,8 +1508,8 @@ const sky: AppMeta = {
     "android": "https://play.google.com/store/apps/details?id=com.pifl.pipi.sky"
   },
   "release": {
-    // iOS 1.2.0, Android 1.3.0: public/archive-company-audit-20261230.json
-    "ios": { version: '1.2.0', updated: '2026-12-24', checkedAt: '2026-12-30' },
+    // iOS 1.3.0: public/archive-sky-ios-130-20261231.json. Android 1.3.0: public/archive-company-audit-20261230.json.
+    "ios": { version: '1.3.0', updated: '2026-12-31', checkedAt: '2026-12-31' },
     "android": { version: '1.3.0', updated: '2026-12-28', checkedAt: '2026-12-30' },
     "checkedAt": "2026-11-16"
   },

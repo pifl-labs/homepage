@@ -106,6 +106,40 @@
       }
     },
     {
+      "id": "pipi-sky-ios-130-20261231",
+      "app": "pipi-sky",
+      "platform": "ios",
+      "version": "1.3.0",
+      "kind": "released",
+      "source": "public-store",
+      "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159",
+      "date": "2026-12-31",
+      "observedAt": "2026-12-31",
+      "region": "KR · JP · US",
+      "publication": {
+        "date": "2026-12-31",
+        "basis": "ios-released-kst",
+        "timestamp": "2026-12-31T11:37:57Z",
+        "referenceUrl": "https://itunes.apple.com/lookup?id=6797726159&country=kr&entity=software"
+      },
+      "title": {
+        "ko": "다른 도시로 이어지는 구름 비행",
+        "ja": "別の街へ続く雲の上の飛行",
+        "en": "Carry your cloud flight to another city"
+      },
+      "summary": {
+        "ko": "비행기 모드에서 다른 하늘을 최대 세 곳 중 골라 이어 날고 내 하늘로 돌아올 수 있어요. 조종사 목도리와 구름에 닿을 때의 진동을 개선했어요. 도시 사이의 거리는 비행하지 않고 건너뛰어요.",
+        "ja": "飛行機モードで最大3つの別の空から選んで飛行を続け、元の空に戻れます。操縦士のマフラーや雲に触れた際の振動も改善。都市間の距離は飛ばずにスキップします。",
+        "en": "Choose from up to three other skies in plane mode and return to your own sky. The pilot’s scarf and cloud-contact vibration are refined. The distance between cities is skipped, not flown."
+      },
+      "contentEvidence": {
+        "id": "pipi-sky-ios-130-20261231",
+        "kind": "store-release-notes",
+        "checkedAt": "2026-12-31",
+        "url": "/archive-sky-ios-130-20261231.json"
+      }
+    },
+    {
       "id": "pipi-word-voyage-android-156-20261231",
       "app": "pipi-word-voyage",
       "platform": "android",
