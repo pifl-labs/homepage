@@ -1,0 +1,48 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "b97866b35133bd579bebe57c3faa46a53e59791588355360e85feabae8aadf5e",
+    "afterSHA256": "3be8d81b0371f29a6b967105c9af77f1e5740535b50098b4a79068cd59327798",
+    "deltas": [
+      {
+        "old": "  // Android only. 1.3.4: public/archive-hanpok-134-20261228.json; first production date: public/archive-gathering-android-100-20261120.json.\n  release: { android: { version: '1.3.4', updated: '2026-12-28', checkedAt: '2026-12-28' }, since: '2026-11-19', checkedAt: '2026-12-28' },",
+        "new": "  // Android only. 1.4.0: public/archive-hanpok-140-20261231.json; first production date: public/archive-gathering-android-100-20261120.json.\n  release: { android: { version: '1.4.0', updated: '2026-12-31', checkedAt: '2026-12-31' }, since: '2026-11-19', checkedAt: '2026-12-31' },"
+      },
+      {
+        "old": "착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 여럿이 모인 날에는 그림 한 폭을 함께 만들어 한 부씩",
+        "new": "착해요. 그림을 못 그려도, 길게 쓰지 않아도 돼요. 만들고 싶은 날엔 손가락으로 직접 만들어 넣을 수도 있어요. 여럿이 모인 날에는 그림 한 폭을 함께 만들어 한 부씩"
+      },
+      {
+        "old": "        { file: 'pick-130',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },",
+        "new": "        { file: 'pick-130',      label: '기분과 물건 고르기',     desc: '기분은 다섯 가지, 물건은 그림체마다 서른 가지가 넘어요. 한 줄은 쓰고 싶을 때만 써요.' },\n        { file: 'handmade-140',  label: '내키는 날엔 직접',       desc: '세 가지 그림체에서는 직접 만들 수 있어요. 접은 종이를 오려 펼치고, 꽃잎 하나로 문양을 만들고, 그릇에 그려 가마에 구워요.' },"
+      },
+      {
+        "old": "는 기록을 파일 하나로 저장해 새 휴대폰으로 옮겨요. 그림은 미리 준비해 둔 것이고, 기기에서 새로 생성하지 않아요.' },",
+        "new": "는 기록을 파일 하나로 저장해 새 휴대폰으로 옮겨요. 기본으로 들어 있는 그림은 미리 준비해 둔 것이고, 기기에서 AI로 새로 그리지 않아요.' },"
+      },
+      {
+        "old": "枚届きます。絵が描けなくても、長い文章を書かなくても大丈夫。みんなで集まった日は、一枚の絵にまとめて、ひとりに一枚ずつ渡",
+        "new": "枚届きます。絵が描けなくても、長い文章を書かなくても大丈夫。作りたい日には、指でひとつ作って載せることもできます。みんなで集まった日は、一枚の絵にまとめて、ひとりに一枚ずつ渡"
+      },
+      {
+        "old": "        { file: 'pick-130',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },",
+        "new": "        { file: 'pick-130',      label: '気分と物を選ぶ',           desc: '気分は五つ、物は画風ごとに三十種類以上。ひと言は書きたいときだけ。' },\n        { file: 'handmade-140',  label: '作りたい日は自分の手で',   desc: '三つの画風では、自分で作れます。折った紙を切ってひらいたり、花びらひとつで紋を作ったり、器に描いて窯で焼いたり。' },"
+      },
+      {
+        "old": "のときは、記録をファイル一つに保存して新しい端末に移せます。絵はあらかじめ用意したもので、端末で新しく生成することはありません。' },",
+        "new": "のときは、記録をファイル一つに保存して新しい端末に移せます。はじめから入っている絵はあらかじめ用意したもので、端末上でAIが絵を描くことはありません。' },"
+      },
+      {
+        "old": "No drawing and no long entries. On a day you spend together,",
+        "new": "No drawing and no long entries needed, though you can make a piece with your own finger when you want to. On a day you spend together,"
+      },
+      {
+        "old": "        { file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },",
+        "new": "        { file: 'pick-130',      label: 'Pick a mood and a thing',   desc: 'Five moods, and more than thirty things in every style. Add a line only when you feel like it.' },\n        { file: 'handmade-140',  label: 'Make one yourself',         desc: 'Three of the styles let you make the piece: snip folded paper and open it, draw one petal for a whole crest, or paint a pot and fire it.' },"
+      },
+      {
+        "old": " bring it to the new one. The art was prepared in advance; nothing is generated on your phone.' },",
+        "new": " bring it to the new one. The built-in art was prepared in advance; nothing is drawn by AI on your phone.' },"
+      }
+    ]
+  }
+}
