@@ -14,7 +14,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <div class="container">
             <a href="/" class="legal-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
             <h1><i class="fas fa-shield-alt"></i> <span class="text-gradient">PiPi Word Voyage Privacy Policy</span></h1>
-            <p class="legal-date">Effective Date: December 31, 2026</p>
+            <p class="legal-date">Effective Date: January 1, 2027</p>
         </div>
     </section>
 
@@ -45,13 +45,18 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                         </tr>
                         <tr>
                             <td>Usage analytics (Firebase Analytics)</td>
-                            <td>In-app events (e.g., level start/clear, hint use, daily puzzle play), approximate device information (model, OS version, language), a random app-instance identifier</td>
+                            <td>In-app events (e.g., level start/clear, hint use, daily puzzle play), the result of buying or restoring "Remove ads" (such as completed or canceled), purchase details Google may record automatically when you pay in the store (product ID, price, currency, quantity), approximate device information (model, OS version, language), a random app-instance identifier</td>
                             <td>Collected in anonymized form to understand how the game is played and improve it; <strong>not linked to your identity</strong> and not used for advertising</td>
                         </tr>
                         <tr>
                             <td>Advertising (Google AdMob)</td>
                             <td>Advertising identifier (iOS IDFA / Android Advertising ID), approximate device and network information, ad impression and click events</td>
                             <td>Used to deliver ads and measure their performance. On iOS the identifier is used <strong>only if you allow tracking</strong> (non-personalized ads otherwise); on Android you can reset or delete the Advertising ID in system settings. See Section 4 for choices by region</td>
+                        </tr>
+                        <tr>
+                            <td>"Remove ads" purchase (optional)</td>
+                            <td>Whether you bought "Remove ads"</td>
+                            <td>From app version 1.5.7. Checked with the store and kept only on your device; receipts are not sent to our servers. Apple App Store or Google Play processes the payment, and we never receive card or other payment details</td>
                         </tr>
                         <tr>
                             <td>Age range (some regions)</td>
@@ -65,12 +70,13 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                         </tr>
                     </tbody>
                 </table>
-                <p>Note: <strong>ads are enabled from version 1.0.2</strong> (as of July 30, 2026). The App may display ads. Hints can be revealed by watching a rewarded ad that plays <strong>only when you choose to watch one</strong> (up to 5 per day). Rewarded ads are never forced and can be replaced with coins. You can access all of the game's content without watching any ads.</p>
+                <p>Note: <strong>ads are enabled from version 1.0.2</strong> (as of July 30, 2026). The App may display ads. Hints can be revealed by watching a rewarded ad that plays <strong>only when you choose to watch one</strong> (up to 5 per day). Rewarded ads are never forced and can be replaced with coins. You can access all of the game's content without watching any ads. From app version 1.5.7, buying "Remove ads" once in Settings removes the ads between puzzles, under lists and on result screens; only the rewarded ads you choose to watch for a hint remain. "Restore purchase" in the same place checks your purchase with the store again.</p>
                 <p>Starting with the update after app version 1.5.2, in some regions where the law requires it, the App checks on your device the age range that Google Play or the App Store provides. The store may ask whether to share your age range with the App. You can play the game without sharing it. In those regions, if you are <strong>under 18, or the store did not provide the age range</strong>, Google AdMob ads, the tracking request and usage statistics (Firebase Analytics) stay off, and are turned off if they were already on. While they are off, you cannot reveal hints by watching an ad, but you can still reveal them with coins. In this case, the descriptions of automatic collection for ads and usage statistics in the table above and in other sections do not apply. This check is used only to comply with the law. However, if the App cannot tell whether you are in one of these regions because your device or app store does not support this check (for example, iOS versions earlier than 26.2) or does not respond, this limit may not apply.</p>
 
                 <h2>2. Data Retention</h2>
                 <ul>
                     <li><strong>Local game data</strong>: kept on your device until you delete the App or clear its data.</li>
+                    <li><strong>"Remove ads" purchase (local)</strong>: kept on your device until you delete the App or the store reports that there is no purchase, for example after a refund.</li>
                     <li><strong>Usage analytics</strong>: retained by Firebase Analytics for up to <strong>14 months</strong>, then automatically deleted.</li>
                     <li><strong>Email inquiries</strong>: retained for <strong>3 years</strong> after the inquiry is resolved.</li>
                 </ul>
@@ -112,7 +118,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
                 </ul>
 
                 <h2>9. Changes to This Policy</h2>
-                <p>This Privacy Policy is effective as of December 31, 2026 (changes: what the device settings on Android in other regions can stop corrected to the passing on of the advertising ID (Section 4); previous version effective December 30, 2026; first published July 9, 2026). Any changes will be posted on this page.</p>
+                <p>This Privacy Policy is effective as of January 1, 2027 (changes: how the App checks the "Remove ads" purchase sold from app version 1.5.7 and handles purchase details added (Sections 1 and 2); previous version effective December 31, 2026; first published July 9, 2026). Any changes will be posted on this page.</p>
             </div>
         </div>
     </main>
