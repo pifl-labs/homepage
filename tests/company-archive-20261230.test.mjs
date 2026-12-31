@@ -7,7 +7,7 @@ import {archiveReleaseCards,orderReleaseCards} from '../src/data/archive-release
 import proof from '../public/archive-company-audit-20261230.json' with {type:'json'};
 import audit31 from '../public/archive-company-audit-20261231.json' with {type:'json'};
 // This audit is a Dec 30 snapshot. An app may move on only with its own newer public receipt.
-const later = Object.fromEntries([['pipi-draw','archive-draw-android-200-20261231.json'],['pipi-word-voyage','archive-voyage-android-156-20261231.json']].map(([slug,file])=>[slug,{android:JSON.parse(readFileSync('public/'+file,'utf8')).android}]));
+const later = Object.fromEntries([['pipi-draw','archive-draw-android-200-20261231.json'],['pipi-word-voyage','archive-voyage-android-157-20270101.json']].map(([slug,file])=>[slug,{android:JSON.parse(readFileSync('public/'+file,'utf8')).android}]));
 for(const row of Object.values(later).flatMap(x=>Object.values(x)))assert.ok(row.date>proof.observedAt&&row.playConsole.status==='completed',row.id);
 // Read from the public listings alone, so the same version and day in every market stand in for the console's status.
 const laterListed = {'gathering-scroll':JSON.parse(readFileSync('public/archive-hanpok-140-20261231.json','utf8')).releases['gathering-scroll-android-140-20261231']};
@@ -43,9 +43,9 @@ test('22 missing platform records preserve evidence, actual dates and unique IDs
   assert.equal(e.kind,'released');
  }
  assert.equal(new Set(publicArchiveEvents.map(e=>e.id)).size,publicArchiveEvents.length);
- // The audit left 420 records on 314 cards. Photo Outlines 2.0.0 added a record and a card; Haru iOS 1.7.0 added a record to its Android card. Hanpok 1.4.0 and Hangul Voyage Android 1.5.6 each added a record and a card.
- assert.equal(publicArchiveEvents.length,420+10);
- assert.equal(archiveReleaseCards.length,314+8);
+ // The audit left 420 records on 314 cards. Photo Outlines 2.0.0 added a record and a card; Haru iOS 1.7.0 added a record to its Android card. Hanpok 1.4.0, Hangul Voyage Android 1.5.6 and 1.5.7 each added a record and a card.
+ assert.equal(publicArchiveEvents.length,420+11);
+ assert.equal(archiveReleaseCards.length,314+9);
  assert.deepEqual(JSON.parse(readFileSync('public/archive-evidence.json','utf8')),publicArchiveEvidence);
  assert.ok(!publicArchiveEvents.some(e=>e.app==='pipi-draw'&&e.version==='1.5.0'));
  assert.equal(publicArchiveEvents.filter(e=>e.app==='starbreak'&&e.version==='2.0.0').length,2);

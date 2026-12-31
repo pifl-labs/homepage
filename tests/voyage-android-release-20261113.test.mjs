@@ -1,4 +1,4 @@
-import {beforeReleaseSync,expectedRelease,voyage154Store,voyage156Store} from './helpers/release-sync-20261116.mjs';
+import {beforeReleaseSync,expectedRelease,voyage154Store,voyage157Store} from './helpers/release-sync-20261116.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -39,7 +39,7 @@ test('Voyage uses current independent platform receipts and preserves shared his
   assert.equal(voyage.release.since, '2026-07-13');
   assert.equal(displayVersion(voyage), shared);
   assert.equal(releaseVersionLabel(voyage), label);
-  assert.deepEqual(releaseObservationDates(voyage), ['2026-11-02', voyage154Store.observedAt, voyage156Store.observedAt]);
+  assert.deepEqual(releaseObservationDates(voyage), ['2026-11-02', voyage154Store.observedAt, voyage157Store.observedAt]);
 });
 
 test('reversing the exact dated Android-field delta restores all original app data bytes', () => {

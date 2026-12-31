@@ -25,6 +25,7 @@ import voyage153 from '../../public/archive-voyage-android-153-20261228.json' wi
 import voyage153ios from '../../public/archive-voyage-ios-153-20261230.json' with {type:'json'};
 import voyage154 from '../../public/archive-voyage-154-20261230.json' with {type:'json'};
 import voyage156 from '../../public/archive-voyage-android-156-20261231.json' with {type:'json'};
+import voyage157 from '../../public/archive-voyage-android-157-20270101.json' with {type:'json'};
 import focus131 from '../../public/archive-focus-131-20261230.json' with {type:'json'};
 import focus132 from '../../public/archive-focus-132-20261230.json' with {type:'json'};
 import log1016 from '../../public/archive-log-1016-20261228.json' with {type:'json'};
@@ -1492,6 +1493,24 @@ const focus131Events = storePair(focus131,'/archive-focus-131-20261230.json',{
  ),
 });
 
+// Hangul Voyage 1.5.7 on Google Play: a one-time purchase that removes ads.
+// The App Store still served 1.5.4 that day, so this record is Android only.
+const voyage157Event = (() => {
+ const {app,observedAt,android} = voyage157;
+ return {
+  id:android.id,app,platform:'android',kind:'released',source:'play-console',version:android.version,build:android.build,
+  url:android.url,date:android.date,observedAt,region:archivedMarkets(android.publicListing.markets),storeUpdated:android.listingUpdated,
+  publication:{date:android.date,basis:android.dateBasis},
+  title:l('판 사이 광고와 배너를 없애는 ‘광고 제거’가 생겼어요','パズルの合間の広告やバナーをなくす「広告を外す」を追加しました','A one-time purchase that removes the ads between puzzles and under lists'),
+  summary:l(
+   '설정에 ‘광고 제거’가 생겼어요. 한 번 사면 판 사이 광고, 목록 아래 배너, 결과 화면 광고가 사라져요. 힌트를 무료로 여는 광고는 보고 싶을 때만 볼 수 있게 남겨 뒀어요. 앱을 다시 깔아도 같은 스토어 계정이면 다시 적용되고, 안 되면 설정의 ‘구매 복원’을 누르면 돼요.',
+   '設定に「広告を外す」を追加しました。一度購入すると、パズルの合間の広告、一覧の下のバナー、結果画面の広告がなくなります。ヒントを無料で開く広告は、見たいときだけ見られるように残しました。アプリを入れ直しても、同じストアのアカウントなら再び適用されます。反映されないときは、設定の「購入を復元」を押してください。',
+   'Settings now has Remove ads. Buy it once, and the ads between puzzles, under lists and on result screens are gone. Ads you choose to watch for a free hint stay. If you reinstall the app, it applies again with the same store account. If it doesn’t, tap “Restore purchase” in Settings.',
+  ),
+  contentEvidence:{id:android.id,kind:android.kind,checkedAt:observedAt,url:'/archive-voyage-android-157-20270101.json'},
+ };
+})();
+
 // Hangul Voyage 1.5.6 on Google Play: voyage chests, a weekly voyage, a season from January 4 and a High contrast option.
 // The App Store still served 1.5.4 that day, so this record is Android only.
 const voyage156Event = (() => {
@@ -1578,6 +1597,7 @@ const hello114Events = (() => {
 })();
 
 export const publicArchiveEvents = [
+ voyage157Event,
  voyage156Event,
  ...voyage154Events,
  ...focus132Events,

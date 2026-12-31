@@ -22,7 +22,7 @@ test('the app pages carry the public version and day of each store', () => {
     const { release } = apps[slug];
     assert.deepEqual([release.ios.version, release.ios.updated], [version, store.ios.KR.dateKST], slug);
     assert.equal(store.android.playConsole.publishedKST.slice(0, 10), android, slug);
-    if (slug === 'pipi-word-voyage') continue; // Android moved on to 1.5.6 on Dec 31: voyage-156-public.test.mjs
+    if (slug === 'pipi-word-voyage') continue; // Android moved on to 1.5.6 and 1.5.7: voyage-157-public.test.mjs
     assert.deepEqual([release.android.version, release.android.updated], [version, android], slug);
     assert.equal(displayVersion(apps[slug]), version, slug);
   }
