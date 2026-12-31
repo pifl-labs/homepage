@@ -54,6 +54,11 @@ test('every fact on the card is in the store notes', () => {
     assert.ok(event.summary[lang].includes(term), `${lang} card: ${term}`);
     assert.ok(curly(android.releaseNotes[lang]).replaceAll('’광고 제거’', '‘광고 제거’').replaceAll('’구매 복원’', '‘구매 복원’').includes(term), `${lang} notes: ${term}`);
   }
+  // The titles sum the notes up, so each name and each ad place they mention must be in the notes too.
+  for (const [lang, terms] of Object.entries({ ko: ['판 사이 광고', '배너', '광고 제거'], ja: ['パズルの合間の広告', 'バナー', '広告を外す'], en: ['ads between puzzles', 'under lists'] })) for (const term of terms) {
+    assert.ok(event.title[lang].includes(term), `${lang} title: ${term}`);
+    assert.ok(android.releaseNotes[lang].includes(term), `${lang} notes: ${term}`);
+  }
   // No promise that every ad goes away, no price (it differs by country), no Apple device named.
   assert.doesNotMatch(JSON.stringify([event.title, event.summary]), /모든 광고|すべての広告|all ads|ad-free|₩|¥|\$|iPhone|iPad|iOS/i);
 });
