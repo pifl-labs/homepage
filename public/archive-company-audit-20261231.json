@@ -183,7 +183,8 @@
         "ko": "비행기 모드에서 최대 세 곳의 다른 도시 하늘을 골라 이어 날거나 내 하늘로 돌아올 수 있어요. 도시 사이 거리는 건너뛰어요. 조종사 목도리와 구름 접촉 진동, 구름층 상단의 잔 점 현상과 성층권 상승 시 구름 표현을 개선했어요. 법이 요구하는 일부 지역에서 스토어 연령대를 확인하되 앱 기능은 그대로예요.",
         "ja": "飛行機モードで最大3つの別の街の空へ移動し、元の空に戻れます。都市間の距離はスキップします。操縦士のマフラー、雲への接触時の振動、雲の上面の粒状表示や成層圏上昇中の描画を改善。法令で必要な地域では年齢層を確認しますが、機能は変わりません。",
         "en": "In plane mode, choose from up to three other cities and return to your own sky; the distance is skipped. The pilot’s scarf, cloud-contact vibration, grainy cloud tops and clouds during climbs to the stratosphere are improved. In regions where age checks are required, the app works the same regardless of the result."
-      }
+      },
+      "dateSource": "https://itunes.apple.com/lookup?id=6797726159&country=kr&entity=software"
     },
     "pipi-dday-android-205-20261231": {
       "app": "pipi-dday",

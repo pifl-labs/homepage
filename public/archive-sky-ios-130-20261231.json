@@ -1,0 +1,61 @@
+{
+ "observedAt": "2026-12-31",
+ "scope": "Public App Store Lookup in Korea, Japan and the United States for Skylayer 1.3.0. The Korean and Japanese notes match the Google Play notes of the same version apart from list bullets. The English notes describe the same changes in more words and add the smoother clouds on the climb to the stratosphere, which Google Play lists in Korean and Japanese. The Google Play record is in archive-company-audit-20261230.json. Apple Lookup does not return a build number, so none is recorded.",
+ "releases": {
+  "pipi-sky-ios-130-20261231": {
+   "app": "pipi-sky",
+   "platform": "ios",
+   "version": "1.3.0",
+   "date": "2026-12-31",
+   "basis": "ios-released-kst",
+   "timestamp": "2026-12-31T11:37:57Z",
+   "observedAt": "2026-12-31",
+   "dateSource": "https://itunes.apple.com/lookup?id=6797726159&country=kr&entity=software",
+   "markets": {
+    "KR": {
+     "url": "https://apps.apple.com/kr/app/%ED%95%98%EB%8A%98%EB%A9%8D-%EA%B5%AC%EB%A6%84%EC%B8%B5%EC%97%90%EC%84%9C-%EC%9A%B0%EC%A3%BC%EA%B9%8C%EC%A7%80/id6797726159",
+     "appId": 6797726159,
+     "bundleId": "com.pifl.pipi.sky",
+     "name": "하늘멍 - 구름층에서 우주까지",
+     "version": "1.3.0",
+     "releaseTimestamp": "2026-12-31T11:37:57Z",
+     "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=kr&entity=software",
+     "observedAt": "2026-12-31T11:45:58Z",
+     "releaseNotes": "구름 비행을 다른 도시의 하늘로 이어 갈 수 있어요. 비행기를 켜고 '다른 하늘로'를 누르면 지금 날 수 있는 하늘이 최대 세 곳 나오고, 하나를 고르면 그 하늘에서 계속 날아요. 그 사이의 거리는 날지 않고 건너뛰어요. 비행을 나가서 '내 하늘로'를 누르면 돌아와요.\n조종사의 목도리가 비행기의 움직임을 따라 날려요. 돌면 바깥쪽으로, 내려가면 위로 나부껴요.\n솟은 구름 옆에서는 비행기가 구름에 닿아야 휴대폰이 떨려요.\n구름층 윗면을 천천히 지날 때 구름 바다가 잔 점으로 부서지던 문제를 고쳤어요.\n성층권으로 오르는 동안 구름이 더 매끄럽게 보여요.\n법에서 정한 일부 지역에서는 앱 스토어가 알려 주는 연령대를 확인해요. 결과와 상관없이 앱은 똑같이 작동해요."
+    },
+    "JP": {
+     "url": "https://apps.apple.com/jp/app/skylayer-%E9%9B%B2%E3%81%AE%E5%B1%A4%E3%81%8B%E3%82%89%E5%AE%87%E5%AE%99%E3%81%B8/id6797726159",
+     "appId": 6797726159,
+     "bundleId": "com.pifl.pipi.sky",
+     "name": "Skylayer - 雲の層から宇宙へ",
+     "version": "1.3.0",
+     "releaseTimestamp": "2026-12-31T11:37:57Z",
+     "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=jp&entity=software",
+     "observedAt": "2026-12-31T11:45:58Z",
+     "releaseNotes": "雲の上の飛行を、ほかの都市の空へ続けられるようになりました。飛行機をオンにして「別の空へ」をタップすると、いま飛べる空が最大3つ出てきます。ひとつ選ぶと、その空で飛び続けられます。あいだの距離は飛ばずにスキップします。飛行を終えて「自分の空へ」をタップすると戻れます。\nパイロットのマフラーが、旋回や上昇、下降に合わせてなびきます。\nそびえる雲のそばでは、飛行機が雲に触れてからスマホが振動します。\n雲の層の上面をゆっくり通るときに、雲の海が細かい粒に崩れて見えていた問題を直しました。\n成層圏へ上がるあいだの雲が、なめらかに見えるようになりました。\n法令で求められる一部の地域では、アプリストアが知らせる年齢層を確認します。結果にかかわらず、アプリは同じように使えます。"
+    },
+    "US": {
+     "url": "https://apps.apple.com/us/app/skylayer-clouds-to-space/id6797726159",
+     "appId": 6797726159,
+     "bundleId": "com.pifl.pipi.sky",
+     "name": "Skylayer: Clouds to Space",
+     "version": "1.3.0",
+     "releaseTimestamp": "2026-12-31T11:37:57Z",
+     "lookupUrl": "https://itunes.apple.com/lookup?id=6797726159&country=us&entity=software",
+     "observedAt": "2026-12-31T11:45:59Z",
+     "releaseNotes": "Carry on your cloud flight over another city. With the plane on, tap \"Another sky\" and pick one of up to three skies you can fly now. The distance between is skipped, not flown. Leave the flight and tap \"My sky\" to come back.\nThe pilot's scarf streams with your turns, climbs and dives.\nBeside a towering cloud, your phone vibrates only when the plane is in cloud.\nFixed: the sea of clouds broke into grains as you slowly passed its top.\nSmoother clouds on the climb to the stratosphere.\nIn some regions, by law, the app checks your app store's age range. It works the same either way."
+    }
+   },
+   "title": {
+    "ko": "다른 도시로 이어지는 구름 비행",
+    "ja": "別の街へ続く雲の上の飛行",
+    "en": "Carry your cloud flight to another city"
+   },
+   "summary": {
+    "ko": "비행기 모드에서 다른 하늘을 최대 세 곳 중 골라 이어 날고 내 하늘로 돌아올 수 있어요. 조종사 목도리와 구름에 닿을 때의 진동을 개선했어요. 도시 사이의 거리는 비행하지 않고 건너뛰어요.",
+    "ja": "飛行機モードで最大3つの別の空から選んで飛行を続け、元の空に戻れます。操縦士のマフラーや雲に触れた際の振動も改善。都市間の距離は飛ばずにスキップします。",
+    "en": "Choose from up to three other skies in plane mode and return to your own sky. The pilot’s scarf and cloud-contact vibration are refined. The distance between cities is skipped, not flown."
+   }
+  }
+ }
+}

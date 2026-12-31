@@ -12,7 +12,7 @@ for(const row of Object.values(later).flatMap(x=>Object.values(x)))assert.ok(row
 // Read from the public listings alone, so the same version and day in every market stand in for the console's status.
 const laterListed = {'gathering-scroll':JSON.parse(readFileSync('public/archive-hanpok-140-20261231.json','utf8')).releases['gathering-scroll-android-140-20261231']};
 for(const [slug,row] of Object.entries(laterListed)){assert.deepEqual([row.app,row.platform,Object.keys(row.markets).sort()],[slug,'android',['JP','KR','US']]);assert.ok(Object.values(row.markets).every(m=>m.version===row.version&&m.listingUpdated>proof.observedAt),slug);}
-const laterIOS = {haru:JSON.parse(readFileSync('public/archive-haru-releases-20261231.json','utf8')).releases['haru-ios-170-20261231']};
+const laterIOS = {haru:JSON.parse(readFileSync('public/archive-haru-releases-20261231.json','utf8')).releases['haru-ios-170-20261231'],'pipi-sky':JSON.parse(readFileSync('public/archive-sky-ios-130-20261231.json','utf8')).releases['pipi-sky-ios-130-20261231']};
 for(const row of Object.values(laterIOS))assert.ok(row.date>proof.observedAt&&Object.values(row.markets).every(m=>m.version===row.version),row.app);
 const slugFor = id => appList.find(a=>a.stores.android && new URL(a.stores.android).searchParams.get('id')===id)?.slug;
 test('all 21 verified Google Play listings and all 14 KR Apple listings have matching current website versions and archive records',()=>{
