@@ -1,0 +1,12 @@
+{
+  "src/data/apps.ts": {
+    "beforeSHA256": "34017079ad04f028f6d0e4ff8dc27f58da3e816338957fb8e46876e4cc5f1c81",
+    "afterSHA256": "979b878d7172685da2a447c9c1b3a474264a520262f47b4568bca27a4c85908d",
+    "deltas": [
+      {
+        "old": "    // iOS 1.5.4: public/archive-voyage-154-20261230.json. Android 1.5.7: public/archive-voyage-android-157-20270101.json\n    ios: { version: '1.5.4', updated: '2026-12-30', checkedAt: '2026-12-30' },",
+        "new": "    // iOS 1.5.6: public/archive-voyage-ios-156-20270101.json. Android 1.5.7: public/archive-voyage-android-157-20270101.json\n    ios: { version: '1.5.6', updated: '2027-01-01', checkedAt: '2027-01-01' },"
+      }
+    ]
+  }
+}

@@ -562,6 +562,13 @@ test('audit evidence preserves exact dates and version-specific changes without 
    assert.deepEqual(e.publication,{date:r.playConsole.publishedKST.slice(0,10),basis:'play-console-published'});
    continue;
   }
+  if(e.contentEvidence?.url==='/archive-voyage-ios-156-20270101.json') {
+   const proof=JSON.parse(read('public/archive-voyage-ios-156-20270101.json')),{ios}=proof;
+   for(const C of ['KR','JP','US'])assert.deepEqual([ios[C].id,ios[C].appId,ios[C].bundleId,ios[C].version,ios[C].releaseTimestamp],[e.id,6788949612,'com.pifl.pipi.wordvoyage','1.5.6',ios.KR.releaseTimestamp]);
+   assert.deepEqual([e.app,e.platform,e.version,e.build,e.source,e.url,e.observedAt,e.region],['pipi-word-voyage','ios','1.5.6',undefined,'public-store',ios.KR.storeUrl,proof.observedAt,'KR · JP · US']);
+   assert.deepEqual(e.publication,{date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date(ios.KR.releaseTimestamp)),basis:'ios-released-kst',timestamp:ios.KR.releaseTimestamp});
+   continue;
+  }
   if(e.contentEvidence?.url==='/archive-voyage-android-157-20270101.json') {
    const proof=JSON.parse(read('public/archive-voyage-android-157-20270101.json')), r=proof.android;
    assert.deepEqual([e.id,e.app,e.platform,e.version,e.build,e.source],[r.id,'pipi-word-voyage','android','1.5.7','48','play-console']);

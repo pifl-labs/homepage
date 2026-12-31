@@ -20,9 +20,9 @@ const curly = s => s.replaceAll("'", '’');
 test('the app pages carry the public version and day of each store', () => {
   for (const [slug, store, version, android] of [['pipi-focus', focus132, '1.3.2', '2026-12-29'], ['pipi-word-voyage', voyage154, '1.5.4', '2026-12-30']]) {
     const { release } = apps[slug];
-    assert.deepEqual([release.ios.version, release.ios.updated], [version, store.ios.KR.dateKST], slug);
     assert.equal(store.android.playConsole.publishedKST.slice(0, 10), android, slug);
-    if (slug === 'pipi-word-voyage') continue; // Android moved on to 1.5.6 and 1.5.7: voyage-157-public.test.mjs
+    if (slug === 'pipi-word-voyage') continue; // Both stores moved on: voyage-157-public.test.mjs
+    assert.deepEqual([release.ios.version, release.ios.updated], [version, store.ios.KR.dateKST], slug);
     assert.deepEqual([release.android.version, release.android.updated], [version, android], slug);
     assert.equal(displayVersion(apps[slug]), version, slug);
   }

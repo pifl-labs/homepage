@@ -8,6 +8,8 @@ import proof from '../public/archive-company-audit-20261231.json' with {type:'js
 // This audit is a Dec 31 snapshot. An app may move on only with its own newer public receipt.
 const later={'pipi-word-voyage':JSON.parse(readFileSync('public/archive-voyage-android-157-20270101.json','utf8')).android};
 for(const row of Object.values(later))assert.ok(row.date>proof.observedAt&&row.playConsole.status==='completed',row.id);
+const laterIOS={'pipi-word-voyage':JSON.parse(readFileSync('public/archive-voyage-ios-156-20270101.json','utf8')).ios};
+for(const row of Object.values(laterIOS))assert.ok(Object.values(row).every(m=>m.dateKST>proof.observedAt&&m.version===row.KR.version));
 const byId=id=>publicArchiveEvents.find(e=>e.id===id);
 const getApp=pkg=>appList.find(a=>a.stores.android&&new URL(a.stores.android).searchParams.get('id')===pkg);
 test('Dec 31 complete KR public roster and Apple three-country latest versions match catalog and release evidence',()=>{
@@ -19,7 +21,7 @@ test('Dec 31 complete KR public roster and Apple three-country latest versions m
   assert.ok(publicArchiveEvents.some(e=>e.app===app.slug&&e.platform==='android'&&e.version===r.version),pkg);
  }
  for(const [market,rows] of Object.entries(proof.iosRoster))for(const [pkg,row] of Object.entries(rows)){
-  const app=getApp(pkg);assert.ok(app,pkg);assert.equal(app.release.ios.version,row.version,market+' '+pkg);assert.equal(app.stores.ios.match(/id(\d+)$/)[1],String(row.trackId));
+  const app=getApp(pkg);assert.ok(app,pkg);assert.equal(app.release.ios.version,laterIOS[app.slug]?.[market].version??row.version,market+' '+pkg);assert.equal(app.stores.ios.match(/id(\d+)$/)[1],String(row.trackId));
   assert.ok(publicArchiveEvents.some(e=>e.app===app.slug&&e.platform==='ios'&&e.version===row.version));
  }
  assert.ok(!apps.snapdrill.stores.ios);
@@ -49,8 +51,8 @@ test('historical and current release receipts keep publication times, region and
  assert.equal(archiveReleaseCards.filter(c=>c.app==='starbreak'&&c.version==='2.0.0').length,2);
  const sky=archiveReleaseCards.find(c=>c.id==='pipi-sky-shared-1.3.0');
  assert.deepEqual(sky.releases.map(x=>[x.platform,x.publication.date]),[['ios','2026-12-31'],['android','2026-12-28']]);
- // 430 records on 322 cards, plus Hangul Voyage Android 1.5.7.
- assert.equal(publicArchiveEvents.length,430+1);assert.equal(archiveReleaseCards.length,322+1);
+ // 430 records on 322 cards, plus Hangul Voyage Android 1.5.7 (a new card) and iOS 1.5.6 (on its Android card).
+ assert.equal(publicArchiveEvents.length,430+2);assert.equal(archiveReleaseCards.length,322+1);
  assert.deepEqual(JSON.parse(readFileSync('public/archive-evidence.json','utf8')),publicArchiveEvidence);
  assert.equal(orderReleaseCards(archiveReleaseCards,'android').find(c=>c.app==='pipi-sky').sortDate,'2026-12-28');
 });

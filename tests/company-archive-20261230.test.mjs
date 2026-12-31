@@ -13,6 +13,8 @@ for(const row of Object.values(later).flatMap(x=>Object.values(x)))assert.ok(row
 const laterListed = {'gathering-scroll':JSON.parse(readFileSync('public/archive-hanpok-140-20261231.json','utf8')).releases['gathering-scroll-android-140-20261231']};
 for(const [slug,row] of Object.entries(laterListed)){assert.deepEqual([row.app,row.platform,Object.keys(row.markets).sort()],[slug,'android',['JP','KR','US']]);assert.ok(Object.values(row.markets).every(m=>m.version===row.version&&m.listingUpdated>proof.observedAt),slug);}
 const laterIOS = {haru:JSON.parse(readFileSync('public/archive-haru-releases-20261231.json','utf8')).releases['haru-ios-170-20261231'],'pipi-sky':JSON.parse(readFileSync('public/archive-sky-ios-130-20261231.json','utf8')).releases['pipi-sky-ios-130-20261231']};
+const voyageIOS=JSON.parse(readFileSync('public/archive-voyage-ios-156-20270101.json','utf8')).ios;
+laterIOS['pipi-word-voyage']={app:'pipi-word-voyage',version:voyageIOS.KR.version,date:voyageIOS.KR.dateKST,markets:voyageIOS};
 for(const row of Object.values(laterIOS))assert.ok(row.date>proof.observedAt&&Object.values(row.markets).every(m=>m.version===row.version),row.app);
 const slugFor = id => appList.find(a=>a.stores.android && new URL(a.stores.android).searchParams.get('id')===id)?.slug;
 test('all 21 verified Google Play listings and all 14 KR Apple listings have matching current website versions and archive records',()=>{
@@ -43,8 +45,8 @@ test('22 missing platform records preserve evidence, actual dates and unique IDs
   assert.equal(e.kind,'released');
  }
  assert.equal(new Set(publicArchiveEvents.map(e=>e.id)).size,publicArchiveEvents.length);
- // The audit left 420 records on 314 cards. Photo Outlines 2.0.0 added a record and a card; Haru iOS 1.7.0 added a record to its Android card. Hanpok 1.4.0, Hangul Voyage Android 1.5.6 and 1.5.7 each added a record and a card.
- assert.equal(publicArchiveEvents.length,420+11);
+ // The audit left 420 records on 314 cards. Photo Outlines 2.0.0 added a record and a card; Haru iOS 1.7.0 added a record to its Android card. Hanpok 1.4.0, Hangul Voyage Android 1.5.6 and 1.5.7 each added a record and a card. Hangul Voyage iOS 1.5.6 added a record to its Android card.
+ assert.equal(publicArchiveEvents.length,420+12);
  assert.equal(archiveReleaseCards.length,314+9);
  assert.deepEqual(JSON.parse(readFileSync('public/archive-evidence.json','utf8')),publicArchiveEvidence);
  assert.ok(!publicArchiveEvents.some(e=>e.app==='pipi-draw'&&e.version==='1.5.0'));

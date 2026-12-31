@@ -21,7 +21,8 @@ const sharedReleasePairs = [
  ['pipi-focus-android-132-20261229','pipi-focus-ios-132-20261230'],
  // Pomodoro at Sea 1.3.1: the same changes on both stores; the notes differ only in the names of each system's accessibility features.
  ['pipi-focus-android-131-20261226','pipi-focus-ios-131-20261227'],
- // Hangul Voyage 1.5.4, 1.5.3 and 1.5.2: the same notes in all three languages on both stores, from one build of the app each.
+ // Hangul Voyage 1.5.6, 1.5.4, 1.5.3 and 1.5.2: the same notes in all three languages on both stores, from one build of the app each.
+ ['pipi-word-voyage-android-156-20261231','pipi-word-voyage-ios-156-20270101'],
  ['pipi-word-voyage-android-154-20261230','pipi-word-voyage-ios-154-20261230'],
  ['pipi-word-voyage-android-153-20261228','pipi-word-voyage-ios-153-20261228'],
  ['pipi-word-voyage-android-152-20261226','pipi-word-voyage-ios-152-20261226'],
