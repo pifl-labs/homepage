@@ -120,7 +120,7 @@ test('pipi-sky: every language states the age check, what stays on the device an
   for (const [lang, path] of pages('pipi-sky')) {
     const text = read(path);
     for (const phrase of phrases[lang]) assert.ok(text.includes(phrase), `${path}: ${phrase}`);
-    assert.match(source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '', EFFECTIVE, `${path}: 머리말 시행일`);
+    assert.match(source(path).match(/<p class="legal-date">.*<\/p>/)?.[0] ?? '', /2027년 1월 1일|January 1, 2027|2027年1月1日/, `${path}: 머리말 시행일`);
   }
 });
 
