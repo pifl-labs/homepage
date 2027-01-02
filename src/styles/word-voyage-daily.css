@@ -1,0 +1,200 @@
+/* 낱말항해 '오늘의 퍼즐' 웹판. colors_and_type.css 토큰만 쓴다 — 다크 기본, 라이트는 토큰이 바뀐다.
+   앱의 밤바다 판과 같은 짜임: 청록 테두리 글자 휠, 청록→남보라로 차는 칸, 호박색 힌트. */
+
+.wvd {
+  --wvd-line: var(--text-dim);
+  --wvd-fill: var(--gradient-cta);
+  --wvd-on-fill: var(--ink);
+  --wvd-accent: var(--neon-teal);
+  --wvd-quiet: var(--text-secondary);
+  padding: .75rem 0 3rem;
+}
+:lang(ko) .wvd { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja) .wvd { word-break: auto-phrase; line-break: strict; overflow-wrap: anywhere; }
+.wvd [hidden] { display: none; }
+.wvd-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; list-style: none;
+}
+
+.wvd-frame {
+  max-width: 62rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem;
+}
+
+/* ─── 머리 ─── */
+.wvd-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .5rem 1.25rem; }
+.wvd-app { color: var(--wvd-quiet); font-size: .85rem; line-height: 1.4; }
+.wvd h1 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.wvd-day { color: var(--wvd-quiet); font-family: var(--font-code); font-size: .8rem; line-height: 1.6; }
+.wvd-status { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+/* 보너스 자리를 비워 두어, 첫 보너스를 찾을 때 판이 밀리지 않는다. */
+.wvd-count { display: grid; color: var(--text-primary); font-size: .9rem; line-height: 1.45; text-align: end; font-variant-numeric: tabular-nums; }
+
+/* ─── 누르는 것 ─── */
+.wvd-button, .wvd-hint {
+  min-height: 2.75rem; padding: .5rem 1.25rem;
+  border: 1px solid var(--wvd-line); border-radius: var(--radius-pill);
+  background: var(--bg-card); color: var(--text-primary);
+  font: inherit; font-size: .95rem; font-weight: 600; line-height: 1.3; cursor: pointer;
+}
+.wvd-hint { padding-inline: 1rem; }
+.wvd-hint i { color: var(--accent-highlight); margin-inline-end: .15rem; }
+.wvd-button--main { background: var(--wvd-fill) border-box; color: var(--wvd-on-fill); border-color: transparent; font-weight: 700; }
+.wvd [aria-disabled="true"] { background: transparent; color: var(--wvd-quiet); border-color: var(--border-strong); cursor: default; }
+.wvd :is(button, summary, a, pre):focus-visible { outline: 3px solid var(--accent-warm); outline-offset: 3px; }
+.wvd h2:focus { outline: none; }
+
+/* ─── 보드 ─── */
+.wvd-sea { container-type: inline-size; min-width: 0; align-self: center; }
+.wvd-loading, .wvd-error { padding: 2rem 0; text-align: center; color: var(--wvd-quiet); }
+.wvd-error { display: grid; justify-items: center; gap: 1rem; }
+.wvd-board {
+  --gap: 4px;
+  --room: calc((100svh - 36rem) / var(--rows, 4));
+  --cell: min(3.5rem, max(2.6rem, var(--room)), (100cqi - (var(--cols, 4) - 1) * var(--gap)) / var(--cols, 4));
+  display: grid; gap: var(--gap); justify-content: center;
+  grid-template: repeat(var(--rows, 4), var(--cell)) / repeat(var(--cols, 4), var(--cell));
+}
+.wvd-board:empty { display: none; }
+.wvd-cell {
+  display: grid; place-items: center; position: relative;
+  border: 1.5px solid var(--wvd-line); border-radius: var(--radius-xs);
+  background: var(--bg-card); color: var(--text-primary);
+  font-size: min(1.6rem, var(--cell) * .62); font-weight: 700; line-height: 1;
+}
+.wvd-cell.is-solved { background: var(--wvd-fill) border-box; color: var(--wvd-on-fill); border-color: transparent; }
+.wvd-cell.is-hint { border: 2px dashed var(--accent-highlight); color: var(--accent-highlight); }
+/* 힌트로 연 칸은 낱말을 푼 뒤에도 모서리에 남는다(공유의 🟨 와 같은 뜻). */
+.wvd-cell.is-solved.was-hint::after {
+  content: ''; position: absolute; inset: 3px 3px auto auto; width: .5rem; aspect-ratio: 1;
+  border-radius: 50%; background: var(--wvd-on-fill); box-shadow: inset 0 0 0 2px var(--accent-highlight);
+}
+.wvd-cell.is-pending { box-shadow: 0 0 0 3px var(--accent-warm); }
+
+/* ─── 휠 ─── */
+.wvd-side { min-width: 0; }
+/* 안내·뜻 단서의 높이를 늘 잡아 둔다 — 잇는 글자로 바뀌어도 긋는 중인 휠이 밀리지 않는다. */
+.wvd-line {
+  display: grid; place-items: center; min-height: 2.6rem; padding: 0 .25rem;
+  color: var(--wvd-quiet); font-size: .92rem; line-height: 1.38; text-align: center; text-wrap: balance;
+}
+.wvd-line > * { grid-area: 1 / 1; }
+.wvd-line-room { visibility: hidden; }
+.wvd-line.is-word .wvd-line-text { color: var(--text-primary); font-size: 1.7rem; font-weight: 700; line-height: 1.2; letter-spacing: .08em; }
+.wvd-wheel {
+  position: relative; width: min(100%, 18.5rem, max(16.5rem, 42svh)); aspect-ratio: 1; margin: 0 auto;
+  border-radius: 50%;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 나침반 눈금 — 휠이 배의 키처럼 놓이게 하는 유일한 장식. */
+.wvd-wheel::before {
+  content: ''; position: absolute; inset: 30%; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from -1deg, var(--wvd-accent) 0 2deg, transparent 2deg 22.5deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 84%, currentcolor 85%);
+  mask: radial-gradient(closest-side, transparent 84%, currentcolor 85%);
+  opacity: .4;
+}
+.wvd-chain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wvd-chain polyline {
+  fill: none; stroke: var(--wvd-accent); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: .75;
+}
+.wvd-letter {
+  position: absolute; width: var(--tile); height: var(--tile); translate: -50% -50%;
+  border: 2px solid var(--wvd-accent); border-radius: 50%;
+  background: var(--bg-card); color: var(--text-primary);
+  font: inherit; font-size: min(1.5rem, var(--tile) * .6); font-weight: 700; line-height: 1; cursor: pointer;
+  touch-action: none;
+}
+.wvd-letter.is-picked { background: var(--wvd-fill) border-box; color: var(--wvd-on-fill); border-color: transparent; scale: 1.08; }
+.wvd-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .75rem; }
+.wvd-actions .wvd-button { min-width: 7rem; }
+
+/* ─── 결과 ─── */
+.wvd-done h2 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.25; }
+.wvd-done h3 { margin-top: 1.5rem; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.wvd-time { margin-top: .25rem; font-variant-numeric: tabular-nums; }
+.wvd-share { display: grid; justify-items: start; gap: .5rem; margin-top: 1rem; }
+.wvd-squares { font-size: 1.5rem; line-height: 1.2; letter-spacing: .1em; }
+.wvd-note { color: var(--wvd-quiet); font-size: .85rem; }
+.wvd-share-text {
+  width: 100%; padding: .75rem; border: 1px solid var(--wvd-line); border-radius: var(--radius-sm);
+  background: var(--bg-card); font: inherit; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.wvd-words > div {
+  display: grid; grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr); gap: .25rem 1rem;
+  padding: .55rem 0; border-bottom: 1px solid var(--border-default);
+}
+.wvd-words dt { font-weight: 700; }
+.wvd-words dd { color: var(--wvd-quiet); font-size: .92rem; }
+.wvd-next { margin-top: 1.5rem; }
+.wvd-next time { font-family: var(--font-code); font-weight: 700; font-variant-numeric: tabular-nums; }
+.wvd-app-cta p { margin: .25rem 0 .9rem; color: var(--wvd-quiet); font-size: .92rem; }
+.wvd-app-cta .app-stores { margin-inline: 0; }
+.wvd-newday {
+  display: grid; justify-items: start; gap: .75rem; margin-top: 1.25rem; padding: 1rem 1.25rem;
+  border: 1px solid var(--wvd-accent); border-radius: var(--radius-md); background: var(--bg-card);
+}
+
+/* ─── 푸는 법 ─── */
+.wvd-how { color: var(--wvd-quiet); font-size: .92rem; line-height: 1.65; }
+.wvd-how summary { display: list-item; width: fit-content; padding: .6rem 0; color: var(--text-primary); font-weight: 600; cursor: pointer; }
+.wvd-how ul { margin: .5rem 0 .75rem; padding-inline-start: 1.2rem; display: grid; gap: .35rem; }
+.wvd-how a { color: var(--text-primary); text-underline-offset: .2em; }
+
+@media (min-width: 860px) {
+  .wvd { padding-top: 2.25rem; }
+  .wvd-frame { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem; }
+  .wvd-line { min-height: 3.8rem; }
+  .wvd-wheel { width: min(100%, 18.5rem); }
+  .wvd-head, .wvd-how { grid-column: 1 / -1; }
+  .wvd h1 { font-size: 2rem; }
+  .wvd-sea {
+    align-self: start; min-height: 27rem; padding: 2rem; display: grid; align-content: center;
+    background: var(--bg-raised); border: 1px solid var(--border-default); border-radius: var(--radius-lg);
+  }
+  .wvd-board { --cell: min(4.25rem, (100cqi - (var(--cols, 4) - 1) * var(--gap)) / var(--cols, 4)); }
+}
+
+/* 좁은 화면에서는 위에 붙는 메뉴가 판을 가린다 — 이 페이지에서만 흘려보낸다. */
+@media (max-width: 859px) {
+  body:has(.wvd) .nav { position: static; }
+}
+
+/* ─── 움직임: 줄이기를 켠 사람에게는 아예 없다 ─── */
+@media (prefers-reduced-motion: no-preference) {
+  .wvd-letter { transition: scale .12s var(--ease); }
+  .wvd-cell.do-pop { animation: wvd-pop .26s var(--ease) var(--delay, 0ms) backwards; }
+  .wvd-cell.do-flash { animation: wvd-flash .48s ease-in-out; }
+  .wvd-cell.do-wave { animation: wvd-wave .5s ease-in-out var(--delay, 0ms); }
+  .wvd-line.do-shake { animation: wvd-shake .3s ease-in-out; }
+  .wvd-done:not([hidden]) { animation: wvd-rise .3s var(--ease); }
+}
+@keyframes wvd-pop { from { scale: .7; opacity: 0; } 65% { scale: 1.08; opacity: 1; } to { scale: 1; } }
+@keyframes wvd-flash { 50% { filter: brightness(1.5); scale: 1.05; } }
+@keyframes wvd-wave { 50% { translate: 0 -6px; filter: brightness(1.25); } }
+@keyframes wvd-shake { 25% { translate: -6px 0; } 60% { translate: 5px 0; } }
+/* 투명도는 쓰지 않는다 — 가려진 탭에서 끝내면 첫 장면에 멈춰 결과가 비어 보인다. */
+@keyframes wvd-rise { from { translate: 0 10px; } }
+
+/* ─── 대비 ─── */
+@media (prefers-contrast: more) {
+  .wvd {
+    --wvd-line: var(--text-primary);
+    --wvd-fill: var(--text-primary);
+    --wvd-on-fill: var(--bg-base);
+    --wvd-accent: var(--text-primary);
+    --wvd-quiet: var(--text-primary);
+  }
+  .wvd-cell { border-width: 2px; }
+  .wvd-cell.is-hint { border-width: 3px; color: var(--text-primary); }
+  .wvd-letter { border-width: 3px; }
+  .wvd-chain polyline { opacity: 1; }
+  .wvd [aria-disabled="true"] { border-style: dashed; border-color: var(--text-primary); }
+  .wvd-words > div { border-color: var(--text-primary); }
+}
+@media (forced-colors: active) {
+  .wvd-letter.is-picked, .wvd-cell.is-solved { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .wvd-cell.is-pending { outline: 3px solid Highlight; }
+}

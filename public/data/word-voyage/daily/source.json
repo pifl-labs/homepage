@@ -1,0 +1,13 @@
+{
+  "stages": 400,
+  "header": {
+    "version": 1,
+    "locale": "ko"
+  },
+  "gitBlobs": {
+    "assets/levels/daily_v1.json": "9a800b4729b72a78894a2f73ff300844521089de",
+    "assets/meanings/ko_v1.json": "5b685af48219ae464d3cc1d3b8f5e2cb3fb018fa",
+    "assets/meanings/en_v1.json": "04c402f864f5d9b75c7ca1eb4be33f7acd48d4b6",
+    "assets/meanings/ja_v1.json": "d29f067d69a1835709c4b04452c832dbbc995eed"
+  }
+}
